@@ -62,10 +62,32 @@ years of edge-case correctness. The slice1 `lfe_io` reader becomes the
 formatters). The adapted scanner is also a candidate **upstream contribution** —
 built to that quality bar, but the offer is decided *later*, never gating arc2.
 
+## Arc Ledger
+
+> Opens here (per `LEDGER-DISCIPLINE.md` Section B); closes as the per-row walk
+> in this arc's `closing-report.md`. Classes: **(a)** children closed · **(b)**
+> children **compose** — *reproduced at arc scale, never inherited* · **(c)**
+> bubble-up findings dispositioned.
+
+**Capability:** a research-grade LFE formatter — faithful, **idempotent**,
+**semantic-round-trip**, and **comment-preserving** output, verified across the
+real LFE corpus (examples + test + cl/clj).
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
+|----|-----------|--------|--------------|--------|--------|----------|-------|
+| AF-1 | slice1 faithful-reader closed | ptr: `slice1-faithful-reader/cdc-verification.md` | correctness | arc-plan | done | CDC accept — 739/739 AST round-trip, 0 unmodeled | attested; closed pre-v2.1 (ledger Closure served as per-row walk; no separate closing-report) |
+| AF-2 | slice2 positioned-reader closed | ptr: `slice2-positioned-reader/cdc-verification.md` | correctness | arc-plan | done | CDC accept — 2a 33/33 token diff; 2b 739/739 AST diff + 1826/1826 comments | attested; pre-v2.1 |
+| AF-3 | slice3 comment-rendering closed | ptr: slice3 `cdc-verification.md` | correctness | arc-plan | open | | resumes after arc3, on `lfmt_pe_*` names |
+| AF-4 | slice4 acceptance closed | ptr: slice4 `cdc-verification.md` | correctness | arc-plan | open | | |
+| AF-5 | slice5 width-model closed | ptr: slice5 `cdc-verification.md` | correctness | arc-plan | open | | |
+| AF-6 | slice6 conventions closed | ptr: slice6 `cdc-verification.md` | polish | arc-plan | open | | |
+| AF-7 | **Compose:** the three fidelity properties hold corpus-wide — `format∘format==format`, `read∘format≡read`, every input comment preserved — over examples + test + cl/clj | the slice4 acceptance suite, run end-to-end at arc scale | serious | arc-plan | open | | **reproduce at arc scale** (never inherited from slices) |
+| AF-8 | slice2 bubble-up: the `#B` binary-ctor corpus-scoping (crashes on richer bit-specs: `(size N)`/`(unit N)`/signed/endianness) routed | ptr: Version History; routed to a later release-hardening arc | serious | bubble-up | deferred | | re-entry: general LFE bit-syntax constructor (release-hardening) |
+
 ## Carried forward from arc1 running-recommendations
 
-- **A1-R008** (renderer width model) → **slice4**.
-- **A1-R020** (deferred LFE forms / new conventions) → **slice5**.
+- **A1-R008** (renderer width model) → **slice5**.
+- **A1-R020** (deferred LFE forms / new conventions) → **slice6**.
 - **A1-R018** (newline-cost divergence from mjl, kept ours) → watch; revisit if
   acceptance output looks wrong.
 
@@ -100,3 +122,20 @@ Peer frame; CC implements walking a ledger; CDC verifies independently
 (re-runs/reads diffs, not summaries); implementer never marks its own work
 verified; iteration cap 5/slice. Sandbox cannot mutate git — hand Duncan any
 `git`/`rm`. Load erlang-guidelines (`11-anti-patterns` first).
+
+## Version History
+
+- **v1.1 — 2026-06-28** (methodology adoption). Added the **Arc Ledger section**
+  (LEDGER-DISCIPLINE v2.0 Section B): class (a)/(b)/(c) rows; slices 1–2
+  done@`attested` (pre-v2.1 close), 3–6 open and resuming after
+  `arc3-integrate-and-rename` on `lfmt_pe_*` names; AF-7 the corpus-wide
+  composition (reproduce at arc scale); AF-8 the slice2 `#B` finding routed.
+  Fixed stale carried-forward slice numbers (width = slice5, conventions =
+  slice6). *Surfaced by:* project-wide v2.1 adoption + project-plan v1.1 (which
+  folded the former `arc4-lfe-fidelity` back into this arc). **Note:** the body's
+  older `arc3-release` label for release-hardening predates arc3 =
+  *integrate-and-rename*; release-hardening is now "a later release-hardening
+  arc" (unnumbered) — to reconcile in the body when this arc resumes.
+- **v1.0 — 2026-06-25** (initial). Arc thesis (fidelity: faithful + idempotent +
+  round-trip + comment-preserving), the 6-slice breakdown, the adapt-`lfe_scan`
+  reader decision, the resolved zero-dep posture.
