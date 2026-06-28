@@ -10,5 +10,5 @@
     {modules, []},
     {licenses, ["Apache-2.0"]},
     {links, [{"GitHub", "https://github.com/lfe/fmt"}]},
-    {exclude_files, ["priv/images", "src/pe*"]}
+    {exclude_files, ["priv/images"]}
  ]}.
