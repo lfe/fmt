@@ -70,7 +70,7 @@ oracle: oracle-fmt oracle-clippy oracle-build oracle-test
 # random docs through both engines asserting reported-cost equality.
 diff-oracle: oracle-build
 	@$(REBAR) as test compile
-	@escript bench/pe_oracle 200
+	@escript bench/lfmt_pe_oracle 200
 
 ## === Aggregate gates ===
 

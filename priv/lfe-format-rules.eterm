@@ -1,12 +1,12 @@
 %%% -*- erlang -*-
 %%% LFE formatting rule registry — DATA, not code (slice9).
 %%%
-%%% Maps an LFE special-form head -> a style tag in pe_lfe's fixed palette ->
-%%% an (open) params list. Read at lowering entry by pe_lfe:read_rules/1 via
+%%% Maps an LFE special-form head -> a style tag in lfmt_pe_lfe's fixed palette ->
+%%% an (open) params list. Read at lowering entry by lfmt_pe_lfe:read_rules/1 via
 %%% file:consult/1 (pure OTP — no lfe runtime dependency; src/ stays
 %%% dependency-free). Adding a form that fits an existing style is a data-only
 %%% edit here; a genuinely new layout shape needs a new palette function + one
-%%% apply_style/6 clause in pe_lfe (rare).
+%%% apply_style/6 clause in lfmt_pe_lfe (rare).
 %%%
 %%% Format (one Erlang term per clause):
 %%%   {rules_version, Integer}.

@@ -1,5 +1,5 @@
 %% Behavior-preservation baseline (slice9): rendered bytes of every
-%% pe_lfe_samples form x width, captured from the PRE-slice9 hardcoded
+%% lfmt_pe_lfe_samples form x width, captured from the PRE-slice9 hardcoded
 %% call_form dispatch (commit before the registry refactor). The
 %% registry-driven path must reproduce these byte-for-byte (A1S9-8).
 %% Regenerate ONLY from a known-good pre-refactor tree.

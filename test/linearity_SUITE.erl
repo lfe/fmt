@@ -47,16 +47,16 @@ increments([A, B | Rest]) -> [B - A | increments([B | Rest])];
 increments(_) -> [].
 
 resolve_mk(N) ->
-    {Root, B} = mk(N, pe_doc:new()),
-    Dag = pe_doc:freeze(B, Root),
-    Opts = #{cost => pe_cost_squared, memo => pe_memo_map, width => ?WIDTH, limit => ?LIMIT},
-    {Measure, Stats} = pe_resolve:resolve(Dag, Opts),
-    {maps:get(memo_size, Stats), maps:get(calls, Stats), pe_measure:cost(Measure)}.
+    {Root, B} = mk(N, lfmt_pe_doc:new()),
+    Dag = lfmt_pe_doc:freeze(B, Root),
+    Opts = #{cost => lfmt_pe_cost_squared, memo => lfmt_pe_memo_map, width => ?WIDTH, limit => ?LIMIT},
+    {Measure, Stats} = lfmt_pe_resolve:resolve(Dag, Opts),
+    {maps:get(memo_size, Stats), maps:get(calls, Stats), lfmt_pe_measure:cost(Measure)}.
 
 %% mk(0) = "x"; mk(n) = let shared = mk(n-1) in shared <> shared. Hash-consing
 %% makes concat(Id, Id) one node with two refs, so the DAG has n+1 nodes.
 mk(0, B) ->
-    pe_doc:text(<<"x">>, B);
+    lfmt_pe_doc:text(<<"x">>, B);
 mk(N, B0) ->
     {Id, B1} = mk(N - 1, B0),
-    pe_doc:concat(Id, Id, B1).
+    lfmt_pe_doc:concat(Id, Id, B1).

@@ -16,11 +16,11 @@ parity(_Config) ->
 
 parity_one(Dag, Width) ->
     Opts = fun(Memo) ->
-        #{cost => pe_cost_squared, memo => Memo, width => Width, limit => 1000}
+        #{cost => lfmt_pe_cost_squared, memo => Memo, width => Width, limit => 1000}
     end,
-    {Map, _} = pe_resolve:resolve(Dag, Opts(pe_memo_map)),
-    {Ets, _} = pe_resolve:resolve(Dag, Opts(pe_memo_ets)),
-    {Pd, _} = pe_resolve:resolve(Dag, Opts(pe_memo_pd)),
+    {Map, _} = lfmt_pe_resolve:resolve(Dag, Opts(lfmt_pe_memo_map)),
+    {Ets, _} = lfmt_pe_resolve:resolve(Dag, Opts(lfmt_pe_memo_ets)),
+    {Pd, _} = lfmt_pe_resolve:resolve(Dag, Opts(lfmt_pe_memo_pd)),
     %% full-measure equality, not just cost.
     ?assertEqual(Map, Ets),
     ?assertEqual(Map, Pd).
@@ -42,8 +42,8 @@ docs() ->
     ],
     [
         begin
-            {Root, B} = pe_gen:build_sym(Sym, pe_doc:new()),
-            pe_doc:freeze(B, Root)
+            {Root, B} = lfmt_pe_gen:build_sym(Sym, lfmt_pe_doc:new()),
+            lfmt_pe_doc:freeze(B, Root)
         end
      || Sym <- Syms
     ].

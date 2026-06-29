@@ -1,7 +1,7 @@
 //! Slice8 differential oracle binary.
 //!
 //! Reads a serialised document from a file or stdin (the wire format shared
-//! with the Erlang driver, `pe_oracle_mjl`), builds the corresponding mjl
+//! with the Erlang driver, `lfmt_pe_oracle_mjl`), builds the corresponding mjl
 //! `pretty-expressive` `Doc`, renders it with
 //! `DefaultCostFactory::new(width, Some(limit))`, and prints a header line
 //! `OK <badness> <height>` — the chosen layout's *reported* optimal cost
@@ -49,7 +49,7 @@ fn main() {
     parser.skip_ws();
     assert!(parser.at_end(), "trailing input after document");
 
-    // Protocol (consumed by pe_oracle_mjl): on a printable document, a header
+    // Protocol (consumed by lfmt_pe_oracle_mjl): on a printable document, a header
     // line `OK <badness> <height>` carrying the chosen layout's *reported*
     // optimal cost (`PrintResult::cost()`), then a newline, then the layout
     // verbatim (which may itself span lines or be empty). On an unprintable
