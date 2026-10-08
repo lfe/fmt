@@ -18,7 +18,7 @@ behaviour_preserved_vs_baseline_test_() ->
     [
         {lists:flatten(io_lib:format("~p @ w=~p", [Id, W])), fun() ->
             Dag = lfmt_pe_lfe_samples:build(lfmt_pe_lfe_samples:by_id(Id)),
-            {Bin, _, _} = lfmt_pe:format_binary(Dag, #{width => W}),
+            {Bin, _, _} = lfmt_pe:format_doc_binary(Dag, #{width => W}),
             ?assertEqual(Expected, Bin)
         end}
      || {Id, W, Expected} <- Baseline
@@ -108,7 +108,7 @@ catch_form() ->
     ]}.
 
 fmt(Form, Opts, Width) ->
-    {Bin, _, _} = lfmt_pe:format_binary(lfmt_pe_lfe:to_doc(Form, Opts), #{width => Width}),
+    {Bin, _, _} = lfmt_pe:format_doc_binary(lfmt_pe_lfe:to_doc(Form, Opts), #{width => Width}),
     Bin.
 
 tmp_rules(Content) ->

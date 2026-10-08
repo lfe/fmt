@@ -42,8 +42,6 @@
 
 -export([read_file/1, read_forms/1, convert/1, genericize/1, safe_format_binary/2]).
 
--type ctx() :: code | data.
-
 -doc """
 Read every top-level form of an `.lfe' file with its source line, via
 `lfe_io:parse_file/1' (`{Sexpr, Line}'). Line is the top-level form's line only
@@ -66,183 +64,15 @@ read_file(Path) ->
         {error, _} = Error -> Error
     end.
 
--doc "Convert one read s-expression to a `lfmt_pe_lfe:form()' (top level is code).".
+-doc """
+Shape one read s-expression to a `lfmt_pe_lfe:form()'. The pure shaping was
+promoted to `src' in arc3/slice2; this delegates to {@link
+lfmt_pe_lfe:from_sexpr/1} so the test bridge and the production LFE path share
+one implementation. Kept here (exported) as the reader bridge's entry point.
+""".
 -spec convert(term()) -> lfmt_pe_lfe:form().
 convert(Term) ->
-    convert(Term, code).
-
-%% Quote-family reader abbreviations (lfe_parse.erl reductions 7–10). The reader
-%% produces these for both `'X' and the equivalent `(quote X)', so — like LFE's
-%% own printer — we always render them abbreviated. The quoted body is data; an
-%% unquote re-enters code.
--spec convert(term(), ctx()) -> lfmt_pe_lfe:form().
-convert([quote, X], _Ctx) ->
-    {quote, convert(X, data)};
-convert([backquote, X], _Ctx) ->
-    {bquote, convert(X, data)};
-convert([comma, X], _Ctx) ->
-    {unquote, convert(X, code)};
-convert(['comma-at', X], _Ctx) ->
-    %% splicing unquote (,@) is faithfully its own node (slice6 dropped the @).
-    {splice, convert(X, code)};
-convert([], _Ctx) ->
-    %% () and the empty list are indistinguishable to the reader.
-    {list, []};
-convert(A, _Ctx) when is_atom(A) ->
-    {sym, atom_to_binary(A, utf8)};
-convert(N, _Ctx) when is_integer(N) ->
-    {int, N};
-convert(F, _Ctx) when is_float(F) ->
-    {float, F};
-convert(B, _Ctx) when is_binary(B) ->
-    %% `#"…"' and `#B(…)' both read as a binary; the literal node carries it.
-    {binary, B};
-convert(M, _Ctx) when is_map(M) ->
-    %% `#M(…)' — a literal map; keys and values are data. `maps:to_list/1' is
-    %% deterministic per map value, so both reads of a round-trip agree on order.
-    {map, [{convert(K, data), convert(V, data)} || {K, V} <- maps:to_list(M)]};
-convert(L, Ctx) when is_list(L) ->
-    %% A non-empty printable char list is a string (in LFE a string *is* a
-    %% char-list — same object, so `"abc"' and `(97 98 99)' are indistinguishable
-    %% post-read). Carry it as a faithful `{str}' leaf; everything else is a
-    %% code/data list.
-    case io_lib:printable_unicode_list(L) of
-        %% `lfe_io' yields a string as its raw bytes (UTF-8 already encoded), so
-        %% `list_to_binary/1' preserves them — `characters_to_binary/1' would
-        %% double-encode. A char in LFE *is* its integer, so this also covers
-        %% `#\x' (it arrives as an int; only a printable *list* becomes a `{str}').
-        true -> {str, list_to_binary(L)};
-        false -> convert_list(L, Ctx)
-    end;
-convert(T, _Ctx) when is_tuple(T) ->
-    {tuple, [convert(E, data) || E <- tuple_to_list(T)]};
-convert(Other, _Ctx) ->
-    %% No fallback: an unmodeled construct (fun, pid, ref, port, …) crashes with
-    %% a clear error. The corpus round-trip proves the modeled set is complete
-    %% for real LFE source (A2S1-5/9).
-    error({unmodeled_construct, Other}).
-
-%% A code list is a call (with shape adaptation for clause-bearing heads); a
-%% data list (under quote/backquote) is a literal list. Improper lists become
-%% dotted lists.
--spec convert_list([term()], ctx()) -> lfmt_pe_lfe:form().
-convert_list(L, Ctx) ->
-    case split_improper(L, []) of
-        {proper, Elems} ->
-            case Ctx of
-                code -> convert_code(Elems);
-                data -> {list, [convert(E, data) || E <- Elems]}
-            end;
-        {improper, Heads, Tail} ->
-            {dotted_list, [convert(H, Ctx) || H <- Heads], convert(Tail, Ctx)}
-    end.
-
-%%%-------------------------------------------------------------------
-%%% Code-position lists: clause-bearing special forms get {list} clauses
-%%%-------------------------------------------------------------------
-
-convert_code([Head | Rest]) when is_atom(Head) ->
-    case special_form(Head) of
-        {defun, Kw} -> def_convert(Kw, Rest);
-        {clauses, Kw} -> {call, [{sym, Kw} | [clause(C) || C <- Rest]]};
-        {subject, Kw} -> subject_convert(Kw, Rest);
-        none -> generic_call([Head | Rest])
-    end;
-convert_code(Elems) ->
-    generic_call(Elems).
-
-generic_call(Elems) ->
-    {call, [convert(E, code) || E <- Elems]}.
-
-special_form(defun) -> {defun, <<"defun">>};
-special_form(defmacro) -> {defun, <<"defmacro">>};
-special_form('match-lambda') -> {clauses, <<"match-lambda">>};
-special_form('cond') -> {clauses, <<"cond">>};
-%% receive's after branch is a `(after …)' clause; lfmt_pe_lfe's lower_clause matches
-%% it once it is a {list}, so receive uses the same generic-clause path.
-special_form('receive') -> {clauses, <<"receive">>};
-special_form('case') -> {subject, <<"case">>};
-special_form(_) -> none.
-
-%% (case subject clause…) — subject is code, the rest are clauses.
-subject_convert(Kw, [Subject | Clauses]) ->
-    {call, [{sym, Kw}, convert(Subject, code) | [clause(C) || C <- Clauses]]};
-subject_convert(Kw, []) ->
-    {call, [{sym, Kw}]}.
-
-%% A clause `(pattern body…)' -> {list, [pattern, body…]}: the outer list is what
-%% lfmt_pe_lfe's lower_clause requires; the pattern and body stay code-shaped.
-clause(C) when is_list(C) ->
-    case split_improper(C, []) of
-        {proper, [_, _ | _] = Elems} -> {list, [convert(E, code) || E <- Elems]};
-        _ -> convert(C, code)
-    end;
-clause(C) ->
-    convert(C, code).
-
-%% (defun name (args) body…) single-clause, or (defun name ((args) body…) …)
-%% multi-clause. Multi is detected exactly as lfmt_pe_lfe does: the first remaining
-%% element is a clause whose head is itself a list (the argument pattern).
-def_convert(Kw, [Name | Rest]) ->
-    NameForm = convert(Name, code),
-    case Rest of
-        [First | _] ->
-            case arglist_pattern_clause(First) of
-                true -> {call, [{sym, Kw}, NameForm | [defun_clause(C) || C <- Rest]]};
-                false -> def_single(Kw, NameForm, Rest)
-            end;
-        [] ->
-            {call, [{sym, Kw}, NameForm]}
-    end;
-def_convert(Kw, []) ->
-    {call, [{sym, Kw}]}.
-
-def_single(Kw, NameForm, [ArgList | Body]) ->
-    {call, [{sym, Kw}, NameForm, arglist(ArgList) | [convert(B, code) || B <- Body]]};
-def_single(Kw, NameForm, []) ->
-    {call, [{sym, Kw}, NameForm]}.
-
-%% A defun multi-clause: ((arg…) body…) -> {list, [{list, args}, body…]} so the
-%% clause's first element is a {list}, which is how lfmt_pe_lfe detects multi-clause.
-defun_clause(C) when is_list(C) ->
-    case split_improper(C, []) of
-        %% A multi-clause arm: at least a pattern plus one body form. Written as
-        %% `[Pattern | [_|_] = Body]' (not `[Pattern, _ | _] = [Pattern | Body]')
-        %% to avoid OTP 29's match-alias-where-both-sides-are-constructors
-        %% warning, which `warnings_as_errors' would turn into a compile error.
-        {proper, [Pattern | [_ | _] = Body]} ->
-            {list, [arglist(Pattern) | [convert(B, code) || B <- Body]]};
-        _ ->
-            clause(C)
-    end;
-defun_clause(C) ->
-    convert(C, code).
-
-%% A defun argument list -> {list, …} (so it is data-shaped, not a call).
-arglist(A) when is_list(A) ->
-    case split_improper(A, []) of
-        {proper, Elems} -> {list, [convert(E, code) || E <- Elems]};
-        _ -> convert(A, code)
-    end;
-arglist(A) ->
-    convert(A, code).
-
-%% True when X is a defun clause `((args…) body…)' — a proper, non-empty list
-%% whose head is itself a list (the argument pattern). Distinguishes a
-%% multi-clause head from a single-clause `(args)' whose head is a symbol.
-arglist_pattern_clause(L) when is_list(L) ->
-    case split_improper(L, []) of
-        {proper, [H | _]} -> is_list(H);
-        _ -> false
-    end;
-arglist_pattern_clause(_) ->
-    false.
-
--spec split_improper(term(), [term()]) ->
-    {proper, [term()]} | {improper, [term()], term()}.
-split_improper([H | T], Acc) -> split_improper(T, [H | Acc]);
-split_improper([], Acc) -> {proper, lists:reverse(Acc)};
-split_improper(Tail, Acc) -> {improper, lists:reverse(Acc), Tail}.
+    lfmt_pe_lfe:from_sexpr(Term).
 
 %%%-------------------------------------------------------------------
 %%% Crash-proof formatting: genericise + retry on any lowering crash

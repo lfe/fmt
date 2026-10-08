@@ -106,7 +106,7 @@ representative_families_render_test() ->
 
 render_ok(Sample, Width) ->
     Dag = lfmt_pe_lfe_stress:build(Sample),
-    {Bin, _Measure, _Stats} = lfmt_pe:format_binary(Dag, #{width => Width, limit => Width}),
+    {Bin, _Measure, _Stats} = lfmt_pe:format_doc_binary(Dag, #{width => Width, limit => Width}),
     ?assert(byte_size(Bin) > 0).
 
 %% A1S4-7/20: direct shared DAG samples are structurally small despite large
@@ -118,7 +118,7 @@ shared_dag_size_test() ->
 %% A1S4-22: forced no-fit canary yields non-zero badness at narrow width.
 forced_nofit_badness_test() ->
     Dag = lfmt_pe_lfe_stress:build(lfmt_pe_lfe_stress:by_id(<<"nofit_text_80">>)),
-    {_Bin, Measure, Stats} = lfmt_pe:format_binary(Dag, #{width => 20, limit => 20}),
+    {_Bin, Measure, Stats} = lfmt_pe:format_doc_binary(Dag, #{width => 20, limit => 20}),
     {Badness, _Height} = lfmt_pe_measure:cost(Measure),
     ?assert(Badness > 0),
     ?assert(maps:get(tainted, Stats) > 0).
@@ -148,7 +148,7 @@ starts_with(_Bin, _Prefix) ->
 
 render_bin(Sample, Width) ->
     Dag = lfmt_pe_lfe_stress:build(Sample),
-    {Bin, _Measure, _Stats} = lfmt_pe:format_binary(Dag, #{width => Width, limit => Width}),
+    {Bin, _Measure, _Stats} = lfmt_pe:format_doc_binary(Dag, #{width => Width, limit => Width}),
     Bin.
 
 lines(Bin) ->

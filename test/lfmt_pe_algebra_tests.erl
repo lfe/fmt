@@ -15,7 +15,7 @@ build(Sym) ->
     lfmt_pe_doc:freeze(B, Root).
 
 fmt(Sym, W) ->
-    {Bin, _M, _S} = lfmt_pe:format_binary(build(Sym), #{width => W}),
+    {Bin, _M, _S} = lfmt_pe:format_doc_binary(build(Sym), #{width => W}),
     Bin.
 
 %%%-------------------------------------------------------------------
@@ -24,7 +24,7 @@ fmt(Sym, W) ->
 
 %% mjl: `fail().validate(80)` is `Err`.
 fail_alone_is_unprintable_test() ->
-    ?assertError(no_valid_layout, lfmt_pe:format_binary(build(fail), #{width => 80})).
+    ?assertError(no_valid_layout, lfmt_pe:format_doc_binary(build(fail), #{width => 80})).
 
 %% mjl: `fail() | text("not a fail")` => "not a fail" (choice eliminates fail).
 choice_fail_eliminated_test() ->
@@ -36,8 +36,8 @@ choice_fail_eliminated_test() ->
 
 %% mjl: `(Fail, _) | (_, Fail) => fail()` for concat.
 concat_with_fail_fails_test() ->
-    ?assertError(no_valid_layout, lfmt_pe:format_binary(build(cat(fail, t("x"))), #{width => 80})),
-    ?assertError(no_valid_layout, lfmt_pe:format_binary(build(cat(t("x"), fail)), #{width => 80})).
+    ?assertError(no_valid_layout, lfmt_pe:format_doc_binary(build(cat(fail, t("x"))), #{width => 80})),
+    ?assertError(no_valid_layout, lfmt_pe:format_doc_binary(build(cat(t("x"), fail)), #{width => 80})).
 
 %%%-------------------------------------------------------------------
 %%% A1S8-4: newline variants (more_checks doctest)

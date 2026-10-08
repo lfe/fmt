@@ -67,7 +67,7 @@ samples_render_width_100_test() ->
 
 render_ok(S, Width) ->
     Dag = lfmt_pe_lfe_samples:build(S),
-    {Bin, _Measure, _Stats} = lfmt_pe:format_binary(Dag, #{width => Width}),
+    {Bin, _Measure, _Stats} = lfmt_pe:format_doc_binary(Dag, #{width => Width}),
     ?assert(byte_size(Bin) > 0),
     ?assertEqual(
         count(Bin, $(),
@@ -80,8 +80,8 @@ samples_deterministic_test() ->
     [
         begin
             Dag = lfmt_pe_lfe_samples:build(S),
-            {B1, _, _} = lfmt_pe:format_binary(Dag, #{width => 80}),
-            {B2, _, _} = lfmt_pe:format_binary(Dag, #{width => 80}),
+            {B1, _, _} = lfmt_pe:format_doc_binary(Dag, #{width => 80}),
+            {B2, _, _} = lfmt_pe:format_doc_binary(Dag, #{width => 80}),
             ?assertEqual(B1, B2)
         end
      || S <- lfmt_pe_lfe_samples:all()

@@ -20,7 +20,7 @@
 
 -moduledoc "The first LFE knowledge layer: LFE term model + form-aware lowering.".
 
--export([to_doc/1, to_doc/2, format/2, format_binary/2]).
+-export([from_sexpr/1, to_doc/1, to_doc/2, format/2, format_binary/2]).
 -export([load_rules/0, load_rules/1, read_rules/1]).
 
 -export_type([form/0, registry/0, style_tag/0]).
@@ -89,17 +89,209 @@ to_doc(Form, Opts) ->
     {Root, Builder} = lower(Form, Ctx, lfmt_pe_doc:new()),
     lfmt_pe_doc:freeze(Builder, Root).
 
--doc "Lower then resolve+render via the {@link pe} facade (resolver options pass through).".
+-doc "Lower then resolve+render via the {@link lfmt_pe} dag facade (resolver options pass through).".
 -spec format(form(), map()) ->
     {iolist(), lfmt_pe_measure:measure(), lfmt_pe_resolve:stats()}.
 format(Form, Opts) ->
-    lfmt_pe:format(to_doc(Form), Opts).
+    lfmt_pe:format_doc(to_doc(Form), Opts).
 
--doc "Lower then resolve+render to a binary via the {@link pe} facade.".
+-doc "Lower then resolve+render to a binary via the {@link lfmt_pe} dag facade.".
 -spec format_binary(form(), map()) ->
     {binary(), lfmt_pe_measure:measure(), lfmt_pe_resolve:stats()}.
 format_binary(Form, Opts) ->
-    lfmt_pe:format_binary(to_doc(Form), Opts).
+    lfmt_pe:format_doc_binary(to_doc(Form), Opts).
+
+%%%-------------------------------------------------------------------
+%%% Source shaping: bare s-expression -> form()
+%%%
+%%% The pure shaping that turns a read s-expression (the exact term LFE's reader
+%%% produces — and the term {@link lfmt_pe_lfe_cst:cst_to_sexpr/1} produces, with
+%%% **zero runtime deps**) into a lowering-ready {@type form()}: code-vs-data
+%%% context and the clause-bearing special-form shaping (`defun'/`case'/… emit
+%%% clauses as `{list}' so the lowering's clause rules fire). Promoted to `src'
+%%% in arc3/slice2 (it previously lived in the test-only `lfmt_pe_lfe_read', fed
+%%% by `lfe_io'); `lfe' stays a test-only oracle. There is no fallback: an
+%%% unmodeled term raises `{unmodeled_construct, _}' (the corpus AST round-trip
+%%% proves the modeled set complete for real LFE).
+%%%-------------------------------------------------------------------
+
+%% code vs data position (a quoted body is data; an unquote re-enters code).
+-type sexpr_ctx() :: code | data.
+
+-doc "Shape one read s-expression into a {@type form()} (top level is code).".
+-spec from_sexpr(term()) -> form().
+from_sexpr(Term) ->
+    from_sexpr(Term, code).
+
+%% Quote-family reader abbreviations (lfe_parse.erl reductions 7–10). The reader
+%% produces these for both `'X' and the equivalent `(quote X)', so — like LFE's
+%% own printer — we always render them abbreviated. The quoted body is data; an
+%% unquote re-enters code.
+-spec from_sexpr(term(), sexpr_ctx()) -> form().
+from_sexpr([quote, X], _Ctx) ->
+    {quote, from_sexpr(X, data)};
+from_sexpr([backquote, X], _Ctx) ->
+    {bquote, from_sexpr(X, data)};
+from_sexpr([comma, X], _Ctx) ->
+    {unquote, from_sexpr(X, code)};
+from_sexpr(['comma-at', X], _Ctx) ->
+    %% splicing unquote (,@) is faithfully its own node.
+    {splice, from_sexpr(X, code)};
+from_sexpr([], _Ctx) ->
+    %% () and the empty list are indistinguishable to the reader.
+    {list, []};
+from_sexpr(A, _Ctx) when is_atom(A) ->
+    {sym, atom_to_binary(A, utf8)};
+from_sexpr(N, _Ctx) when is_integer(N) ->
+    {int, N};
+from_sexpr(F, _Ctx) when is_float(F) ->
+    {float, F};
+from_sexpr(B, _Ctx) when is_binary(B) ->
+    %% `#"…"' and `#B(…)' both read as a binary; the literal node carries it.
+    {binary, B};
+from_sexpr(M, _Ctx) when is_map(M) ->
+    %% `#M(…)' — a literal map; keys and values are data. `maps:to_list/1' is
+    %% deterministic per map value, so both reads of a round-trip agree on order.
+    {map, [{from_sexpr(K, data), from_sexpr(V, data)} || {K, V} <- maps:to_list(M)]};
+from_sexpr(L, Ctx) when is_list(L) ->
+    %% A non-empty printable char list is a string (in LFE a string *is* a
+    %% char-list — same object, so `"abc"' and `(97 98 99)' are indistinguishable
+    %% post-read). Carry it as a faithful `{str}' leaf; everything else is a
+    %% code/data list.
+    case io_lib:printable_unicode_list(L) of
+        %% A string arrives as its raw (UTF-8 already encoded) bytes, so
+        %% `list_to_binary/1' preserves them — `characters_to_binary/1' would
+        %% double-encode. A char in LFE *is* its integer, so this also covers
+        %% `#\x' (it arrives as an int; only a printable *list* becomes a `{str}').
+        true -> {str, list_to_binary(L)};
+        false -> from_sexpr_list(L, Ctx)
+    end;
+from_sexpr(T, _Ctx) when is_tuple(T) ->
+    {tuple, [from_sexpr(E, data) || E <- tuple_to_list(T)]};
+from_sexpr(Other, _Ctx) ->
+    %% No fallback: an unmodeled construct (fun, pid, ref, port, …) crashes with
+    %% a clear error. The corpus round-trip proves the modeled set is complete
+    %% for real LFE source.
+    error({unmodeled_construct, Other}).
+
+%% A code list is a call (with shape adaptation for clause-bearing heads); a
+%% data list (under quote/backquote) is a literal list. Improper lists become
+%% dotted lists.
+-spec from_sexpr_list([term()], sexpr_ctx()) -> form().
+from_sexpr_list(L, Ctx) ->
+    case split_improper(L, []) of
+        {proper, Elems} ->
+            case Ctx of
+                code -> from_sexpr_code(Elems);
+                data -> {list, [from_sexpr(E, data) || E <- Elems]}
+            end;
+        {improper, Heads, Tail} ->
+            {dotted_list, [from_sexpr(H, Ctx) || H <- Heads], from_sexpr(Tail, Ctx)}
+    end.
+
+%% Code-position lists: clause-bearing special forms get {list} clauses.
+from_sexpr_code([Head | Rest]) when is_atom(Head) ->
+    case special_form(Head) of
+        {defun, Kw} -> def_convert(Kw, Rest);
+        {clauses, Kw} -> {call, [{sym, Kw} | [clause(C) || C <- Rest]]};
+        {subject, Kw} -> subject_convert(Kw, Rest);
+        none -> generic_call_form([Head | Rest])
+    end;
+from_sexpr_code(Elems) ->
+    generic_call_form(Elems).
+
+generic_call_form(Elems) ->
+    {call, [from_sexpr(E, code) || E <- Elems]}.
+
+special_form(defun) -> {defun, <<"defun">>};
+special_form(defmacro) -> {defun, <<"defmacro">>};
+special_form('match-lambda') -> {clauses, <<"match-lambda">>};
+special_form('cond') -> {clauses, <<"cond">>};
+%% receive's after branch is a `(after …)' clause; lower_clause matches it once
+%% it is a {list}, so receive uses the same generic-clause path.
+special_form('receive') -> {clauses, <<"receive">>};
+special_form('case') -> {subject, <<"case">>};
+special_form(_) -> none.
+
+%% (case subject clause…) — subject is code, the rest are clauses.
+subject_convert(Kw, [Subject | Clauses]) ->
+    {call, [{sym, Kw}, from_sexpr(Subject, code) | [clause(C) || C <- Clauses]]};
+subject_convert(Kw, []) ->
+    {call, [{sym, Kw}]}.
+
+%% A clause `(pattern body…)' -> {list, [pattern, body…]}: the outer list is what
+%% lower_clause requires; the pattern and body stay code-shaped.
+clause(C) when is_list(C) ->
+    case split_improper(C, []) of
+        {proper, [_, _ | _] = Elems} -> {list, [from_sexpr(E, code) || E <- Elems]};
+        _ -> from_sexpr(C, code)
+    end;
+clause(C) ->
+    from_sexpr(C, code).
+
+%% (defun name (args) body…) single-clause, or (defun name ((args) body…) …)
+%% multi-clause. Multi is detected exactly as the lowering does: the first
+%% remaining element is a clause whose head is itself a list (the arg pattern).
+def_convert(Kw, [Name | Rest]) ->
+    NameForm = from_sexpr(Name, code),
+    case Rest of
+        [First | _] ->
+            case arglist_pattern_clause(First) of
+                true -> {call, [{sym, Kw}, NameForm | [defun_clause(C) || C <- Rest]]};
+                false -> def_single(Kw, NameForm, Rest)
+            end;
+        [] ->
+            {call, [{sym, Kw}, NameForm]}
+    end;
+def_convert(Kw, []) ->
+    {call, [{sym, Kw}]}.
+
+%% Only reached from def_convert's `false' branch, where Rest is non-empty
+%% (`[First | _]'), so the argument list is always present.
+def_single(Kw, NameForm, [ArgList | Body]) ->
+    {call, [{sym, Kw}, NameForm, arglist(ArgList) | [from_sexpr(B, code) || B <- Body]]}.
+
+%% A defun multi-clause: ((arg…) body…) -> {list, [{list, args}, body…]} so the
+%% clause's first element is a {list}, which is how the lowering detects multi-clause.
+defun_clause(C) when is_list(C) ->
+    case split_improper(C, []) of
+        %% A multi-clause arm: at least a pattern plus one body form. Written as
+        %% `[Pattern | [_|_] = Body]' (not `[Pattern, _ | _]') to avoid OTP 29's
+        %% match-alias-where-both-sides-are-constructors warning, which
+        %% `warnings_as_errors' would turn into a compile error.
+        {proper, [Pattern | [_ | _] = Body]} ->
+            {list, [arglist(Pattern) | [from_sexpr(B, code) || B <- Body]]};
+        _ ->
+            clause(C)
+    end;
+defun_clause(C) ->
+    from_sexpr(C, code).
+
+%% A defun argument list -> {list, …} (so it is data-shaped, not a call).
+arglist(A) when is_list(A) ->
+    case split_improper(A, []) of
+        {proper, Elems} -> {list, [from_sexpr(E, code) || E <- Elems]};
+        _ -> from_sexpr(A, code)
+    end;
+arglist(A) ->
+    from_sexpr(A, code).
+
+%% True when X is a defun clause `((args…) body…)' — a proper, non-empty list
+%% whose head is itself a list (the argument pattern). Distinguishes a
+%% multi-clause head from a single-clause `(args)' whose head is a symbol.
+arglist_pattern_clause(L) when is_list(L) ->
+    case split_improper(L, []) of
+        {proper, [H | _]} -> is_list(H);
+        _ -> false
+    end;
+arglist_pattern_clause(_) ->
+    false.
+
+-spec split_improper(term(), [term()]) ->
+    {proper, [term()]} | {improper, [term()], term()}.
+split_improper([H | T], Acc) -> split_improper(T, [H | Acc]);
+split_improper([], Acc) -> {proper, lists:reverse(Acc)};
+split_improper(Tail, Acc) -> {improper, lists:reverse(Acc), Tail}.
 
 %%%-------------------------------------------------------------------
 %%% Rule registry: data-driven head dispatch

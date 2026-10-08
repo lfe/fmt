@@ -180,7 +180,7 @@ compare(Sym, W, Wire, {ok, OurBin, OurCost}, {ok, MjlBin, MjlCost}) ->
 
 %% Our reported optimal cost is the cost of the Measure the resolver returns.
 our_render(Dag, W) ->
-    try lfmt_pe:format_binary(Dag, #{width => W}) of
+    try lfmt_pe:format_doc_binary(Dag, #{width => W}) of
         {Bin, Measure, _Stats} -> {ok, Bin, lfmt_pe_measure:cost(Measure)}
     catch
         error:no_valid_layout -> failed

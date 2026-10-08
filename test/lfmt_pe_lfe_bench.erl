@@ -100,7 +100,7 @@ refined_columns() ->
 row(Sample, Width) ->
     Dag = lfmt_pe_lfe_samples:build(Sample),
     Opts = #{width => Width},
-    Fun = fun() -> lfmt_pe:format_binary(Dag, Opts) end,
+    Fun = fun() -> lfmt_pe:format_doc_binary(Dag, Opts) end,
     TimeUs = best_of(?REPEATS, Fun),
     {Bin, Measure, Stats} = Fun(),
     {Badness, Height} = lfmt_pe_measure:cost(Measure),
@@ -544,7 +544,7 @@ count_char(<<>>, _C, N) -> N.
 stress_metrics(Sample, Width, Limit) ->
     Dag = lfmt_pe_lfe_stress:build(Sample),
     DagSize = lfmt_pe_doc:size(Dag),
-    {Bin, Measure, Stats} = lfmt_pe:format_binary(Dag, #{width => Width, limit => Limit}),
+    {Bin, Measure, Stats} = lfmt_pe:format_doc_binary(Dag, #{width => Width, limit => Limit}),
     {Badness, Height} = lfmt_pe_measure:cost(Measure),
     #{
         memo_size => maps:get(memo_size, Stats),
@@ -577,7 +577,7 @@ refined_sample_rows(Samples, Widths) ->
 refined_sample_row(Sample, Width) ->
     Dag = lfmt_pe_lfe_samples:build(Sample),
     Opts = #{width => Width, limit => Width},
-    Fun = fun() -> lfmt_pe:format_binary(Dag, Opts) end,
+    Fun = fun() -> lfmt_pe:format_doc_binary(Dag, Opts) end,
     TimeUs = best_of(?REPEATS, Fun),
     {Bin, Measure, Stats} = Fun(),
     {Badness, Height} = lfmt_pe_measure:cost(Measure),
