@@ -10,8 +10,8 @@
 %%%      streaming `{more, Continuation}' machinery is dropped — a malformed
 %%%      token raises `{scan_error, _}' (let it crash; this is a faithful reader).
 %%%   2. **Positions.** Every token carries its `{Line, Col}' start (the original
-%%%      computes columns but discards them). Each scan helper is given the
-%%%      token's start position and threads the live cursor separately.
+%%%      computes columns but discards them). `scan_with_ends/1' returns the
+%%%      exclusive physical cursor after each token from the live scan helpers.
 %%%   3. **Comments emitted.** `;' line comments and `#|…|#' block comments are
 %%%      emitted as `comment' trivia tokens instead of being skipped; `#;' (datum
 %%%      comment) is a token the parser consumes.
@@ -22,7 +22,7 @@
 %%% @end
 -module(lfmt_pe_lfe_scan).
 
--export([scan/1]).
+-export([scan/1, scan_with_ends/1]).
 
 -export_type([token/0, pos/0]).
 
@@ -44,6 +44,11 @@ with `Value = none'; comment trivia use `Type = comment' with
 -doc "Scan a source binary into a token list (with comment trivia).".
 -spec scan(binary()) -> [token()].
 scan(Bin) when is_binary(Bin) ->
+    [Token || {Token, _End} <- scan_with_ends(Bin)].
+
+-doc "Scan source into `{Token, ExclusiveEndPosition}' pairs using the live scanner cursor.".
+-spec scan_with_ends(binary()) -> [{token(), pos()}].
+scan_with_ends(Bin) when is_binary(Bin) ->
     scan(Bin, 1, 1, []).
 
 %%%-------------------------------------------------------------------
@@ -52,13 +57,13 @@ scan(Bin) when is_binary(Bin) ->
 %%% to the sub-scanner which advances the cursor from there.
 %%%-------------------------------------------------------------------
 
--spec scan(binary(), pos_integer(), pos_integer(), [token()]) -> [token()].
+-spec scan(binary(), pos_integer(), pos_integer(), [{token(), pos()}]) -> [{token(), pos()}].
 scan(<<>>, _L, _C, Acc) ->
     lists:reverse(Acc);
 %% Strings (scan1 `[$"|Cs]').
 scan(<<$", Rest/binary>>, L, C, Acc) ->
     {Tok, Rest1, L1, C1} = scan_string(Rest, L, C + 1, {L, C}, string),
-    scan(Rest1, L1, C1, [Tok | Acc]);
+    scan(Rest1, L1, C1, [{Tok, {L1, C1}} | Acc]);
 %% Newline / whitespace.
 scan(<<$\n, Rest/binary>>, L, _C, Acc) ->
     scan(Rest, L + 1, 1, Acc);
@@ -67,36 +72,43 @@ scan(<<C, Rest/binary>>, L, Col, Acc) when ?IS_WHITE(C) ->
 %% Comments — emitted as trivia (scan1 `[$;|Cs]').
 scan(<<$;, Rest/binary>>, L, Col, Acc) ->
     {Text, Rest1, L1, C1} = scan_line_comment(Rest, L, Col + 1),
-    scan(Rest1, L1, C1, [{comment, {line, Text}, {L, Col}} | Acc]);
+    Tok = {comment, {line, Text}, {L, Col}},
+    scan(Rest1, L1, C1, [{Tok, {L1, C1}} | Acc]);
 %% Quoted symbol `|…|' (scan1 `[$||Cs]').
 scan(<<$|, Rest/binary>>, L, Col, Acc) ->
     {Tok, Rest1, L1, C1} = scan_qsymbol(Rest, L, Col + 1, {L, Col}, <<>>),
-    scan(Rest1, L1, C1, [Tok | Acc]);
+    scan(Rest1, L1, C1, [{Tok, {L1, C1}} | Acc]);
 %% Hash forms (scan1 `[$#|Cs]') — start is the `#'; cursor begins after it.
 scan(<<$#, Rest/binary>>, L, Col, Acc) ->
     {Tok, Rest1, L1, C1} = scan_hash(Rest, L, Col + 1, {L, Col}),
-    scan(Rest1, L1, C1, [Tok | Acc]);
+    scan(Rest1, L1, C1, [{Tok, {L1, C1}} | Acc]);
 %% Single-char separators that are also start-symbol chars (scan1).
 scan(<<$', Rest/binary>>, L, Col, Acc) ->
-    scan(Rest, L, Col + 1, [{'\'', none, {L, Col}} | Acc]);
+    Tok = {'\'', none, {L, Col}},
+    scan(Rest, L, Col + 1, [{Tok, {L, Col + 1}} | Acc]);
 scan(<<$`, Rest/binary>>, L, Col, Acc) ->
-    scan(Rest, L, Col + 1, [{'`', none, {L, Col}} | Acc]);
+    Tok = {'`', none, {L, Col}},
+    scan(Rest, L, Col + 1, [{Tok, {L, Col + 1}} | Acc]);
 scan(<<$., Rest/binary>>, L, Col, Acc) ->
-    scan(Rest, L, Col + 1, [{'.', none, {L, Col}} | Acc]);
+    Tok = {'.', none, {L, Col}},
+    scan(Rest, L, Col + 1, [{Tok, {L, Col + 1}} | Acc]);
 scan(<<$,, $@, Rest/binary>>, L, Col, Acc) ->
-    scan(Rest, L, Col + 2, [{',@', none, {L, Col}} | Acc]);
+    Tok = {',@', none, {L, Col}},
+    scan(Rest, L, Col + 2, [{Tok, {L, Col + 2}} | Acc]);
 scan(<<$,, Rest/binary>>, L, Col, Acc) ->
-    scan(Rest, L, Col + 1, [{',', none, {L, Col}} | Acc]);
+    Tok = {',', none, {L, Col}},
+    scan(Rest, L, Col + 1, [{Tok, {L, Col + 1}} | Acc]);
 %% Everything else: a start-symbol char begins a symbol/number, otherwise it is
 %% a one-character punctuation token (scan1 final clause / `list_to_atom([C])').
 scan(<<C, _/binary>> = Bin, L, Col, Acc) ->
     case start_symbol_char(C) of
         true ->
             {Tok, Rest1, L1, C1} = scan_symbol(Bin, L, Col),
-            scan(Rest1, L1, C1, [Tok | Acc]);
+            scan(Rest1, L1, C1, [{Tok, {L1, C1}} | Acc]);
         false ->
             <<_, Rest/binary>> = Bin,
-            scan(Rest, L, Col + 1, [{punct_atom(C), none, {L, Col}} | Acc])
+            Tok = {punct_atom(C), none, {L, Col}},
+            scan(Rest, L, Col + 1, [{Tok, {L, Col + 1}} | Acc])
     end.
 
 %% The one-character punctuation atoms (the non-start-symbol chars that reach

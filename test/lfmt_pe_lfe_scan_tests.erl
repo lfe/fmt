@@ -6,6 +6,7 @@
 -include_lib("eunit/include/eunit.hrl").
 
 scan(S) -> lfmt_pe_lfe_scan:scan(list_to_binary(S)).
+spanned(S) -> lfmt_pe_lfe_scan:scan_with_ends(list_to_binary(S)).
 
 %% non-trivia tokens only
 values(S) -> [T || T <- scan(S), element(1, T) =/= comment].
@@ -87,6 +88,41 @@ token_kinds_test() ->
 triple_quote_test() ->
     %% leading line blank; closing-line indentation is stripped from content.
     ?assertEqual([{string, "abc\ndef", {1, 1}}], values("\"\"\"\n  abc\n  def\n  \"\"\"")).
+
+escaped_lf_does_not_advance_physical_end_test() ->
+    [{StringToken, {1, 9}}] = [Pair || Pair = {{string, _, _}, _} <- spanned("(f \"x\\n\" ; note\n y)")],
+    ?assertEqual({string, "x\n", {1, 4}}, StringToken).
+
+physical_and_triple_quote_end_cursors_test() ->
+    [{Physical, {2, 3}}] = [Pair || Pair = {{string, _, _}, _} <-
+        spanned("(f \"x\ny\" ; note\n z)")],
+    ?assertEqual({string, "x\ny", {1, 4}}, Physical),
+    [{Triple, {3, 6}}] = [Pair || Pair = {{string, _, _}, _} <-
+        spanned("(f \"\"\"\n  abc\n  \"\"\" ; note\n z)")],
+    ?assertEqual({string, "abc", {1, 4}}, Triple).
+
+quoted_symbol_end_cursor_test() ->
+    [{Symbol, {2, 5}}] = [Pair || Pair = {{symbol, _, {1, 4}}, _} <-
+        spanned("(f |foo\nbar| ; note\n z)")],
+    ?assertEqual({symbol, 'foo\nbar', {1, 4}}, Symbol).
+
+scan_with_ends_projects_original_tokens_test() ->
+    Sources = ["(a b)", "#|x\ny|#foo", "(f \"x\\n\" ; c\n y)",
+        "|foo\nbar|", "\"\"\"\n  a\n  \"\"\""],
+    lists:foreach(fun(Source) ->
+        ?assertEqual(scan(Source), [Token || {Token, _End} <- spanned(Source)])
+    end, Sources).
+
+corpus_scan_with_ends_projection_test_() ->
+    {timeout, 120, fun() ->
+        Bad = [filename:basename(F) || F <- corpus_files(), not spans_project(F)],
+        ?assertEqual([], Bad)
+    end}.
+
+spans_project(File) ->
+    {ok, Bin} = file:read_file(File),
+    lfmt_pe_lfe_scan:scan(Bin) =:=
+        [Token || {Token, _End} <- lfmt_pe_lfe_scan:scan_with_ends(Bin)].
 
 %%%-------------------------------------------------------------------
 %%% A2S2-5: token differential vs lfe_scan over the corpus

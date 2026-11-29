@@ -76,6 +76,26 @@ prefix_and_dot_boundary_trivia_test() ->
         lfmt_pe_lfe_cst:dot_trail(List)),
     ?assertEqual([], lfmt_pe_lfe_cst:trail(List)).
 
+escaped_lf_keeps_physical_trailing_attachment_test() ->
+    [Root] = lfmt_pe_lfe_cst:read(<<"(f \"x\\n\" ; note\n y)">>),
+    [_Head, String, Y] = children(Root),
+    ?assertEqual([{line, <<" note">>, {1, 10}}], lfmt_pe_lfe_cst:trail(String)),
+    ?assertEqual([], lfmt_pe_lfe_cst:lead(Y)).
+
+literal_lf_uses_physical_end_line_test() ->
+    [Root] = lfmt_pe_lfe_cst:read(<<"(f \"x\ny\" ; note\n z)">>),
+    [_Head, String, Z] = children(Root),
+    ?assertEqual([{line, <<" note">>, {2, 4}}], lfmt_pe_lfe_cst:trail(String)),
+    ?assertEqual([], lfmt_pe_lfe_cst:lead(Z)).
+
+own_line_prefix_and_dotted_tail_comments_test() ->
+    [Quoted] = lfmt_pe_lfe_cst:read(<<"'\n ; datum\n(a)">>),
+    [Datum] = children(Quoted),
+    ?assertEqual([{line, <<" datum">>, {2, 2}}], lfmt_pe_lfe_cst:lead(Datum)),
+    [Dotted] = lfmt_pe_lfe_cst:read(<<"(a .\n ; tail\n b)">>),
+    [_, Tail] = children(Dotted),
+    ?assertEqual([{line, <<" tail">>, {2, 2}}], lfmt_pe_lfe_cst:lead(Tail)).
+
 pre_close_and_after_close_trivia_test() ->
     C = read1("(foo\n ; before\n) ; after"),
     ?assertEqual([{line, <<" before">>, {2, 2}}],

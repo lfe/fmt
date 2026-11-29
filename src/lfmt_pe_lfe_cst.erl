@@ -1,4 +1,4 @@
-%%% @doc A positioned, comment-bearing LFE reader (arc2/slice2b).
+%%% @doc A positioned, comment-bearing LFE reader (arc2/slice3).
 %%%
 %%% A thin recursive-descent parser over {@link lfmt_pe_lfe_scan} tokens, producing a
 %%% **concrete syntax tree** (`cst()'): the parsed s-expression with, on every
@@ -14,8 +14,8 @@
 %%% That equality is the AST differential (the 739 gate) against the slice1
 %%% `lfe_io' reader. `src/' stays zero-dep; `lfe' is only the test oracle.
 %%%
-%%% This is additive — `lfmt_pe_lfe' lowering and the engine are untouched. Rendering
-%%% the captured comments is slice3.
+%%% Source token ends come from the scanner's live physical cursor; decoded
+%%% literal values are never used to infer source line extent.
 %%% @end
 -module(lfmt_pe_lfe_cst).
 
@@ -50,7 +50,7 @@
 -doc "Read a source binary into a list of top-level `cst()' forms.".
 -spec read(binary()) -> [cst()].
 read(Bin) ->
-    {Annotated, EndComments} = attach_trivia(lfmt_pe_lfe_scan:scan(Bin)),
+    {Annotated, EndComments} = attach_trivia(lfmt_pe_lfe_scan:scan_with_ends(Bin)),
     parse_forms(Annotated, EndComments).
 
 -doc "Read into `{cst(), Line}' pairs (the top-level form's source line).".
@@ -59,7 +59,7 @@ read_forms(Bin) ->
     [{C, element(1, C#cst.pos)} || C <- read(Bin)].
 
 -doc "The node's source position.".
--spec pos(cst()) -> lfmt_pe_lfe_scan:pos().
+-spec pos(cst()) -> lfmt_pe_lfe_scan:pos() | eof.
 pos(#cst{pos = P}) -> P.
 
 -doc "The source construct kind, before reader-constructor evaluation.".
@@ -167,36 +167,25 @@ attach_trivia(Tokens) ->
 
 attach([], Lead, Acc) ->
     {lists:reverse(Acc), Lead};
-attach([Tok | Rest0], Lead, Acc) ->
-    {Trail, Rest1} = take_trailing(Rest0, end_line(Tok), []),
+attach([{Tok, {EndLine, _EndCol}} | Rest0], Lead, Acc) ->
+    {Trail, Rest1} = take_trailing(Rest0, EndLine, []),
     {NextLead, Rest2} = split_comments(Rest1, []),
     attach(Rest2, NextLead, [{Tok, Lead, Trail} | Acc]).
 
 %% Leading comments: the run of comment tokens before the next value token.
-split_comments([{comment, V, P} | Rest], Acc) ->
+split_comments([{{comment, V, P}, _End} | Rest], Acc) ->
     split_comments(Rest, [{comment_kind(V), comment_text(V), P} | Acc]);
 split_comments(Rest, Acc) ->
     {lists:reverse(Acc), Rest}.
 
 %% Trailing comments: those on the same (end) line as the preceding token.
-take_trailing([{comment, V, {CL, _} = P} | Rest], EndL, Acc) when CL =:= EndL ->
+take_trailing([{{comment, V, {CL, _} = P}, _End} | Rest], EndL, Acc) when CL =:= EndL ->
     take_trailing(Rest, EndL, [{comment_kind(V), comment_text(V), P} | Acc]);
 take_trailing(Rest, _EndL, Acc) ->
     {lists:reverse(Acc), Rest}.
 
 comment_kind({Kind, _Text}) -> Kind.
 comment_text({_Kind, Text}) -> Text.
-
-%% The line a token ends on (strings/binaries may span lines).
-end_line({_Type, Val, {L, _C}}) -> L + value_newlines(Val).
-
-value_newlines(Val) when is_list(Val) -> count_nl(Val, 0);
-value_newlines(Val) when is_binary(Val) -> count_nl(binary_to_list(Val), 0);
-value_newlines(_) -> 0.
-
-count_nl([$\n | T], N) -> count_nl(T, N + 1);
-count_nl([_ | T], N) -> count_nl(T, N);
-count_nl([], N) -> N.
 
 %%%-------------------------------------------------------------------
 %%% Recursive-descent parser over annotated tokens
