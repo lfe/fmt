@@ -16,10 +16,10 @@ constructors_freeze_get_test() ->
     ?assertEqual(nl, lfmt_pe_doc:get(Dag, Nl)),
     ?assertEqual({concat, X, Nl}, lfmt_pe_doc:get(Dag, C)).
 
-%% Display width is string:length/1, not byte_size/1 (unicode correctness).
-text_display_width_test() ->
+%% Text payload widths count Unicode scalars, not bytes or graphemes.
+text_scalar_column_width_test() ->
     B0 = lfmt_pe_doc:new(),
-    %% "é" as a 2-byte UTF-8 binary is one display column.
+    %% Precomposed e-acute is one scalar in its two-byte UTF-8 encoding.
     {E, B1} = lfmt_pe_doc:text(<<"é"/utf8>>, B0),
     Dag = lfmt_pe_doc:freeze(B1, E),
     ?assertEqual({text, <<"é"/utf8>>, 1}, lfmt_pe_doc:get(Dag, E)).

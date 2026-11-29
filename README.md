@@ -11,9 +11,10 @@
 
 ## About
 
-**lfmt** is written in Erlang (like LFE itself) and is a **general-purpose formatter for the wider BEAM community**. While the first engine (`fezzik`) is intentionally single-language, single-purpose, the forthcoming `pe` and `pc` engines are built around user-supplied
-**formatting-rules files**. Given a rule set, lfmt is intended to format
-*any* text file according to those rules.
+**lfmt** is written in Erlang (like LFE itself) and is a **general-purpose
+formatter for the wider BEAM community**. The `fezzik` engine remains the
+default. This source candidate also includes opt-in LFE support from the
+pretty-expressive (`pe`) engine; pretty-canny (`pc`) remains planned.
 
 All engines are pure-Erlang with **zero runtime dependencies**.
 
@@ -25,14 +26,14 @@ leaves it unchanged (`format(format(X)) == format(X)`).
 
 lfmt has a **multi-engine** design: a single, stable API (`lfmt:new/1`) sits in
 front of pluggable formatting *engines*, so you can choose the algorithm that
-suits you. This release ships the **`fezzik`** engine; two further engines are
-planned:
+suits you. Fezzik remains the default; this source candidate includes opt-in
+PE formatting for LFE:
 
-| Engine   | Status        | Notes                                          |
-|----------|---------------|------------------------------------------------|
-| `fezzik` | **available** | direct, fast brute-force formatter             |
-| `pe`     | planned       | pretty-expressive (optimal-layout) engine      |
-| `pc`     | planned       | pretty-canny engine                            |
+| Engine   | Status                    | Notes                                     |
+|----------|---------------------------|-------------------------------------------|
+| `fezzik` | **available; default**    | direct, fast brute-force formatter       |
+| `pe`     | opt-in in this candidate  | pretty-expressive engine for LFE          |
+| `pc`     | planned                   | pretty-canny engine                       |
 
 lfmt is an Erlang library add as a dependency (rebar3) in the usual manner:
 
@@ -74,8 +75,25 @@ From LFE:
   (`#(error ,reason) (error reason)))
 ```
 
-Selecting an engine that isn't available yet (e.g. `pe`/`pc`) is reported
-explicitly rather than silently ignored.
+Selecting an engine that isn't available yet (e.g. `pc`) is reported explicitly
+rather than silently ignored.
+
+### PE width and Unicode in this source candidate
+
+The opt-in `pe` engine uses logical Unicode scalar columns for LFE layout.
+Each valid Unicode scalar counts as one column, including combining marks,
+CJK characters, emoji, tabs, and other non-LF controls. It does not measure
+UTF-8 bytes, grapheme clusters, terminal cells, or pixels, and it does not
+expand tabs to tab stops. LF is a document newline, not text content; text
+leaves require valid single-line UTF-8. Invalid UTF-8 and LF in a direct PE text
+leaf produce tagged errors. LFE string and quoted-symbol literals may contain
+physical LF: PE preserves those literal bytes using explicit document
+newlines, without adding indentation inside the literal. Page width is a soft
+layout target, so an unbreakable token may extend beyond it.
+
+This width policy describes the PE engine in this opt-in LFE source candidate.
+It does not change Fezzik's width behavior, its default status, or the public
+formatter-handle options.
 
 ## License
 

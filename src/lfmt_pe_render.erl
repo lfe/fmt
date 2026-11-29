@@ -5,8 +5,10 @@
 %%% Output is assembled as a nested iolist — nothing is flattened in the hot
 %%% path; `render_binary/1' calls `iolist_to_binary/1' once at the edge.
 %%%
-%%% Column and indentation are tracked separately, the same subtlety as the
-%%% resolver: `nest N' increases indentation <em>relative</em> to the current
+%%% Text binaries are valid single-line UTF-8, and columns count Unicode
+%%% scalar values rather than bytes, graphemes, or terminal cells. LF belongs
+%%% in a newline node. Column and indentation are tracked separately, the same
+%%% subtlety as the resolver: `nest N' increases indentation <em>relative</em> to the current
 %%% level, while `align' sets it <em>absolutely</em> to the current column. A
 %%% newline emits `\n' followed by the current indentation in spaces.
 %%% @end
@@ -31,7 +33,7 @@ render_binary(Cdoc) ->
 -spec render(lfmt_pe_measure:cdoc(), non_neg_integer(), non_neg_integer()) ->
     {iodata(), non_neg_integer()}.
 render({text, Bin}, Col, _Indent) ->
-    {Bin, Col + string:length(Bin)};
+    {Bin, Col + lfmt_pe_width:columns(Bin)};
 render(nl, _Col, Indent) ->
     %% newline, then Indent spaces; the new column is the indentation.
     {[$\n | spaces(Indent)], Indent};

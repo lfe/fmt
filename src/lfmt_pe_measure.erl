@@ -1,8 +1,9 @@
 %%% @doc Measures and the operations on them (paper Figs. 12–13).
 %%%
-%%% A measure is `{Last, Cost, CDoc}': the length of the layout's last line, its
-%%% cost under a factory, and the choiceless document that produced it (kept so
-%%% the winner can be rendered/inspected later). The paper's ghost fields
+%%% A measure is `{Last, Cost, CDoc}': the Unicode scalar-column count of the
+%%% layout's last line, its cost under a factory, and the choiceless document
+%%% that produced it (kept so the winner can be rendered/inspected later). The
+%%% paper's ghost fields
 %%% `maxx'/`maxy' are omitted — they exist only for the correctness proof.
 %%%
 %%% `measure_term/5' is the direct measure computation `⇓M' (Fig. 13) over a
@@ -38,10 +39,11 @@
 -export_type([measure/0, cdoc/0]).
 
 -doc """
-A choiceless document term carried inside a measure. `{reset, _}' renders its
-child at indentation 0; a `cost' node leaves no trace in the layout, so it is
-not represented here (the resolver folds the injected cost into the measure's
-cost and keeps the inner document).
+A choiceless document term carried inside a measure. Text binaries must contain
+valid single-line UTF-8; widths use Unicode scalar columns. `{reset, _}' renders
+its child at indentation 0; a `cost' node leaves no trace in the layout, so it
+is not represented here (the resolver folds the injected cost into the
+measure's cost and keeps the inner document).
 """.
 -type cdoc() ::
     {text, binary()}
@@ -52,7 +54,7 @@ cost and keeps the inner document).
     | {reset, cdoc()}
     | {cost, lfmt_pe_doc:cost_value(), cdoc()}.
 
--doc "`{Last, Cost, CDoc}': last-line length, cost, and the choiceless document.".
+-doc "`{Last, Cost, CDoc}': last-line scalar columns, cost, and the choiceless document.".
 -type measure() :: {non_neg_integer(), lfmt_pe_cost:cost(), cdoc()}.
 
 %%%-------------------------------------------------------------------
@@ -75,7 +77,7 @@ doc({_Last, _Cost, Doc}) -> Doc.
 %%% Leaf measures (used by the resolver, which carries precomputed widths)
 %%%-------------------------------------------------------------------
 
--doc "Measure of a `text' placement of display width `Width' at column `Column'.".
+-doc "Measure valid single-line UTF-8 text using its cached scalar-column width at `Column'.".
 -spec text_leaf(
     binary(),
     non_neg_integer(),
@@ -83,6 +85,9 @@ doc({_Last, _Cost, Doc}) -> Doc.
     module(),
     non_neg_integer()
 ) -> measure().
+%% Width is supplied from the text node's cached `lfmt_pe_width:columns/1'
+%% value; keep that unit/precondition at the resolver seam without re-counting
+%% the bytes for every placement.
 text_leaf(Bin, Width, Column, CostMod, PageWidth) ->
     {Column + Width, CostMod:text_cost(PageWidth, Column, Width), {text, Bin}}.
 
@@ -141,7 +146,7 @@ dominates({La, Ca, _}, {Lb, Cb, _}, CostMod) ->
 -spec measure_term(cdoc(), non_neg_integer(), non_neg_integer(), module(), non_neg_integer()) ->
     measure().
 measure_term({text, S}, C, _I, CostMod, W) ->
-    text_leaf(S, string:length(S), C, CostMod, W);
+    text_leaf(S, lfmt_pe_width:columns(S), C, CostMod, W);
 measure_term(nl, _C, I, CostMod, W) ->
     nl_leaf(I, CostMod, W);
 measure_term({concat, Da, Db}, C, I, CostMod, W) ->

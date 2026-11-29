@@ -21,9 +21,12 @@
 %%% identity-preserving via hash-consing), so no `flatten' node survives
 %%% `freeze'.
 %%%
-%%% This is the substrate the resolver folds over; it knows nothing about
-%%% measures or LFE. A `cost' node carries an opaque cost value (the active
-%%% `lfmt_pe_cost' module's representation); lfmt_pe_doc only stores it.
+%%% Text nodes contain valid, single-line UTF-8 and cache Unicode scalar-column
+%%% widths. LF is a document newline, never part of text. A scalar column is
+%%% not a grapheme, byte, terminal-cell, or pixel width. This is the substrate
+%%% the resolver folds over; it knows nothing about measures or LFE. A `cost'
+%%% node carries an opaque cost value (the active `lfmt_pe_cost' module's
+%%% representation); lfmt_pe_doc only stores it.
 %%% @end
 -module(lfmt_pe_doc).
 
@@ -45,9 +48,9 @@
 -doc "An opaque cost value carried by a `cost' node (the cost module's representation).".
 -type cost_value() :: term().
 
--doc "A node payload; children are ids, inline and ordered.".
+-doc "A node payload; text width is cached in Unicode scalar columns.".
 -type payload() ::
-    {text, binary(), Width :: non_neg_integer()}
+    {text, binary(), ScalarColumns :: non_neg_integer()}
     | nl
     | brk
     | hard_nl
@@ -87,10 +90,10 @@
 -spec new() -> builder().
 new() -> #builder{}.
 
--doc "Intern a text node; display width (not byte size) is computed here.".
+-doc "Intern valid single-line UTF-8 text with its Unicode scalar-column width.".
 -spec text(binary(), builder()) -> {id(), builder()}.
 text(Bin, B) when is_binary(Bin) ->
-    intern({text, Bin, string:length(Bin)}, B).
+    intern({text, Bin, lfmt_pe_width:columns(Bin)}, B).
 
 -doc "A newline that flattens to a single space.".
 -spec nl(builder()) -> {id(), builder()}.
