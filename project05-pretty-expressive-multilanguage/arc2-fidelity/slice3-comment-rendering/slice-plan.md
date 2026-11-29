@@ -104,5 +104,6 @@ symbols and falsifiable oracles. No held current-slice design decision.
 ## Assignment history
 
 - Initial cc-prompt.md, issued 2026-11-29, predecessor none; superseded during intake.
-- cc-prompt-iteration01.md, issued 2026-11-29, predecessor cc-prompt.md; active. Clarifies existing nested-block rejection and raw multiline block indentation. No source pass executed before clarification; refinement passes consumed: 0.
-Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration01.md`.
+- cc-prompt-iteration01.md, issued 2026-11-29, predecessor cc-prompt.md; superseded during intake. Clarifies existing nested-block rejection and raw multiline block indentation. No source pass executed before clarification; refinement passes consumed: 0.
+- cc-prompt-iteration02.md, issued 2026-11-29, predecessor iteration01; active. Correct manifest header path to src/lfmt.hrl; no implementation pass consumed.
+Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration02.md`.
