@@ -1,6 +1,6 @@
 # Slice6 — deferred LFE conventions
 
-Version1.0 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.4 /
+Version1.1 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.4 /
 Project05 v1.4; prerequisite slices3–5 independently accepted. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
@@ -12,7 +12,9 @@ with its keyword, then body forms/branches at the body step. Header arguments
 can themselves break through existing align/nest; no new hardcoded input-column
 alignment. Wide groups may flatten when safe. Comments keep the accepted
 annotation, pending-break and ownership rules. Quoted/data forms do not acquire
-code palette styles except actual comma/splice re-entry.
+code palette styles except actual comma/splice re-entry. Historical explicit
+form() clients can still deliberately supply a call under a prefix; that typed
+call retains palette dispatch, unlike production from_cst data-list shaping.
 
 | Source form(s) | Named palette behavior |
 | --- | --- |
@@ -62,7 +64,7 @@ Use dedicated source-shaping helpers to represent structural containers as
 annotated lists while their expression positions remain code. Never unwrap
 and then discard metadata. Keep from_cst's production path authoritative;
 public from_sexpr must also support the new styles for callers of the explicit
-term model, without altering old baseline goldens. No source echo or genericise
+term model, without overwriting historical baseline fixture bytes. No source echo or genericise
 retry is allowed. Existing flet/comment fixes must remain intact.
 
 ## Discriminating evidence
@@ -82,7 +84,8 @@ name+arglist/body syntax. Do fixtures use valid triples/termination pairs.
 Comprehension aliases must reach the new palette through production shaping,
 not merely exist as map keys. Empty legal containers and comment-only gaps
 retain metadata; transparent prefixes and closed containers keep the accepted
-terminal-break invariant. Preserve every old no-comment baseline golden.
+terminal-break invariant. Preserve the historical baseline fixture bytes; apply the precise registry
+preservation/default-change distinction below rather than overwriting history.
 
 Run focused convention/registry tests, full formal fidelity audit, make check,
 generated proper, and fresh bounded Rust cost differential at arc composition.
@@ -99,3 +102,33 @@ publication changes. No durable supporting artifact beyond product tests.
 CDC owns planning/index; CC alone owns source/index/build on explicit assignment,
 with named Intake/closing-report planning writes after notification. Preserve
 all issued prompts and per-slice five-pass cap. Current assignment: none.
+
+
+## Historical registry baseline refinement — draft v1.1
+
+The current80-row pre-registry fixture includes `lfe_06_cond`, built manually
+as bquote(call if...) rather than source-shaped quoted data. The required new
+conditional palette intentionally changes its width40 row. A read-only design
+preview on immutable owner BEAMs used the already equivalent lambda-style
+condition/header+body shape through **to_doc(Form, #{registry=>Overlay})** then
+format_doc_binary(Dag, #{width=>W}); passing registry only to format/2 would be
+ignored by its current lowering route. Exactly one of80 rows changes:
+`{lfe_06_cond,40}`. The two branch lines now begin6 spaces rather than the old
+generic9. Other79 rows match byte-for-byte. This predicts the authored style,
+not acceptance evidence for unimplemented slice6.
+
+Keep `test/fixtures/lfe_format_baseline.eterm` unchanged. Preserve its complete
+80-row check using the explicit **pre-slice6 14-rule key scope**, selected from
+the current loaded registry so old key-to-style changes still fail. Call
+`to_doc(Form, #{registry=>Seed})` to consume this lowering option. Add a separate
+new-default check over all80 rows:79 retain historical bytes; the one declared
+row uses the authored conditional output with6-space branch continuation. New
+palette family goldens/public cases remain independent obligations. No broad
+fixture regeneration or default-registry exception list may hide other drift.
+
+This refines the initial draft's impossible blanket default-byte promise before
+any dispatch. Adding the operator-authorized conventions intentionally changes
+PE's rules for those forms; global engine/provider defaults remain Fezzik.
+The initial preview lacked `_build/test/lib/lfmt/test` on its VM code path and
+exited undef into a fresh /tmp dump; locating and adding the existing test BEAM
+path corrected the design query. No owner build/cache mutation was performed.
