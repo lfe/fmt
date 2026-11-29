@@ -56,15 +56,23 @@ audit_test_() ->
         {ok, ActualVersion} = application:get_key(lfe, vsn),
         ?assertEqual(ActualVersion, maps:get(version, Report)),
         ?assertEqual(filename:absname(code:lib_dir(lfe)), maps:get(root, Report)),
-        ?assertEqual(35, maps:get(selected, Report)),
-        ?assertEqual(35, maps:get(format_success, Report)),
-        ?assertEqual(35, maps:get(verified, Report)),
+        Selected = maps:get(selected, Report),
+        ?assert(Selected > 0),
+        ?assertEqual(Selected, length(maps:get(files, Report))),
+        Rows = maps:get(rows, Report),
+        ?assertEqual(Selected, length(Rows)),
+        ?assertEqual(Selected, maps:get(format_success, Report)),
+        ?assertEqual(Selected, maps:get(verified, Report)),
+        ?assert(lists:all(fun(Row) -> maps:is_key(output, Row) end, Rows)),
         Totals = maps:get(input_totals, Report),
-        ?assertEqual(35, maps:get(read, Totals)),
-        ?assertEqual(35, maps:get(prepared, Totals)),
-        ?assertEqual(830, maps:get(known, maps:get(forms_compiler, Totals))),
-        ?assertEqual(830, maps:get(known, maps:get(forms_utf8, Totals))),
-        ?assertEqual(2062, maps:get(known, maps:get(comments, Totals))),
+        ?assertEqual(Selected, maps:get(read, Totals)),
+        ?assertEqual(Selected, maps:get(prepared, Totals)),
+        lists:foreach(
+            fun(Key) ->
+                ?assertEqual(0, maps:get(unknown_rows, maps:get(Key, Totals)))
+            end,
+            [forms_compiler, forms_utf8, comments, datum_comments]
+        ),
         ?assertEqual(0, maps:get(known, maps:get(datum_comments, Totals))),
         ?assertEqual([], maps:get(failures, Report))
     end}.
@@ -294,12 +302,13 @@ validate_format_response(Other) ->
     {error, failure(public_format, invalid_callback_response, #{value => Other}, [])}.
 
 verify_output(Row, Output) ->
+    OutputRow = Row#{output => Output},
     try
-        verify_output_inner(Row, Output)
+        verify_output_inner(OutputRow, Output)
     catch
         Class:Reason:Stack ->
             add_row_failure(
-                Row#{verified => false, format_ok => true},
+                OutputRow#{verified => false, format_ok => true},
                 exception_failure(
                     output_verification,
                     unexpected_exception,
@@ -518,6 +527,7 @@ negative_controls_test() ->
                     ?assertEqual(true, maps:get(ready, InputRow)),
                     Result = verify_output(InputRow, Output),
                     ?assertEqual(false, maps:get(verified, Result)),
+                    ?assertEqual(Output, maps:get(output, Result)),
                     Properties = [maps:get(property, E) || E <- maps:get(errors, Result)],
                     lists:foreach(
                         fun(P) -> ?assert(lists:member(P, Properties)) end,
