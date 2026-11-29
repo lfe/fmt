@@ -1,6 +1,6 @@
 # Slice3 — comment rendering through the public PE pipeline
 
-Version 1.0, 2026-11-29. Status: open. Parent: arc2 v1.3 / Project05 v1.3.
+Version 1.1, 2026-11-29. Status: open; Review1 changes required on f416454. Parent: arc2 v1.3 / Project05 v1.3.
 
 Deliver a usable local PE candidate whose public `lfmt:format/2` path preserves
 comments at their syntax boundaries, including intra-form comments. Source
@@ -40,6 +40,30 @@ Use annotated forms and narrow annotation-aware shape/head helpers; conventions
 must still run for commented special forms. A blanket generic fallback or raw
 source echo is not acceptable. Existing no-comment fixture output remains the
 preservation oracle unless a concrete fidelity defect is explained.
+
+## Review1 corrective design — 2026-11-29
+
+The original contract is unchanged; cdc-verification.md pins four remaining
+violations on f416454. cc-prompt-iteration04.md is the consolidated repair.
+Extend permitted source scope only to `src/lfmt_pe_lfe_scan.erl` and
+`test/lfmt_pe_lfe_scan_tests.erl` for actual lexical end cursors needed by trivia
+attachment. Preserve scan/1's existing tokens; no grammar expansion. The new
+`scan_with_ends/1` interface carries `{Token, EndCursor}` using the scanner's
+already computed exclusive cursor, avoiding decoded-value guesses.
+
+Resolve head-comment continuation explicitly: default body step2 relative to
+the containing call when a head's trailing comment forces a new line. Leading
+header comments remain leading their original datum; form-aware header joins
+prevent keyword gluing and duplicate blank lines. The separate leading-eif
+continuation column4 remains the chosen stable head-derived alignment; no-
+comment goldens remain unchanged. Preserve explicit quote-family source syntax,
+while quote/backquote payloads are data and comma/comma-at payloads are code.
+Nested annotations never change head/arglist/block-valued classification.
+
+The first source candidate's native/corpus successes remain pinned evidence,
+not acceptance of its failed placement/layout cases. All8 rows remain open for
+unit acceptance until repair review. Historical CC observations/goldens remain
+in the dated review/closing records, not overwritten as if they had passed.
 
 ## Recommended implementation spine
 
@@ -106,5 +130,17 @@ symbols and falsifiable oracles. No held current-slice design decision.
 - Initial cc-prompt.md, issued 2026-11-29, predecessor none; superseded during intake.
 - cc-prompt-iteration01.md, issued 2026-11-29, predecessor cc-prompt.md; superseded during intake. Clarifies existing nested-block rejection and raw multiline block indentation. No source pass executed before clarification; refinement passes consumed: 0.
 - cc-prompt-iteration02.md, issued 2026-11-29, predecessor iteration01; superseded during implementation. Correct manifest header path to src/lfmt.hrl; no implementation pass consumed.
-- cc-prompt-iteration03.md, issued 2026-11-29, predecessor iteration02; active. First substantive corrective continuation during initial corpus self-review: annotation-aware block-argument classification, concrete eif idempotence mismatch and denominator accounting. Two intake-only clarifications consumed no source refinement; initial implementation was still active when this continuation issued.
-Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration03.md`.
+- cc-prompt-iteration03.md, issued 2026-11-29, predecessor iteration02; returned for review f416454, changes required. First substantive corrective continuation during initial corpus self-review: annotation-aware block-argument classification, concrete eif idempotence mismatch and denominator accounting. Two intake-only clarifications consumed no source refinement; initial implementation was still active when this continuation issued.
+- cc-prompt-iteration04.md, issued 2026-11-29, predecessor iteration03; active.
+  First stable-candidate CDC review rejected f416454 for R1–R4; preserve native
+  and corpus success plus failed witnesses. This is the second substantive
+  corrective assignment (two intake-only prompts did not consume refinements).
+Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration04.md`.
+
+## Version history
+
+- v1.1 — 2026-11-29, Review1: make lexical end-cursor dependency explicit;
+  resolve comment-head/header continuation and exact explicit-quote contexts;
+  require complete nested annotation inspection. No acceptance weakening or
+  grammar/default/provider expansion. See the four independently reproduced
+  source witnesses in cdc-verification.md.

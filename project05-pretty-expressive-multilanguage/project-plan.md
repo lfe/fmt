@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.3 — 2026-11-29**. Operator-approved refocus: deliver an
+> Plan of record **v1.4 — 2026-11-29**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -58,7 +58,7 @@ when exposed; low-level width/registry support alone is not a provider option.
   agreed real-source corpus and edge-case regressions.
 - Width/Unicode policy and idiomatic LFE conventions are specified and tested.
 - Reader limitations affecting valid LFE input, including the known richer
-  `#B` segment gap, are resolved before the PE default gate.
+  `#B` segment gap and datum-comment `#;` preservation, are resolved before the PE default gate.
 - Duncan's agreed formatting expectations pass reproducible fixtures, followed
   by explicit operator UAT acceptance.
 - The provider supports explicit backend selection for comparative UAT. A
@@ -118,11 +118,27 @@ it does not retrospectively change completed arc3 slice criteria.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P-1 | Active arcs1/2/3/07/08 closed and composed; arcs4–6 explicitly deferred | Child close reports and independent/operator gates | correctness | project-plan v1.2 | open | | Historical arc1 gate remains pending |
 | P-2 | PE LFE fidelity and conventions hold at project scale: semantic round-trip, idempotence, comments, width policy, expected formatting fixtures, zero runtime deps, current module names and engineering/CI floor | Whole-file/project demonstrations through public API and provider; independent composition review | serious | operator scope amendment, 2026-11-29 | open | | Replaces former four-language demo requirement |
-| P-3 | Findings and carried recommendations dispositioned, including general `#B` handling and historical acceptance loose ends | Plan changes, owning acceptance records and running recommendations | correctness | bubble-up | open | | `#B` → arc07, gate before default switch |
+| P-3 | Findings and carried recommendations dispositioned, including general `#B` handling and historical acceptance loose ends | Plan changes, owning acceptance records and running recommendations | correctness | bubble-up | open | | `#B` and `#;` → arc07, gate before default switch |
 | P-4 | Provider supports explicit PE/Fezzik selection; accepted dependency and intended defaults use PE while explicit Fezzik remains available | Cross-repository integration tests, default/selection checks and adoption evidence | serious | operator scope amendment, 2026-11-29 | open | | arc08; no switch authorised before safety/UAT gates |
 | P-5 | Duncan accepts LFE formatting on agreed real code, backed by retained expected-output regressions | Operator UAT verdict linked to exact source/provider candidate and fixtures | serious | operator scope amendment, 2026-11-29 | open | | arc07; testing alone cannot supply operator acceptance |
 
+## Reader boundary carried from arc2/slice3
+
+Independent source review confirms that general `#;` datum comments are skipped
+rather than preserved as syntax, inner comments are dropped, and terminal datum
+comments error. The current corpus contains no #; forms. Arc07 owns this known
+reader/fidelity limitation with explicit regressions before the arc08 PE default
+gate, alongside richer #B handling. Arc2's current captured line/block repair
+must not be described as universal valid-LFE comment support. No arc07 work is
+opened by this accounting update.
+
 ## Version History
+
+- **v1.4 — 2026-11-29** (arc2/slice3 independent review finding). Explicitly
+  retain the datum-comment boundary and assign its existing reader work to
+  arc07 before the PE default gate. No current implementation scope or gate is
+  weakened; arc2 remains active pending repairs and later child/composition gates.
+
 
 - **v1.3 — 2026-11-29** (arc3 bubble-up). Record arc3 closed after both child
   acceptances and an independent composition gate; retain the deliberate comment

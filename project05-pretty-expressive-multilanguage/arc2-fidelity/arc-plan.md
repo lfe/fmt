@@ -1,6 +1,6 @@
 # arc2-fidelity — plan
 
-> Current plan v1.3 — 2026-11-29.
+> Current plan v1.4 — 2026-11-29.
 
 > The arc that turns the proven Πₑ engine into a **correct LFE formatter**:
 > faithful input, meaning-preserving + idempotent + comment-preserving output,
@@ -85,6 +85,7 @@ real LFE corpus (examples + test + cl/clj).
 | AF-6 | slice6 conventions closed | ptr: slice6 `cdc-verification.md` | polish | arc-plan | open | | |
 | AF-7 | **Compose:** the three fidelity properties hold corpus-wide — `format∘format==format`, `read∘format≡read`, every input comment preserved — over examples + test + cl/clj | the slice4 acceptance suite, run end-to-end at arc scale | serious | arc-plan | open | | **reproduce at arc scale** (never inherited from slices) |
 | AF-8 | slice2 bubble-up: the `#B` binary-ctor corpus-scoping (crashes on richer bit-specs: `(size N)`/`(unit N)`/signed/endianness) routed | ptr: Version History; Project05 v1.2 routes to arc07-lfe-uat | serious | bubble-up | deferred | | re-entry: general LFE bit-syntax constructor in arc07, before arc08 PE default |
+| AF-9 | General datum-comment `#;` fidelity outside the captured line/block corpus contract | arc07 reader/UAT regressions before arc08 default gate | serious | slice3 independent source inspection | deferred | parser currently discards skipped datum/inner comments and terminal #; errors | owner: arc07; no #; forms in current corpus; current repair does not expand grammar |
 
 ## Carried forward from arc1 running-recommendations
 
@@ -145,7 +146,7 @@ operator UAT/project acceptance gates remain binding.
 | Role / effective context | Approved deployment/model/settings | Scope |
 | --- | --- | --- |
 | CDC `/root/arc2_cdc` | built-in Codex, gpt-6.1-sol, high | planning, source-grounded design, independent CC review and arc assembly |
-| CC, assigned after slice3 open commit | built-in Codex, gpt-6-luna, high | implement issued slice prompts, self-check and local explicit-path commits |
+| CC `/root/arc2_cdc/arc2_cc` | built-in Codex, gpt-6-luna, high | implement issued slice prompts, self-check and local explicit-path commits |
 | Fresh arc gate, assigned at closure | built-in Codex, gpt-6.1-sol, high | independent composition gate, separate from CDC assembly |
 
 These are the operator's explicitly selected settings; no substitution is
@@ -168,7 +169,28 @@ subsequent source-grounded decisions in slices5/6. Historical slice1/2 records
 are preserved and not relabelled as new closes. This arc retains its embedded
 AF ledger as the established source of truth.
 
+## Reader boundary surfaced by slice3 review
+
+`#;` datum comments are not represented as preserved syntax: the parser skips
+the datum (and its inner comments), and a terminal commented datum currently
+errors. Independent public probes on f416454 confirmed both cases. Preserve
+this limitation as AF-9 and assign it to arc07 general-reader/UAT work before
+arc08 default migration, alongside AF-8's richer #B evaluator gap. This is
+scope accounting, not an instruction to fix general #; in slice3.
+
+Slice3 Review1 on f416454 reproduced native/current corpus success but requires
+R1–R4 placement/shaping repairs. Its lexical end dependency extends only the
+scanner/CST metadata path, retaining scan/1 compatibility and grammar boundaries.
+Current source ownership transfers from CDC to CC only at the recorded
+iteration04 handoff; no parallel source builds.
+
 ## Version History
+
+- **v1.4 — 2026-11-29** (slice3 Review1). Record lexical-end metadata as a
+  concrete dependency of comment placement, rejected f416454 edge cases and
+  their unchanged acceptance. Add AF-9 to retain the existing datum-comment
+  limitation with an arc07/before-default owner; no current grammar expansion.
+
 
 - **v1.3 — 2026-11-29** (slice3 opening, operator Autonomous authorization).
   Record selected roles/settings, scope endpoint, preflight and mutation
