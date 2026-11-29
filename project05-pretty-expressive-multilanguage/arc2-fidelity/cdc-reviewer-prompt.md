@@ -112,7 +112,9 @@ This is arc acceptance, not project/operator UAT/default/publication approval.
    data boundary against a real code-position do. Inspect the preserved
    dropped-pattern and post-doc skipped-spec failures rather than accepting
    changed expectations without their original grammar/layout contract. Check
-   transparent prefix and closed-container pending-break rules. From_sexpr
+   known type/spec declaration data and record/struct field containers, including
+   executable record/surface-struct defaults versus literal core-struct defaults,
+   and transparent prefix/closed-container pending-break rules. From_sexpr
    coverage does not substitute for public production from_cst output.
 4. Reproduce frozen14-key all80 historical rows through
    to_doc(Form,#{registry=>Seed}),

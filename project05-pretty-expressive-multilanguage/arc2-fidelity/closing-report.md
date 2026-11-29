@@ -144,3 +144,13 @@ required finding returns to CC under its owning slice and existing pass cap;
 no role-based reset or implicit extension. Stop at this arc endpoint after
 the actual gate, final all-row close, project bubble-up and CDC retrospective.
 No arc07/08 opening, push, merge, publication or global default/provider change.
+
+### Pending slice6 declaration correction (draft chronology)
+
+Review2 at d1bc6ac retains corrected try/cond/local-macro mechanisms and the
+green native/corpus floor, but finds a real new-palette regression in ten known
+type/spec and record/struct declaration surfaces. Primary-guided actual compiler
+controls distinguish these from invalid top-level metadata controls. The next
+numbered source pass4/refinement3 repairs only data/structural adapters and
+remaining retained proof; no new rule family or general-reader deferral. This
+draft remains undispatched/unaccepted until the child and fresh arc gate pass.

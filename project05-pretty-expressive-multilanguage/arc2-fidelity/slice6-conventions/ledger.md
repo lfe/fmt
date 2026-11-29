@@ -1,7 +1,7 @@
 # Ledger — arc2/slice6 conventions
 
 Opened 2026-11-29 after independent slice5 ACCEPT at5efc853. All8 rows open;
-current cc-prompt-iteration02.md is source pass3/refinement2 under cap5,
+current cc-prompt-iteration03.md is source pass4/refinement3 under cap5,
 selected models unchanged. The initial implementation has not yet returned
 for independent acceptance; this refinement preserves its owned working edits.
 
@@ -81,3 +81,41 @@ Owned/exclusive test scratch and retained original proof matrix also require
 completion. See cdc-verification.md R1–4 and issued iteration02; all8 rows remain
 open. Next source assignment is pass3/refinement2 under cap5, not a role/cap
 reset; no source3 criterion or AF-8/9/10 scope is reopened.
+
+
+### Intake — correction iteration02 (2026-11-29)
+
+**Assignment/source pin.** Read the exact iteration02 prompt and CDC Review1, current slice-plan v1.8 and ledger/initial Intake. Planning pin: 739733de8523b1ebc206258bb6c9e292956dca4e. This is source pass3/refinement2 under the original cap5; no source3 reopening, pass reset or new acceptance. Source worktree /Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity is clean at rejected Review1 candidate bb0d6bd0a9adf3fb1a1ac86e919f11c94365652c, branch codex/lfmt-arc2-fidelity. Same selected built-in Codex gpt-6-luna/high. CDC explicitly transferred exclusive source/index/build ownership to CC; CDC retains planning/index and all row statuses. The same four authorized source paths and named ledger Intake/dated-close write boundary remain in force.
+
+**Source/grammar readback.** Read the requested current from_cst/from_sexpr try adapters, clause/cond dispatch, macrolet source/lowering helpers, public ownership projection, and the existing formal audit's owned scratch directory/exclusive-file lifecycle. Re-read task dependency LFE2.2.2 primary sections from _build/test/lib/lfe/src/lfe_macro.erl: exp_try718–734, exp_cond677–694, exp_clause599–608, exp_defmacro1256–1306. exp_try transforms its first expression with exp_form and only its tail sections contextually; case/catch section tails are clauses, after is expression-tail code. exp_cond_clause evaluates normal tests via exp_tail; ?= delegates its test-pattern tail to exp_clause, whose first pattern is distinct from optional when guards and remaining expression forms. exp_defmacro extracts leading exp_meta doc/spec once, then matching clauses use their actual pattern/body grammar. These source contracts ground the exact R1–R3 cases below; no runtime LFE calls are permitted in production.
+
+The retained formal ownership audit supplies the local fixture pattern: unique task-owned directory, retry on collision, exclusive file create, explicit cleanup. Current test/lfmt_pe_fidelity_tests.erl projects seven comment fields (leading, prefix_trail, dot_lead, dot_trail, interior, pre_close, trailing) with the accepted normalization for empty aggregate gaps. The conventions helper currently projects only leading/interior/pre_close/trailing and tmp_source/tmp_rules create nonexclusive files directly under shared TMPDIR; Review1's R4 is confirmed.
+
+**Pre-edit witness query on bb0d6bd.** Ran a read-only direct public PE query with fresh ERL_CRASH_DUMP=/private/tmp/fmt-arc2-s6-it02-pre-01.crash and an independent from_sexpr role query with fresh /private/tmp/fmt-arc2-s6-it02-pre-02.crash. Both used existing task test beams; no source/input/cache file was written.
+
+- R1 source (try (if condition yes no) (after done)): public CST form was {call,[try,{list,[if,condition,yes,no]},{list,[after,done]}]}; width16 rendered (try (if\n      condition\n      yes\n      no)\n  (after done)). Default public formatting flattened to one line, so UTF-8 AST equality alone concealed the lost conditional role. The from_sexpr route did shape this simple if as a call, but its try-section adapter can misclassify first ordinary case/catch expression calls as sections. Both adapters must explicitly separate Expr from Sections.
+- R2 source (cond ((if condition yes no) result)): both CST and from_sexpr forms encoded the if test as a structural list; width16 rendered (cond\n  ((if\n    condition\n    yes\n    no)\n    result)). A dedicated cond adapter must make this an expression call while keeping case/receive/matching patterns data.
+- R2 ?= source (cond ((?= (list if) (if condition yes no)) result)) exported a structural clause/test tree, but the inner if test remained data. Preserve the ?= test container/head, shape (list if) as data, and its conditional operand plus optional guards/body expressions as code.
+- R3 source (macrolet ((m (args (first x)) (spec (if condition yes no)))) (m value)) exported the later spec clause's if body as a list/data in both adapters; default output remained one line and therefore did not expose it. This spec is after the first actual clause, so it is a pattern and the if body is code. The leading commented form (macrolet ((m (args (first x)) (spec ; metadata\n (m (do 1))))) (m value)) already exports metadata-head trivia, but lower split_macrolet_meta's literal-head pattern does not consume that annotated spec as leading metadata.
+- R4 current helper omits prefix_trail/dot_lead/dot_trail and lacks the formal test's exclusive scratch lifecycle. Current six Long70 default80 cases are byte-only rather than full dual-reader/raw-comment/typed-ownership/repeat checks; wide variants and the ordinary-parent nested-if witness are absent. All four are retained-proof defects on the current candidate; no acceptance or source3/reset decision is inferred.
+
+**Chronology.** Earlier initial/correction failure chronology and the rejected bb0d6bd report remain intact above and in closing-report.md. This addendum records only iteration02 pre-edit observations; no source edit had occurred when it was appended.
+
+### Doer self-check — correction iteration02 (2026-11-29)
+
+Final tested source commit: `d1bc6ac355e8599cc3cd6c114db7da0666de74c1`, clean on `codex/lfmt-arc2-fidelity`. Only `src/lfmt_pe_lfe.erl` and `test/lfmt_pe_lfe_conventions_tests.erl` changed during this pass; the rules, registry tests, sample and historical fixture remain unchanged. Source/index/build ownership was explicitly returned to CDC before this planning-only append. This is pass3/refinement2 under cap5, not an acceptance.
+
+Post-format evidence on these source bytes: conventions52/52, registry166/166, comment27/27, width5/5, formal fidelity7/7; cold LFE2.2.2 public audit selected/read/prepared35, compiler/file forms830, UTF-8 forms830, comments2062, datum comments0, unknown0, format success35, verified35, failures[]. `make check` exited0 with xref/Dialyzer clean, CT287 and EUnit556 passing. Explicit `rebar3 as test proper --numtests 100` passed8/8 properties at100 each. File-only formatter checks passed for both changed Erlang files; `git diff --check` passed. Full command details, corrected fixtures/expectations and the new unresolved probe are in the iteration02 section of `closing-report.md`.
+
+**Unresolved scope observation.** A read-only call through `lfmt:format/2` for `(defmodule decl_control) (deftype (do a) (list a)) (deftype (alias) (do (integer))) (defun f (x) x)` returned `{error,function_clause}` on this candidate. CDC reports that the pinned LFE2.2.2 compiler accepts the forms in-memory and the accepted baseline owner formatter formats them. This valid declaration regression was not repaired under iteration02's exact source scope; affected source-role/public-scope portions of A2S6-3 and A2S6-7 remain unresolved in the doer proposal, not waived or sent to AF-8/9/10. CDC retains final row statuses and may issue a new numbered correction.
+
+## CDC Review2 — 2026-11-29
+
+CHANGES REQUIRED at stable d1bc6ac355e8599cc3cd6c114db7da0666de74c1.
+CDC focused52 passes and R1–3 mechanisms are corrected. All ten bounded known
+declaration fragments independently fail current production-only public PE;
+pinned compiler-positive enclosing controls and existing owner BEAM comparison
+are retained with their evidence bounds. R5 needs source adapters and R4 needs
+remaining exact short/valid-fixture/all-owner assertions. All8 rows remain
+open; no AF-8/9/10 waiver. Issued iteration03 is pass4/refinement3, leaving one
+possible source pass. Source/build handoff occurs only on explicit dispatch.

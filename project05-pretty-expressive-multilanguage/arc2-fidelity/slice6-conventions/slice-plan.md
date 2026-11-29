@@ -1,6 +1,6 @@
 # Slice6 — deferred LFE conventions
 
-Version1.8, 2026-11-29. Opened after independent slice5 ACCEPT at5efc853.
+Version1.9, 2026-11-29. Opened after independent slice5 ACCEPT at5efc853.
 Parent arc2 v1.7 / Project05 v1.7; prerequisites3–5 closed. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
@@ -102,7 +102,7 @@ publication changes. No durable supporting artifact beyond product tests.
 CDC owns planning/index; CC alone owns source/index/build on explicit assignment,
 with named Intake/closing-report planning writes after notification. Preserve
 all issued prompts and per-slice five-pass cap. Current assignment:
-cc-prompt-iteration02.md, source pass3/refinement2 under cap5. Stable ancestor
+cc-prompt-iteration03.md, source pass4/refinement3 under cap5. Stable ancestor
 5efc85362b9415f0b627ff54fb5ea448a60068d9 plus CC-owned in-progress implementation;
 source/index/build stays exclusively with CC until a stable return.
 
@@ -317,3 +317,16 @@ code palette roles. Review1/iteration02 preserve exact roles/public output and
 require the existing missing wide/public/comment/owned-scratch proof. These
 are corrections within the original assigned contract, not new styles or
 reader scope. Source pass3/refinement2; AF-6/7 and all8 slice rows remain open.
+
+## Compiler-positive declaration dependency — v1.9
+
+Review2 at d1bc6ac resolves R1–3 mechanisms but reproduces ten public failures
+in known type/spec and record/struct declaration surfaces introduced by the new
+loop dispatch. The complete primary/positive/negative inventory is retained in
+cdc-verification.md before iteration03 dispatch. Add narrow data/structural
+adapters without new registry rules or generic outer-layout policies. Record
+and surface-struct defaults remain code; core-struct defaults are literal data.
+Top-level function metadata controls that fail the real compiler are not valid
+regression evidence. Finish the bounded remaining short/valid-fixture/all-owner
+proof corrections. Source pass4/refinement3, one remaining pass under cap5;
+AF-6/7 and all8 final rows remain open, no new reader deferral.
