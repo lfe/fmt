@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.4 — 2026-11-29**. Operator-approved refocus: deliver an
+> Plan of record **v1.5 — 2026-11-29**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -58,7 +58,8 @@ when exposed; low-level width/registry support alone is not a provider option.
   agreed real-source corpus and edge-case regressions.
 - Width/Unicode policy and idiomatic LFE conventions are specified and tested.
 - Reader limitations affecting valid LFE input, including the known richer
-  `#B` segment gap and datum-comment `#;` preservation, are resolved before the PE default gate.
+  `#B` segment gap, datum-comment `#;` preservation and compiler/file encoding
+  normalization, are resolved before the PE default gate.
 - Duncan's agreed formatting expectations pass reproducible fixtures, followed
   by explicit operator UAT acceptance.
 - The provider supports explicit backend selection for comparative UAT. A
@@ -80,7 +81,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | Arc | Capability | Status | Depends on |
 | --- | --- | --- | --- |
 | `arc1-poc` | PE solver viability, reference oracles and data-driven rules | Delivered; historical independent arc composition gate still pending | — |
-| `arc2-fidelity` | Faithful LFE reading, comment rendering, corpus acceptance, width model and conventions | Active; reader slices1–2 accepted; slices3–6 resume after arc3 | arc1 capability; arc3 final names/API |
+| `arc2-fidelity` | Faithful LFE reading, comment rendering, corpus acceptance, width model and conventions | Active; slices1–3 accepted; formal acceptance4, width5 and conventions6 remain | arc1 capability; arc3 final names/API |
 | `arc3-integrate-and-rename` | Rename `pe_*` to `lfmt_pe_*`; wire PE, the language dimension and LFE registration into the API | **Closed 2026-11-29**; both children accepted and fresh-context composition gate ACCEPT | arc2 reader; Project04 API |
 | `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
@@ -95,18 +96,20 @@ arc plans must record that staged dependency before implementation.
 
 ## Current status and next work
 
-Source recovery commit `54e2e04` contains arc3/slice2's original implementation;
-`49aa3c8` preserves its historical close records. Recovery checks passed on local
-OTP28. Today the public PE path still strips comments and the library/provider
-still defaults to Fezzik. No UAT or default migration is claimed.
+Source recovery commit54e2e04 and close-record commit49aa3c8 retain arc3's
+history; arc3 is independently closed. Arc2/slice3 is now independently accepted
+at0ab7b2d on local codex/lfmt-arc2-fidelity: the actual public PE source path
+preserves captured line/block comments, with35-file/830-form/2062-comment
+semantic, ownership and idempotence checks in both UTF-8 API and pinned
+compiler/file modes. Source is an isolated local candidate; the owner release
+checkout is unchanged and library/provider defaults remain Fezzik.
 
-Arc3 is now closed: slice2 accepted, slice1 qualifications reconciled and the
-fresh-context arc gate ACCEPT. Next: open arc2/slice3 comment rendering. Arc2's remaining work is comment rendering, corpus-wide
-acceptance, width policy and conventions. Reconcile the older arc1 gate using
-its retained evidence and required composition check rather than redoing all
-accepted slices. The `#B` gap is assigned to arc07 and must be resolved before
-arc08's default switch. Remove stale references to a numbered `arc3-release`
-when resuming arc2; arc3 is integration, not release hardening.
+Next: formal acceptance4, then additive width policy5 and new conventions6,
+followed by fresh independent arc2 composition. Their preparation is not source
+acceptance. No operator UAT/default migration is claimed. Arc07 owns richer
+#B, #; and the pre-existing non-corpus compiler/UTF-8 binary normalization
+boundary before arc08 default. Arc1's older independent composition gate remains
+separate; do not redo accepted reader history or imply project completion.
 
 ## Project Ledger (DoD composition rows)
 
@@ -118,7 +121,7 @@ it does not retrospectively change completed arc3 slice criteria.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P-1 | Active arcs1/2/3/07/08 closed and composed; arcs4–6 explicitly deferred | Child close reports and independent/operator gates | correctness | project-plan v1.2 | open | | Historical arc1 gate remains pending |
 | P-2 | PE LFE fidelity and conventions hold at project scale: semantic round-trip, idempotence, comments, width policy, expected formatting fixtures, zero runtime deps, current module names and engineering/CI floor | Whole-file/project demonstrations through public API and provider; independent composition review | serious | operator scope amendment, 2026-11-29 | open | | Replaces former four-language demo requirement |
-| P-3 | Findings and carried recommendations dispositioned, including general `#B` handling and historical acceptance loose ends | Plan changes, owning acceptance records and running recommendations | correctness | bubble-up | open | | `#B` and `#;` → arc07, gate before default switch |
+| P-3 | Findings and carried recommendations dispositioned, including general `#B` handling and historical acceptance loose ends | Plan changes, owning acceptance records and running recommendations | correctness | bubble-up | open | | `#B`, `#;` and encoding normalization → arc07, gate before default switch |
 | P-4 | Provider supports explicit PE/Fezzik selection; accepted dependency and intended defaults use PE while explicit Fezzik remains available | Cross-repository integration tests, default/selection checks and adoption evidence | serious | operator scope amendment, 2026-11-29 | open | | arc08; no switch authorised before safety/UAT gates |
 | P-5 | Duncan accepts LFE formatting on agreed real code, backed by retained expected-output regressions | Operator UAT verdict linked to exact source/provider candidate and fixtures | serious | operator scope amendment, 2026-11-29 | open | | arc07; testing alone cannot supply operator acceptance |
 
@@ -132,7 +135,21 @@ gate, alongside richer #B handling. Arc2's current captured line/block repair
 must not be described as universal valid-LFE comment support. No arc07 work is
 opened by this accounting update.
 
+A separate pre-existing encoding boundary is now explicit: pinned LFE2.2.2
+lfe_comp calls parse_file on Latin1-default file input, whereas the public API
+accepts UTF-8/Unicode chardata. The minimal source #"é" -> #B(195 169) control
+changes the compiler/file binary value on both baseline0cea and accepted0ab7,
+although decoded UTF-8 equality passes. Current selected corpus/fixtures pass
+both interpretations independently. Arc07 owns the file-encoding/normalization
+contract before default; no required current failure is waived.
+
 ## Version History
+
+- **v1.5 — 2026-11-29** (arc2/slice3 close). Record accepted local captured-
+  comment pipeline and remaining4–6/composition gates. Carry AF-10's demonstrated
+  pre-existing non-corpus compiler/UTF-8 normalization boundary to arc07 before
+  default alongside #B/#;. No default/provider/publication/UAT or language change.
+
 
 - **v1.4 — 2026-11-29** (arc2/slice3 independent review finding). Explicitly
   retain the datum-comment boundary and assign its existing reader work to

@@ -168,3 +168,57 @@ No new reader grammar or global acceptance claim is made. `#;` skipped-datum/com
 ### Cache and artifact qualification
 
 The previous statement that owner caches were read-only inputs remains too categorical. The initial `rebar3 --version` ran before cache isolation; whether it mutated the shared cache is unknown and cannot be reconstructed. All iteration05 compile and gate commands used the task-local cache named above; no owner `_build` or source checkout was used for writing. The malformed diagnostic probe wrote only the identified fresh `/private/tmp` dump. No worktree dump was inspected, cleaned, staged or committed. The task-local dependency corpus inputs remained read-only.
+
+## Final prefix ownership return — iteration06
+
+Current assignment: `cc-prompt-iteration06.md` under planning handoff `c720c6c3762632162d311f67e52f8c6f643d9667`. This is source pass5 / substantive corrective refinement4 of cap5, with no extension or reset. The selected model remained built-in Codex gpt-6-luna/high; no substitution occurred. Starting source was clean `d336f24ca6523c214e11f4fbc9928a4d873a7a59`. The final explicit-file local commit is `0ab7b2d9f65b9fde9fea2cb40bd3cbd575c3999f` on `codex/lfmt-arc2-fidelity`; it changes only `src/lfmt_pe_lfe.erl` and `test/lfmt_pe_lfe_comment_tests.erl`. The tracked source worktree is clean, and exclusive source/index/build ownership returns to CDC for independent review. Planning ownership remains CDC. No push, merge, publication, default/provider/dependency change, grammar expansion, or arc advancement occurred.
+
+### Unified prefix repair and evidence
+
+Plain and annotated quote, backquote, unquote and splice forms now share `prefix_annotated/5`. The original child is lowered once. Prefix-token trail uses `comments_doc_no_final_nl`, then exactly one `hard_nl` separates it from the child. When there is no prefix trail but the child has own-line leading comments, both routes use the established `nl` plus `nest(ctx.indent, ...)` rule; otherwise marker and child remain adjacent. Outer metadata is composed once around the full prefix and only the prefix-token metadata is removed from that outer composition. The same composer preserves trailing-break forwarding so an enclosing closed form consumes it once.
+
+Review3's three ownership failures were reproduced before repair with stable AST, comment order and idempotence but moved comment roles. Post-repair tests assert the exact rendered layout plus complete typed source/output node-path role signatures and ordered, occurrence-sensitive comment pairs. The four matrix test functions execute 20 prefix specimens across the four markers (five boundary shapes each) plus one duplicate-identical-comment specimen: same-line block/block and block/line chains, outer annotation with child-leading trivia, child trailing before sibling, and nested closed-container consumption. Explicit comma/comma-at data/code roles, quoted funref roles, existing no-comment/header goldens and delimiter safety remain covered. This is 21 specimens, not 21 EUnit functions. Public `lfmt:format(lfmt:new(#{engine=>pe,language=>lfe}), Source)` is used by the focused helper.
+
+One first matrix run failed because the comma annotated-leading fixture selected the direct-prefix role path instead of its nested backquote path; the helper now uses separate annotated paths. The corrected focused comment suite passes. An initial compiler-mode corpus comparator also treated `read_string/1` output as `{Form,Line}` entries; its all-file mismatch list was a harness shape error. Inspecting the pinned API showed `parse_file/1` returns line-tagged entries while `read_string/1` returns bare forms; the corrected comparator below uses those respective shapes. No product repair was made in response to either harness issue.
+
+### Final checks
+
+- `rebar3 eunit --module=lfmt_pe_lfe_comment_tests` — 27 tests, 0 failures; its prefix matrix contains 21 specimens as described above.
+- `rebar3 eunit --module=lfmt_pe_lfe_scan_tests` — 16 tests, 0 failures.
+- `rebar3 eunit --module=lfmt_pe_lfe_cst_tests` — 14 tests, 0 failures.
+- `make check` — exit0; xref passed, Dialyzer reported no warnings, Common Test 287 passed, EUnit 412 passed.
+- `rebar3 as test proper --numtests 100` — 8/8 properties passed, 100 cases per property.
+- Full selected LFE corpus at `_build/test/lib/lfe` (LFE 2.2.2): 35 regular files / 830 forms / 2,062 scanner comments. The exact selected names remain in the ledger Intake. Public PE/LFE formatting produced zero API, ordered-comment, source/output ownership-role, AST or second-format-byte mismatches. The corpus query used UTF-8-decoded LFE `read_string/1` on original and output text; it passed all 35. A second, compiler/file-mode comparison used actual `lfe_io:parse_file/1` on each original and `lfe_io:read_string(binary_to_list(Output))` on formatter bytes, comparing source forms after removing parse-file line tags with output forms: 35 files / 830 forms, zero AST mismatches. A control confirmed `parse_file/1` on `test/clj-tests.lfe` returns 103 line-tagged forms. Inputs were read only and not overwritten.
+- The earlier UTF-8-output versus file-parser input discrepancy on `clj-tests.lfe` was a reader-mode comparison issue, not waived: the two matching modes above are separately recorded. CDC independently demonstrated the boundary using a UTF-8 `é` binary: byte-oriented `parse_file` yields a different normalized binary than UTF-8-decoded `read_string`. That minimal encoding-normalization case is outside this selected corpus; no source/grammar change is claimed for it, and it remains with arc07 general-reader/UAT before arc08 default migration.
+- `git diff --check` passed before commit. Final source status is clean at `0ab7b2d9f65b9fde9fea2cb40bd3cbd575c3999f`.
+
+### A2S3-1–8 final-pass doer row walk
+
+These are CC proposed-done attestations for independent CDC review, not slice acceptance.
+
+| ID | Iteration06 disposition | Evidence |
+| --- | --- | --- |
+| A2S3-1 | Proposed done | Public PE/LFE pipeline shares the plain/annotated prefix composer; prior source-aware shaping and special-form goldens remain. Full corpus AST checks pass in both reader modes. |
+| A2S3-2 | Proposed done | Existing physical scanner/CST cursor and ownership model remains; focused CST/scanner suites pass, and all 21 prefix specimens compare source/output role signatures. |
+| A2S3-3 | Proposed done | Ordered comment kind/text and duplicate occurrence checks pass; the full 2,062-comment corpus has no mismatch and block chains retain ownership. |
+| A2S3-4 | Proposed done | All four prefixes cover trail, leading, child-trailing, sibling and nested-closed boundaries; exact layout, role, reader and idempotence assertions pass. |
+| A2S3-5 | Proposed done | Public formatter covered the same 35 files, 830 forms and 2,062 scanner comments with no API, comment, AST, role or idempotence mismatch. |
+| A2S3-6 | Proposed done | Prefix/data and closed-container boundaries preserve AST/comments; prior constructor, multiline block, EOF and rejected nested-block behavior remains under focused coverage. |
+| A2S3-7 | Proposed done | `{deps, []}` and Fezzik default remain unchanged; `make check` and explicit 8×100 PropEr gates pass. |
+| A2S3-8 | Doer close proposed; independent CDC review pending | Iteration06 intake, corrected harness chronology, full checks, dual reader-mode corpus, cache qualification and this Bubble-up are recorded. CDC retains independent verification and final ledger status. |
+
+### Bubble-up to arc2 / Project05
+
+**Assigned capability/integration delivered:** The PE LFE public path now renders line/block comments while preserving their typed CST ownership through prefix tokens, child-leading/trailing trivia and nested closed delimiters. Plain and annotated quote-family prefixes share one composition path, and their existing indentation and data/code roles remain intact. The full selected corpus and explicit prefix boundaries pass the reported checks.
+
+**Unanticipated findings and owners:** The final prefix pass found no new product boundary beyond the assigned Review3 failures. It did expose two comparator-fixture shape mistakes, both corrected and recorded above. The byte-oriented `parse_file` versus UTF-8-decoded reader normalization difference was independently demonstrated by CDC with a minimal non-corpus UTF-8 binary; its general reader/encoding treatment remains arc07/UAT-owned before arc08, without expanding this slice or changing grammar here. AF-8 richer `#B` bitseg evaluation and AF-9 `#;` skipped-datum comment capture remain arc07-owned.
+
+**Specified versus delivered scope:** Iteration06 repaired and tested the four-prefix metadata/ownership matrix using the two authorized paths. All prior assigned slice behavior remains in the candidate; no requested boundary was silently dropped. This does not claim universal reader semantics, encoding normalization, full `#B` evaluation, or `#;` capture. There was no default/provider/dependency/public API/grammar expansion, publication, merge/push or next-arc work.
+
+### Diagnostics, cache, and handoff qualification
+
+The prior cache qualification remains: the initial `rebar3 --version` preceded task-local cache isolation, and whether it changed shared cache state is unknown. Iteration06 focused/full builds used `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache`; check and PropEr commands directed Erlang crash output to fresh `/private/tmp` paths. One optional node-role diagnostic eval destructured a three-child root as two and exited with a badmatch, writing `/private/tmp/fmt-arc2-slice3-iter06-role.crash`; corrected diagnostic invocations succeeded. The initial matrix fixture path error and first compiler-mode comparison shape error are documented above. These were harness defects, not product failures. No source-worktree crash dump was cleaned or staged. No supporting durable artifact was added beyond the two committed source/test paths and this existing close report. Source/build ownership is now stable with CDC; no CC acceptance self-signoff is claimed.
+
+## CDC closure — 2026-11-29
+
+Independent Review4 ACCEPT applies to0ab7b2d; all8 original rows are done in ledger.md. The earlier proposed-done returns and failed candidates remain preserved. See cdc-verification.md for fresh reproduction, bounded encoding control/AF-10 routing and acceptance limits; cdc-retrospective.md records CDC analysis and follow-through for slices4/6. No arc or project acceptance is implied by this slice close.

@@ -1,6 +1,6 @@
 # arc2-fidelity — plan
 
-> Current plan v1.4 — 2026-11-29.
+> Current plan v1.5 — 2026-11-29.
 
 > The arc that turns the proven Πₑ engine into a **correct LFE formatter**:
 > faithful input, meaning-preserving + idempotent + comment-preserving output,
@@ -19,7 +19,7 @@ pretty-expressive (slice8), with a maintainable data-driven rule registry
 Everything arc1 proved is about the **engine** (optimal/fast layouts) and **rule
 ergonomics** (easy to add forms). None of it touches the property that actually
 defines a *correct formatter*: **fidelity** — does the formatter preserve the
-program? Three sub-properties, all currently unbuilt and unverified:
+program? At arc opening, three sub-properties required implementation and verification:
 
 1. **Idempotence** — `format(format(x)) == format(x)`.
 2. **Semantic round-trip** — `read(format(x)) ≡ read(x)`; formatting never
@@ -40,6 +40,10 @@ fixtures were hand-derived from these very files (gps1, ets-demo, ping-pong, …
 Plus `lfe/lfe/test/*.lfe` and `cl.lfe`/`clj.lfe`. Construct census across that
 corpus (slice1 sizing): floats (~222), binary literals (~114), maps (1), chars
 (3), strings (~569), comments throughout.
+
+Current built LFE2.2.2 population, independently reproduced at slice3 close:
+35 files /830 forms /2062 captured line/block comments. Historical counts below
+retain their original accepted-reader scope; new gates derive current inputs.
 
 ## Slice breakdown
 
@@ -79,13 +83,14 @@ real LFE corpus (examples + test + cl/clj).
 |----|-----------|--------|--------------|--------|--------|----------|-------|
 | AF-1 | slice1 faithful-reader closed | ptr: `slice1-faithful-reader/cdc-verification.md` | correctness | arc-plan | done | CDC accept — 739/739 AST round-trip, 0 unmodeled | attested; closed pre-v2.1 (ledger Closure served as per-row walk; no separate closing-report) |
 | AF-2 | slice2 positioned-reader closed | ptr: `slice2-positioned-reader/cdc-verification.md` | correctness | arc-plan | done | CDC accept — 2a 33/33 token diff; 2b 739/739 AST diff + 1826/1826 comments | attested; pre-v2.1 |
-| AF-3 | slice3 comment-rendering closed | ptr: slice3 `cdc-verification.md` | correctness | arc-plan | open | | resumes after arc3, on `lfmt_pe_*` names |
+| AF-3 | slice3 comment-rendering closed | ptr: slice3 `cdc-verification.md` Review4 | correctness | arc-plan | done | source0ab7b2d; fresh CT287/EUnit412, generated8x100 and35-file dual-mode ownership/AST/idempotence | independently accepted 2026-11-29; five source passes, no extension |
 | AF-4 | slice4 acceptance closed | ptr: slice4 `cdc-verification.md` | correctness | arc-plan | open | | |
 | AF-5 | slice5 width-model closed | ptr: slice5 `cdc-verification.md` | correctness | arc-plan | open | | |
 | AF-6 | slice6 conventions closed | ptr: slice6 `cdc-verification.md` | polish | arc-plan | open | | |
 | AF-7 | **Compose:** the three fidelity properties hold corpus-wide — `format∘format==format`, `read∘format≡read`, every input comment preserved — over examples + test + cl/clj | the slice4 acceptance suite, run end-to-end at arc scale | serious | arc-plan | open | | **reproduce at arc scale** (never inherited from slices) |
 | AF-8 | slice2 bubble-up: the `#B` binary-ctor corpus-scoping (crashes on richer bit-specs: `(size N)`/`(unit N)`/signed/endianness) routed | ptr: Version History; Project05 v1.2 routes to arc07-lfe-uat | serious | bubble-up | deferred | | re-entry: general LFE bit-syntax constructor in arc07, before arc08 PE default |
 | AF-9 | General datum-comment `#;` fidelity outside the captured line/block corpus contract | arc07 reader/UAT regressions before arc08 default gate | serious | slice3 independent source inspection | deferred | parser currently discards skipped datum/inner comments and terminal #; errors | owner: arc07; no #; forms in current corpus; current repair does not expand grammar |
+| AF-10 | Pinned compiler/file encoding versus UTF-8 API normalization boundary | preserve minimal binary control; reconcile file semantics before default | serious | slice3 independent dual-mode review | deferred | #"é" -> #B(195 169) preserves UTF-8 AST but changes Latin1 compiler/file binary value on baseline0cea and current0ab7 | owner: arc07 general-reader/UAT, before arc08; outside selected corpus; all required current inputs pass both modes |
 
 ## Carried forward from arc1 running-recommendations
 
@@ -132,8 +137,9 @@ source attribution + NOTICE entry. Wiring the production reader into the
 
 Peer frame; CC implements walking a ledger; CDC verifies independently
 (re-runs/reads diffs, not summaries); implementer never marks its own work
-verified; iteration cap 5/slice. Sandbox cannot mutate git — hand Duncan any
-`git`/`rm`. Load erlang-guidelines (`11-anti-patterns` first).
+verified; iteration cap 5/slice. Under the recorded Autonomous authorization, named owners
+make explicit-file local commits through authorized tool escalation; other Git
+actions retain their separate boundaries. Load erlang-guidelines (`11-anti-patterns` first).
 
 ## Autonomous execution — 2026-11-29
 
@@ -178,13 +184,31 @@ this limitation as AF-9 and assign it to arc07 general-reader/UAT work before
 arc08 default migration, alongside AF-8's richer #B evaluator gap. This is
 scope accounting, not an instruction to fix general #; in slice3.
 
-Slice3 Review1 on f416454 reproduced native/current corpus success but requires
-R1–R4 placement/shaping repairs. Its lexical end dependency extends only the
-scanner/CST metadata path, retaining scan/1 compatibility and grammar boundaries.
-Current source ownership transfers from CDC to CC only at the recorded
-iteration04 handoff; no parallel source builds.
+Slice3 is independently accepted at0ab7b2d after resolving the recorded
+f416454/a9425f6/d336f24 failures. Lexical end metadata retains scan/1 compatibility;
+transparent prefixes forward pending breaks and closed containers consume them.
+Source/build ownership is stable with CDC until the next recorded handoff.
+Formal acceptance4, width5 and conventions6 remain unaccepted; their draft plans
+do not authorize dependent source work before each explicit opening.
+
+The pinned LFE compiler calls parse_file on a Latin1-default [read] FD, while
+the public formatter accepts Unicode chardata/UTF-8. A pre-existing non-corpus
+binary-literal normalization control is AF-10: source #"é" becomes #B(195 169),
+with equal decoded UTF-8 ASTs but different compiler/file binary values. Arc07
+owns that encoding contract/normalization before default. This does not waive
+any current corpus/fixture: all35 selected inputs pass each mode independently.
+Slice4 formalizes both modes and a false-pass control. Do not infer general
+valid-file fidelity from UTF-8-only equality.
 
 ## Version History
+
+- **v1.5 — 2026-11-29** (slice3 close). Record independent Review4 ACCEPT,
+  current35/830/2062 population and all8 child rows closed at0ab7b2d. Route the
+  pre-existing non-corpus compiler/UTF-8 binary normalization boundary as AF-10
+  to arc07 before default; selected inputs/fixtures still pass both modes.
+  Keep original scope/gates and historical slice1/2 acceptance intact; clarify
+  current ownership/local-commit authority and formal acceptance4's dual oracle.
+
 
 - **v1.4 — 2026-11-29** (slice3 Review1). Record lexical-end metadata as a
   concrete dependency of comment placement, rejected f416454 edge cases and

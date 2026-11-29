@@ -1,6 +1,6 @@
 # Slice3 — comment rendering through the public PE pipeline
 
-Version 1.3, 2026-11-29. Status: open; Review3 changes required on d336f24. Parent: arc2 v1.4 / Project05 v1.4.
+Version 1.3, 2026-11-29. Status: closed; independent Review4 ACCEPT at0ab7b2d. Parent: arc2 v1.5 / Project05 v1.5.
 
 Deliver a usable local PE candidate whose public `lfmt:format/2` path preserves
 comments at their syntax boundaries, including intra-form comments. Source
@@ -153,8 +153,8 @@ plain/annotated recipe bind the final permitted pass.
   and corpus success plus failed witnesses. This is the second substantive
   corrective assignment (two intake-only prompts did not consume refinements).
 - cc-prompt-iteration05.md, issued 2026-11-29, predecessor iteration04; returned d336f24, Review3 changes required. Consolidated residual R2/R3/R4: binding-container metadata, both-context quote dispatch, compositional pending breaks and same-line trailing chains. Fourth source pass / third substantive corrective refinement; no cap reset.
-- cc-prompt-iteration06.md, issued 2026-11-29, predecessor iteration05; active. Final source pass5 / corrective refinement4, unified plain/annotated prefix composition and complete four-prefix ownership matrix. No cap extension; unresolved required work after this pass returns for Operator decision.
-Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration06.md`.
+- cc-prompt-iteration06.md, issued 2026-11-29, predecessor iteration05; returned0ab7b2d and independently accepted Review4. Final source pass5 / corrective refinement4, unified plain/annotated prefix composition and complete four-prefix ownership matrix. No cap extension; unresolved required work after this pass returns for Operator decision.
+Closed assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration06.md`; all8 rows done. CDC owns stable source/build pending next recorded handoff.
 
 ## Version history
 
@@ -167,3 +167,5 @@ Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration0
 - v1.2 — 2026-11-29, Review2: make transparent-prefix pending-break forwarding and closed-container consumption explicit across all sequence paths; preserve binding-container metadata and same-line trailing chains, and apply explicit quote contexts before both ordinary dispatches. These clarify original fidelity obligations; all8 rows remain open pending independent acceptance.
 
 - v1.3 — 2026-11-29, Review3: unify plain/annotated prefix boundary rules so prefix trails and child-leading trivia retain distinct ownership under outer annotations. Source scope narrows to frontend and focused tests; no contract weakening. Final permitted source pass5/refinement4.
+
+Closure — 2026-11-29: Review4 reproduces native/generated and35-file dual-mode AST, raw comments, ownership and idempotence. Final pass5/refinement4 accepted without cap extension. Pre-existing non-corpus compiler/UTF-8 binary normalization is AF-10, arc07/before default; no current corpus failure waived. Retrospective: cdc-retrospective.md.

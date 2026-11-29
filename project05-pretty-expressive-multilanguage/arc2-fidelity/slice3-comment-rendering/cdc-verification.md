@@ -1,5 +1,7 @@
 # CDC verification — slice3 comment rendering
 
+Current verdict: **ACCEPT**, Review4, source0ab7b2d (2026-11-29). Earlier rejected reviews remain historical evidence.
+
 ## Review1 — CHANGES REQUIRED, 2026-11-29
 
 Reviewer `/root/arc2_cdc`, operator-selected built-in Codex gpt-6.1-sol/high,
@@ -298,3 +300,126 @@ block/line trails, own-line child leading, transparent child trailing and nested
 closed-container composition. If required criteria remain unresolved after that
 pass, preserve source/review and pause dependent work for Operator decision;
 no role change or prompt numbering resets the cap. AF-8/9 remain unchanged.
+
+## Review4 — ACCEPT, 2026-11-29
+
+Independent CDC `/root/arc2_cdc`, built-in Codex gpt-6.1-sol/high, accepts the
+complete slice3 candidate `0ab7b2d9f65b9fde9fea2cb40bd3cbd575c3999f` on
+codex/lfmt-arc2-fidelity. Active assignment is iteration06 at planningc720c6c.
+CC `/root/arc2_cdc/arc2_cc`, selected gpt-6-luna/high, returned clean stable
+source/index/build ownership before this review. CDC made no source repair.
+The fifth/final permitted source pass resolved all remaining required criteria;
+no cap extension, role reset or gate waiver occurred. Earlier failed candidates
+f416454/a9425f6/d336f24 and their actual observations remain above.
+
+Read the complete final two-file delta, all focused matrix/helper assertions,
+relevant surrounding lowering/shape/annotation paths and final doer return.
+Earlier full/delta review of all seven cumulative source/test paths is retained;
+scanner/CST have not changed since the lexical-span review. Plain prefixes now
+actually delegate to the same annotated composer, whose token-trail and child-
+leading transitions implement the authored invariant. The21 new matrix
+specimens are distinct from27 EUnit test functions. Their exact expected
+indentation follows existing align/body/prefix nesting, rather than changed
+no-comment goldens or source-comment columns. All old baseline goldens pass.
+
+### Fresh independent evidence
+
+Task worktree only, isolated `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache`:
+
+- `make check`: exit0, CT287, EUnit412/0, xref/Dialyzer clean. Convenience log
+  `/private/tmp/fmt-arc2-cdc4-check.log`.
+- `rebar3 as test proper`: exit0, all8 generated properties x100. Log
+  `/private/tmp/fmt-arc2-cdc4-proper.log`. Saved regressions alone are not this proof.
+- A fresh CDC public-handle audit selected all35 actual regular files from
+  built LFE2.2.2 (20 examples,13 tests,cl/clj); independently prepared all input
+  rows before formatting:830 compiler-file forms,830 UTF-8 forms,2062 comments.
+  All35 have exact input/output ASTs in **both** modes, ordered raw comments,
+  node-path/role ownership, and repeat-format bytes; zero failures. Compiler
+  input parse_file ASTs also equal byte-mode read_string input ASTs for all35.
+  Source/output roles ignore positions and normalize only the inside-empty
+  aggregate gap. No fallback or source echo. Temporary replay
+  `/private/tmp/fmt_arc2_cdc_ownership.escript`, output `...cdc4-corpus.log`;
+  source tests and this description are durable evidence; slice4 installs the
+  reusable formal gate. Input population is not success-conditioned.
+- Independently reran the three exact Review3 failures: now AST/ordered comments/
+  role ownership/idempotence all true. Positive dot-chain, later EOF lines and
+  nested prefix-child counterexamples remain true. Full EUnit executes the
+  four-prefix matrix, duplicate occurrence and earlier R1–R4 regressions.
+- Inspected actual formatted church/ping-pong leading comments and code,
+  including intra-form/trailing comments. Formatting is usable through the
+  real source API; style/operator UAT remains later work.
+- A separate production-only VM with only `_build/default/lib/lfmt/ebin`
+  reports `lfe_io=non_existing` and successfully formats the quote-child/trailing-
+  comment specimen through public PE/LFE. Runtime LFE dependency is absent.
+- Cumulative delta is exactly the seven authorized paths; config/options/
+  Fezzik/provider unchanged. Final git diff --check passes and source is clean
+  at the accepted SHA. Owner checkout remains clean release/0.5.x at0cea613b.
+
+No fresh Rust run or OTP27/29 CI is claimed at this slice. The core solver is
+unchanged; fresh bounded Rust cost comparison remains width/arc-close work.
+
+### Reader-mode control and explicit later boundary
+
+Pinned LFE2.2.2 source: lfe_comp.erl do_file around114 calls lfe_io:parse_file;
+lfe_io.erl with_token_file around126 opens `[read]` without encoding override.
+Actual FD options report encoding=latin1. Scanner string_token around704 keeps
+its supplied codepoints (or encodes a binary string). Therefore decoded UTF-8
+reading and actual compiler/file reading are distinct interpretations; equality
+in one must not be presented as equality in the other.
+
+The ordinary string control `"é"` is preserved by current public formatting in
+both modes: file AST `[195,169]`, UTF-8 AST `[233]`. Modes differ from each other,
+while each source/output pair matches. For the minimal non-corpus binary control,
+source bytes `<<35,34,195,169,34>>` (#"é") format to `#B(195 169)\n`:
+
+- UTF-8 reader: both binary values `<<195,169>>` (equal).
+- Actual parse_file and its source-grounded byte-reader proxy: source binary
+  `<<195,131,194,169>>`, output `<<195,169>>` (unequal).
+
+CDC reproduced this exact normalization on immutable baseline0cea613 **and**
+the accepted current candidate, proving it is pre-existing, not introduced by
+this repair. Actual control files are temporary under
+`/private/tmp/fmt-arc2-encoding-1795982988790954542`; no dependency source was
+changed. Reproduce by writing the five source bytes and actual public output to
+separate files and comparing parse_file ASTs, then UTF-8-decoded read_string
+ASTs. The owning source shows why the two oracles differ; no corpus reconstruction
+or altered expected population was used.
+
+This minimal general encoding/normalization case is **outside the selected
+corpus and assigned captured-comment fixtures**. Every required selected file
+and current fixture passes the relevant compiler/API mode. No current failure
+is waived. Arc07 general-reader/UAT owns the encoding contract and binary-literal
+normalization before arc08 default migration (new AF-10); do not infer universal
+valid-file semantics from this slice. AF-8 richer #B evaluator and AF-9 #;
+remain independently deferred. Formal slice4 gets both modes and a negative
+verifier control that rejects the file-mode false pass.
+
+### Eight-row final walk and bubble-up
+
+| ID | Final status | Independently assessed evidence |
+| --- | --- | --- |
+| A2S3-1 | done | Actual public from_cst production seam and named convention shaping inspected; focused role/layout cases and both corpus AST modes reproduced |
+| A2S3-2 | done | Physical scanner ends retained; unchanged scan/1 baseline compatibility from Review2 applies to identical scanner/CST, fresh focused reader tests and ownership audit pass |
+| A2S3-3 | done |2062 raw comment occurrences preserve kind/text/order; repeated identical prefix comments and exact block interiors pass |
+| A2S3-4 | done | All prior failed prefix/dot/header/closer witnesses resolved; unified four-prefix matrix and fresh source/output node roles prove attachment |
+| A2S3-5 | done |35 complete public source files, zero errors and identical second outputs, input populations derived first |
+| A2S3-6 | done | Focused empty/comment-only/EOF, constructors, nested forms and supported comment boundaries; independent AST checks and structured nested-block rejection pass |
+| A2S3-7 | done | Fresh native/generated floor, actual production without LFE, unchanged deps/defaults/Fezzik and bounded source delta |
+| A2S3-8 | done | Active assignment/all8 rows, complete dated return/Bubble-up, failed evidence, prompt preservation, artifact inventory and CDC retrospective assessed |
+
+The slice delivers arc2's captured line/block rendering capability on a usable
+isolated public PE candidate, with historical stripped-AST behavior and selected
+corpus guarantees retained. All8 rows close; no row is silently deferred/no-op.
+The new encoding finding requires arc/project routing updates before the next
+slice opens, not an extra source pass. Arc2 remains open for formal acceptance,
+width/conventions and fresh independent arc composition. The known reader
+boundaries and later operator/default gates remain explicit.
+
+No durable supporting artifact beyond the seven product source/test files;
+canonical first-class plans/prompts/returns/reviews and cdc-retrospective.md are
+not supporting payloads. All prompts remain at issued paths. CC's cache and dump
+qualifications are adequate; unknown pre-isolation shared-cache effects are not
+reconstructed. CDC's own control setup had an eval token-spacing mistake and
+an incorrect io:getopts return-pattern before successful replay, each exited
+visibly to a fresh /tmp dump; these are diagnostic setup errors, not product
+failures, and are included in the retrospective. No source repair was hidden.
