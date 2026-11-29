@@ -16,3 +16,70 @@ Opened 2026-11-29 after slice3 independent ACCEPT at0ab7b2d; all8 rows open for 
 ## Intake
 
 Await CC actual readback/query under the issued initial assignment; source prerequisite0ab7b2d, planning slice3 acceptance368e36c. CDC owns final row verification.
+
+### Intake — initial assignment cc-prompt.md
+
+**Assignment and source identity.** Executing arc2/slice4 acceptance, initial source pass1/cap5, under the preserved `cc-prompt.md`; governing planning baseline `995239988f7a6b739b5d419575e4827f44d86a63`. Selected CC configuration remains built-in Codex gpt-6-luna/high, no substitution. Slice3 predecessor is independently ACCEPT at source `0ab7b2d9f65b9fde9fea2cb40bd3cbd575c3999f`, planning acceptance `368e36c`; Review4 and all eight predecessor rows were read before the new dispatch. Source checkout `/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity`, branch `codex/lfmt-arc2-fidelity`, was clean at that SHA before intake probes. Only source path authorized is new `test/lfmt_pe_fidelity_tests.erl`. CDC owns planning; I own source/index/build until stable review handoff. No production code, runtime dependency, default, provider, grammar, publication, merge/push or next-arc changes are in this assignment.
+
+**Required reading and loaded extents.**
+
+- Required-full: source `CLAUDE.md`; planning `CLAUDE.md` and `README.md`; current `slice4-acceptance/cc-prompt.md`, `slice-plan.md` v1.1, `ledger.md`; slice3 `cdc-verification.md` all 425 lines including Review4 ACCEPT, `cdc-retrospective.md` all 69 lines, and `closing-report.md` all 224 lines including its iteration06 return and final CDC closure. Initial multi-document reads were too large for one tool response; omitted ranges were recovered in contiguous line ranges and the file endings were checked.
+- Required-section: arc2 `arc-plan.md` v1.5 — Arc Ledger/AF-1 through AF-10, hardening/dependency routing, Autonomous execution, and the reader boundary; Project05 `project-plan.md` v1.5 — architecture/acceptance, Definition of Done, current roadmap/status, project ledger, and reader boundary. AF-8 richer `#B` bitseg, AF-9 `#;`, and AF-10 compiler/file encoding normalization remain arc07-owned before arc08; slice4 must count/reject datum comments without claiming general support. Fezzik stays the default and `{deps, []}` stays empty.
+- Required-full/sections from source at the accepted predecessor: complete `test/lfmt_pe_lfe_roundtrip_tests.erl`, `src/lfmt_pe.erl`, and `test/lfmt_pe_lfe_comment_tests.erl`; `src/lfmt.erl` and `src/lfmt.hrl` public selection/options; full `src/lfmt_pe_lfe_cst.erl` API, typed accessors, attachment/parser, file_end and empty-aggregate behavior; `src/lfmt_pe_lfe_scan.erl` scan/scan_with_ends, token and `#;` lexing; `test/lfmt_pe_lfe_read.erl` conversion/fallback; `Makefile` check/test/proper/diff-oracle commands, `rebar.config`, and CI check/trigger section. Verified the only header is `src/lfmt.hrl`. The accepted public facade calls `from_cst/1` → `to_doc/1` → `format_doc/2`; the legacy roundtrip test is form-level, and `safe_format_binary/2` is explicitly a genericizing latency fallback. Neither supplies slice4's production whole-file proof.
+- Method guidance loaded: collaboration-framework/project-management/work-verification/engineering-methods/testing/Erlang entrypoints; project-management guides README, scales, canonical planning, and planning/handoff; engineering-methods required-reading/intake contract; testing discipline and validation gates; work-verification row closure; Erlang anti-patterns (complete chapter, recovered in line ranges 1–210, 211–400, 401–571), API design, error handling sections EH-01–08/EH-12–13, data/type sections DT-01/10–12/15–17, and Erlang testing. Contract implications used here: keep one explicit public export (`audit/0`) with a spec, treat CST via accessors, use tagged structured stage/property failures, capture class/reason/stack only at per-stage/per-file audit boundaries so all rows remain visible, and use exact term equality and EUnit assertion macros. Full explicit validator/malformed results must not be caught into empty success.
+
+**Source-cited contract readback.** The exported `audit/0` returns an inspectable typed map, and EUnit invokes the same audit and fails if any selected row failed. Selection is sorted unique regular `examples/*.lfe` + `test/*.lfe` from `code:lib_dir(lfe)`, plus both required core paths without a missing-file filter; all source bytes/reader/comment/CST inputs are prepared for every selected path before any public formatting starts. Counts are derived from input rows independently of formatter outcomes; missing or malformed inputs retain named stage/class/reason/stack failures and unknown quantities. For inputs and outputs, `#;` scanner tokens are counted before either reader or CST shaping; any occurrence is explicitly unsupported, not passed through a lossy skip path. For every usable input, the only output source is `lfmt:format(lfmt:new(#{engine=>pe,language=>lfe}), Source)`, checked as `{ok,iolist()}` and flattened once. Both modes compare input against output independently: decoded UTF-8 `read_string/1`; compiler/file `parse_file/1` input after validating its `read_string(binary_to_list(Input))` proxy, and byte-list `read_string/1` output. The two modes are not required to equal one another. Ordered scanner comment kind/raw-text occurrences and exact typed accessor ownership signatures `{path,role,kind,text}` are checked, with positions omitted and only empty-aggregate interior/pre-close normalized to the one inside-empty role. The actual second public output must match first bytes. The misleading plausible shortcuts are specifically barred: no from-CST self-comparison, fallback, genericization, catch-to-empty, output-source overwrite, reader-mode conflation, success-filtered denominator, broad role normalization, source echo, or corpus exclusion. Pure negative controls must discriminate AST, missing/duplicate/reordered comments, moved anchor despite same AST/comments/idempotence, invalid output, non-idempotent output, unsupported `#;`, and the UTF-8/file-mode mismatch; a real valid row must still be processed beside a missing input. No unresolved implementation decision remains within this test-only scope.
+
+**Required-data query (actual whole input population, read only).** Used the task-local test BEAMs and `code:lib_dir(lfe)`, selected all regular examples/tests plus both core paths, and for every row read bytes, decoded UTF-8, called `lfe_io:parse_file/1`, compared its line-stripped forms exactly with `lfe_io:read_string(binary_to_list(Input))`, decoded-read via `lfe_io:read_string/1`, scanner-counted ordered line/block comments and `#;`, and called the CST reader only after the datum-comment census. The successful inline `erl -noshell -pa _build/test/lib/lfmt/ebin -pa _build/test/lib/lfe/ebin -eval ...` query loaded LFE explicitly and exited0. Root `/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity/_build/test/lib/lfe`, LFE 2.2.2; 20 examples, 13 tests, 2 required core files, 35 total; 830 compiler/file forms, 830 UTF-8 forms, 2,062 captured scanner comments, 0 datum comments. No exclusions, missing paths or query-stage failures. Exact sorted relative identities:
+
+```text
+examples/church.lfe
+examples/core-macros.lfe
+examples/ets-demo.lfe
+examples/fizzbuzz.lfe
+examples/gps1.lfe
+examples/guessing-game.lfe
+examples/guessing-game2.lfe
+examples/http-async.lfe
+examples/http-sync.lfe
+examples/internal-state.lfe
+examples/joes-fav.lfe
+examples/lfe-eval.lfe
+examples/messenger-back.lfe
+examples/messenger.lfe
+examples/mnesia-demo.lfe
+examples/object-via-closure.lfe
+examples/object-via-process.lfe
+examples/ping-pong.lfe
+examples/ring.lfe
+examples/simple-erl-exercises.lfe
+src/cl.lfe
+src/clj.lfe
+test/andor_SUITE.lfe
+test/clj-tests.lfe
+test/eval_SUITE.lfe
+test/example_SUITE.lfe
+test/examples_SUITE.lfe
+test/guard_SUITE.lfe
+test/lfe_init_SUITE.lfe
+test/ltest-macros.lfe
+test/maps-tests.lfe
+test/maybe_SUITE.lfe
+test/ms_transform_SUITE.lfe
+test/test_server.lfe
+test/tqstring_SUITE.lfe
+```
+
+The audit will repeat and report these values from its implementation rather than pinning them as expectations.
+
+**Intake probe chronology.** Three attempted versions of the read-only query failed in the evaluator harness before returning an input population. First, shell quoting closed on the `#;` atom and Erlang failed to parse; because this launch had no fresh `ERL_CRASH_DUMP`, it wrote the default ignored source-worktree `erl_crash.dump` and may have overwritten the older ignored dump. It was not inspected, staged or cleaned. The next query used `/private/tmp/fmt-arc2-slice4-intake-query-01.crash` but `application:get_key(lfe,vsn)` returned `undefined` because LFE was not explicitly loaded. The third attempt loaded LFE but expected `{ok,_}` from `application:load/1`, whose actual success is `ok`; its VM dump was directed to `/private/tmp/fmt-arc2-slice4-intake-query-02.crash`. The corrected query uses `ok=application:load(lfe)` and a character-list-built fixed `#;` token name, directed its dump to `/private/tmp/fmt-arc2-slice4-intake-query-03.crash`, and completed successfully with the results above. All failures were visible; no product/corpus mutation or exclusion occurred. Fresh `/private/tmp` `ERL_CRASH_DUMP` paths are required for every subsequent BEAM launch.
+
+### CC candidate self-check — final source 9eb7148
+
+Doer evidence only; all8 ledger rows remain open for CDC reproduction and final status. Added only the authorized test/lfmt_pe_fidelity_tests.erl module. Final source HEAD is 9eb7148a937a80241a4b15278d13ea27ce4a41fb; preliminary explicit-file commit 94063841acc2d6000d51c882997ec5e76a56fb45 was followed by the final tested update. Worktree status was clean at handoff.
+
+Final public audit: LFE 2.2.2 at the absolute task _build dependency root; 35 regular files selected/read/prepared/formatted/verified; 830 compiler/file forms, 830 UTF-8 forms, 2,062 comments, 0 #;, 0 failures. All 35 actual parse_file inputs matched byte-list reader proxies; both input/output AST modes, comment stream/ownership, and second public-format bytes passed. Report map exposes dependency/version/root/files/selected/input_totals/format_success/verified/failures/per-file rows; known totals carry explicit unknown-row counts.
+
+Focused module: 5 EUnit functions pass. Seven authored wrong-output specimens are inside one control function, plus input/output #; rejection, missing+valid counts (selected 2/read 1/API 1/verified 1; missing row named and unknown quantities retained), UTF-8 binary file-mode discriminator, positive Unicode string mode control, and canonical public output. Final make check passed: compile/xref/Dialyzer, CT 287, EUnit 417. Explicit rebar3 as test proper --numtests 100: 8/8 properties. Visible audit/0 and file-only rebar3 fmt --check test/lfmt_pe_fidelity_tests.erl passed. Repository-wide fmt check remains a non-gating failure listing numerous unrelated existing files; only the new file was formatted.
+
+Source/runner chronology, all corrections, the initial query failures, direct-eval missing-test-beam failure, patch/compile/focused-test harness defects, shared-index permission failure and elevated explicit-file commits are preserved in closing-report.md. Initial shared-cache modification state remains unknown from the earlier rebar3 --version qualification; all Slice4 builds used the task cache and task-local _build. CDC owns final ledger statuses and independent acceptance.

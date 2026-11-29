@@ -1,6 +1,6 @@
 # Slice4 — formal public-pipeline fidelity acceptance
 
-Version1.1, 2026-11-29. Status: open; implementation assignment ready.
+Version1.2, 2026-11-29. Status: open; Review1 changes required on9eb7148.
 Parent arc2 v1.5 / Project05 v1.5. Source prerequisite: independently accepted
 slice3 candidate0ab7b2d9f65b9fde9fea2cb40bd3cbd575c3999f; planning acceptance368e36c. Selected CDC/CC remain
 built-in Codex gpt-6.1-sol/high and gpt-6-luna/high in Autonomous Mode.
@@ -110,7 +110,7 @@ Artifacts: none beyond the source test module and canonical slice records.
 Temporary logs may use /tmp. CDC owns planning/index; assigned CC owns source/
 index/build and may write only this ledger Intake and closing-report.md after
 notification. All issued prompts remain preserved, with numbered corrections;
-per-slice source pass limit5. Current assignment: `arc2-fidelity/slice4-acceptance/cc-prompt.md`, initial source pass1 under cap5.
+per-slice source pass limit5. Current assignment: `arc2-fidelity/slice4-acceptance/cc-prompt-iteration01.md`, source pass2/refinement1 under cap5.
 
 ## Author readiness
 
@@ -135,3 +135,25 @@ held design decision or additional model/authority choice.
 
 - v1.0 draft: preflight preparation only, never dispatched.
 - v1.1, 2026-11-29: open after independent slice3 acceptance. Specify both pinned compiler/file and UTF-8 API oracles, explicit missing-input/encoding false-pass controls and AF-10 boundary, with no current corpus failure waived. Initial cc-prompt.md issued; no prior slice4 source pass.
+
+
+## Review1 corrective design and readiness
+
+The positive current corpus is independently reproduced, not accepted as proof
+of the negative verifier route. Source9eb7148's controls bypass verify_output,
+and a cold exported call reports unknown version with zero failures. Use one
+shared verification predicate for production-obtained and deliberately supplied
+control outputs; make dependency identity self-contained. Validate callback/
+reader shapes and preserve per-row exceptions; own unique fixture paths; derive
+nonempty checks from selected regular groups. All changes remain in the single
+audit test module, with no production or prior acceptance change.
+
+CDC read all493 lines/current return and reproduced native CT287/EUnit417 plus
+cold35-file audit. Existing source3/AF-10 controls ground encoding oracles;
+all manifest paths exist and the active source baseline is clean. No held
+design/model/scope decision. The correction's common-helper recipes and actual
+error-property oracles are concrete; no new supporting artifact is needed.
+
+- v1.2 / iteration01, 2026-11-29: Review1 corrections above, same8 criteria,
+  no gate weakening. Initial cc-prompt.md returned9eb7148 and remains preserved;
+  iteration01 is the first substantive correction, source pass2/cap5.
