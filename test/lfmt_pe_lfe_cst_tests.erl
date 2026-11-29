@@ -66,6 +66,23 @@ comment_trailing_open_paren_leads_first_test() ->
     [First | _] = children(Binds),
     ?assertEqual([{line, <<" c">>, {1, 8}}], lfmt_pe_lfe_cst:lead(First)).
 
+prefix_and_dot_boundary_trivia_test() ->
+    C = read1("' ; prefix\n(a . ; dot\n b)"),
+    ?assertEqual([{line, <<" prefix">>, {1, 3}}],
+        lfmt_pe_lfe_cst:prefix_trail(C)),
+    [List] = children(C),
+    ?assertEqual(dotted, lfmt_pe_lfe_cst:kind(List)),
+    ?assertEqual([{line, <<" dot">>, {2, 6}}],
+        lfmt_pe_lfe_cst:dot_trail(List)),
+    ?assertEqual([], lfmt_pe_lfe_cst:trail(List)).
+
+pre_close_and_after_close_trivia_test() ->
+    C = read1("(foo\n ; before\n) ; after"),
+    ?assertEqual([{line, <<" before">>, {2, 2}}],
+        lfmt_pe_lfe_cst:pre_close(C)),
+    ?assertEqual([{line, <<" after">>, {3, 3}}],
+        lfmt_pe_lfe_cst:trail(C)).
+
 children(C) -> lfmt_pe_lfe_cst:children(C).
 
 %%%-------------------------------------------------------------------

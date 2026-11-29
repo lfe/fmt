@@ -20,7 +20,8 @@
 -module(lfmt_pe_lfe_cst).
 
 -export([read/1, read_forms/1, cst_to_sexpr/1, comments/1, positions/1]).
--export([pos/1, lead/1, trail/1, children/1]).
+-export([pos/1, kind/1, value/1, lead/1, prefix_trail/1, dot_lead/1, dot_trail/1,
+    interior/1, pre_close/1, trail/1, children/1]).
 
 -export_type([cst/0, comment/0]).
 
@@ -28,6 +29,11 @@
     sexpr :: term(),
     pos :: lfmt_pe_lfe_scan:pos() | eof,
     lead = [] :: [comment()],
+    prefix_trail = [] :: [comment()],
+    dot_lead = [] :: [comment()],
+    dot_trail = [] :: [comment()],
+    interior = [] :: [comment()],
+    pre_close = [] :: [comment()],
     trail = [] :: [comment()]
 }).
 
@@ -56,9 +62,41 @@ read_forms(Bin) ->
 -spec pos(cst()) -> lfmt_pe_lfe_scan:pos().
 pos(#cst{pos = P}) -> P.
 
+-doc "The source construct kind, before reader-constructor evaluation.".
+-spec kind(cst()) -> atom().
+kind(#cst{sexpr = {K, _}}) -> K;
+kind(#cst{sexpr = {dotted, _, _}}) -> dotted;
+kind(#cst{sexpr = {file_end}}) -> file_end.
+
+-doc "The leaf's source value, or `undefined' for compound constructs.".
+-spec value(cst()) -> term().
+value(#cst{sexpr = {K, V}}) when K =:= atom; K =:= number; K =:= string;
+    K =:= binary; K =:= funref -> V;
+value(_) -> undefined.
+
 -doc "The node's leading comment trivia.".
 -spec lead(cst()) -> [comment()].
 lead(#cst{lead = L}) -> L.
+
+-doc "Comments trailing a quote-family prefix token.".
+-spec prefix_trail(cst()) -> [comment()].
+prefix_trail(#cst{prefix_trail = C}) -> C.
+
+-doc "Comments leading the dotted-list dot token.".
+-spec dot_lead(cst()) -> [comment()].
+dot_lead(#cst{dot_lead = C}) -> C.
+
+-doc "Comments trailing the dotted-list dot token.".
+-spec dot_trail(cst()) -> [comment()].
+dot_trail(#cst{dot_trail = C}) -> C.
+
+-doc "Comments inside an empty aggregate after its opener.".
+-spec interior(cst()) -> [comment()].
+interior(#cst{interior = C}) -> C.
+
+-doc "Comments immediately before an aggregate's closing delimiter.".
+-spec pre_close(cst()) -> [comment()].
+pre_close(#cst{pre_close = C}) -> C.
 
 -doc "The node's trailing comment trivia.".
 -spec trail(cst()) -> [comment()].
@@ -81,8 +119,12 @@ children(#cst{}) -> [].
 -spec comments(cst() | [cst()]) -> [comment()].
 comments(Csts) when is_list(Csts) ->
     lists:flatmap(fun comments/1, Csts);
-comments(#cst{sexpr = S, lead = L, trail = T} = _C) ->
-    L ++ child_comments(S) ++ T.
+comments(#cst{sexpr = S, lead = L, prefix_trail = PT, dot_lead = DL,
+    dot_trail = DT, interior = I, pre_close = PC, trail = T}) ->
+    sort_comments(L ++ PT ++ DL ++ DT ++ child_comments(S) ++ I ++ PC ++ T).
+
+sort_comments(Cs) ->
+    lists:sort(fun({_, _, P1}, {_, _, P2}) -> P1 =< P2 end, Cs).
 
 child_comments({quote, D}) -> comments(D);
 child_comments({backquote, D}) -> comments(D);
@@ -195,14 +237,14 @@ parse_tok({binary, B, Pos}, Lead, Trail, Rest) ->
 parse_tok({'#\'', Field, Pos}, Lead, Trail, Rest) ->
     {#cst{sexpr = {funref, Field}, pos = Pos, lead = Lead, trail = Trail}, Rest};
 %% Quote family — `lead' from the prefix token, `trail' from the quoted datum.
-parse_tok({'\'', none, Pos}, Lead, _Trail, Rest) ->
-    prefix(quote, Pos, Lead, Rest);
-parse_tok({'`', none, Pos}, Lead, _Trail, Rest) ->
-    prefix(backquote, Pos, Lead, Rest);
-parse_tok({',', none, Pos}, Lead, _Trail, Rest) ->
-    prefix(comma, Pos, Lead, Rest);
-parse_tok({',@', none, Pos}, Lead, _Trail, Rest) ->
-    prefix('comma-at', Pos, Lead, Rest);
+parse_tok({'\'', none, Pos}, Lead, Trail, Rest) ->
+    prefix(quote, Pos, Lead, Trail, Rest);
+parse_tok({'`', none, Pos}, Lead, Trail, Rest) ->
+    prefix(backquote, Pos, Lead, Trail, Rest);
+parse_tok({',', none, Pos}, Lead, Trail, Rest) ->
+    prefix(comma, Pos, Lead, Trail, Rest);
+parse_tok({',@', none, Pos}, Lead, Trail, Rest) ->
+    prefix('comma-at', Pos, Lead, Trail, Rest);
 %% Datum comment `#;' — comments out the following datum; the real value is the
 %% datum after it. (Rare: 0 in the corpus; comments inside the skipped datum are
 %% not separately captured.)
@@ -223,14 +265,16 @@ parse_tok({'#M(', none, Pos}, Lead, Trail, Rest) ->
 parse_tok({'#B(', none, Pos}, Lead, Trail, Rest) ->
     parse_seq(Rest, Pos, Lead, Trail, binary_ctor, ')').
 
-prefix(Kind, Pos, Lead, Rest) ->
+prefix(Kind, Pos, Lead, PrefixTrail, Rest) ->
     {Datum, Rest1} = parse_datum(Rest),
-    {#cst{sexpr = {Kind, Datum}, pos = Pos, lead = Lead, trail = Datum#cst.trail}, Rest1}.
+    {#cst{sexpr = {Kind, Datum}, pos = Pos, lead = Lead,
+        prefix_trail = PrefixTrail}, Rest1}.
 
 %% A `(' list: proper, or improper via `.'. `Close' is the matching close atom.
 parse_list([{{Close, none, _}, CloseLead, Trail} | Rest], Pos, Lead, OpenTrail, Close) ->
     {
-        #cst{sexpr = {list, []}, pos = Pos, lead = Lead, trail = OpenTrail ++ CloseLead ++ Trail},
+        #cst{sexpr = {list, []}, pos = Pos, lead = Lead,
+            interior = OpenTrail, pre_close = CloseLead, trail = Trail},
         Rest
     };
 parse_list(Toks, Pos, Lead, OpenTrail, Close) ->
@@ -242,11 +286,12 @@ parse_list(Toks, Pos, Lead, OpenTrail, Close) ->
 parse_list_items([{{Close, none, _}, CloseLead, Trail} | Rest], Pos, Lead, Close, Acc) ->
     {
         #cst{
-            sexpr = {list, lists:reverse(Acc)}, pos = Pos, lead = Lead, trail = CloseLead ++ Trail
+            sexpr = {list, lists:reverse(Acc)}, pos = Pos, lead = Lead,
+            pre_close = CloseLead, trail = Trail
         },
         Rest
     };
-parse_list_items([{{'.', none, _}, _L, _T} | Rest0], Pos, Lead, Close, Acc) ->
+parse_list_items([{{'.', none, _}, DotLead, DotTrail} | Rest0], Pos, Lead, Close, Acc) ->
     {Tail, Rest1} = parse_datum(Rest0),
     [{{Close, none, _}, CloseLead, Trail} | Rest2] = Rest1,
     {
@@ -254,7 +299,10 @@ parse_list_items([{{'.', none, _}, _L, _T} | Rest0], Pos, Lead, Close, Acc) ->
             sexpr = {dotted, lists:reverse(Acc), Tail},
             pos = Pos,
             lead = Lead,
-            trail = CloseLead ++ Trail
+            dot_lead = DotLead,
+            dot_trail = DotTrail,
+            pre_close = CloseLead,
+            trail = Trail
         },
         Rest2
     };
@@ -265,7 +313,8 @@ parse_list_items(Toks, Pos, Lead, Close, Acc) ->
 %% A `#(' / `#M(' / `#B(' sequence up to `Close'.
 parse_seq([{{Close, none, _}, CloseLead, Trail} | Rest], Pos, Lead, OpenTrail, Kind, Close) ->
     {
-        #cst{sexpr = {Kind, []}, pos = Pos, lead = Lead, trail = OpenTrail ++ CloseLead ++ Trail},
+        #cst{sexpr = {Kind, []}, pos = Pos, lead = Lead,
+            interior = OpenTrail, pre_close = CloseLead, trail = Trail},
         Rest
     };
 parse_seq(Toks, Pos, Lead, OpenTrail, Kind, Close) ->
@@ -275,7 +324,8 @@ parse_seq(Toks, Pos, Lead, OpenTrail, Kind, Close) ->
 parse_seq_items([{{Close, none, _}, CloseLead, Trail} | Rest], Pos, Lead, Kind, Close, Acc) ->
     {
         #cst{
-            sexpr = {Kind, lists:reverse(Acc)}, pos = Pos, lead = Lead, trail = CloseLead ++ Trail
+            sexpr = {Kind, lists:reverse(Acc)}, pos = Pos, lead = Lead,
+            pre_close = CloseLead, trail = Trail
         },
         Rest
     };

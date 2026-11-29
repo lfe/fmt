@@ -18,14 +18,12 @@
 %%% LFE pipeline (`format/2', `language => lfe'):
 %%% ```
 %%% Source -> lfmt_pe_lfe_cst:read/1     -> [cst()]
-%%%        -> lfmt_pe_lfe_cst:cst_to_sexpr/1 -> bare sexpr (comments stripped)
-%%%        -> lfmt_pe_lfe:from_sexpr/1   -> form()
+%%%        -> lfmt_pe_lfe:from_cst/1     -> trivia-annotated form()
 %%%        -> lfmt_pe_lfe:to_doc/1       -> dag()
 %%%        -> format_doc/2               -> iolist
 %%% '''
-%%% Comments are stripped (the CST carries them; `cst_to_sexpr/1' drops them), so
-%%% the engine formats LFE <em>semantically</em> — comment-faithful output is
-%%% arc2-fidelity's resumed work. Zero runtime deps: `lfe' is only a test oracle.
+%%% Comment trivia follows the CST into the document builder. Zero runtime deps:
+%%% `lfe' is only a test oracle.
 %%%
 %%% Dag-facade defaults: `cost => lfmt_pe_cost_squared', `memo => lfmt_pe_memo_map',
 %%% `width => 80', `limit => trunc(1.2 * width)' (matches mjl `cost.rs'; slice8 / A1-R017).
@@ -70,7 +68,7 @@ format(Source) ->
 format_lfe(Source) ->
     case unicode:characters_to_binary(Source) of
         Bin when is_binary(Bin) ->
-            try {ok, render_forms(lfmt_pe_lfe_cst:read(Bin))} catch
+            try {ok, [render_forms(lfmt_pe_lfe_cst:read(Bin))]} catch
                 error:Reason -> {error, Reason}
             end;
         _ ->
@@ -80,13 +78,28 @@ format_lfe(Source) ->
 %% Render the top-level forms, one per group, separated by a blank line, with a
 %% trailing newline. (Whitespace between forms is not semantically significant —
 %% the round-trip gate compares re-read ASTs.)
--spec render_forms([lfmt_pe_lfe_cst:cst()]) -> iolist().
+-spec render_forms([lfmt_pe_lfe_cst:cst()]) -> binary().
 render_forms(Csts) ->
-    [lists:join(<<"\n\n">>, [render_form(C) || C <- Csts]), <<"\n">>].
+    case [iolist_to_binary(render_form(C)) || C <- Csts] of
+        [] -> <<"\n">>;
+        [First | Rest] ->
+            Joined = lists:foldl(fun join_rendered/2, First, Rest),
+            case binary:last(Joined) of
+                $\n -> Joined;
+                _ -> <<Joined/binary, $\n>>
+            end
+    end.
+
+join_rendered(Next, Acc) ->
+    Separator = case binary:last(Acc) of
+        $\n -> <<"\n">>;
+        _ -> <<"\n\n">>
+    end,
+    <<Acc/binary, Separator/binary, Next/binary>>.
 
 -spec render_form(lfmt_pe_lfe_cst:cst()) -> iolist().
 render_form(Cst) ->
-    Form = lfmt_pe_lfe:from_sexpr(lfmt_pe_lfe_cst:cst_to_sexpr(Cst)),
+    Form = lfmt_pe_lfe:from_cst(Cst),
     {Iolist, _Measure, _Stats} = format_doc(lfmt_pe_lfe:to_doc(Form), #{}),
     Iolist.
 
