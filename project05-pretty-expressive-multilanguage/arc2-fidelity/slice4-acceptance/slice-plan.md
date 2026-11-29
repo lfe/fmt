@@ -1,6 +1,6 @@
 # Slice4 — formal public-pipeline fidelity acceptance
 
-Version1.2, 2026-11-29. Status: open; Review1 changes required on9eb7148.
+Version1.3, 2026-11-29. Status: open; Review2 changes required ondc536f7.
 Parent arc2 v1.5 / Project05 v1.5. Source prerequisite: independently accepted
 slice3 candidate0ab7b2d9f65b9fde9fea2cb40bd3cbd575c3999f; planning acceptance368e36c. Selected CDC/CC remain
 built-in Codex gpt-6.1-sol/high and gpt-6-luna/high in Autonomous Mode.
@@ -110,7 +110,7 @@ Artifacts: none beyond the source test module and canonical slice records.
 Temporary logs may use /tmp. CDC owns planning/index; assigned CC owns source/
 index/build and may write only this ledger Intake and closing-report.md after
 notification. All issued prompts remain preserved, with numbered corrections;
-per-slice source pass limit5. Current assignment: `arc2-fidelity/slice4-acceptance/cc-prompt-iteration01.md`, source pass2/refinement1 under cap5.
+per-slice source pass limit5. Current assignment: `arc2-fidelity/slice4-acceptance/cc-prompt-iteration02.md`, source pass3/refinement2 under cap5.
 
 ## Author readiness
 
@@ -157,3 +157,9 @@ error-property oracles are concrete; no new supporting artifact is needed.
 - v1.2 / iteration01, 2026-11-29: Review1 corrections above, same8 criteria,
   no gate weakening. Initial cc-prompt.md returned9eb7148 and remains preserved;
   iteration01 is the first substantive correction, source pass2/cap5.
+
+- v1.3 / iteration02, 2026-11-29: Review2 confirms Review1 mechanisms repaired
+  and reproduces focused/cold positive behavior; remove newly frozen population
+  constants and restore actual output bytes in the shared report row. All8
+  criteria and source3 production remain unchanged. Complete current module,
+  actual report and prior return inspected; readiness has no held decision.

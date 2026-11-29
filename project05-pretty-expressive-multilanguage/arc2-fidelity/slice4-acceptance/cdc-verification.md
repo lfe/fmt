@@ -98,3 +98,59 @@ supporting artifact needed. Current source/build ownership is CDC until the
 recorded iteration01 handoff. This next assignment is slice4 source pass2 /
 corrective refinement1 under its ordinary cap5. Source3 acceptance/cap stays
 closed and unchanged; no production repair or AF-8/9/10 waiver is authorized.
+
+## Review2 — 2026-11-29 — CHANGES REQUIRED
+
+Stable source dc536f7d5c8d1e7b3e67ab8d1b21cb7247933121, clean explicit handoff
+after iteration01 (source pass2/refinement1). CDC read the complete current
+module and its correction delta/dated return. Only the authorised test module
+changed; production source remains byte-identical to accepted0ab7b2d.
+
+Review1 R1–R5 are repaired in the inspected source: real public output and all
+wrong-output controls reach verify_output/2; cold metadata self-loads; callback
+and reader shapes are validated and row exceptions retain class/reason/stack;
+scratch fixtures are exclusive/owned; selection/nonempty checks use the same
+regular-file groups. Ownership-only control asserts its sole error, and the
+mode discriminator reaches the consumed compiler-file predicate. No copied
+classifier or fake corpus formatter remains.
+
+CDC independently ran direct EUnit on the final test BEAMs:7/7 functions pass.
+A fresh VM, without application preload, returned before_metadata=undefined,
+actual LFE2.2.2/root, selected/read/prepared/API/verified35 each,830 forms in
+each mode,2062 comments,0 datum comments, all unknown_rows0 and failures[].
+However it also returned **rows_with_output=0**. Commands used all three
+production/test/LFE BEAM directories and distinct /private/tmp crash paths;
+logs /private/tmp/fmt-arc2-s4-cdc-review2-{focused,cold}.log are temporary only.
+The doer's CT287/EUnit419 and generated8x100 are attested on this candidate;
+CDC did not repeat the full floor after these two source-review blockers.
+
+### Residual/new correction findings
+
+**R6 / P2 — newly hardcoded current-population expectations.** audit_test_ at
+lines60–69 introduces fixed35/830/2062 assertions. The report correctly derives
+the actual input population, but the ordinary reusable gate now freezes one
+observed dependency snapshot. This contradicts the binding current-population
+contract. Keep metadata/root assertions and failures=[]; derive Selected from
+the report, require it positive, and require file/row/read/prepared/API/verified
+counts equal that actual Selected. Require zero unknown input quantities and
+the explicit zero-datum scope policy. Retain measured form/comment totals in
+the report/log, not as replacement population constants. Fixed counts for
+small deliberately authored control fixtures remain appropriate.
+
+**R7 / P2 — corrected verifier drops actual output bytes from report rows.**
+audit_row_inner now passes Output separately without storing it, and neither
+verify_output branch retains it. The prior report's output field disappeared
+from every successful row, independently reproduced0/35. An AST difference
+currently records only input/output form counts, so losing the actual output
+also loses the concrete failed specimen. Restore output=>Output at the shared
+verifier entry, including captured output-verification failures. This retains
+real public bytes for corpus rows and supplied bytes only for labelled controls;
+do not fabricate bytes for pre-format failures. Assert retained bytes on an
+existing canonical/control result, with actual failure diagnostics unchanged.
+
+All8 rows remain open pending the small consolidated audit-only correction.
+A2S4-1/3/4/5/6 mechanisms and focused discrimination are independently supported;
+A2S4-2 needs R6, A2S4-8 needs R7 and final corrected records. A2S4-7 retains
+unchanged production/native doer evidence pending final candidate gates.
+No selected corpus failure, source3 reopening or AF-8/9/10 waiver is involved.
+Next assignment iteration02 is source pass3/refinement2 under the same cap5.

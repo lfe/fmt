@@ -79,3 +79,52 @@ The following are proposed dispositions for independent CDC review. Final ledger
 - Temporary diagnostics used task-specific /private/tmp paths, including the intake query and audit/compile/test dumps named in the ledger and execution log. Any produced temporary dump remains outside the committed source inventory. The ignored source-worktree crash dump remains preserved.
 
 Source, index, and build ownership is stable and handed back to CDC at final source HEAD 9eb7148a937a80241a4b15278d13ea27ce4a41fb for independent review. No doer self-acceptance, arc advancement, push, merge, or publication is claimed.
+
+## Correction iteration01 return — 2026-11-29
+
+This dated section supplements the initial doer return above; it does not erase the original separate-classifier implementation or the rejected Review1 result. The active correction was cc-prompt-iteration01.md, planning baseline 4f729e37cc9b210967450b8ce2577e454bb54a47, slice4 source pass2/refinement1. CDC's Review1 was CHANGES REQUIRED at 9eb7148. Final source is explicitly committed at dc536f7d5c8d1e7b3e67ab8d1b21cb7247933121. Only test/lfmt_pe_fidelity_tests.erl changed; the source worktree was clean at handoff. Independent acceptance remains CDC-owned.
+
+### Corrected audit path and report schema
+
+The audit now resolves dependency identity itself before selection/formatting. It calls application:load(lfe), accepts the already-loaded response, then reads the built application version and code:lib_dir root. Any load/root/version failure becomes an explicit failure entry; it cannot produce an unknown version with an empty failure list. A genuinely cold direct invocation, with only production, test and LFE BEAM directories on the code path and no external application:load call, returned version 2.2.2 and the absolute task-local LFE root.
+
+Population selection builds example and test wildcard groups once, filters them to regular files, reuses those exact groups for nonempty checks, and adds both required core paths regardless of file presence. The owned scratch selector control puts a directory named with the .lfe suffix in examples and proves it does not satisfy the regular-file guard. Required missing core paths remain selected and named as failures.
+
+The real audit's public-format result is validated before flattening: only {ok, Iodata} with is_list(Iodata) proceeds; malformed iolist contents and unexpected callback exceptions become diagnostics with actual class, reason and stack; ordinary {error,Reason} remains a named row failure. Normalized reader responses are type-checked, including each parse_file form/line pair. Each complete preparation and audit/output-verification row has an exception boundary, and output CST failures retain their details instead of collapsing to unknown. No recovery/retry or fallback is introduced.
+
+Both audit and verifier-only controls use the same verify_output(InputRow, OutputBytes) path. Corpus audit obtains OutputBytes only from the explicit public PE/LFE formatter. The seven assigned bad-output pairs are now prepared from exclusive scratch source files and passed to that verifier: changed AST, missing/duplicated/reordered comments, moved anchor, malformed reader input, and noncanonical spacing. The anchor specimen asserts comment_ownership as its only failure while AST, ordered comments and repeat bytes remain equal. The UTF-8 binary pair also traverses that verifier and fails compiler_file_ast while UTF-8 equality remains true. The positive Unicode string pair is prepared from an actual scratch file through parse_file and passes both per-mode comparisons even though the two input interpretations differ. Formatter response-shape tests call only the shared response validator and never substitute a fake formatter into the corpus path. Input and output #; guards operate on the same preparation and verification paths and stop before reader/CST shaping.
+
+Fixed TMPDIR file_ast and /missing.lfe fixtures are removed. Controls create an exclusive unique scratch directory and exclusive source files, then delete only their owned paths. The regular-group control writes only inside its owned root. No corpus/dependency source or shared cache bytes were written.
+
+The report remains a map with dependency, actual version, absolute root, sorted relative files, selected, independent input_totals, format_success, verified, failures and per-file rows. Totals report read/prepared, compiler/file forms, UTF-8 forms, comments, and datum comments, with known and unknown_rows for aggregate quantities. Failures preserve stage, property, class, reason, stack, and the file when row-scoped. The final cold result was 35 selected/read/prepared/formatted/verified, 830 compiler/file forms, 830 UTF-8 forms, 2,062 comments, 0 datum comments, zero unknown rows, and failures=[]. All35 actual parse_file input ASTs matched the validated byte-reader proxies; all35 rows passed both AST comparisons, scanner comment stream, typed CST ownership and second-public-format byte equality.
+
+### Correction gates and failure chronology
+
+Final focused module: 7 EUnit functions pass. The seven original wrong-output specimens are separate values inside one EUnit control function. Additional tests cover the binary-mode rejection, positive Unicode modes, input/output #; guards, public response validation, missing+valid accounting, the regular-file selector, and canonical output. The cold standalone audit command used no application preload and included _build/test/lib/lfmt/ebin, _build/test/lib/lfmt/test, and _build/test/lib/lfe/ebin on the code path.
+
+Final make check exited0: compile, xref and Dialyzer clean; Common Test287 passed; EUnit419 passed. Explicit rebar3 as test proper --numtests 100 exited0 with8/8 properties passing100 cases each. File-only rebar3 fmt --check test/lfmt_pe_fidelity_tests.erl and git diff --check passed. The earlier repository-wide fmt failure remains a known non-gating unrelated drift; per iteration01 instruction it was not repeated and no other files were reformatted. No Rust or OTP27/29 result is claimed.
+
+Iteration01 authoring had one compile failure from a trailing map-field comma and an illegal maps:get guard; both were fixed. The first exception-diagnostic helper revision ignored its Class argument and failed warnings-as-errors; the helper was corrected to preserve Class. Earlier patch-context misses and one malformed tool pragma were rejected before changing source. A source inspection command with a mistyped workdir failed before process start. These were visible tool/authoring errors, not corpus behavior; all final focused/native/cold gates pass. Fresh, distinct /private/tmp ERL_CRASH_DUMP paths were set on each BEAM launch. No new crash dump was produced or reconstructed. The inherited ignored source-worktree dump and the initial cache uncertainty remain as recorded above; all builds again used the task-local cache and _build.
+
+### Eight-row iteration01 self-check for CDC
+
+These are proposed doer dispositions only; the ledger's eight final status cells remain open.
+
+| ID | Proposed disposition | Iteration01 evidence |
+| --- | --- | --- |
+| A2S4-1 | Done | audit/0 and EUnit use the public PE/LFE path; supplied bytes enter only the shared verifier controls. |
+| A2S4-2 | Done | Cold metadata, one regular-file population computation, required paths, input-first totals and scratch missing/valid route. |
+| A2S4-3 | Done | Actual parse_file plus validated proxy and UTF-8 reads; cold audit passes both modes on35 files. |
+| A2S4-4 | Done | Same verifier checks scanner comment occurrences and typed CST path/role/kind/text ownership. |
+| A2S4-5 | Done | Same verifier enforces second public-format byte equality for every corpus row. |
+| A2S4-6 | Done | Seven prior specimens plus binary mode/#; controls reach the consumed verifier predicates; validator error cases are explicit. |
+| A2S4-7 | Done | make check and generated properties pass; only the test module changed, leaving runtime dependencies/default untouched. |
+| A2S4-8 | Proposed done | This dated correction preserves the rejected initial return, documents findings/commands/artifacts and answers the bubble-up; CDC still independently verifies. |
+
+### Bubble-up to arc2
+
+1. Assigned capability versus delivered/integration: the reusable whole-file LFE audit is now self-contained when cold and its adversarial controls execute the exact verifier predicates used after public formatting. It remains a test-only module with no runtime API/dependency change; CDC independent reproduction is pending.
+2. Unanticipated findings and owners: Review1's new finding was a test architecture gap, not a corpus formatter defect. The corrected cold audit resolves metadata without caller preload. There are no new selected-file discrepancies. AF-8 rich #B evaluation, AF-9 #; reader support, and AF-10 encoding normalization remain arc07-owned before default; no boundary was reclassified.
+3. Scope difference: all five Review1 repair items were addressed within the one authorized test module. The original eight criteria and 35-file positive corpus remain intact; no production repair, scope drop, cache cleanup, unrelated style cleanup, Rust/OTP matrix, publication, or next-arc work occurred.
+
+Artifact inventory is unchanged: the committed source module plus this dated report and the authorized ledger Intake/self-check; no durable corpus script, fixture payload, or supporting receipt. Scratch fixtures were removed. Source/index/build ownership is now stable and returned to CDC at clean HEAD dc536f7d5c8d1e7b3e67ab8d1b21cb7247933121 for independent Review2. No CC self-acceptance or width5 dispatch is claimed.
