@@ -4,11 +4,12 @@
 -include_lib("eunit/include/eunit.hrl").
 
 format(Source) ->
-    {ok, Iodata} = lfmt_pe:format(Source),
+    Handle = lfmt:new(#{engine => pe, language => lfe}),
+    {ok, Iodata} = lfmt:format(Handle, Source),
     iolist_to_binary(Iodata).
 
 read(Source) ->
-    {ok, Forms} = lfe_io:read_string(binary_to_list(Source)),
+    {ok, Forms} = lfe_io:read_string(unicode:characters_to_list(Source)),
     Forms.
 
 comments(Source) ->
@@ -20,6 +21,116 @@ assert_roundtrip(Source) ->
     ?assertEqual(comments(Source), comments(Output)),
     ?assertEqual(Output, format(Output)),
     Output.
+
+boundary_roles(Source) ->
+    cst_roles(lfmt_pe_lfe_cst:read(Source), 1, []).
+
+cst_roles([], _Index, _ParentPath) -> [];
+cst_roles([Cst | Rest], Index, ParentPath) ->
+    Path = ParentPath ++ [Index],
+    Here = [{Path, lfmt_pe_lfe_cst:kind(Cst), Field, comment_pairs(Comments)}
+        || {Field, Comments} <- boundary_fields(Cst), Comments =/= []],
+    Descendants = cst_child_roles(lfmt_pe_lfe_cst:children(Cst), 1, Path),
+    Here ++ Descendants ++ cst_roles(Rest, Index + 1, ParentPath).
+
+cst_child_roles([], _Index, _ParentPath) -> [];
+cst_child_roles([Child | Rest], Index, ParentPath) ->
+    Here = cst_roles([Child], Index, ParentPath),
+    Here ++ cst_child_roles(Rest, Index + 1, ParentPath).
+
+boundary_fields(Cst) -> [
+    {leading, lfmt_pe_lfe_cst:lead(Cst)},
+    {prefix_trail, lfmt_pe_lfe_cst:prefix_trail(Cst)},
+    {dot_lead, lfmt_pe_lfe_cst:dot_lead(Cst)},
+    {dot_trail, lfmt_pe_lfe_cst:dot_trail(Cst)},
+    {interior, lfmt_pe_lfe_cst:interior(Cst)},
+    {pre_close, lfmt_pe_lfe_cst:pre_close(Cst)},
+    {trailing, lfmt_pe_lfe_cst:trail(Cst)}
+].
+
+comment_pairs(Comments) -> [{Kind, Text} || {Kind, Text, _Pos} <- Comments].
+
+role_at(Source, Path, Field) ->
+    case [Comments || {P, _Kind, F, Comments} <- boundary_roles(Source),
+        P =:= Path, F =:= Field] of
+        [] -> [];
+        [Comments] -> Comments
+    end.
+
+assert_prefix_roles(Source, PrefixPath, ChildPath, PrefixTrail, PrefixLeading,
+    ChildLeading, ChildTrailing) ->
+    Output = assert_roundtrip(Source),
+    ?assertEqual(boundary_roles(Source), boundary_roles(Output)),
+    ?assertEqual(PrefixTrail, role_at(Source, PrefixPath, prefix_trail)),
+    ?assertEqual(PrefixLeading, role_at(Source, PrefixPath, leading)),
+    ?assertEqual(ChildLeading, role_at(Source, ChildPath, leading)),
+    ?assertEqual(ChildTrailing, role_at(Source, ChildPath, trailing)),
+    ?assertEqual(nomatch, binary:match(Output, <<"\n\n">>)),
+    Output.
+
+prefix_children(quote) -> {[1, 2], [1, 2, 1]};
+prefix_children(backquote) -> {[1, 2], [1, 2, 1]};
+prefix_children(comma) -> {[1, 2, 1, 1], [1, 2, 1, 1, 1]};
+prefix_children(splice) -> {[1, 2, 1, 1], [1, 2, 1, 1, 1]}.
+
+prefix_block_block_source(quote) -> <<"(f ' #|one|# #|two|# a)">>;
+prefix_block_block_source(backquote) -> <<"(f ` #|one|# #|two|# a)">>;
+prefix_block_block_source(comma) -> <<"(f `(, #|one|# #|two|# a))">>;
+prefix_block_block_source(splice) -> <<"(f `(,@ #|one|# #|two|# a))">>.
+
+prefix_block_line_source(quote) -> <<"(f ' #|one|# ; two\n a)">>;
+prefix_block_line_source(backquote) -> <<"(f ` #|one|# ; two\n a)">>;
+prefix_block_line_source(comma) -> <<"(f `(, #|one|# ; two\n a))">>;
+prefix_block_line_source(splice) -> <<"(f `(,@ #|one|# ; two\n a))">>.
+
+prefix_annotated_leading_source(quote) -> <<"(f\n ; wrapper\n '\n ; child\n a b)">>;
+prefix_annotated_leading_source(backquote) -> <<"(f\n ; wrapper\n `\n ; child\n a b)">>;
+prefix_annotated_leading_source(comma) -> <<"(f `(x\n ; wrapper\n ,\n ; child\n a b))">>;
+prefix_annotated_leading_source(splice) -> <<"(f `(x\n ; wrapper\n ,@\n ; child\n a b))">>.
+
+prefix_child_trailing_source(quote) -> <<"(f 'a ; child\n b)">>;
+prefix_child_trailing_source(backquote) -> <<"(f `a ; child\n b)">>;
+prefix_child_trailing_source(comma) -> <<"(f `(,a ; child\n b))">>;
+prefix_child_trailing_source(splice) -> <<"(f `(,@a ; child\n b))">>.
+
+prefix_closed_child_source(quote) -> <<"(f '(a ; inner\n) c)">>;
+prefix_closed_child_source(backquote) -> <<"(f `(a ; inner\n) c)">>;
+prefix_closed_child_source(comma) -> <<"(f `(,(a ; inner\n) b) c)">>;
+prefix_closed_child_source(splice) -> <<"(f `(,@(a ; inner\n) b) c)">>.
+
+prefix_path(quote) -> [1, 2];
+prefix_path(backquote) -> [1, 2];
+prefix_path(comma) -> [1, 2, 1, 1];
+prefix_path(splice) -> [1, 2, 1, 1].
+
+prefix_annotated_paths(quote) -> {[1, 2], [1, 2, 1]};
+prefix_annotated_paths(backquote) -> {[1, 2], [1, 2, 1]};
+prefix_annotated_paths(comma) -> {[1, 2, 1, 2], [1, 2, 1, 2, 1]};
+prefix_annotated_paths(splice) -> {[1, 2, 1, 2], [1, 2, 1, 2, 1]}.
+
+prefix_chain_expected(quote, block_block) -> <<"(f '#|one|# #|two|#\n   a)\n">>;
+prefix_chain_expected(backquote, block_block) -> <<"(f `#|one|# #|two|#\n   a)\n">>;
+prefix_chain_expected(comma, block_block) -> <<"(f `(,#|one|# #|two|#\n     a))\n">>;
+prefix_chain_expected(splice, block_block) -> <<"(f `(,@#|one|# #|two|#\n     a))\n">>;
+prefix_chain_expected(quote, block_line) -> <<"(f '#|one|# ; two\n   a)\n">>;
+prefix_chain_expected(backquote, block_line) -> <<"(f `#|one|# ; two\n   a)\n">>;
+prefix_chain_expected(comma, block_line) -> <<"(f `(,#|one|# ; two\n     a))\n">>;
+prefix_chain_expected(splice, block_line) -> <<"(f `(,@#|one|# ; two\n     a))\n">>.
+
+prefix_leading_expected(quote) -> <<"(f\n  ; wrapper\n  '\n    ; child\n    a\n  b)\n">>;
+prefix_leading_expected(backquote) -> <<"(f\n  ; wrapper\n  `\n    ; child\n    a\n  b)\n">>;
+prefix_leading_expected(comma) -> <<"(f `(x\n     ; wrapper\n     ,\n       ; child\n       a\n     b))\n">>;
+prefix_leading_expected(splice) -> <<"(f `(x\n     ; wrapper\n     ,@\n       ; child\n       a\n     b))\n">>.
+
+prefix_trailing_expected(quote) -> <<"(f 'a ; child\n   b)\n">>;
+prefix_trailing_expected(backquote) -> <<"(f `a ; child\n   b)\n">>;
+prefix_trailing_expected(comma) -> <<"(f `(,a ; child\n     b))\n">>;
+prefix_trailing_expected(splice) -> <<"(f `(,@a ; child\n     b))\n">>.
+
+prefix_closed_expected(quote) -> <<"(f '(a ; inner\n   )\n   c)\n">>;
+prefix_closed_expected(backquote) -> <<"(f `(a ; inner\n   )\n   c)\n">>;
+prefix_closed_expected(comma) -> <<"(f `(,(a ; inner\n     )\n     b)\n   c)\n">>;
+prefix_closed_expected(splice) -> <<"(f `(,@(a ; inner\n     )\n     b)\n   c)\n">>.
 
 difficult_prefix_and_dot_comments_test() ->
     Source = <<"(defun f\n (x ; arg\n )\n ' ; prefix\n (a . ; dot\n b)) ; end\n">>,
@@ -234,3 +345,67 @@ multiline_block_and_eof_comment_chains_are_stable_test() ->
     ?assertEqual(<<"(f #|a\n  b|#\n  x)\n">>, Block),
     Eof = assert_roundtrip(<<"(f x) #|eof|# ; final">>),
     ?assertEqual([{block, <<"eof">>}, {line, <<" final">>}], comments(Eof)).
+
+prefix_same_line_trails_keep_all_four_prefix_roles_test() ->
+    Prefixes = [quote, backquote, comma, splice],
+    lists:foreach(fun(Prefix) ->
+        {PrefixPath, ChildPath} = prefix_children(Prefix),
+        BlockBlock = prefix_block_block_source(Prefix),
+        BBOutput = assert_prefix_roles(BlockBlock, PrefixPath, ChildPath,
+            [{block, <<"one">>}, {block, <<"two">>}], [], [], []),
+        ?assertEqual(prefix_chain_expected(Prefix, block_block), BBOutput),
+        BlockLine = prefix_block_line_source(Prefix),
+        BLOutput = assert_prefix_roles(BlockLine, PrefixPath, ChildPath,
+            [{block, <<"one">>}, {line, <<" two">>}], [], [], []),
+        ?assertEqual(prefix_chain_expected(Prefix, block_line), BLOutput)
+    end, Prefixes),
+    DuplicateSource = <<"(f ' #|same|# #|same|# a)">>,
+    DuplicateOutput = assert_prefix_roles(DuplicateSource, [1, 2], [1, 2, 1],
+        [{block, <<"same">>}, {block, <<"same">>}], [], [], []),
+    ?assertEqual(<<"(f '#|same|# #|same|#\n   a)\n">>, DuplicateOutput).
+
+prefix_outer_annotation_and_child_leading_roles_stay_distinct_test() ->
+    lists:foreach(fun(Prefix) ->
+        Source = prefix_annotated_leading_source(Prefix),
+        {PrefixPath, ChildPath} = prefix_annotated_paths(Prefix),
+        Output = assert_prefix_roles(Source, PrefixPath, ChildPath, [],
+            [{line, <<" wrapper">>}], [{line, <<" child">>}], []),
+        ?assertEqual(prefix_leading_expected(Prefix), Output)
+    end, [quote, backquote, comma, splice]).
+
+prefix_child_trailing_state_forwards_for_all_four_test() ->
+    lists:foreach(fun(Prefix) ->
+        Source = prefix_child_trailing_source(Prefix),
+        {PrefixPath, ChildPath} = prefix_children(Prefix),
+        Output = assert_prefix_roles(Source, PrefixPath, ChildPath, [], [], [],
+            [{line, <<" child">>}]),
+        ?assertEqual(prefix_trailing_expected(Prefix), Output),
+        SiblingPath = case Prefix of
+            quote -> [1, 3];
+            backquote -> [1, 3];
+            comma -> [1, 2, 1, 2];
+            splice -> [1, 2, 1, 2]
+        end,
+        ?assertEqual([], role_at(Source, SiblingPath, leading)),
+        ?assertEqual(nomatch, binary:match(Output, <<"\n\n">>))
+    end, [quote, backquote, comma, splice]).
+
+nested_closed_children_consume_prefix_state_for_all_four_test() ->
+    lists:foreach(fun(Prefix) ->
+        Source = prefix_closed_child_source(Prefix),
+        PrefixPath = prefix_path(Prefix),
+        ClosedChildPath = PrefixPath ++ [1],
+        InnerChildPath = ClosedChildPath ++ [1],
+        Output = assert_prefix_roles(Source, PrefixPath, ClosedChildPath, [], [], [], []),
+        ?assertEqual(prefix_closed_expected(Prefix), Output),
+        ?assertEqual([{line, <<" inner">>}], role_at(Source, InnerChildPath, trailing)),
+        ?assertEqual([], role_at(Source, PrefixPath, trailing)),
+        OuterSiblingPath = case Prefix of
+            quote -> [1, 3];
+            backquote -> [1, 3];
+            comma -> [1, 3];
+            splice -> [1, 3]
+        end,
+        ?assertEqual([], role_at(Source, OuterSiblingPath, leading)),
+        ?assertEqual(nomatch, binary:match(Output, <<"\n\n">>))
+    end, [quote, backquote, comma, splice]).

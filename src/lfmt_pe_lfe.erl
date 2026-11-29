@@ -666,10 +666,25 @@ compose_annotations(CoreId, Meta, B0) ->
 
 prefix_annotated(Prefix, Form, Meta, Ctx, B0) ->
     {P, B1} = lfmt_pe_doc:text(Prefix, B0),
-    {PrefixComments, B2} = comments_doc(maps:get(prefix, Meta, []), B1),
+    PrefixTrail = maps:get(prefix, Meta, []),
+    {PrefixComments, B2} = comments_doc_no_final_nl(PrefixTrail, B1),
     {F, B3} = lower(Form, Ctx, B2),
     {PComments, B4} = lfmt_pe_doc:concat(P, PrefixComments, B3),
-    {Core, B5} = lfmt_pe_doc:concat(PComments, F, B4),
+    {Core, B5} = case PrefixTrail of
+        [_ | _] ->
+            {Break, Bx1} = lfmt_pe_doc:hard_nl(B4),
+            {BreakChild, Bx2} = lfmt_pe_doc:concat(Break, F, Bx1),
+            lfmt_pe_doc:concat(PComments, BreakChild, Bx2);
+        [] ->
+            case form_leading(Form) of
+                [] -> lfmt_pe_doc:concat(PComments, F, B4);
+                [_ | _] ->
+                    {Break, Bx1} = lfmt_pe_doc:nl(B4),
+                    {BreakChild, Bx2} = lfmt_pe_doc:concat(Break, F, Bx1),
+                    {Nested, Bx3} = lfmt_pe_doc:nest(maps:get(indent, Ctx), BreakChild, Bx2),
+                    lfmt_pe_doc:concat(PComments, Nested, Bx3)
+            end
+    end,
     compose_annotations(Core, maps:without([prefix], Meta), B5).
 
 comments_doc([], B) -> lfmt_pe_doc:text(<<>>, B);
@@ -1122,16 +1137,7 @@ dotted(Fs, Tail, Meta, Ctx, B0) ->
 %%%-------------------------------------------------------------------
 
 prefix(Prefix, Form, Ctx, B0) ->
-    {T, B1} = lfmt_pe_doc:text(Prefix, B0),
-    {Id, B2} = lower(Form, Ctx, B1),
-    case form_leading(Form) of
-        [] -> lfmt_pe_doc:concat(T, Id, B2);
-        [_ | _] ->
-            {Break, B3} = lfmt_pe_doc:nl(B2),
-            {BreakId, B4} = lfmt_pe_doc:concat(Break, Id, B3),
-            {Nested, B5} = lfmt_pe_doc:nest(maps:get(indent, Ctx), BreakId, B4),
-            lfmt_pe_doc:concat(T, Nested, B5)
-    end.
+    prefix_annotated(Prefix, Form, #{}, Ctx, B0).
 
 %% Render a symbol, `|…|'-quoting it when the bare name would not re-read to the
 %% same atom — a faithful replica of LFE's printer (`lfe_io_write:quote_symbol/2'
