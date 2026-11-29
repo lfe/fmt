@@ -1,7 +1,7 @@
 # Slice6 — deferred LFE conventions
 
-Version1.1 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.4 /
-Project05 v1.4; prerequisite slices3–5 independently accepted. Own A1-R020's
+Version1.2 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.5 /
+Project05 v1.5; prerequisite slices3–5 independently accepted. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
 
@@ -132,3 +132,32 @@ PE's rules for those forms; global engine/provider defaults remain Fezzik.
 The initial preview lacked `_build/test/lib/lfmt/test` on its VM code path and
 exited undef into a fresh /tmp dump; locating and adding the existing test BEAM
 path corrected the design query. No owner build/cache mutation was performed.
+
+
+## Structural argument-list dependency — draft v1.2
+
+Accepted0ab7b2d source dispatch special-cases defun/case/receive/cond/match-lambda,
+but lambda's argument container still follows ordinary code-list shaping, and
+match-lambda shares the generic clause adapter. Registering if and other new
+styles can therefore classify a **variable-name list** as a conditional call.
+This is a concrete new-style interaction to resolve in slice6, not a reason to
+relax data-context acceptance or reopen the comment cap.
+
+Use the existing from_cst_arglist/from_cst_defun_clause primitives for lambda
+and match-lambda argument-pattern positions, preserving each original container's
+metadata; give match-lambda an argument-clause dispatch rather than cond's generic
+expression-clause dispatch. Mirror the structural role in from_sexpr without
+changing its legacy byte-string/quote contracts. A discriminating source is
+`(lambda (if ; variable\n x y) if)`: if is a variable name in an argument list,
+not a conditional head. Assert exported list role plus public layout/ownership/
+AST/idempotence, and equivalent matching-clause/binder cases. Existing explicit
+sample forms already carry structural lists, so historical80-row preservation
+remains the gate specified above.
+
+For macrolet/flet-like binding lowering, detect matching clauses using the
+current annotation-aware clause_head_is_list before treating the first list as
+an ordinary arglist. Single-clause bindings can reuse body_block with original
+name/arglist HeadForms, and matching bindings clauses_block with original name;
+this retains the repaired form-aware header/closer rules rather than rebuilding
+opaque header IDs. Core name+lambda-definition pairs remain a separate shape.
+Final prompt/readiness must revalidate these current helpers after accepted5.

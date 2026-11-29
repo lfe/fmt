@@ -1,7 +1,7 @@
 # Slice5 — additive Unicode scalar-column width
 
-Version1.0 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.4 /
-Project05 v1.4; prerequisite slices3/4 independently accepted. A1-R008 owner.
+Version1.0 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.5 /
+Project05 v1.5; prerequisite slices3/4 independently accepted. A1-R008 owner.
 CDC gpt-6.1-sol/high, CC gpt-6-luna/high, same built-in Codex Autonomous Mode.
 
 ## Source-grounded decision
@@ -92,3 +92,23 @@ return, with named Intake/closing-report writes after notification. No durable
 supporting artifacts expected. Preserve every issued prompt; five source passes
 per slice. Current assignment: none (draft preparation). Final source pin,
 complete read manifest and author readiness are required before dispatch.
+
+
+## Draft author preparation
+
+A read-only native preview on immutable owner BEAMs confirms the actual defect:
+e+U+0301 as one text gives last1/cost{0,0} at width1; direct unmerged text gives
+last2/cost{1,0}. The three owning source modules are byte-identical between0cea
+and accepted0ab7b2d; final source pin/assumptions still require revalidation after
+slice4 closes. Current public `(|f\n name| a b)` prints the literal LF hidden
+inside text with a and b inline. The authored structural-hard-LF policy instead
+forces the containing group broken, with b at last-head-line column7, preserving
+the literal value. That is an intentional geometry correction, not a changed
+expected string chosen from a new implementation.
+
+The exact seven-package task Cargo cache exists at the recorded /tmp path.
+Pinned pretty-expressive1.0.0 text counts Rust chars, consistent with scalar
+units; the project wire parser remains a separate ASCII-only limitation. The
+new width test module covers all three consumers; existing doc-test wording is
+updated. The initial expected source scope is the eight paths enumerated in the
+draft prompt, not broad edits to every test module.
