@@ -84,7 +84,7 @@ real LFE corpus (examples + test + cl/clj).
 | AF-1 | slice1 faithful-reader closed | ptr: `slice1-faithful-reader/cdc-verification.md` | correctness | arc-plan | done | CDC accept — 739/739 AST round-trip, 0 unmodeled | attested; closed pre-v2.1 (ledger Closure served as per-row walk; no separate closing-report) |
 | AF-2 | slice2 positioned-reader closed | ptr: `slice2-positioned-reader/cdc-verification.md` | correctness | arc-plan | done | CDC accept — 2a 33/33 token diff; 2b 739/739 AST diff + 1826/1826 comments | attested; pre-v2.1 |
 | AF-3 | slice3 comment-rendering closed | ptr: slice3 `cdc-verification.md` Review4 | correctness | arc-plan | done | source0ab7b2d; fresh CT287/EUnit412, generated8x100 and35-file dual-mode ownership/AST/idempotence | independently accepted 2026-11-29; five source passes, no extension |
-| AF-4 | slice4 acceptance closed | ptr: slice4 `cdc-verification.md` | correctness | arc-plan | open | | |
+| AF-4 | slice4 acceptance closed | ptr: slice4 `cdc-verification.md` | correctness | arc-plan | open | | initial assignment opened2026-11-29 after slice3 ACCEPT; eight rows, selected models unchanged |
 | AF-5 | slice5 width-model closed | ptr: slice5 `cdc-verification.md` | correctness | arc-plan | open | | |
 | AF-6 | slice6 conventions closed | ptr: slice6 `cdc-verification.md` | polish | arc-plan | open | | |
 | AF-7 | **Compose:** the three fidelity properties hold corpus-wide — `format∘format==format`, `read∘format≡read`, every input comment preserved — over examples + test + cl/clj | the slice4 acceptance suite, run end-to-end at arc scale | serious | arc-plan | open | | **reproduce at arc scale** (never inherited from slices) |
