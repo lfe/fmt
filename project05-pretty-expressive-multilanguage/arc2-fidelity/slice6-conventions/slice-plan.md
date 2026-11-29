@@ -1,7 +1,7 @@
 # Slice6 — deferred LFE conventions
 
-Version1.5 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.5 /
-Project05 v1.5; prerequisite slices3–5 independently accepted. Own A1-R020's
+Version1.5 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.6 /
+Project05 v1.6; prerequisite slices3–5 independently accepted before dispatch. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
 
@@ -256,3 +256,12 @@ compiler/grammar validator, general reader repair or provider/default change.
 The mandatory conditional/try/loop/comprehension/distinguished-head functions
 and their authored goldens remain required. Baseline14-key/80-row and precisely
 one declared default-row change remain unchanged and must be revalidated.
+
+The full cc-prompt.md is now prepared but **not issued**. Its exact narrow
+oracles were traced through the inspected body/header/align/closer algebra;
+all lines fit their authored widths and flat alternatives overflow. These are
+authored expectations, not output captured from a new implementation. It binds
+the six named palette functions, all19 mappings, explicit14 keys and80-row
+baseline distinction, source grammar/context adapters and public default80
+witnesses. After independent width5 acceptance, CDC must refresh source pin,
+actual literal/helper signatures and every manifest path before opening6.
