@@ -1,7 +1,7 @@
 # Slice6 — deferred LFE conventions
 
-Version1.5 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.6 /
-Project05 v1.6; prerequisite slices3–5 independently accepted before dispatch. Own A1-R020's
+Version1.6, 2026-11-29. Opened after independent slice5 ACCEPT at5efc853.
+Parent arc2 v1.7 / Project05 v1.7; prerequisites3–5 closed. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
 
@@ -101,7 +101,9 @@ slices close. No parser grammar/solver/default/provider/dependency/language/
 publication changes. No durable supporting artifact beyond product tests.
 CDC owns planning/index; CC alone owns source/index/build on explicit assignment,
 with named Intake/closing-report planning writes after notification. Preserve
-all issued prompts and per-slice five-pass cap. Current assignment: none.
+all issued prompts and per-slice five-pass cap. Current initial assignment:
+cc-prompt.md, source pass1/cap5; clean source5efc85362b9415f0b627ff54fb5ea448a60068d9.
+Explicit dispatch alone transfers source/index/build to CC.
 
 
 ## Historical registry baseline refinement — draft v1.1
@@ -265,3 +267,23 @@ the six named palette functions, all19 mappings, explicit14 keys and80-row
 baseline distinction, source grammar/context adapters and public default80
 witnesses. After independent width5 acceptance, CDC must refresh source pin,
 actual literal/helper signatures and every manifest path before opening6.
+
+## Opening readiness — v1.6
+
+Slice5 Review2 independently accepts5efc853 with all8 rows/CDC retrospective,
+CT287/EUnit424/generated8x100 and fresh600/600 cost-equal Rust cases, plus cold
+35-file dual-mode/comment/ownership/repeat-byte acceptance. All current source
+manifest paths resolve; the new convention test is explicitly absent/planned.
+The pinned v2.2.2 Emacs source was read from its actual tag. CDC revalidated the
+current107-function frontend: accepted literal_doc helpers remain; the other
+103 unchanged function ASTs keep prior shaping/palette assumptions, including
+the two source-grounded grammar/context defects this slice must address.
+
+Original14 registry keys/values, source/model option threading, arglist/
+clause/flet/header/closer helpers and exact test paths were inspected. Historical
+comment goldens do not contain new named-code forms requiring blanket updates;
+their fidelity invariants stay binding. The new packet fixes both advisory
+findings explicitly, tests source and ASCII from_sexpr paths, and preserves the
+precise historical80/default79+one distinction. No held design, model or
+operator-scope decision remains. Draft versions1.0–1.5 were not dispatched;
+v1.6 opens the first actual source pass after accepted prerequisites.

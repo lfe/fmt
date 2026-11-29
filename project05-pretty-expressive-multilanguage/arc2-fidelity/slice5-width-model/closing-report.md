@@ -42,3 +42,74 @@ Focused EUnit: width5/5, doc11/11, measure7/7, render11/11, LFE literal11/11, LF
 Durable source inventory is exactly the eight authorized paths in commit `bd8860cce6e2db2156482b51d52b57505c9a2864`. No separate corpus script or report dump was created. Task-specific crash dumps and the owned oracle temporary directory remain in `/private/tmp`; the ignored worktree crash dump and unrelated generated outputs were not cleaned. Planning inventory adds this report and the authorized Intake append only.
 
 The source worktree was clean at final HEAD `bd8860cce6e2db2156482b51d52b57505c9a2864`. I explicitly return exclusive source, index and build ownership to CDC for independent review. No self-acceptance, arc advancement, push, merge or publication is claimed.
+
+## Correction iteration01 return — 2026-11-29
+
+This dated section supplements and preserves the initial pass1 doer close above. Review1 started from clean source `bd8860cce6e2db2156482b51d52b57505c9a2864`; final source is `5efc85362b9415f0b627ff54fb5ea448a60068d9`. This is source pass2/refinement1 under cap5. Only `test/lfmt_pe_width_tests.erl` changed, and the worktree was clean at handoff. CDC retains independent verification and final row status ownership.
+
+### Retained leading-LF witnesses
+
+Added two exact source/expected pairs to the existing exclusive fixture path and public assertion helper:
+
+```erlang
+SourceString = <<"(f \"\n  x\" ; lead-string\n (g c))\n">>.
+ExpectedString = <<"(f \"\n  x\" ; lead-string\n   (g c))\n">>.
+SourceSymbol = <<"(|\n head| ; lead-symbol\n a b)\n">>.
+ExpectedSymbol = <<"(|\n head| ; lead-symbol\n  a\n  b)\n">>.
+```
+
+The string's value begins with physical LF and preserves two literal spaces before `x`; the trailing comment remains attached, and the later sibling is indented three spaces at outer argument column3. The quoted symbol also begins with physical LF and retains its leading space before `head`; its end-of-head line comment selects the accepted nest2 layout, placing `a` and `b` on separate lines with two spaces each. Each specimen uses `assert_source_roundtrip/3`, which validates exact output, UTF-8-decoded reader AST equality, actual `lfe_io:parse_file/1` source/output AST equality, ordered scanner comment kind/text, and idempotent second output. Both tests passed on unchanged production at pre-edit query time and are now retained regressions. These are two source specimens inside one existing EUnit test function, not two new test functions.
+
+The preceding initial pass's rejected literal expectation remains preserved: its escaped quote/backslash multiline string keeps all literal bytes, while structural hard LF prevents parent flattening and requires LF plus three spaces before `(g c)`. That change follows the assignment's hard-break and outer align3 contract; it was not chosen by echoing implementation output.
+
+### Final correction checks
+
+The scoped formatter check passed: `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache ERL_CRASH_DUMP=/private/tmp/fmt-arc2-s5-it01-fmtcheck-01.crash rebar3 fmt --check test/lfmt_pe_width_tests.erl`. Focused width EUnit passed5/5, and the formal fidelity audit EUnit passed7/7. The cold formal audit passed on LFE2.2.2: selected/read/prepared35; compiler and UTF-8 form totals830 each; comments2062; datum0; unknown0; public formatting success35; verified35; failures0. Both the pre-edit concrete specimen probe and post-edit EUnit assertions cover the same two output/ownership cases.
+
+The initial pass's `make check`, explicit PropEr8 properties x100, and fresh diff-oracle600/600 cost-equal remain attested in the section above. The iteration01 prompt explicitly asks not to duplicate those unchanged-production gates; CDC will reproduce the complete native/generated/Rust floor on this final candidate. No gate was waived.
+
+### Proposed all-row disposition
+
+| ID | Doer disposition | Evidence |
+| --- | --- | --- |
+| A2S5-1 | Proposed done | Scalar unit, single-line policy, tagged invalid/LF behavior and terminal-cell limits are implemented and documented. |
+| A2S5-2 | Proposed done | Builder, direct measure and renderer share scalar counting; invalid cases traverse each consumer. |
+| A2S5-3 | Proposed done | Merged/unmerged decomposed text has equal last columns/cost; narrow choice and alignment are asserted. |
+| A2S5-4 | Proposed done | Literal LF uses reset-protected hard-newline docs; new leading-LF string/symbol cases preserve AST, comment ownership and repeat bytes. |
+| A2S5-5 | Proposed done | Existing goldens pass; cold35-file audit is all-success in compiler/file and UTF-8 modes. |
+| A2S5-6 | Proposed done, CDC reproduction pending | Initial native/generated/Rust results are retained; CDC will reproduce complete final candidate gates. |
+| A2S5-7 | Proposed done | Exactly the authorized width implementation paths from pass1 plus this single allowed test path; no default/provider/dependency/reader scope expansion. |
+| A2S5-8 | Proposed doer close | This dated report preserves Review1 correction, cache qualification, evidence, inventory and bubble-up; CDC owns independent review. |
+
+### Bubble-up to arc2 / Project05
+
+1. **Assigned capability and integration:** The scalar-column model remains implemented across builder, measure, renderer and literal lowering. This correction retains the two required leading-physical-LF ownership/layout cases in the public regression suite. The PE engine remains opt-in in this source candidate; integration/default status remains later arc work.
+2. **Unanticipated findings and owners:** Review1 found a missing retained discriminator, not a production failure. Both fixtures already passed actual public formatting, both LFE reader modes, comment comparison and idempotence at `bd8860c`; their value is preventing regression. The seven Rust byte ties and ASCII-only wire boundary remain as recorded in the initial report. AF-8/#B, AF-9/#; and AF-10 reader/encoding ownership remain deferred to their planned routes.
+3. **Scope differences:** Only the two named source fixtures and exact expected outputs were added to the existing width test function. No production source, README, other tests, API, dependencies, grammar, defaults or provider changed. Native/generated/Rust gates were not repeated by the doer per this correction prompt; CDC is responsible for reproducing the complete floor against this final test-only candidate.
+
+### Cache qualification, artifact inventory and handoff
+
+Review1 qualified the initial report's broad cache sentence: an earlier pre-isolation `rebar3 --version` cache effect is unknown, and subsequent task-local commands do not prove otherwise. This correction ran rebar with `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache`; it did not reconstruct or clean owner caches. The two pre-edit source/output probes remain under `/private/tmp/fmt-arc2-s5-review1-preprobe-01`. Fresh command dumps include `fmtcheck-01`, `width-01`, `fidelity-eunit-01`, and `audit-01` under `/private/tmp/fmt-arc2-s5-it01-*`. No separate durable harness/result file was added. The initial source report, prior rejected specimen and all prompts remain preserved.
+
+The sole correction source change is `test/lfmt_pe_width_tests.erl`, committed at `5efc85362b9415f0b627ff54fb5ea448a60068d9`. Source, index and build are clean and stable. I explicitly hand source/index/build ownership back to CDC for independent review. No doer self-acceptance or conventions6 implementation is claimed.
+
+## CDC final closure — 2026-11-29
+
+Independent Review2 ACCEPT at5efc853 closes all8 rows after two source passes/
+one test-only correction. Fresh CDC make check CT287/EUnit424, generated8x100,
+Rust600/600 cost-equal (600 bytes equal for this sample) and cold35-file dual-
+mode/comment/ownership/idempotence audit pass. Exact public LF-head geometry
+and retained leading-LF cases pass. Source/owner checkouts are clean. Review1
+bounds the file-only formatter reflow with source and normalized function ASTs;
+no unrelated source behavior or path cleanup occurred.
+
+The fixture helper's comment comparison is the raw stream; explicit typed
+ownership evidence is supplied by CDC's probes and the formal whole-corpus
+audit. Acceptance details/all-row walk live in cdc-verification.md; the required
+CDC retrospective is cdc-retrospective.md. Temporary outputs are not new durable
+artifacts. The inherited cache uncertainty remains unknown.
+
+Bubble-up: A1-R008's logical scalar/LF policy is implemented/tested/documented;
+the literal hard-LF geometry change is intentional. Conventions6 and fresh
+AF-7 arc composition remain pending; operator UAT/default and AF-8/9/10 remain
+on their existing later routes. No push/merge/publication or next-arc work.

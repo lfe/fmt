@@ -1,6 +1,6 @@
 # Slice5 — additive Unicode scalar-column width
 
-Version1.2, 2026-11-29. Open; Review1 requires retained leading-LF fixtures.
+Version1.3, 2026-11-29. Independently ACCEPTED at5efc853, Review2.
 Opened after independent slice4 ACCEPT at303b12e.
 Parent arc2 v1.6 / Project05 v1.6; prerequisites3/4 closed. A1-R008 owner.
 CDC gpt-6.1-sol/high, CC gpt-6-luna/high, same built-in Codex Autonomous Mode.
@@ -91,9 +91,10 @@ provider/API-handle option change, other language or publication. AF-8 richer
 CDC owns planning/index; assigned CC alone owns source/index/build until stable
 return, with named Intake/closing-report writes after notification. No durable
 supporting artifacts expected. Preserve every issued prompt; five source passes
-per slice. Current assignment: cc-prompt-iteration01.md, source pass2/refinement1
-under cap5. Clean sourcebd8860cce6e2db2156482b51d52b57505c9a2864; explicit dispatch alone transfers
-source/index/build ownership. At initial opening CDC revalidated the complete
+per slice. Final assignment: cc-prompt-iteration01.md, source pass2/refinement1
+under cap5, starting atbd8860c and accepted at clean5efc85362b9415f0b627ff54fb5ea448a60068d9.
+Source/index/build is stable with CDC until the next explicit handoff.
+At initial opening CDC revalidated the complete
 manifest/current owners and the then-unchanged0ab7b2d production. Review1 now
 bounds the intended scalar/literal delta onbd8860c as recorded below.
 
@@ -150,3 +151,9 @@ reflow. The two authored leading-LF witnesses pass public dual-reader/ownership/
 idempotence probes but were missing from retained regressions. Add only those
 to the existing width test; no production repair, new gate or scope waiver.
 CDC will reproduce the full native/generated/Rust gate after the stable return.
+
+v1.3 / closure: Review2 independently reproduces CT287/EUnit424, generated8x100,
+fresh600/600 Rust cost equality, cold35-file dual-mode/raw-comment/ownership/
+repeat-byte audit and exact LF geometry. All8 rows and CDC retrospective close
+after two source passes/one test-only correction; A1-R008 resolved. No change
+to AF-8/9/10, Fezzik/default/provider or the fresh arc composition requirement.

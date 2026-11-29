@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.6 — 2026-11-29**. Operator-approved refocus: deliver an
+> Plan of record **v1.7 — 2026-11-29**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -81,7 +81,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | Arc | Capability | Status | Depends on |
 | --- | --- | --- | --- |
 | `arc1-poc` | PE solver viability, reference oracles and data-driven rules | Delivered; historical independent arc composition gate still pending | — |
-| `arc2-fidelity` | Faithful LFE reading, comment rendering, corpus acceptance, width model and conventions | Active; slices1–4 accepted; width5 opened, conventions6 and fresh composition remain | arc1 capability; arc3 final names/API |
+| `arc2-fidelity` | Faithful LFE reading, comment rendering, corpus acceptance, width model and conventions | Active; slices1–5 accepted; conventions6 opened and fresh composition remain | arc1 capability; arc3 final names/API |
 | `arc3-integrate-and-rename` | Rename `pe_*` to `lfmt_pe_*`; wire PE, the language dimension and LFE registration into the API | **Closed 2026-11-29**; both children accepted and fresh-context composition gate ACCEPT | arc2 reader; Project04 API |
 | `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
@@ -108,12 +108,17 @@ Formal acceptance4 is independently closed at303b12e: a test-only reusable
 cold public audit resolves actual dependency identity, derives the input
 population before outcomes, compares both reader modes/comment anchors/repeat
 bytes and retains actual outputs. Current35/830/2062 and all8 rows pass;
-fresh CT287/EUnit419 and generated8x100 reproduce the floor. Production remains
-the accepted slice3 implementation.
+fresh CT287/EUnit419 and generated8x100 reproduced that test-only floor.
 
-Next: additive scalar-column width5 and new conventions6, followed by fresh
-independent arc2 composition. Width5 is opened; conventions6 preparation is not
-source acceptance. No operator UAT/default migration is claimed. Arc07 owns richer
+Width5 is independently accepted at5efc853: builder/direct measure/renderer use
+one additive Unicode scalar-column owner; source literal LF uses structural
+hard newlines/reset without value corruption. Fresh CT287/EUnit424, generated
+8x100, bounded Rust600 cost equality and current35-file two-mode fidelity pass.
+A1-R008's width policy is specified/tested/documented, not terminal-cell width.
+
+Next: conventions6 is opened with the19 named forms and source-grounded
+structural/grammar adapters, followed by fresh independent arc2 composition.
+No operator UAT/default migration is claimed. Arc07 owns richer
 #B, #; and the pre-existing non-corpus compiler/UTF-8 binary normalization
 boundary before arc08 default. Arc1's older independent composition gate remains
 separate; do not redo accepted reader history or imply project completion.
@@ -151,6 +156,12 @@ both interpretations independently. Arc07 owns the file-encoding/normalization
 contract before default; no required current failure is waived.
 
 ## Version History
+
+- **v1.7 — 2026-11-29** (arc2/width5 close). Record independent scalar/LF
+  acceptance at5efc853, fresh native/generated/Rust/current-corpus evidence and
+  A1-R008 resolution. Open source-grounded conventions6; final arc composition
+  and project/UAT/default gates remain pending. No runtime dependency, global
+  default/provider/publication or other-language work is introduced.
 
 - **v1.6 — 2026-11-29** (arc2/slice4 close). Record independent acceptance of
   the reusable current-population public fidelity gate at303b12e and open the

@@ -75,3 +75,62 @@ Next iteration01 is source pass2/refinement1 under cap5. Only the width test
 file may change; productionbd8860c stays byte-identical. A2S5-4 needs retained
 leading-LF regressions; A2S5-6/8 need final CDC reproduction/close/retrospective.
 All other mechanisms have the source/focused evidence above, without a waiver.
+
+## Review2 — 2026-11-29 — ACCEPT
+
+Final clean source5efc85362b9415f0b627ff54fb5ea448a60068d9 after iteration01,
+source pass2/refinement1. CDC inspected the six-line test-only delta: both exact
+leading-LF fixtures now pass through the owned public fixture path and assert
+the authored outputs. All production/README/Rust-driver bytes are identical to
+bd8860c, whose full semantic delta and formatter reflow were independently
+assessed in Review1. The two source passes are not a cap reset or extension.
+
+Fresh independent final-candidate commands in the task source worktree used
+REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache and distinct absolute
+ERL_CRASH_DUMP paths under /private/tmp/fmt-arc2-s5-cdc-final-*:
+
+- make check: exit0, compile/xref/Dialyzer clean, CT287/EUnit424. This includes
+  width5 functions with eight public specimens and the formal fidelity7.
+- rebar3 as test proper --numtests100: exit0,8/8 generated properties x100.
+- make diff-oracle: exit0,600/600 reported-cost equality,600/600 byte identity
+  for this fresh sample at40/80/120. CARGO_HOME used the task cache, offline;
+  CARGO_TARGET_DIR stayed in this source checkout, and TMPDIR was a unique
+  owned /private/tmp directory. Prior doer593/600 bytes is a different random
+  sample; byte ties are diagnostic, not the acceptance condition. The ASCII
+  wire parser does not establish Unicode parity. macOS development-tool cache-
+  path warnings were emitted but the build exited0; no cache reconstruction
+  or inference about inherited shared-cache state follows from them.
+- Fresh no-preload exported audit: metadata undefined before entry, actual
+  LFE2.2.2/task root resolved internally;35 selected/read/prepared/API/verified,
+  830 forms per independent mode,2062 comments,0 datum, all unknown_rows0,
+  failures[] and35 retained binary outputs. Exact public quoted LF-head output
+  is `(|f\n name| a\n       b)\n`, sibling column7 as authored.
+- Both owner release checkout and source checkout git status --short empty.
+  Full slice delta remains exactly the eight permitted paths. No production
+  repair by CDC, runtime dependency, default/provider or reader-scope change.
+
+The fixture helper compares real reader ASTs, ordered comments and repeat
+bytes; exact expected-byte assertions surround it in the test. Explicit typed
+CST ownership evidence for the two leading-LF specimens is CDC's Review1
+public probe, not an additional ownership function hidden in that helper.
+Formal current-corpus ownership remains enforced by the shared audit.
+
+Temporary final logs are /private/tmp/fmt-arc2-s5-cdc-final-{check,proper,diff,
+cold}.log. Parsed-copy diagnostics and owned oracle scratch are temporary,
+not durable supporting artifacts. Local OTP28.5/ERTS16.4 only; no OTP27/29 CI
+claim. The original pre-isolation --version/cache effect remains unknown.
+
+| Row | Final independent disposition |
+| --- | --- |
+| A2S5-1 | done — scalar/LF/invalid/soft-width and terminal limits specified in actual owner/user docs |
+| A2S5-2 | done — three consumers share pure scalar counter; exact invalid tags through each reproduced |
+| A2S5-3 | done — cached/direct merged measures, least-cost break and actual two-space alignment agree |
+| A2S5-4 | done — reset encloses internal newline+segment; eight public fixtures, exact geometry and independent leading-LF role probes |
+| A2S5-5 | done — historical ASCII goldens retained; current35 files preserve both AST modes/raw comments/roles/repeat bytes |
+| A2S5-6 | done — fresh CDC CT287/EUnit424, generated8x100 and600-case cost differential |
+| A2S5-7 | done — exact eight-path scope, zero deps/Fezzik/default/API and AF-8/9/10 boundaries retained |
+| A2S5-8 | done — dated returns/rejected specimen, all-row walk, full inventory/bubble-up and CDC retrospective |
+
+ACCEPT closes width5 and A1-R008's explicit-unit obligation. AF-7 fresh arc
+composition and conventions6 remain separate. AF-8/9/10 stay arc07-owned before
+default; no current required corpus failure is waived or genericised.

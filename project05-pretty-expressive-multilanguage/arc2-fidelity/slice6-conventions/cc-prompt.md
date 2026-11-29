@@ -1,13 +1,18 @@
 # CC assignment — arc2/slice6 conventions
 
-DRAFT, not issued. Requires independent slice5 acceptance, final source pin and
-current helper/manifest revalidation before dispatch. Same selected built-in
+Initial assignment after independent slice5 Review2 ACCEPT, all8 rows/retro
+closed. Clean source5efc85362b9415f0b627ff54fb5ea448a60068d9; current sibling
+plan v1.6, arc/project v1.7. CDC revalidated helpers/complete manifest and the
+source-guided oracles before this issued dispatch. Same selected built-in
 Codex CC gpt-6-luna/high and CDC gpt-6.1-sol/high. Initial source pass1/cap5.
 Existing task source worktree/branch only; CDC owns planning/index. Explicit
 dispatch transfers sole source/index/build ownership. After notification your
 only planning writes are this ledger Intake and dated closing-report.md.
 No provider/default/dependency/language/publication/next-arc work. Stop after
 your stable return; a different fresh CDC context owns final arc composition.
+Retain the accepted scalar/literal_doc implementation and all earlier comment
+invariants. Width5 source/driver bytes passed fresh CDC600 cost-equal cases;
+new conventions do not authorise a width/solver repair.
 
 ## Required reading and intake
 
@@ -30,8 +35,9 @@ flet/fletrec/macrolet1015–1035, do1178–1192, exp_defun/exp_defmacro1256–13
 src/lfe_lint.erl lambda1362–1376, let1431–1438, core functions1472–1494,
 try/catch1650–1683, comprehensions1699–1717 and symbol patterns2043–2057.
 LFE v2.2.2 emacs/lfe-indent.el161–206 supplies distinguished counts/old entries;
-the local primary checkout is /Users/oubiwann/lab/lfe/lfe, read only. Read the
-actual semantic sections, not only hashes/receipts or plan paraphrases.
+use git show v2.2.2:emacs/lfe-indent.el in the read-only local primary checkout
+/Users/oubiwann/lab/lfe/lfe so its working HEAD cannot substitute for the pin.
+Read actual semantic sections, not only hashes/receipts or plan paraphrases.
 
 Before dependent edits append source/planning pin, retained/read extents,
 source-cited grammar/palette readback and current required-data query to Intake.
@@ -196,6 +202,8 @@ try case-pattern after witness with two expressions and a real after section;
 also nest ordinary case inside receive, and retain a real receive timeout
 header. Distinguish macrolet's symbol-pattern matching clauses from ordinary
 symbol/all-symbol Args; a clause_head_is_list-only implementation must fail.
+Include macrolet matching pattern symbol after with two body expressions, so
+receive-only timeout behavior cannot survive unnoticed in that new adapter.
 
 For public default80, construct a70-character ASCII symbol independently in
 expected bytes: put it in if branches, do body, comprehension result and prog
@@ -215,6 +223,10 @@ Put comments on heads, structural outer/inner containers, patterns, section
 heads and final child-before-closer boundaries. Include empty legal containers
 and repeated/block/line chains; assert their original raw ownership, not counts
 alone. Real code bodies must still reach new palettes despite same-name data.
+For each new family, also check an ASCII from_sexpr route from a real LFE-reader
+AST against the authored roles/layout; production-only shaping tests cannot
+establish this separately exported adapter. Keep its existing byte/quote
+contracts and avoid the known Unicode bridge normalization boundary.
 
 ## Preserve historical baseline precisely
 

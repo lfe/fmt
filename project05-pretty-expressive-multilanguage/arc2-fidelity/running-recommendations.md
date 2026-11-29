@@ -61,7 +61,7 @@
 
 ### A1-R008: Make the renderer's width model explicit
 
-- **Status:** open
+- **Status:** resolved by arc2/slice5, independently accepted at5efc853
 - **Source:** Slice2 implementation review.
 - **Concern:** `pe_render` currently advances columns with `string:length(Bin)`.
   That is acceptable for the ASCII-heavy PoC fixtures, but a formatter eventually
@@ -72,6 +72,12 @@
   docs before real user input broadens.
 - **Re-entry trigger:** Parser integration, Unicode/string fixture addition, or
   any public API contract around page width.
+- **Resolution:** Unicode scalar columns are additive across arbitrary text
+  chunks; builder/direct measure/renderer share lfmt_pe_width. Valid single-line
+  UTF-8 is required; invalid bytes/LF fail explicitly, while source literal LF
+  uses reset-protected hard-newline nodes. Specs, README and discriminating
+  cost/alignment/public reader tests bind the policy. This is not terminal-cell
+  width or Unicode parity from the ASCII Rust wire. See slice5 Review2 and close.
 
 ### A1-R015: Move from hand-built `form()` terms toward parser-derived samples
 
@@ -121,7 +127,7 @@
 
 ### A1-R020: Deferred LFE forms are a future conventions slice
 
-- **Status:** open (planning hook)
+- **Status:** open — assigned to arc2/slice6 after width5 acceptance
 - **Source:** Slice9 provenance cross-reference against `lfe-indent.el`.
 - **Concern:** slice9 covers the slice3 dispatch set (+`catch` demonstrator),
   but the Emacs `define-lfe-indent` table names many forms LFE has conventions

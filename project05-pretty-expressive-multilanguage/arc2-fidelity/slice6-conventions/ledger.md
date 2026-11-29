@@ -1,6 +1,7 @@
 # Ledger — arc2/slice6 conventions
 
-Prepared, not dispatched. All rows open pending accepted prerequisites.
+Opened 2026-11-29 after independent slice5 ACCEPT at5efc853. All8 rows open;
+initial cc-prompt.md is source pass1/cap5, selected models unchanged.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -15,4 +16,6 @@ Prepared, not dispatched. All rows open pending accepted prerequisites.
 
 ## Intake
 
-No CC assignment issued yet.
+Await actual CC readback/query under the issued initial assignment. Clean source
+5efc85362b9415f0b627ff54fb5ea448a60068d9; CDC owns final row statuses. The two
+advisory findings and their source-grounded dispositions remain in the plan.

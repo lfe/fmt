@@ -1,6 +1,6 @@
 # arc2-fidelity — plan
 
-> Current plan v1.6 — 2026-11-29.
+> Current plan v1.7 — 2026-11-29.
 
 > The arc that turns the proven Πₑ engine into a **correct LFE formatter**:
 > faithful input, meaning-preserving + idempotent + comment-preserving output,
@@ -41,7 +41,7 @@ Plus `lfe/lfe/test/*.lfe` and `cl.lfe`/`clj.lfe`. Construct census across that
 corpus (slice1 sizing): floats (~222), binary literals (~114), maps (1), chars
 (3), strings (~569), comments throughout.
 
-Current built LFE2.2.2 population, independently reproduced at slice3 close:
+Current built LFE2.2.2 population, independently reproduced at slices3–5 close:
 35 files /830 forms /2062 captured line/block comments. Historical counts below
 retain their original accepted-reader scope; new gates derive current inputs.
 
@@ -85,8 +85,8 @@ real LFE corpus (examples + test + cl/clj).
 | AF-2 | slice2 positioned-reader closed | ptr: `slice2-positioned-reader/cdc-verification.md` | correctness | arc-plan | done | CDC accept — 2a 33/33 token diff; 2b 739/739 AST diff + 1826/1826 comments | attested; pre-v2.1 |
 | AF-3 | slice3 comment-rendering closed | ptr: slice3 `cdc-verification.md` Review4 | correctness | arc-plan | done | source0ab7b2d; fresh CT287/EUnit412, generated8x100 and35-file dual-mode ownership/AST/idempotence | independently accepted 2026-11-29; five source passes, no extension |
 | AF-4 | slice4 acceptance closed | ptr: slice4 `cdc-verification.md` Review3 | correctness | arc-plan | done |303b12e; fresh CT287/EUnit419, generated8x100, cold35-file audit and all8 rows | three passes/two corrections; test-only, no production change |
-| AF-5 | slice5 width-model closed | ptr: slice5 `cdc-verification.md` | correctness | arc-plan | open | | initial assignment opened after slice4 ACCEPT; scalar/LF decision and advisory discriminators bound in packet |
-| AF-6 | slice6 conventions closed | ptr: slice6 `cdc-verification.md` | polish | arc-plan | open | | |
+| AF-5 | slice5 width-model closed | ptr: slice5 `cdc-verification.md` Review2 | correctness | arc-plan | done |5efc853; CT287/EUnit424, generated8x100, fresh600 cost-equal and35-file fidelity | additive scalar/LF policy; two passes/one test-only correction |
+| AF-6 | slice6 conventions closed | ptr: slice6 `cdc-verification.md` | polish | arc-plan | open | | initial assignment opened after width5 ACCEPT;19 mappings and source-grounded grammar/context recipe |
 | AF-7 | **Compose:** the three fidelity properties hold corpus-wide — `format∘format==format`, `read∘format≡read`, every input comment preserved — over examples + test + cl/clj | the slice4 acceptance suite, run end-to-end at arc scale | serious | arc-plan | open | | **reproduce at arc scale** (never inherited from slices) |
 | AF-8 | slice2 bubble-up: the `#B` binary-ctor corpus-scoping (crashes on richer bit-specs: `(size N)`/`(unit N)`/signed/endianness) routed | ptr: Version History; Project05 v1.2 routes to arc07-lfe-uat | serious | bubble-up | deferred | | re-entry: general LFE bit-syntax constructor in arc07, before arc08 PE default |
 | AF-9 | General datum-comment `#;` fidelity outside the captured line/block corpus contract | arc07 reader/UAT regressions before arc08 default gate | serious | slice3 independent source inspection | deferred | parser currently discards skipped datum/inner comments and terminal #; errors | owner: arc07; no #; forms in current corpus; current repair does not expand grammar |
@@ -191,8 +191,10 @@ Source/build ownership is stable with CDC until the next recorded handoff.
 Formal acceptance4 is independently accepted at303b12e after its two recorded
 harness corrections. The reusable cold audit derives the current input
 population and retains actual public output; all8 rows and CDC retrospective
-are closed. Width5 opens next from that clean candidate; conventions6 remains
-undispatched. No child result supplies AF-7's fresh arc composition gate.
+are closed. Width5 is independently accepted at5efc853, with a shared scalar
+owner, structural literal LF/reset preservation, all8 rows/CDC retrospective
+and fresh native/generated/Rust/current-corpus evidence. Conventions6 now opens
+from that clean candidate. No child result supplies AF-7's fresh composition.
 
 The pinned LFE compiler calls parse_file on a Latin1-default [read] FD, while
 the public formatter accepts Unicode chardata/UTF-8. A pre-existing non-corpus
@@ -204,6 +206,14 @@ Slice4 formalizes both modes and a false-pass control. Do not infer general
 valid-file fidelity from UTF-8-only equality.
 
 ## Version History
+
+- **v1.7 — 2026-11-29** (width5 close/conventions6 opening). Record independent
+  additive scalar/LF acceptance at5efc853 and resolve A1-R008. Open A1-R020's
+  19-form packet with six named palette shapes, protected structural argument/
+  binder roles, explicit receive-only clause context and actual macrolet
+  grammar. Keep historical80 rows under the14-key registry and precisely one
+  authored conditional default-row change. Fresh independent arc composition,
+  AF-8/9/10 and later UAT/default gates remain binding.
 
 - **v1.6 — 2026-11-29** (slice4 close/width5 opening). Record independent
   acceptance of the test-only dynamic public fidelity gate at303b12e, with
