@@ -112,3 +112,15 @@ units; the project wire parser remains a separate ASCII-only limitation. The
 new width test module covers all three consumers; existing doc-test wording is
 updated. The initial expected source scope is the eight paths enumerated in the
 draft prompt, not broad edits to every test module.
+
+Independent advisory pre-review by a fresh built-in Codex gpt-6.1-sol/high CDC
+context inspected the complete packet pinned at0e38a4288bc618a05fdc100608621a8b55ea9618
+against immutable accepted source0ab7b2d9f65b9fde9fea2cb40bd3cbd575c3999f.
+Named risk: additive scalar measures and value-preserving physical-LF reset
+composition. No blocking defect found; the width-one/width-three costs and
+quoted-head last6/sibling7 oracle were source-consistent. Adopt its two useful
+discriminators: leading/trailing/consecutive literal LF with nearby escapes and
+nested siblings; invalid UTF-8/LF rejection through each of builder, direct
+measure and renderer. This was read-only packet advice, with no builds, edits
+or acceptance of an implementation. CDC retains design/dispatch authority;
+slice4 acceptance and final source revalidation still precede dispatch.

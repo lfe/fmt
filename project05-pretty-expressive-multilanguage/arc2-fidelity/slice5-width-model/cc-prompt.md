@@ -92,6 +92,8 @@ ASCII no-comment baseline fixture bytes. Use explicit UTF-8 binary constructors
   empty0. Do not use columns/1 as its only oracle; assert explicit expected
   payload/last/spacing/cost values. Invalid byte255 and incomplete UTF-8 sequence
   195 must raise the invalid_utf8 tag; direct LF text raises newline tag.
+  Exercise each rejection through the builder, direct measure and renderer,
+  as well as columns/1, so a missed consumer cannot pass on helper coverage.
 - Merged/unmerged: compare a builder-merged text DAG for e+U+0301 with a direct
   choiceless `{concat,{text,E},{text,Mark}}`. Both last column2 and the same cost
   at width1; squared incremental overflow is1. An align(newline+x) following
@@ -113,6 +115,9 @@ ASCII no-comment baseline fixture bytes. Use explicit UTF-8 binary constructors
   column7, not at the old whole-literal grapheme sum. Independently read the
   actual public output, compare literal value and repeat bytes. Similar string
   argument fixtures must retain their raw literal-internal spaces/tabs.
+  Include leading, trailing and consecutive literal LF, quote/backslash next
+  to LF, and a subsequent nested sibling. These discriminate empty-segment
+  preservation, split-after-escaping order and the newline/reset scope.
 - Include an unbreakable token of120 precomposed e-acute scalars over the page
   target, proving that soft width does not become a fatal character-count limit.
   This source spelling remains stable in both reader modes.
