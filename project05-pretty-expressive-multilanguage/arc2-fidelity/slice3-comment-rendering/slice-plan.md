@@ -69,7 +69,7 @@ preservation oracle unless a concrete fidelity defect is explained.
 Ledger A2S3-1–8 are binding. Focused source specimens include nested comments,
 quote/backquote/comma/splice, comment-bearing defun/case/receive, before-close,
 after-close, dotted token, empty aggregates, maps/#B with inner comments,
-multiline/nested block comments, comment-only/EOF and repeated identical text.
+multiline blocks and nested-form comments (nested block syntax remains rejected), comment-only/EOF and repeated identical text.
 For placement compare source/output ordered token/comment streams with positions
 removed and lexical normalization only where intended literal rendering changes;
 use exact expected outputs on focused cases. Also independently parse formatted
@@ -103,5 +103,6 @@ symbols and falsifiable oracles. No held current-slice design decision.
 
 ## Assignment history
 
-- Initial cc-prompt.md, issued 2026-11-29, predecessor none; active.
-Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt.md`.
+- Initial cc-prompt.md, issued 2026-11-29, predecessor none; superseded during intake.
+- cc-prompt-iteration01.md, issued 2026-11-29, predecessor cc-prompt.md; active. Clarifies existing nested-block rejection and raw multiline block indentation. No source pass executed before clarification; refinement passes consumed: 0.
+Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration01.md`.
