@@ -4,7 +4,8 @@
 > CDC reproduces. Iteration cap: 5. Final status ∈ {done, deferred, no-op}.
 > A `done` row needs evidence ≥ `reproduced` at slice scale.
 >
-> **CC-attested at this commit; awaiting CDC reproduction in `cdc-verification.md`.**
+> **Accepted by CDC on 2026-11-29; see `cdc-verification.md`.**
+> The original implementation evidence below is retained as historical CC attestation.
 > Evidence is CC-attested (commands re-run by CC, output recorded); the
 > implementer does not self-verify.
 
@@ -41,7 +42,18 @@
 - **Dialyzer earned its place.** Promoting test code to `src` exposed a dead clause
   the test profile never analysed — caught and removed before merge.
 
-## Closure
+## Historical closure proposal — 2026-06-28
 
 Closed at commit <SHA> on 2026-06-28. Verified by: <CDC> (pending).
 Rows: 14. Done: 13. Deferred: 0. No-op: 1 (A3S2-11 — comment preservation, deferred to arc2-fidelity).
+
+## Current closure — 2026-11-29
+
+Accepted implementation: source `54e2e04`; verified on source `3f5073b` (source
+and tests unchanged). Verifier: Sofie / Codex CDC, independent of the original
+Claude CC implementation. All 14 rows walked in `cdc-verification.md`:
+**13 done with reproduced evidence, 0 deferred, 1 verified no-op (A3S2-11)**.
+
+The original June report and counts are retained; current results are CT287,
+EUnit375/0, generated properties8/8 (800 cases), compile/xref/Dialyzer clean and
+600/600 cost-equal differential cases. Arc3 composition is a separate gate.

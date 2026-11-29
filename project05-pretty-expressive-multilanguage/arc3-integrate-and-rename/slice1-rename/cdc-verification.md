@@ -77,3 +77,55 @@ floor — operator/CI to reproduce), 1 valid no-op. Engine atom preserved; no
 content loss; history preserved. **Operator step:** commit the staged renames
 (`git add -A` + commit), then `git log --follow` confirms A3S1-11 post-commit;
 fill the Closure SHA in `ledger.md` + `closing-report.md`.
+
+## Post-commit and toolchain reconciliation — ACCEPT, 2026-11-29
+
+Reviewer: Sofie / Codex CDC, independent of the historical rename implementer.
+This addendum retains the original June static review and discharges its
+explicit commit/toolchain qualifications. The original report above is not
+rewritten as though it had executed these checks at the time.
+
+Reviewed rename `8ecfd45` and its parent `3d65366a4418bd0bf470ea333e74b43c6b1ef50c`.
+Using `git archive` snapshots in separate temporary directories, ran
+`make check` and `rebar3 as test proper` independently on each under the same
+local OTP28/ERTS16.4, rebar3 3.27.0 and resolved dependency environment:
+
+| Check | Immediately before rename | Rename commit |
+| --- | --- | --- |
+| Compile / xref / Dialyzer | pass | pass |
+| Common Test | 283/283 | 283/283 |
+| EUnit | 375/0 | 375/0 |
+| Generated PropEr | 8/8, 800 cases | 8/8, 800 cases |
+
+This independently reproduces A3S1-9/10 and the unchanged-count claim on the
+actual pre/post revisions. The historical EUnit371 result is retained; today's
+375 occurs on both revisions and on current slice2, so it is not a rename or
+integration increase. The precise cause of historical environment/count drift
+was not reconstructed and is not required to establish current before/after
+parity. `make proper --regressions` alone found no saved regressions; generated
+properties were run separately on both revisions.
+
+A3S1-11: commit exists; default `git log --follow` on
+`src/lfmt_pe_resolve.erl` reaches pre-rename history. The three disclosed
+low-similarity files (`prop_lfmt_pe_doc`, `lfmt_pe_doc_tests`,
+`lfmt_pe_lfe_samples_tests`) follow their originals with
+`--find-renames=10%`, verified individually. This is the previously disclosed
+Git similarity caveat, not data loss; no history rewrite is required.
+
+The original structural evidence for A3S1-1..8/12/14 remains applicable to
+that immutable rename revision and is retained with its original attribution.
+Current tracked paths/module references are also clean; the engine atom `pe`
+is preserved. A3S1-13 remains the documented historical-planning no-op. All
+**14 rows** are accounted for: **13 done, 0 deferred, 1 no-op**. This corrects
+the old closure tally's arithmetic (12 done plus one no-op omitted a row from
+the total), without changing any criterion. The optional pure-rename/resubstitute
+history cleanup remains unnecessary.
+
+Ephemeral command logs: `/tmp/lfmt-rename-before.log`,
+`/tmp/lfmt-rename-after.log`, and matching `-proper.log` files. Durable replay:
+archive the two source revisions into separate temporary trees; run the commands
+above in each. No source files in the owner checkout were altered.
+
+Slice1's acceptance qualifications are discharged. The original scope-extras
+approval and no-silent-drop review stand; no arc-plan scope change is needed.
+The arc's composition gate remains separate.

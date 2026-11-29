@@ -2,7 +2,9 @@
 
 > CC's close-set companion to `ledger.md`. CDC writes `cdc-verification.md`
 > independently (re-runs the Verify column / reads the diff, not this summary).
-> **Status: CC-attested, green; awaiting CDC reproduction + operator commit.**
+> **Historical status at authoring:** CC-attested, awaiting review/commit.
+> **Current status, 2026-11-29:** committed and CDC-accepted; see
+> `cdc-verification.md` and the dated acceptance addendum below.
 
 ## Headline
 
@@ -123,3 +125,22 @@ Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
 
 Then CDC reproduces the Verify column and writes `cdc-verification.md`; stamp the
 `Closure` SHA on sign-off.
+
+## Acceptance addendum — 2026-11-29
+
+The original implementation and June handoff above are preserved historical
+records. Source commit `54e2e04` recovered the diff without repairs; `49aa3c8`
+preserved the close records. CDC acceptance is now recorded independently of
+the original CC in `cdc-verification.md`, against current source `3f5073b`.
+
+All 14 criteria accounted for: 13 done, 0 deferred, 1 no-op (comments are
+assigned to arc2/slice3). No slice supporting artifacts were produced; plans,
+ledger, issued prompt, closing report and reviewer record are first-class
+slice records. Current command outcomes and source/path checks are in the
+reviewer record; the old EUnit371 count is not presented as today's375 result.
+
+The slice delivers its arc3 integration piece; no structural arc-plan change
+was discovered. A fresh arc composition demonstration and independent/operator
+arc gate remain distinct from this slice's acceptance. The operator's project
+refocus defers other languages but preserves this slice's language-option and
+explicit-unavailable behavior. No runtime default or provider changed.

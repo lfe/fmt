@@ -137,3 +137,13 @@ git log --follow --oneline -- test/prop_lfmt_pe_doc.erl | head   # the worst-sim
 Then CDC reproduces the Verify column independently and writes
 `cdc-verification.md`; on CDC sign-off, fill the `Closure` line in `ledger.md`
 with the commit SHA + date.
+
+## Acceptance reconciliation — 2026-11-29
+
+The handoff above is historical. Rename commit `8ecfd45` exists; CDC's dated
+addendum in `cdc-verification.md` now independently reproduces the pre/post
+engineering floor and post-commit history checks. The three disclosed files
+require a 10% rename threshold to traverse history; source history and content
+are intact. Current ledger totals are 14 rows: 13 done, 0 deferred, 1 no-op.
+No supporting payloads were produced by this mechanical slice; its close and
+verification records are first-class documents. Arc composition is separate.
