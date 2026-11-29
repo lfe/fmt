@@ -1,7 +1,7 @@
 # Slice5 — additive Unicode scalar-column width
 
-Version1.0 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.5 /
-Project05 v1.5; prerequisite slices3/4 independently accepted. A1-R008 owner.
+Version1.1, 2026-11-29. Opened after independent slice4 ACCEPT at303b12e.
+Parent arc2 v1.6 / Project05 v1.6; prerequisites3/4 closed. A1-R008 owner.
 CDC gpt-6.1-sol/high, CC gpt-6-luna/high, same built-in Codex Autonomous Mode.
 
 ## Source-grounded decision
@@ -90,8 +90,10 @@ provider/API-handle option change, other language or publication. AF-8 richer
 CDC owns planning/index; assigned CC alone owns source/index/build until stable
 return, with named Intake/closing-report writes after notification. No durable
 supporting artifacts expected. Preserve every issued prompt; five source passes
-per slice. Current assignment: none (draft preparation). Final source pin,
-complete read manifest and author readiness are required before dispatch.
+per slice. Initial assignment: cc-prompt.md, source pass1 under cap5. Clean
+source303b12e9258587d04a0540da6002ded4c6f24c62; explicit dispatch alone transfers
+source/index/build ownership. CDC has revalidated the complete manifest and
+current owners/literal/header scopes; production is unchanged from0ab7b2d.
 
 
 ## Draft author preparation
@@ -124,3 +126,18 @@ nested siblings; invalid UTF-8/LF rejection through each of builder, direct
 measure and renderer. This was read-only packet advice, with no builds, edits
 or acceptance of an implementation. CDC retains design/dispatch authority;
 slice4 acceptance and final source revalidation still precede dispatch.
+
+## Opening readiness — v1.1
+
+Slice4 Review3 independently accepts303b12e, with all8 rows, CDC retrospective,
+fresh CT287/EUnit419/generated8x100 and genuinely cold35-file current-population
+audit. CDC inspected the actual owning scalar paths, frontend symbol/string
+escaping, hard-LF block-comment reset principle, public default80/source path,
+literal/doc tests and precise native/Rust commands on that stable candidate.
+All required existing paths resolve; the width module/test are explicitly new.
+The accepted source4 delta is only its audit test, so immutable width previews
+remain source-consistent. The named advisory's two discriminators are bound in
+the issued prompt. No held operator/model/scope decision or new infrastructure.
+
+Version history: v1.0 was undispatched preparation; v1.1 opens the first source
+pass after prerequisite acceptance, without weakening any criterion or AF route.

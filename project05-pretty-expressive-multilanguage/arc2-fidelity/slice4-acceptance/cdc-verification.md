@@ -154,3 +154,59 @@ A2S4-2 needs R6, A2S4-8 needs R7 and final corrected records. A2S4-7 retains
 unchanged production/native doer evidence pending final candidate gates.
 No selected corpus failure, source3 reopening or AF-8/9/10 waiver is involved.
 Next assignment iteration02 is source pass3/refinement2 under the same cap5.
+
+## Review3 — 2026-11-29 — ACCEPT
+
+Stable source303b12e9258587d04a0540da6002ded4c6f24c62, clean explicit return
+after iteration02/source pass3/refinement2. CDC inspected the complete prior
+module plus the precise final delta and dated return. R6 now derives all
+success/population invariants from Selected and requires zero unknown rows;
+only zero-datum is a scope policy, not a frozen historical measurement. R7
+retains output bytes before the shared verifier's protected body and in its
+failure branch, with an actual wrong-output retention assertion. Review1
+mechanisms remain intact. The entire slice delta from accepted0ab7b2d is only
+test/lfmt_pe_fidelity_tests.erl; no production bytes changed.
+
+Fresh independent commands on the stable candidate, all in the task source
+worktree with REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache and
+distinct ERL_CRASH_DUMP=/private/tmp/fmt-arc2-s4-cdc-review3-*.crash:
+
+- make check: exit0, compile/xref/Dialyzer clean, CT287/EUnit419. The seven
+  focused module functions and their common-route controls are included.
+- rebar3 as test proper --numtests100: exit0,8/8 generated properties x100.
+- Fresh erl -noshell with -pa _build/test/lib/lfmt/ebin,
+  _build/test/lib/lfmt/test and _build/test/lib/lfe/ebin; no external load.
+  Before audit, application:get_key(lfe,vsn)=undefined. Exported audit resolved
+  version2.2.2 and the absolute task LFE root itself. Actual sorted population:
+  35 selected/read/prepared/API/verified;830 forms in each independent mode;
+  2062 raw comments;0 datum; all aggregate unknown_rows0; failures[].
+  Independently counted35 binary output fields for35 selected rows.
+- Inspected actual audit-produced church/ping-pong bytes: licence/header and
+  instructional comments retained, definitions/bodies formatted, ping-pong's
+  trailing behaviour comment stays attached. Their AST/ownership/repeat-byte
+  comparisons pass with every other selected file. This is public production
+  output, not a fixture echo or substitute AST pipeline.
+- Source and owner checkout git status --short both empty; explicit source
+  diff since0ab7b2d names only the new test module. Fezzik/default/deps and all
+  prior production behavior are unchanged by this slice.
+
+Temporary logs are /private/tmp/fmt-arc2-s4-cdc-review3-{check,proper,cold}.log;
+they are not durable artifacts. OTP28.5/ERTS16.4 only; no OTP27/29 or fresh Rust
+claim here. The fresh Rust requirement stays with width5/arc composition.
+
+| Row | Final independent disposition |
+| --- | --- |
+| A2S4-1 | done — full files use explicit public PE/LFE; controls only supply bytes to the same consumed verifier |
+| A2S4-2 | done — cold identity, single regular selection, input-first dynamic totals, missing+valid and directory controls |
+| A2S4-3 | done — actual parse_file/proxy plus independent UTF-8 input/output equality on35; file-only mismatch control |
+| A2S4-4 | done — ordered raw occurrences and exact typed syntax-boundary ownership; isolated-anchor rejection |
+| A2S4-5 | done — second actual public output equals first for all35; noncanonical control rejected |
+| A2S4-6 | done — meaningful wrong-output/mode/#; controls reach consumed predicates; malformed responses/errors stay failures |
+| A2S4-7 | done — independently reproduced native/generated floor; sole test-module delta preserves deps/default |
+| A2S4-8 | done — dated histories/rejected candidates, output specimens, complete inventory/bubble-up and CDC retrospective retained |
+
+Three source passes/two corrections, ordinary cap5 not extended. ACCEPT closes
+slice4 only, not AF-7 composition or operator UAT. AF-8 rich #B, AF-9 #; and
+AF-10 encoding normalization remain arc07-owned before default. The current
+required corpus passes both modes with no waiver. No source repair by CDC,
+new runtime dependency, push/merge/publication or default change occurred.

@@ -1,6 +1,7 @@
 # Ledger — arc2/slice5 width model
 
-Prepared, not dispatched. All rows open pending accepted prerequisites.
+Opened 2026-11-29 after independent slice4 ACCEPT at303b12e. All8 rows open;
+initial cc-prompt.md is source pass1 under cap5, selected models unchanged.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -15,4 +16,6 @@ Prepared, not dispatched. All rows open pending accepted prerequisites.
 
 ## Intake
 
-No CC assignment issued yet.
+Await actual CC readback/query under initial cc-prompt.md. Clean source pin
+303b12e9258587d04a0540da6002ded4c6f24c62; CDC owns final row statuses. Width
+packet advisory and source readiness are retained in the current plan/prompt.

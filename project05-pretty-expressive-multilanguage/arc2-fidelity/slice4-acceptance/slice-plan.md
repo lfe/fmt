@@ -1,6 +1,6 @@
 # Slice4 — formal public-pipeline fidelity acceptance
 
-Version1.3, 2026-11-29. Status: open; Review2 changes required ondc536f7.
+Version1.4, 2026-11-29. Status: independently ACCEPTED at303b12e, Review3.
 Parent arc2 v1.5 / Project05 v1.5. Source prerequisite: independently accepted
 slice3 candidate0ab7b2d9f65b9fde9fea2cb40bd3cbd575c3999f; planning acceptance368e36c. Selected CDC/CC remain
 built-in Codex gpt-6.1-sol/high and gpt-6-luna/high in Autonomous Mode.
@@ -163,3 +163,8 @@ error-property oracles are concrete; no new supporting artifact is needed.
   constants and restore actual output bytes in the shared report row. All8
   criteria and source3 production remain unchanged. Complete current module,
   actual report and prior return inspected; readiness has no held decision.
+
+- v1.4 / closure, 2026-11-29: independent Review3 ACCEPT at303b12e, all8 rows
+  closed after three source passes/two corrections. Fresh native/generated,
+  cold current-population and actual output checks pass; CDC retrospective and
+  dated rejection histories retained. Arc composition/UAT remain separate.

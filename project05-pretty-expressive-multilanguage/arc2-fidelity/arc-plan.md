@@ -1,6 +1,6 @@
 # arc2-fidelity — plan
 
-> Current plan v1.5 — 2026-11-29.
+> Current plan v1.6 — 2026-11-29.
 
 > The arc that turns the proven Πₑ engine into a **correct LFE formatter**:
 > faithful input, meaning-preserving + idempotent + comment-preserving output,
@@ -53,7 +53,7 @@ retain their original accepted-reader scope; new gates derive current inputs.
 | 2 | **positioned reader** | **adapt `lfe_scan`** (Apache-2.0) → binary-based, column-keeping, comment-emitting scanner + a thin positioned recursive-descent parser → a positioned, comment-trivia-bearing tree (`cst()`); `cst→form()` strip | `cst→form()` `=:=` slice1/`lfe_io` AST (739/739 differential oracle) + every comment captured with position + a position on every node; zero-dep |
 | 3 | **comment rendering** | thread the captured trivia through `pe_lfe` lowering (**Roslyn following-token model**) so comments render in place; intra-form + inter-form, exact | every input comment present + exactly placed on the corpus; idempotence-with-comments |
 | 4 | **acceptance** | idempotence + semantic round-trip + comment-preservation harness as the formal acceptance suite over examples + tests + cl/clj | `format∘format == format`, `read∘format ≡ read`, comments preserved — corpus-wide |
-| 5 | **width-model** (A1-R008) | decide + encode display-width policy (ASCII bytes vs Unicode grapheme/display width) | width semantics specced + tested |
+| 5 | **width-model** (A1-R008) | encode additive Unicode scalar columns, explicit invalid/LF policy and value-preserving multiline literals | width semantics specced + tested |
 | 6 | **conventions** (A1-R020) | the forms slice9 deferred for needing *new* palette styles; broaden the registry | deferred forms styled with named rules |
 
 **Reader = two slices** (2 + 3). "Full intra-form" comment fidelity (operator
@@ -84,8 +84,8 @@ real LFE corpus (examples + test + cl/clj).
 | AF-1 | slice1 faithful-reader closed | ptr: `slice1-faithful-reader/cdc-verification.md` | correctness | arc-plan | done | CDC accept — 739/739 AST round-trip, 0 unmodeled | attested; closed pre-v2.1 (ledger Closure served as per-row walk; no separate closing-report) |
 | AF-2 | slice2 positioned-reader closed | ptr: `slice2-positioned-reader/cdc-verification.md` | correctness | arc-plan | done | CDC accept — 2a 33/33 token diff; 2b 739/739 AST diff + 1826/1826 comments | attested; pre-v2.1 |
 | AF-3 | slice3 comment-rendering closed | ptr: slice3 `cdc-verification.md` Review4 | correctness | arc-plan | done | source0ab7b2d; fresh CT287/EUnit412, generated8x100 and35-file dual-mode ownership/AST/idempotence | independently accepted 2026-11-29; five source passes, no extension |
-| AF-4 | slice4 acceptance closed | ptr: slice4 `cdc-verification.md` | correctness | arc-plan | open | | initial assignment opened2026-11-29 after slice3 ACCEPT; eight rows, selected models unchanged |
-| AF-5 | slice5 width-model closed | ptr: slice5 `cdc-verification.md` | correctness | arc-plan | open | | |
+| AF-4 | slice4 acceptance closed | ptr: slice4 `cdc-verification.md` Review3 | correctness | arc-plan | done |303b12e; fresh CT287/EUnit419, generated8x100, cold35-file audit and all8 rows | three passes/two corrections; test-only, no production change |
+| AF-5 | slice5 width-model closed | ptr: slice5 `cdc-verification.md` | correctness | arc-plan | open | | initial assignment opened after slice4 ACCEPT; scalar/LF decision and advisory discriminators bound in packet |
 | AF-6 | slice6 conventions closed | ptr: slice6 `cdc-verification.md` | polish | arc-plan | open | | |
 | AF-7 | **Compose:** the three fidelity properties hold corpus-wide — `format∘format==format`, `read∘format≡read`, every input comment preserved — over examples + test + cl/clj | the slice4 acceptance suite, run end-to-end at arc scale | serious | arc-plan | open | | **reproduce at arc scale** (never inherited from slices) |
 | AF-8 | slice2 bubble-up: the `#B` binary-ctor corpus-scoping (crashes on richer bit-specs: `(size N)`/`(unit N)`/signed/endianness) routed | ptr: Version History; Project05 v1.2 routes to arc07-lfe-uat | serious | bubble-up | deferred | | re-entry: general LFE bit-syntax constructor in arc07, before arc08 PE default |
@@ -188,8 +188,11 @@ Slice3 is independently accepted at0ab7b2d after resolving the recorded
 f416454/a9425f6/d336f24 failures. Lexical end metadata retains scan/1 compatibility;
 transparent prefixes forward pending breaks and closed containers consume them.
 Source/build ownership is stable with CDC until the next recorded handoff.
-Formal acceptance4, width5 and conventions6 remain unaccepted; their draft plans
-do not authorize dependent source work before each explicit opening.
+Formal acceptance4 is independently accepted at303b12e after its two recorded
+harness corrections. The reusable cold audit derives the current input
+population and retains actual public output; all8 rows and CDC retrospective
+are closed. Width5 opens next from that clean candidate; conventions6 remains
+undispatched. No child result supplies AF-7's fresh arc composition gate.
 
 The pinned LFE compiler calls parse_file on a Latin1-default [read] FD, while
 the public formatter accepts Unicode chardata/UTF-8. A pre-existing non-corpus
@@ -201,6 +204,15 @@ Slice4 formalizes both modes and a false-pass control. Do not infer general
 valid-file fidelity from UTF-8-only equality.
 
 ## Version History
+
+- **v1.6 — 2026-11-29** (slice4 close/width5 opening). Record independent
+  acceptance of the test-only dynamic public fidelity gate at303b12e, with
+  current35-file dual-mode/comment/ownership/repeat-byte evidence and fresh
+  native/generated checks. Bind width5 to additive Unicode scalar columns and
+  structural literal LF/reset preservation; exact source scope and advisory
+  discriminators live in its issued packet. Conventions6 remains a draft;
+  its advisory grammar/context findings are dispositioned before dispatch.
+  Preserve all AF-8/9/10 routes, default/UAT boundaries and final fresh gate.
 
 - **v1.5 — 2026-11-29** (slice3 close). Record independent Review4 ACCEPT,
   current35/830/2062 population and all8 child rows closed at0ab7b2d. Route the

@@ -128,3 +128,61 @@ These are proposed doer dispositions only; the ledger's eight final status cells
 3. Scope difference: all five Review1 repair items were addressed within the one authorized test module. The original eight criteria and 35-file positive corpus remain intact; no production repair, scope drop, cache cleanup, unrelated style cleanup, Rust/OTP matrix, publication, or next-arc work occurred.
 
 Artifact inventory is unchanged: the committed source module plus this dated report and the authorized ledger Intake/self-check; no durable corpus script, fixture payload, or supporting receipt. Scratch fixtures were removed. Source/index/build ownership is now stable and returned to CDC at clean HEAD dc536f7d5c8d1e7b3e67ab8d1b21cb7247933121 for independent Review2. No CC self-acceptance or width5 dispatch is claimed.
+
+## Correction iteration02 return — 2026-11-29
+
+This dated return supplements the initial and iteration01 reports; it preserves both earlier candidate histories and CDC Review2. Active assignment: `cc-prompt-iteration02.md`, planning baseline `a324099` as dispatched, source pass3/refinement2 under cap5. Final tested source is `303b12e9258587d04a0540da6002ded4c6f24c62`, following clean `dc536f7d5c8d1e7b3e67ab8d1b21cb7247933121`. Only `test/lfmt_pe_fidelity_tests.erl` changed; the source worktree is clean at handoff. CDC retains all eight final ledger dispositions and independent acceptance.
+
+### R6/R7 corrections and observed audit
+
+`audit_test_/0` now derives the population denominator from the report. It requires Selected>0; `files`, per-file `rows`, input read/prepared, public API format success, and verified counts equal Selected; actual loaded LFE version/root match the report; all aggregate `unknown_rows` are zero; the declared unsupported datum-comment policy has known count zero; failures are empty; and each successful corpus row contains its actual `output`. The test no longer pins 35, 830, or 2062. Form and comment totals remain dynamically derived in `input_totals` and are printed in each audit report.
+
+`verify_output/2` now attaches `output => Output` before entering its protected verifier body, and the caught-exception branch uses that same row. Thus successful and failed output-verification rows keep the bytes supplied to that verification call, without inventing output on earlier read/format failures. The existing meaningful wrong-output control asserts byte retention. Real corpus output still comes solely from `lfmt:format/2` through the PE/LFE public facade; deliberately wrong bytes enter only the labeled verifier controls. Review1's common verifier, cold metadata, response/error handling, exclusive fixtures, and regular-selection repairs remain unchanged.
+
+A fresh VM confirmed `application:get_key(lfe,vsn)` was undefined before calling exported `audit/0`; with the production, test and LFE BEAM paths present and no caller preload, the audit itself loaded metadata and returned version `2.2.2` and root `/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity/_build/test/lib/lfe`. The measured population was 35 selected/read/prepared/formatted/verified rows; 830 forms in each reader mode, 2,062 comments, zero datum comments, zero unknown rows, and no failures. Every one of the 35 actual API-success rows retained its output bytes. The sorted file identities and per-file report schema are unchanged from iteration01; totals are measurements, not test constants. The corrected cold replay set `ERL_CRASH_DUMP=/private/tmp/fmt-arc2-s4-iter02-cold-02.crash`; no VM crash occurred, and terminal output contains the measured report. No separate audit script/report artifact was added.
+
+### Gates and execution chronology
+
+The focused module passes 7 EUnit test functions, including the seven prior wrong-output specimens inside the shared-control function. File-only `rebar3 fmt --check test/lfmt_pe_fidelity_tests.erl` and `git diff --check` pass. `make check` exited0: xref and Dialyzer clean, Common Test287, EUnit419. Explicit `rebar3 as test proper --numtests 100` exited0 with8/8 properties passing100 cases each. Builds used `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache` and the task-local `_build`; no shared cache reconstruction or cleanup occurred. The earlier shared-cache qualification remains unknown as recorded in the initial close. No Rust or OTP27/29 result is claimed. Repository-wide formatting was not repeated; the prior unrelated global fmt drift remains non-gating and no other source file was formatted.
+
+A first cold diagnostic command failed before calling `audit/0`: its Erlang evaluator used a function call as a match-pattern on the left side of `=`, producing `illegal_pattern`. Its fresh dump path was `/private/tmp/fmt-arc2-s4-iter02-cold.crash`; the corrected no-preload run used a distinct path and passed the direct report assertions. The first foreground `make check` response ended before a captured completion summary; the command was repeated to `/private/tmp/fmt-arc2-s4-iter02-make-check.log` and its waited process exited0. Focused and generated runs used distinct crash paths `/private/tmp/fmt-arc2-s4-iter02-focused.crash` and `/private/tmp/fmt-arc2-s4-iter02-proper.crash`. These were visible harness/execution issues, not corpus failures. No crash dump was inspected or cleaned.
+
+### Eight-row iteration02 self-check for CDC
+
+These remain proposed doer dispositions only; the ledger's eight final status fields remain open.
+
+| ID | Proposed disposition | Iteration02 evidence |
+| --- | --- | --- |
+| A2S4-1 | Done | Existing audit still formats complete files only through the public PE/LFE facade; focused and cold execution pass. |
+| A2S4-2 | Done | Dynamic selected/report invariants; measured complete population and zero unknown quantities; mixed missing/valid control remains. |
+| A2S4-3 | Done | Existing compiler/file and UTF-8 comparisons retained; cold report has 830 forms in each mode and zero failures. |
+| A2S4-4 | Done | Existing raw-comment and typed ownership checks remain unchanged; all35 rows verify. |
+| A2S4-5 | Done | Existing second-public-format byte comparison remains unchanged; all35 rows verify. |
+| A2S4-6 | Done | Existing property-specific wrong-output controls remain on the common verifier; failed control retains its exact output bytes. |
+| A2S4-7 | Done | `make check` and explicit100-case PropEr pass; only the authorized test module changed. |
+| A2S4-8 | Proposed done | This dated report preserves prior findings, current failure chronology, inventory and all three bubble-up answers; CDC review remains pending. |
+
+### Bubble-up to arc2
+
+1. **Assigned capability and delivery:** Slice4 now supplies a reusable, test-only whole-file public-pipeline audit with dynamic current-population checks and report rows that preserve the verified output bytes. It remains outside the runtime API/dependency surface; independent CDC reproduction is pending.
+2. **Unanticipated findings and owners:** This correction resolved two audit harness omissions, not a selected-file formatter discrepancy. The measured current corpus still has no failures. AF-8 richer `#B`, AF-9 datum-comment reading, and the Unicode binary normalization boundary under AF-10 remain arc07-owned before-default concerns; none is waived or expanded here.
+3. **Scope difference:** No assigned behavior was dropped. The correction changed only the one authorized audit module. No production, dependency/default/provider, grammar, Rust, publication, unrelated style cleanup, or later-slice work occurred.
+
+Artifact inventory: the only source artifact is `test/lfmt_pe_fidelity_tests.erl` at `303b12e9258587d04a0540da6002ded4c6f24c62`; this dated report and the authorized ledger Intake are the planning record. Temporary diagnostics remain under `/private/tmp`; no separate corpus script or durable result dump was created. The source worktree is clean. Exclusive source/index/build ownership is now stable and returned to CDC for independent review. No self-acceptance or later-slice dispatch is claimed.
+
+## CDC final closure — 2026-11-29
+
+Independent Review3 ACCEPT at303b12e closes all8 rows after three source passes/
+two corrections. Fresh CDC make check CT287/EUnit419, generated8x100 and cold
+35-file dual-mode/comment/ownership/idempotence audit pass; all35 actual outputs
+are retained. Actual church/ping-pong output was inspected. Owner and source
+checkouts are clean. See cdc-verification.md for the all-row walk and precise
+evidence; cdc-retrospective.md is the required observational method follow-through.
+
+Bubble-up: the assigned reusable public acceptance gate is delivered test-only;
+Review1/2 harness defects were corrected without production changes or corpus
+exclusions. AF-8/#B, AF-9/#; and AF-10 encoding normalization retain arc07/before-
+default ownership; operator UAT and AF-7 fresh composition remain separate.
+Only the named test module and canonical planning records are durable artifacts.
+Three issued prompts and rejected9eb7148/dc536f7 histories are retained. No
+default/provider/language/publication change or next-arc work is included.

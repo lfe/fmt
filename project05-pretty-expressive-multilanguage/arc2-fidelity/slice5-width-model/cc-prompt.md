@@ -1,6 +1,9 @@
 # CC assignment — arc2/slice5 width model
 
-DRAFT, not issued. Requires independent slice4 acceptance and final source pin.
+Initial source assignment after independent slice4 Review3 ACCEPT; source pass1
+under cap5. Clean source303b12e9258587d04a0540da6002ded4c6f24c62; governing
+slice-plan v1.1, arc/project v1.6. All8 prerequisite4 rows and CDC retrospective
+are closed. This prompt is issued at the recorded explicit dispatch.
 Selected CC remains built-in Codex gpt-6-luna/high; CDC gpt-6.1-sol/high. Same
 Autonomous scope through arc2 closure only. Source/index/build transfers only
 on explicit dispatch, at `/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity`,
@@ -25,14 +28,24 @@ src/lfmt_pe_lfe.erl: lower/lower_annotated, render_symbol/escape_symbol,
 escape_string/render_binary, literal text emission, block_comment_lines and
 current prefix/header/container context scopes. Required-section src/lfmt_pe.erl
 public source/default80 versus DAG option threading; src/lfmt.hrl opaque handle;
-current comment/literal tests; relevant measure/render tests; README usage;
-Makefile oracle/diff-oracle and native/proper gates; test/oracle/Cargo.lock and
-Rust wire quoted-text parser (the known ASCII-only limitation, not new work).
+test/lfmt_pe_lfe_comment_tests.erl accepted prefix/container cases;
+test/lfmt_pe_lfe_literal_tests.erl escaping/binary goldens;
+test/lfmt_pe_measure_tests.erl and test/lfmt_pe_render_tests.erl direct APIs;
+test/prop_lfmt_pe_doc.erl and test/prop_lfmt_pe_render.erl generated text domain;
+README usage; Makefile oracle/diff-oracle and native/proper gates;
+test/oracle/Cargo.lock and test/oracle/src/main.rs quoted-text parser (the known
+ASCII-only limitation, not new work). Required current formal module is exactly
+test/lfmt_pe_fidelity_tests.erl; retain its reliably available complete extents.
 
 Before dependent edits append source/planning SHA, loaded extents, source-cited
 readback and current required-data query to existing Intake. Revalidate the
 accepted predecessor, actual LFE population and current literal/prefix helpers;
 do not implement from stale immutable previews. No new receipt artifacts.
+The concrete data query should repeat the actual current formal input audit
+and inspect existing public literal-LF versus merged/unmerged e+acute behavior
+before replacement; keep observed counters independent of success. No baseline
+or cache reconstruction is needed. Source paths/readback and unchanged extents
+may be retained rather than ceremonially reread when reliably available.
 
 ## Decision and implementation recipe
 

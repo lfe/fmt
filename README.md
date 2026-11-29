@@ -76,13 +76,14 @@ plan. Review the recovered slice and arc closure before resuming implementation.
 
 ## Current Project05 position — 2026-11-29
 
-Project05 v1.5 focuses on accurate LFE formatting, explicit operator UAT and
+Project05 v1.6 focuses on accurate LFE formatting, explicit operator UAT and
 an eventual gated PE default migration. Other language frontends are deferred.
 Arc3/slice2 is independently accepted and arc3's separate fresh-context gate
 is ACCEPT; see its `closing-report.md` and `cdc-verification.md`. This updates
 the recovery-time pending state above without rewriting that historical check.
 Arc2/slice3 is independently accepted at0ab7b2d for the captured line/block
-pipeline; formal acceptance4, width5, conventions6 and fresh arc composition
+pipeline; formal acceptance4 is independently accepted at303b12e with the cold
+dynamic public audit. Width5 is opened; conventions6 and fresh arc composition
 remain. The known #B/#;/compiler-encoding boundaries retain arc07 ownership
 before default. No default,
 provider dependency, package publication or operator UAT outcome changed.
