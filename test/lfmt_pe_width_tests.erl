@@ -173,6 +173,8 @@ public_literals_preserve_both_reader_modes_and_comments_test() ->
             $\n
         ]),
         QuotedMultilineSymbol = <<"(|f\n name| a b)\n">>,
+        LeadingLfString = <<"(f \"\n  x\" ; lead-string\n (g c))\n">>,
+        LeadingLfSymbol = <<"(|\n head| ; lead-symbol\n a b)\n">>,
         LongSymbol = binary:copy(<<16#C3, 16#A9>>, 120),
         LongSource = <<LongSymbol/binary, $\n>>,
         OutSymbol = assert_source_roundtrip(Root, "unicode-symbol", UnicodeSymbol),
@@ -180,6 +182,8 @@ public_literals_preserve_both_reader_modes_and_comments_test() ->
         OutComment = assert_source_roundtrip(Root, "unicode-comment", UnicodeComment),
         OutEscaped = assert_source_roundtrip(Root, "multiline-escaped", EscapedMultiline),
         OutQuoted = assert_source_roundtrip(Root, "multiline-symbol", QuotedMultilineSymbol),
+        OutLeadingString = assert_source_roundtrip(Root, "leading-lf-string", LeadingLfString),
+        OutLeadingSymbol = assert_source_roundtrip(Root, "leading-lf-symbol", LeadingLfSymbol),
         OutLong = assert_source_roundtrip(Root, "long-symbol", LongSource),
         ?assertEqual(UnicodeSymbol, OutSymbol),
         ?assertEqual(UnicodeString, OutString),
@@ -192,6 +196,8 @@ public_literals_preserve_both_reader_modes_and_comments_test() ->
             <<"(|f\n name| a\n       b)\n">>,
             OutQuoted
         ),
+        ?assertEqual(<<"(f \"\n  x\" ; lead-string\n   (g c))\n">>, OutLeadingString),
+        ?assertEqual(<<"(|\n head| ; lead-symbol\n  a\n  b)\n">>, OutLeadingSymbol),
         ?assertEqual(LongSource, OutLong),
         ?assert(byte_size(OutLong) > 80)
     end).
