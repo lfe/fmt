@@ -165,7 +165,7 @@ from_cst_core(Cst, Ctx) ->
         number -> from_sexpr(lfmt_pe_lfe_cst:value(Cst));
         string -> {str, unicode:characters_to_binary(lfmt_pe_lfe_cst:value(Cst), utf8)};
         binary -> {binary, lfmt_pe_lfe_cst:value(Cst)};
-        funref -> from_sexpr(lfmt_pe_lfe_cst:cst_to_sexpr(Cst));
+        funref -> from_sexpr(lfmt_pe_lfe_cst:cst_to_sexpr(Cst), Ctx);
         quote -> {quote, from_cst(hd(Children), data)};
         backquote -> {bquote, from_cst(hd(Children), data)};
         comma -> {unquote, from_cst(hd(Children), code)};
@@ -179,6 +179,11 @@ from_cst_core(Cst, Ctx) ->
         binary_ctor -> {binary_ctor, [from_cst(E, data) || E <- Children]}
     end.
 
+from_cst_list([Head, Datum], data) ->
+    case explicit_quote_head(Head) of
+        true -> {list, [from_cst(Head, data), from_cst(Datum, quote_payload_ctx(Head))]};
+        false -> {list, [from_cst(E, data) || E <- [Head, Datum]]}
+    end;
 from_cst_list(Children, data) ->
     {list, [from_cst(E, data) || E <- Children]};
 from_cst_list([], code) ->
@@ -566,6 +571,9 @@ lower_annotated(Core, Meta, Ctx, B0) ->
 
 annotated_brackets(Open, Close, Fs, Meta, Ctx, B0) ->
     {Ids, B1} = lower_list(Fs, Ctx, B0),
+    annotated_brackets_ids(Open, Close, Fs, Ids, Meta, B1).
+
+annotated_brackets_ids(Open, Close, Fs, Ids, Meta, B1) ->
     Interior = maps:get(interior, Meta, []) ++ maps:get(pre_close, Meta, []),
     {Body, B3} = case {Ids, Interior} of
         {[], []} -> lfmt_pe_doc:text(<<>>, B1);
@@ -623,10 +631,24 @@ sequence_after(Form, B) ->
         [_ | _] -> lfmt_pe_doc:hard_nl(B)
     end.
 
+separator_before_doc(Previous, B) ->
+    case form_trailing(Previous) of
+        [_ | _] -> lfmt_pe_doc:hard_nl(B);
+        [] -> lfmt_pe_doc:nl(B)
+    end.
+
 form_leading({trivia, Meta, _Core}) -> maps:get(leading, Meta, []);
 form_leading(_Form) -> [].
 
-form_trailing({trivia, Meta, _Core}) -> maps:get(trailing, Meta, []);
+form_trailing({trivia, Meta, Core}) ->
+    case maps:get(trailing, Meta, []) of
+        [] -> form_trailing(Core);
+        Comments -> Comments
+    end;
+form_trailing({quote, Form}) -> form_trailing(Form);
+form_trailing({bquote, Form}) -> form_trailing(Form);
+form_trailing({unquote, Form}) -> form_trailing(Form);
+form_trailing({splice, Form}) -> form_trailing(Form);
 form_trailing(_Form) -> [].
 
 compose_annotations(CoreId, Meta, B0) ->
@@ -664,9 +686,18 @@ comments_doc([Comment | Rest], Doc, B0) ->
 comments_doc_no_final_nl([], B) -> lfmt_pe_doc:text(<<>>, B);
 comments_doc_no_final_nl([Comment], B) -> comment_doc(Comment, false, B);
 comments_doc_no_final_nl([Comment | Rest], B0) ->
-    {First, B1} = comment_doc(Comment, true, B0),
+    {First, B1} = comment_doc(Comment, false, B0),
     {Tail, B2} = comments_doc_no_final_nl(Rest, B1),
-    lfmt_pe_doc:concat(First, Tail, B2).
+    {Separator, B3} = comment_separator(Comment, hd(Rest), B2),
+    {FirstSeparator, B4} = lfmt_pe_doc:concat(First, Separator, B3),
+    lfmt_pe_doc:concat(FirstSeparator, Tail, B4).
+
+comment_separator({Kind, Text, {Line, _}}, {_NextKind, _NextText, {NextLine, _}}, B) ->
+    EndLine = Line + length(binary:matches(Text, <<"\n">>)),
+    case Kind =:= block andalso NextLine =:= EndLine of
+        true -> lfmt_pe_doc:text(<<" ">>, B);
+        false -> lfmt_pe_doc:hard_nl(B)
+    end.
 
 comment_doc(Comment, B) -> comment_doc(Comment, true, B).
 
@@ -775,7 +806,7 @@ let_form(Kw, [Bindings | Body], Meta, Ctx, B) ->
 flet_form(Kw, [Bindings0 | Body], Meta, Ctx, B0) ->
     case unwrap_form(Bindings0) of
         {list, Bindings} ->
-            {BindingsId, B1} = flet_bindings(Bindings, Ctx, B0),
+            {BindingsId, B1} = flet_bindings(Bindings0, Bindings, Ctx, B0),
             {BodyIds, B2} = lower_list(Body, Ctx, B1),
             block([Kw], [Bindings0 | Body], [BindingsId | BodyIds], Meta, Ctx, B2);
         _ -> body_block([Kw, Bindings0], Body, Meta, Ctx, B0)
@@ -856,9 +887,9 @@ join_header_forms([Form, NextForm | Forms], [Id | Ids], #{indent := Indent} = Ct
 lower_clause({list, [{sym, <<"after">>} = After, Timeout | Body]}, Ctx, B0) ->
     %% receive's after branch: keep the timeout on the head line.
     {HeadIds, B1} = lower_list([After, Timeout], Ctx, B0),
-    {HeadDoc, B2} = join_space(HeadIds, B1),
+    {HeadDoc, B2} = join_header_forms([After, Timeout], HeadIds, Ctx, B1),
     {BodyIds, B3} = lower_list(Body, Ctx, B2),
-    block_doc(HeadDoc, Body, BodyIds, #{}, Ctx, B3);
+    block_doc(HeadDoc, Body, BodyIds, #{head_trailing => form_trailing(Timeout)}, Ctx, B3);
 lower_clause({trivia, Meta, {list, [Pattern | Body]}}, Ctx, B0) ->
     lower_clause_annotated(Pattern, Body, Meta, Ctx, B0);
 lower_clause({trivia, Meta, Core}, Ctx, B0) ->
@@ -871,9 +902,10 @@ lower_clause_annotated(Pattern, [Timeout | Body], Meta, Ctx, B0) ->
     case head_symbol(Pattern) of
         {ok, <<"after">>} ->
             {HeadIds, B1} = lower_list([Pattern, Timeout], Ctx, B0),
-            {HeadDoc, B2} = join_space(HeadIds, B1),
+            {HeadDoc, B2} = join_header_forms([Pattern, Timeout], HeadIds, Ctx, B1),
             {BodyIds, B3} = lower_list(Body, Ctx, B2),
-            block_doc(HeadDoc, Body, BodyIds, Meta, Ctx, B3);
+            block_doc(HeadDoc, Body, BodyIds,
+                Meta#{head_trailing => form_trailing(Timeout)}, Ctx, B3);
         _ ->
             {PatId, B1} = lower(Pattern, Ctx, B0),
             {BodyIds, B2} = lower_list([Timeout | Body], Ctx, B1),
@@ -882,28 +914,42 @@ lower_clause_annotated(Pattern, [Timeout | Body], Meta, Ctx, B0) ->
     end;
 lower_clause_annotated(Pattern, [], Meta, Ctx, B0) ->
     {PatId, B1} = lower(Pattern, Ctx, B0),
-    block_doc(PatId, [], [], Meta, Ctx, B1).
+    block_doc(PatId, [], [], Meta#{head_trailing => form_trailing(Pattern)}, Ctx, B1).
 
 %% Lower flet/fletrec binding lists. Function bindings get a local
 %% name+args head; other binding shapes fall back to ordinary list lowering.
-flet_bindings([], _Ctx, B0) ->
-    {O, B1} = lfmt_pe_doc:text(<<"(">>, B0),
-    {C, B2} = lfmt_pe_doc:text(<<")">>, B1),
-    lfmt_pe_doc:concat(O, C, B2);
-flet_bindings(Bindings, Ctx, B0) ->
+flet_bindings(Original, Bindings, Ctx, B0) ->
     {BindingIds, B1} = lower_flet_bindings(Bindings, Ctx, B0),
-    {Body, B2} = join_nl(BindingIds, B1),
-    {Aligned, B3} = lfmt_pe_doc:align(Body, B2),
-    group_parens(Aligned, B3).
+    Meta = case Original of
+        {trivia, Annotations, _Core} -> Annotations;
+        _ -> #{}
+    end,
+    annotated_brackets_ids(<<"(">>, <<")">>, Bindings, BindingIds, Meta, B1).
 
-lower_flet_binding({list, [Name, {list, _} = Args, FirstBody | RestBody]}, Ctx, B0) ->
-    {NameId, B1} = lower(Name, Ctx, B0),
-    {ArgsId, B2} = lower(Args, Ctx, B1),
-    {HeadDoc, B3} = join_space([NameId, ArgsId], B2),
-    {BodyIds, B4} = lower_list([FirstBody | RestBody], Ctx, B3),
-    block_doc(HeadDoc, [FirstBody | RestBody], BodyIds, #{}, Ctx, B4);
+lower_flet_binding({trivia, Meta, Core}, Ctx, B0) ->
+    lower_flet_binding_core(Core, Meta, Ctx, B0);
 lower_flet_binding(Binding, Ctx, B) ->
-    lower(Binding, Ctx, B).
+    lower_flet_binding_core(Binding, #{}, Ctx, B).
+
+lower_flet_binding_core({list, [Name, Args0, FirstBody | RestBody]}, Meta, Ctx, B0) ->
+    case unwrap_form(Args0) of
+        {list, _} ->
+            {NameId, B1} = lower(Name, Ctx, B0),
+            {ArgsId, B2} = lower(Args0, Ctx, B1),
+            {HeadDoc, B3} = join_header_forms([Name, Args0], [NameId, ArgsId], Ctx, B2),
+            BodyForms = [FirstBody | RestBody],
+            {BodyIds, B4} = lower_list(BodyForms, Ctx, B3),
+            block_doc(HeadDoc, BodyForms, BodyIds,
+                Meta#{head_trailing => form_trailing(Args0)}, Ctx, B4);
+        _ ->
+            lower_default_flet_binding({list, [Name, Args0, FirstBody | RestBody]}, Meta, Ctx, B0)
+    end;
+lower_flet_binding_core(Binding, Meta, Ctx, B) ->
+    lower_default_flet_binding(Binding, Meta, Ctx, B).
+
+lower_default_flet_binding(Binding, Meta, Ctx, B0) ->
+    {Id, B1} = lower(Binding, Ctx, B0),
+    compose_annotations(Id, Meta, B1).
 
 %% Like block/4 but the head is an already-built doc id. A bodyless clause
 %% (a `(pattern)' with no body forms) renders as just `(pattern)'.
@@ -977,7 +1023,7 @@ generic_block_arg_call(Head, Args, Meta, #{indent := Indent} = Ctx, B0) ->
     {HeadId, B1} = lower(Head, Ctx, B0),
     {ArgIds, B2} = lower_list(Args, Ctx, B1),
     {Body, B3} = join_nl_forms(Args, ArgIds, B2),
-    {Nl, B4} = lfmt_pe_doc:nl(B3),
+    {Nl, B4} = sequence_after(Head, B3),
     {NlBody, B5} = lfmt_pe_doc:concat(Nl, Body, B4),
     {Nested, B6} = lfmt_pe_doc:nest(Indent, NlBody, B5),
     {Inner, B7} = lfmt_pe_doc:concat(HeadId, Nested, B6),
@@ -1002,7 +1048,7 @@ aligned_brackets(Open, Close, [], _Ctx, B0) ->
     lfmt_pe_doc:concat(O, C, B2);
 aligned_brackets(Open, Close, Fs, Ctx, B0) ->
     {Ids, B1} = lower_list(Fs, Ctx, B0),
-    {Body, B2} = join_nl(Ids, B1),
+    {Body, B2} = join_nl_forms(Fs, Ids, B1),
     {Aligned, B3} = lfmt_pe_doc:align(Body, B2),
     {O, B4} = lfmt_pe_doc:text(Open, B3),
     {C, B5} = lfmt_pe_doc:text(Close, B4),
@@ -1028,7 +1074,8 @@ dotted(Fs, Tail, Meta, Ctx, B0) ->
     {Ids, B1} = lower_list(Fs, Ctx, B0),
     {TailId, B2} = lower(Tail, Ctx, B1),
     {Dot, B3} = lfmt_pe_doc:text(<<".">>, B2),
-    {DotLead, B4} = comments_doc(maps:get(dot_lead, Meta, []), B3),
+    DotLeadComments = maps:get(dot_lead, Meta, []),
+    {DotLead, B4} = comments_doc(DotLeadComments, B3),
     DotTrailComments = maps:get(dot_trail, Meta, []),
     {DotTrail, B5} = comments_doc_no_final_nl(DotTrailComments, B4),
     {LeadDot, B6} = lfmt_pe_doc:concat(DotLead, Dot, B5),
@@ -1055,8 +1102,16 @@ dotted(Fs, Tail, Meta, Ctx, B0) ->
             {SpaceTail, Bf2} = lfmt_pe_doc:concat(TailSpace, TailId, Bf1),
             lfmt_pe_doc:concat(DotAndTrail, SpaceTail, Bf2)
     end,
-    {Body, B9} = join_nl(Ids ++ [DotTail], B8),
-    {Aligned, B10} = lfmt_pe_doc:align(Body, B9),
+    {HeadDoc, B9} = join_nl_forms(Fs, Ids, B8),
+    {Body, B10a} = case Fs of
+        [] -> {DotTail, B9};
+        _ ->
+            {BeforeDot, Bx1} = separator_before_doc(lists:last(Fs), B9),
+            {DotPart, Bx2} = lfmt_pe_doc:concat(BeforeDot, DotTail, Bx1),
+            {Joined, Bx3} = lfmt_pe_doc:concat(HeadDoc, DotPart, Bx2),
+            {Joined, Bx3}
+    end,
+    {Aligned, B10} = lfmt_pe_doc:align(Body, B10a),
     {Bracketed, B11} = group_parens(Aligned, close_break_meta(Meta, Fs ++ [Tail]), B10),
     {Grouped, B12} = lfmt_pe_doc:group(Bracketed, B11),
     compose_annotations(Grouped,
@@ -1193,29 +1248,6 @@ lower_flet_bindings([F | Fs], Ctx, B0) ->
     {Id, B1} = lower_flet_binding(F, Ctx, B0),
     {Ids, B2} = lower_flet_bindings(Fs, Ctx, B1),
     {[Id | Ids], B2}.
-
-%% Join ids with a literal space (always inline).
-join_space([Id], B) ->
-    {Id, B};
-join_space([Id | Rest], B0) ->
-    {RestId, B1} = join_space(Rest, B0),
-    {Sp, B2} = lfmt_pe_doc:text(<<" ">>, B1),
-    {SpRest, B3} = lfmt_pe_doc:concat(Sp, RestId, B2),
-    lfmt_pe_doc:concat(Id, SpRest, B3).
-
-%% Join ids with a soft newline (a space when flattened, a break otherwise).
-join_nl([], B) ->
-    lfmt_pe_doc:text(<<>>, B);
-join_nl([Id], B) ->
-    {Id, B};
-join_nl([Id | Rest], B0) ->
-    {RestId, B1} = join_nl(Rest, B0),
-    {Nl, B2} = lfmt_pe_doc:nl(B1),
-    {NlRest, B3} = lfmt_pe_doc:concat(Nl, RestId, B2),
-    lfmt_pe_doc:concat(Id, NlRest, B3).
-
-group_parens(Inner, B0) ->
-    group_parens(Inner, #{}, B0).
 
 group_parens(Inner, Meta, B0) ->
     {O, B1} = lfmt_pe_doc:text(<<"(">>, B0),
