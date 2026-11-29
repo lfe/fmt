@@ -1,6 +1,7 @@
 # Slice5 — additive Unicode scalar-column width
 
-Version1.1, 2026-11-29. Opened after independent slice4 ACCEPT at303b12e.
+Version1.2, 2026-11-29. Open; Review1 requires retained leading-LF fixtures.
+Opened after independent slice4 ACCEPT at303b12e.
 Parent arc2 v1.6 / Project05 v1.6; prerequisites3/4 closed. A1-R008 owner.
 CDC gpt-6.1-sol/high, CC gpt-6-luna/high, same built-in Codex Autonomous Mode.
 
@@ -90,10 +91,11 @@ provider/API-handle option change, other language or publication. AF-8 richer
 CDC owns planning/index; assigned CC alone owns source/index/build until stable
 return, with named Intake/closing-report writes after notification. No durable
 supporting artifacts expected. Preserve every issued prompt; five source passes
-per slice. Initial assignment: cc-prompt.md, source pass1 under cap5. Clean
-source303b12e9258587d04a0540da6002ded4c6f24c62; explicit dispatch alone transfers
-source/index/build ownership. CDC has revalidated the complete manifest and
-current owners/literal/header scopes; production is unchanged from0ab7b2d.
+per slice. Current assignment: cc-prompt-iteration01.md, source pass2/refinement1
+under cap5. Clean sourcebd8860cce6e2db2156482b51d52b57505c9a2864; explicit dispatch alone transfers
+source/index/build ownership. At initial opening CDC revalidated the complete
+manifest/current owners and the then-unchanged0ab7b2d production. Review1 now
+bounds the intended scalar/literal delta onbd8860c as recorded below.
 
 
 ## Draft author preparation
@@ -141,3 +143,10 @@ the issued prompt. No held operator/model/scope decision or new infrastructure.
 
 Version history: v1.0 was undispatched preparation; v1.1 opens the first source
 pass after prerequisite acceptance, without weakening any criterion or AF route.
+
+v1.2 / Review1: intended scalar/literal mechanisms independently inspected and
+focused12 tests reproduced; full function-AST comparison bounds one-file erlfmt
+reflow. The two authored leading-LF witnesses pass public dual-reader/ownership/
+idempotence probes but were missing from retained regressions. Add only those
+to the existing width test; no production repair, new gate or scope waiver.
+CDC will reproduce the full native/generated/Rust gate after the stable return.
