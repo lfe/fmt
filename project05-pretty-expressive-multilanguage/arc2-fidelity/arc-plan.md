@@ -1,5 +1,7 @@
 # arc2-fidelity — plan
 
+> Current plan v1.3 — 2026-11-29.
+
 > The arc that turns the proven Πₑ engine into a **correct LFE formatter**:
 > faithful input, meaning-preserving + idempotent + comment-preserving output,
 > verified against the real LFE corpus. Successor to `arc1-poc`. Same version
@@ -132,7 +134,48 @@ Peer frame; CC implements walking a ledger; CDC verifies independently
 verified; iteration cap 5/slice. Sandbox cannot mutate git — hand Duncan any
 `git`/`rm`. Load erlang-guidelines (`11-anti-patterns` first).
 
+## Autonomous execution — 2026-11-29
+
+Operator authorization covers the **whole rest of this arc**: slices3–6,
+independent slice acceptance, fresh independent arc composition and CDC
+retrospectives. Stop at this arc endpoint. No next arc, default change, merge,
+push, provider mutation or publication is authorized. Existing AF-8 and later
+operator UAT/project acceptance gates remain binding.
+
+| Role / effective context | Approved deployment/model/settings | Scope |
+| --- | --- | --- |
+| CDC `/root/arc2_cdc` | built-in Codex, gpt-6.1-sol, high | planning, source-grounded design, independent CC review and arc assembly |
+| CC, assigned after slice3 open commit | built-in Codex, gpt-6-luna, high | implement issued slice prompts, self-check and local explicit-path commits |
+| Fresh arc gate, assigned at closure | built-in Codex, gpt-6.1-sol, high | independent composition gate, separate from CDC assembly |
+
+These are the operator's explicitly selected settings; no substitution is
+approved. Two contributors by default, Expedited Mode included; direct recorded
+handoffs allowed. Each slice retains its five-pass limit and issued prompts.
+Source: `/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity`, branch
+`codex/lfmt-arc2-fidelity`, clean baseline `0cea613b637fb24fa0a1902d8bcaee556ab637b4`.
+Planning: `.worktrees/planning`, branch `planning`, intake baseline `c9f6226`.
+Owner `release/0.5.x` checkout is protected from this work. CDC owns planning
+mutations/index; CC owns source mutations/index during implementation and hands
+stable source ownership to CDC before review/builds. No parallel builds on
+mutable inputs. Native builds own only this task worktree's generated outputs;
+owner caches remain untouched. Local commits trigger no CI; inspected workflows
+trigger on push/PR/main/release/schedule, none invoked here.
+
+Fresh checks use local OTP28/rebar3 3.27.0 and derive the actual LFE dependency
+and corpus population. `make check` includes saved regressions only; generated
+properties also run with `rebar3 as test proper`. Width/conventions retain
+subsequent source-grounded decisions in slices5/6. Historical slice1/2 records
+are preserved and not relabelled as new closes. This arc retains its embedded
+AF ledger as the established source of truth.
+
 ## Version History
+
+- **v1.3 — 2026-11-29** (slice3 opening, operator Autonomous authorization).
+  Record selected roles/settings, scope endpoint, preflight and mutation
+  ownership. Slice3 source inspection found delimiter/prefix/dot attachment
+  defects relevant to promised comment rendering; repair them within slice3
+  without changing the accepted stripped AST contract or AF-8 routing.
+
 
 - **v1.2 — 2026-11-29** (Project05 operator refocus). Preserve arc2 fidelity
   scope; route the general `#B` gap to arc07 before the arc08 default gate,
