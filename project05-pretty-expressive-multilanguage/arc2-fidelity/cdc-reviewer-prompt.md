@@ -107,6 +107,11 @@ This is arc acceptance, not project/operator UAT/default/publication approval.
    comments after LF literals and new palettes. Check source-shaped structural
    argument/binder/qualifier roles, ordinary pattern after versus receive
    timeout, macrolet's symbol/all-symbol/traditional/matching distinction,
+   ordered exp_meta doc/spec data versus executable bodies in traditional and
+   matching macrolet/flet/fletrec, and the existing defmodule custom-attribute
+   data boundary against a real code-position do. Inspect the preserved
+   dropped-pattern and post-doc skipped-spec failures rather than accepting
+   changed expectations without their original grammar/layout contract. Check
    transparent prefix and closed-container pending-break rules. From_sexpr
    coverage does not substitute for public production from_cst output.
 4. Reproduce frozen14-key all80 historical rows through

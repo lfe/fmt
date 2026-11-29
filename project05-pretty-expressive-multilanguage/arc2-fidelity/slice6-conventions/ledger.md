@@ -1,7 +1,7 @@
 # Ledger — arc2/slice6 conventions
 
 Opened 2026-11-29 after independent slice5 ACCEPT at5efc853. All8 rows open;
-current cc-prompt-iteration01.md is source pass2/refinement1 under cap5,
+current cc-prompt-iteration02.md is source pass3/refinement2 under cap5,
 selected models unchanged. The initial implementation has not yet returned
 for independent acceptance; this refinement preserves its owned working edits.
 
@@ -37,3 +37,47 @@ The primary convention source was read from the exact local tag, not the owner's
 The historical fixture was queried through the specified explicit-seed route before edits. Loaded current registry has14 keys; the source-derived frozen list is `defun`, `defmacro`, `lambda`, `match-lambda`, `let`, `let*`, `flet`, `fletrec`, `case`, `receive`, `cond`, `progn`, `eval-when-compile`, `catch`; `Seed=maps:with(Keys,load_rules())`. For each fixture `{Id,W,Expected}`, the query used `lfmt_pe_lfe_samples:form(lfmt_pe_lfe_samples:by_id(Id))`, `lfmt_pe_lfe:to_doc(Form,#{registry=>Seed})`, and `lfmt_pe:format_doc_binary(Dag,#{width=>W})`; all80 historical bytes matched. A separate current-default `to_doc(Form)` run also matched80/80 before this edit. The deliberate post-change new-default check is separate:79 unchanged and only `{lfe_06_cond,40}` changes to the authored conditional continuation. The actual sample's bquote contains an explicit typed `{call,if,...}`, so source shaping for quoted/data lists cannot erase that explicit-call palette path.
 
 Intake audit command used fresh `ERL_CRASH_DUMP=/private/tmp/fmt-arc2-s6-intake-audit-01.crash`; baseline seed route used fresh `/private/tmp/fmt-arc2-s6-intake-baseline-01.crash`; current default80 route used `/private/tmp/fmt-arc2-s6-intake-default80-01.crash`. Each direct BEAM command used task `_build` production/test/LFE/PropEr paths and wrote no formatted bytes to baseline/sample sources. Before this Intake append no source path had been edited. No model, style, operator or scope decision is held.
+
+### Intake addendum — correction iteration01 (2026-11-29)
+
+**Assignment and chronology.** Read the full correction prompt `cc-prompt-iteration01.md` and current slice6 plan v1.7/ledger at planning pin `96edbc64167a06f73b8779e37b066aa24260916e`. This is source pass2/refinement1 under the original cap5; no reset or acceptance/rejection occurred. The source worktree remains `/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity`, branch `codex/lfmt-arc2-fidelity`, based on accepted source `5efc85362b9415f0b627ff54fb5ea448a60068d9`. CDC continues to own planning/index; CC retains exclusive source/index/build ownership. The complete initial-assignment scope, gates and four permitted source paths remain active.
+
+**Correction readback.** Read the current module adapter extents and the refinement's pinned LFE2.2.2 primary ranges. `lfe_macro:exp_predef([defmodule,Name|Rest])` delegates its tail to `exp_defmodule`; `exp_defmodule` preserves ordered metadata/attributes, and `lfe_lint:check_mod_attr` permits custom atom tags with proper-list values. Therefore `defmodule sample (custom (do 1))` contains data `(do 1)`, not a code-position `do` invocation. The existing module path must shape module name and attribute payloads as data, preserve comment annotations, and keep generic outer dispatch; no twentieth registry rule, new palette, runtime LFE dependency or grammar validator is authorized. The data-role regression and comment-bearing public variant are added under this refinement, alongside a real code-position `do` discriminator.
+
+The branch was actually added immediately before the CDC hold message, then left isolated until this correction was issued. That chronology is retained; the initial prompt did not mention this specific pre-existing defmodule data dependency. No stable handoff, full slice gate or independent slice verdict has occurred.
+
+**Current working state and query.** Before the correction, the original required cold35-file public audit and explicit14-key historical80-row seed/default pre-edit queries had already completed and are retained above. They are the unchanged-baseline queries; no post-edit source query is represented as pre-edit evidence. Since then, source edits include all19 registry rows, style tag/cache generation declarations, first-pass CST and from_sexpr shaping/palette work, and the narrow defmodule adapter branch. The new convention EUnit module has been started. Initial `rebar3 compile` attempts exposed and corrected reserved-atom syntax, a local-function-in-guard misuse, the lower_clauses arity spec and malformed temporary macrolet input; compile subsequently passed. One focused run then failed only because the authored macrolet source specimen had unbalanced/misplaced matching-clause parentheses in the test input, with CST parser failing in `parse_datum/1`; it is a fixture-input failure, not a product result. Each VM used a fresh task `/private/tmp/fmt-arc2-s6-*.crash` dump path and the isolated task REBAR cache.
+
+
+### Doer return — iteration01 final candidate (2026-11-29)
+
+**Source return and accounting.** The iteration01 source pass2/refinement1 candidate is committed at `bb0d6bd0a9adf3fb1a1ac86e919f11c94365652c`, clean in the existing source branch. Exactly the four authorized paths changed: `src/lfmt_pe_lfe.erl`, `priv/lfe-format-rules.eterm`, `test/lfmt_pe_lfe_conventions_tests.erl`, `test/lfmt_pe_lfe_registry_tests.erl`. No sample or historical baseline fixture diff. The original assignment and iteration01 remain both in force; no cap reset. CC explicitly returned exclusive source/index/build ownership to CDC at this pin. CDC retains all final ledger status and acceptance decisions.
+
+**Final focused/gate evidence.** Focused final formatted candidate: conventions38/38, registry166/166, comment27/27, width5/5, formal fidelity7/7. Cold audit on LFE2.2.2 verified35/35; compiler/file forms830, UTF-8 forms830, comments2062, datum comments0, unknown0, failures[]. Final `make check`: clean xref/dialyzer, CT287/287, EUnit542/542. Explicit PropEr100:8/8 properties,100 cases each. File-only erlfmt check passed on the three Erlang source/test files; `git diff --check` passed. Detailed chronology, exact selected files, scope qualification and bubble-up are in `closing-report.md`.
+
+**Failure chronology retained.** The corrected valid macrolet matching source at width40 is `(macrolet ((m (if (list 'quote if)) (_ (list 'quote 'fallback)))) (m a b))`. Its first expected clause pattern is the symbol `if`, followed by pattern `_`. The initial test specimen was malformed and rejected by the CST parser. The valid specimen then exposed the actual lowering bug: the adapter treated the first matching clause as a traditional args container, dropped the pattern and called `lower_clause` with `{sym,<<"if">>}`; it raised `function_clause`, so no output bytes existed. The repaired form-role assertion and unchanged authored W40 golden pass.
+
+The first macrolet exp_meta run failed two source/output AST checks because the leading doc string splitter skipped the following spec form. Traditional and matching source probes, including comments, are now retained as data before actual code bodies; both readers and public idempotent output agree. During extension of this exact exp_meta rule to flet/fletrec, the full EUnit run caught an existing fallback regression on `(flet ((x 1)) x)`: `{int,1}` was routed to matching clause lowering and failed. Matching dispatch is now guarded by the actual clause structure; the previous exact fallback output passes, along with traditional and matching flet/fletrec role cases. Initial compile diagnostics, bad direct audit code path, first multi-path formatter CLI error and malformed fixture input are retained in the dated report and earlier Intake. Final task cache/formatter qualifications are recorded there; no unrelated cache cleanup occurred.
+
+**Doer proposal only; CDC decides final row states.**
+
+| ID | Proposal | Evidence |
+| --- | --- | --- |
+| A2S6-1 | Proposed done | Exact19 registry mappings and exercised source dispatch. |
+| A2S6-2 | Proposed done | Six named palette functions, apply-style routes, narrow golden matrix and public default80 specimens. |
+| A2S6-3 | Proposed done | CST/from_sexpr structural role tests for conventions, binders, clauses, metadata, modules and data contexts. |
+| A2S6-4 | Proposed done | Comment ownership, both reader modes and idempotence across new forms and metadata. |
+| A2S6-5 | Proposed done | Explicit frozen14-key seed preserves80/80; new defaults preserve79 and change only authored `lfe_06_cond,40`; public35-file audit is green. |
+| A2S6-6 | Proposed done | Unknown/malformed rule, overlay and distinguished parameter contracts. |
+| A2S6-7 | Proposed done | Final native/generated gates pass; exact authorized four-path diff and no dependency/default/provider change. |
+| A2S6-8 | Proposed doer close | Dated report and this append provide chronology, evidence, inventory and three Bubble-up answers; CDC review pending. |
+
+## CDC Review1 — 2026-11-29
+
+CHANGES REQUIRED at clean stable bb0d6bd0a9adf3fb1a1ac86e919f11c94365652c.
+CDC reproduced native CT287/EUnit542 but concrete exported roles/public80 show
+try-expression, cond-test and later macrolet spec-pattern data/code defects.
+Owned/exclusive test scratch and retained original proof matrix also require
+completion. See cdc-verification.md R1–4 and issued iteration02; all8 rows remain
+open. Next source assignment is pass3/refinement2 under cap5, not a role/cap
+reset; no source3 criterion or AF-8/9/10 scope is reopened.

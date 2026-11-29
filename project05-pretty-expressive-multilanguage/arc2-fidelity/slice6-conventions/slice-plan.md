@@ -1,6 +1,6 @@
 # Slice6 — deferred LFE conventions
 
-Version1.7, 2026-11-29. Opened after independent slice5 ACCEPT at5efc853.
+Version1.8, 2026-11-29. Opened after independent slice5 ACCEPT at5efc853.
 Parent arc2 v1.7 / Project05 v1.7; prerequisites3–5 closed. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
@@ -102,7 +102,7 @@ publication changes. No durable supporting artifact beyond product tests.
 CDC owns planning/index; CC alone owns source/index/build on explicit assignment,
 with named Intake/closing-report planning writes after notification. Preserve
 all issued prompts and per-slice five-pass cap. Current assignment:
-cc-prompt-iteration01.md, source pass2/refinement1 under cap5. Stable ancestor
+cc-prompt-iteration02.md, source pass3/refinement2 under cap5. Stable ancestor
 5efc85362b9415f0b627ff54fb5ea448a60068d9 plus CC-owned in-progress implementation;
 source/index/build stays exclusively with CC until a stable return.
 
@@ -307,3 +307,13 @@ compile had passed, but no full candidate return/gate/acceptance existed.
 Iteration01 records the source-guided case, matching regression and unchanged
 original obligations as source pass2/refinement1, with no cap reset. CDC owns
 this authoring refinement; no inferred model/reading blame or scope waiver.
+
+## Independent Review1 correction — v1.8
+
+Rejected stable bb0d6bd: try first expression was section/data-shaped, cond
+tests were pattern/data-shaped, and later macrolet pattern spec was incorrectly
+metadata. Native CT287/EUnit542 still passed; AST equality alone cannot prove
+code palette roles. Review1/iteration02 preserve exact roles/public output and
+require the existing missing wide/public/comment/owned-scratch proof. These
+are corrections within the original assigned contract, not new styles or
+reader scope. Source pass3/refinement2; AF-6/7 and all8 slice rows remain open.

@@ -106,6 +106,14 @@ pairs from flet grammar, macrolet from defun, and receive timeouts from ordinary
 patterns; final delivery remains pending here. Full version history is retained
 in arc-plan.md rather than reconstructed as new provenance files.
 
+During slice6 implementation, the narrow existing defmodule attribute-data
+dependency required issued iteration01 (source pass2/refinement1, no returned
+candidate had been rejected). The current assignment also exposed real
+macrolet matching-pattern loss and exp_meta ordering/data-role defects in
+traditional/matching local binders. These remain doer-reported corrections
+until stable independent slice6 review; their original failed specimens and
+unchanged authored golden obligations must survive the final return.
+
 1. **Assigned capability versus delivered:** pending final6/fresh gate. The
    accepted children establish the public captured-comment pipeline, formal
    current-corpus gate and additive width policy; this draft does not claim
