@@ -57,6 +57,63 @@ These are CC self-attestations proposed for CDC review; they are not independent
 | A2S3-7 | Proposed done | `{deps, []}` and Fezzik default retained; `make check` and explicit PropEr command pass. |
 | A2S3-8 | Doer close proposed; independent CDC review pending | Intake, chronology, failures, gates and all row dispositions are recorded here; independent acceptance and final ledger status remain CDC work. |
 
-## Artifacts and boundaries
+## Iteration04 corrective return — 2026-11-29
 
-No durable test artifacts were added outside the five committed source/test files and this assigned planning close report. Temporary query script, formatted comparison files and make-check log are under `/private/tmp`. An ignored 2.1 MiB `erl_crash.dump` remains in the source worktree from the earlier diagnostic Erlang invocation that used a nonexistent local input path; it is not staged or committed and is preserved for now. No source/test mutation occurred after the `f416454696e59961c5591b5db69d6208d535356e` commit; the source worktree is stable and handed to CDC.
+Current assignment: `cc-prompt-iteration04.md` (planning handoff `4dfe050`), continuing the first substantive correction issued in iteration03. The selected model remains the operator-selected built-in Codex gpt-6-luna/high; no model substitution occurred. Iteration04 was completed against source base `f416454696e59961c5591b5db69d6208d535356e` and returned as local explicit-file commit `a9425f66252961a37b764889ded9b2c6d7c68d10` on `codex/lfmt-arc2-fidelity`. Its six committed paths are `src/lfmt_pe_lfe.erl`, `src/lfmt_pe_lfe_cst.erl`, `src/lfmt_pe_lfe_scan.erl`, `test/lfmt_pe_lfe_comment_tests.erl`, `test/lfmt_pe_lfe_cst_tests.erl`, and `test/lfmt_pe_lfe_scan_tests.erl`. The tracked source worktree was clean at handoff to CDC. No push, merge, publication, default/provider change, grammar expansion, or arc advancement occurred.
+
+### Repair summary and preserved failures
+
+R1 adds `lfmt_pe_lfe_scan:scan_with_ends/1`, recording the exclusive physical cursor from the existing shared scanner helpers. `scan/1` projects the exact original token sequence from that result. CST trivia attachment now uses the physical end line and no longer counts decoded value newlines; `pos/1` declares the existing `eof` sentinel. Focused scanner assertions cover escaped LF (`{1,9}` end cursor), physical LF, triple quotes, and quoted symbols; the corpus projection compares every full type/value/start token. The CST/public witness confirms `(f "x\\n" ; note\\n y)` keeps the comment trailing the one-line string at `{1,10}`, with no leading comment on `y`.
+
+R2 now unwraps annotations at both the outer block-valued argument and its call head, using `head_symbol/1` while retaining the original form. `clause_head_is_list/1` inspects the unwrapped first pattern/arglist. Public tests keep the commented lambda in block-call layout and preserve the commented defun argument as a multi-clause definition. The ordinary `_` case-pattern regression remains in the public tests.
+
+R3 recognizes exact explicit source heads `quote`, `backquote`, `comma`, and `comma-at` before ordinary code-list shaping, preserving the source call and comments on the explicit head. Quote/backquote payloads enter data context; comma/splice payloads enter code context. The exported `from_cst/1` tests inspect these roles directly, and the public explicit-head fixture retains its comment and round-trips.
+
+R4 uses form-aware special-header joins and explicit terminal comment boundaries. A trailing comment document omits only its final break; the following hard newline is then composed inside the existing continuation nest, so indentation belongs to the form context. When a final child carries a line comment, aggregate closing-delimiter composition forces a hard break before `)`. Multiline block interior still preserves exact bytes through the existing reset/hard-newline composition. The rejected f416454 golden is now the corrected `(f #|a\\n  b|#\\n  x)\\n`: the two-space body continuation follows the existing context indentation rule, while the prior col0 output did not. Exact name-doc and trailing-header goldens pass, and the accepted leading-eif column4 golden remains unchanged. A final `#M` child comment verifies that the closing delimiter cannot be consumed by the line comment.
+
+The initially red iteration04 observations are retained here: pre-repair probes placed the multiline block's `x` at column0 and the trailing-header body at column0; after the first no-final-break attempt, focused output showed a closing delimiter being swallowed by a trailing comment, so explicit hard breaks were added at sequence and delimiter boundaries. The own-line quote-prefix and dotted-tail probes confirmed that comments remain on lines between marker/dot and datum/tail after the layout changes. Their rendered continuation indentation follows the enclosing form context. Final focused tests pass. Early scanner-test failures were fixture mistakes (quoted-symbol selector and literal comment column), corrected to assert the observed token and source coordinates; they are not scanner behavior failures.
+
+### Final iteration04 gates
+
+All commands below ran from the assigned source worktree and used the task-local cache `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache`; Erlang invocations used `ERL_CRASH_DUMP=/private/tmp/fmt-arc2-slice3-erl_crash.dump` after a diagnostic incident described below.
+
+- `rebar3 eunit --module=lfmt_pe_lfe_scan_tests` — 16 tests, 0 failures, including complete selected-corpus scan projection.
+- `rebar3 eunit --module=lfmt_pe_lfe_cst_tests` — 14 tests, 0 failures.
+- `rebar3 eunit --module=lfmt_pe_lfe_comment_tests` — 16 tests, 0 failures.
+- `make check` — exit0; xref and Dialyzer passed, Common Test287 passed, EUnit401 passed, and the repository check completed.
+- `rebar3 as test proper` — 8/8 properties passed,100 generated cases per property.
+- `/private/tmp/fmt_arc2_slice3_corpus.erl` — complete post-repair public query, with selected input rows and counts derived independently of formatter success. Actual root: `_build/test/lib/lfe` (LFE2.2.2); 35 sorted regular files,830 LFE forms,2062 scanner comments. All35 formatted through `lfmt_pe:format/1`;0 public errors,0 token-projection failures,0 captured/printed ordered-comment mismatches,0 LFE AST mismatches,0 first/second byte mismatches. Exact sorted basenames are retained in the iteration04 ledger Intake. Inputs were only read; formatted outputs were not written over the dependency sources. `church.lfe` and `ping-pong.lfe` are included.
+- `git diff --check` passed before commit; source tracked tree is clean at `a9425f66252961a37b764889ded9b2c6d7c68d10`.
+
+### A2S3-1–8 iteration04 doer row walk
+
+These remain CC proposed-done attestations pending independent CDC review; this is not slice acceptance.
+
+| ID | Iteration04 disposition | Evidence |
+| --- | --- | --- |
+| A2S3-1 | Proposed done | `from_cst/1` preserves source constructor/context shaping; commented lambda and multi-clause defun public regressions pass; all35 corpus AST comparisons pass. |
+| A2S3-2 | Proposed done | Physical scanner end cursors drive CST attachment; escaped/physical/triple/quoted-symbol tests, existing CST tests and AST differential pass. |
+| A2S3-3 | Proposed done | Full35-file public query compares scanner, captured and rendered ordered comment kind/text;2062 comments, zero mismatches. |
+| A2S3-4 | Proposed done | Prefix, dotted-tail, string, constructor closer, pre-close/post-close and exact header/block-placement tests pass. |
+| A2S3-5 | Proposed done | Public formatter passed all35 selected files with zero errors, AST/comment/idempotence/token-projection mismatches. |
+| A2S3-6 | Proposed done | Empty/comment-only/EOF, constructors, nested forms, exact block bytes and structured nested-block rejection pass; independent LFE AST equality passes. |
+| A2S3-7 | Proposed done | `{deps, []}` and Fezzik default retained; final `make check` and8/8 PropEr gates passed. |
+| A2S3-8 | Doer close proposed; independent CDC review pending | Assignment/readback, failure chronology, final gates, actual corpus and this Bubble-up are recorded; CDC owns independent verification and final ledger status. |
+
+### Bubble-up to the arc
+
+**Capability delivered.** The public PE source pipeline now preserves line/block comment text and ownership through physical scanner token ends, opaque CST trivia, source-aware form shaping, and existing layout rules. It keeps code/data contexts and clause/block conventions when comments annotate their inspected forms; multiline block bodies retain their source bytes. The delivered surface is line/block comments in the assigned slice and selected corpus, not universal reader comment syntax.
+
+**Unanticipated findings and owners.** The four R1–R4 gaps were Review1-assigned corrections, not new scope. The additional composition interaction found while repairing them was that a comment's terminal newline cannot be emitted independently of the following sequence/header/closer: the break must sit inside the continuation's `nest(Indent, ...)`, and a final child comment needs a hard break before its close delimiter. CC addressed this in the permitted PE source/test paths; CDC owns independent review. `#;` remains AF-9's skipped-datum/comment-capture limitation, routed to arc07 general-reader/UAT work before arc08 default migration. Richer `#B` bitseg evaluation remains AF-8/arc07. Neither limitation was broadened here.
+
+**Scope as specified versus delivered.** Work stayed within the six allowed paths of the seven-path assignment: the three source modules and their three named focused test modules. No dependency, solver, public formatter API, scanner grammar, default, provider, language frontend, or later-arc work was added. The additional tests exercise specified R1–R4 boundaries, existing line/block ownership and delimiter safety. Source/build ownership is now stable with CDC; no CC acceptance self-signoff is claimed.
+
+### Cache and diagnostic artifact correction
+
+The f416454 report's statement that the owner caches were read-only inputs is too categorical. The initial `rebar3 --version` ran before cache isolation; whether that invocation mutated the shared cache is unknown and cannot be reconstructed from this evidence. Iteration04 compile/check/property runs used the task-local cache stated above. Work targeted the assigned source worktree, not the owner source checkout.
+
+During iteration04, one diagnostic `erl -eval` called nonexistent `lfe_io:parse/1`; the VM terminated and wrote `erl_crash.dump` in the source worktree. That write may have overwritten the previously ignored dump described in the earlier report. The current dump was not inspected, cleaned, staged or committed. Subsequent Erlang diagnostic commands directed crash dumps to `/private/tmp/fmt-arc2-slice3-erl_crash.dump`. Temporary corpus code/log are `/private/tmp/fmt_arc2_slice3_corpus.erl` and `/private/tmp/fmt_arc2_slice3_corpus.log`. No durable product artifacts were added beyond the six committed source/test files and this report.
+
+### f416454 artifacts and boundaries — iteration03 history
+
+At the f416454 handoff, no durable test artifacts had been added outside the five committed source/test files and that assigned planning close report. Temporary query script, formatted comparison files and make-check log were under `/private/tmp`. The ignored 2.1 MiB `erl_crash.dump` observed then was not staged or committed and was preserved at that handoff. The source tracked tree was clean after `f416454696e59961c5591b5db69d6208d535356e`; iteration04's diagnostic-artifact correction above records a later possible overwrite.

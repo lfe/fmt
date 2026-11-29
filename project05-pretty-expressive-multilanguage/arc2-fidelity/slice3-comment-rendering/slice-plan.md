@@ -1,6 +1,6 @@
 # Slice3 — comment rendering through the public PE pipeline
 
-Version 1.1, 2026-11-29. Status: open; Review1 changes required on f416454. Parent: arc2 v1.3 / Project05 v1.3.
+Version 1.2, 2026-11-29. Status: open; Review2 changes required on a9425f6. Parent: arc2 v1.4 / Project05 v1.4.
 
 Deliver a usable local PE candidate whose public `lfmt:format/2` path preserves
 comments at their syntax boundaries, including intra-form comments. Source
@@ -125,17 +125,27 @@ work-verification, agent-coordination, Erlang API/error/data and testing guidanc
 The recipe resolves forced-break and attachment behavior, gives real source
 symbols and falsifiable oracles. No held current-slice design decision.
 
+Review2/iteration05 readiness: CDC re-inspected all remaining sequence/header/
+container boundaries, validated all seven permitted source paths and planning
+manifest paths, and reproduced positive residual witnesses against stable
+a9425f6 using the real public pipeline/LFE reader. Source-cited recipes cover
+receive-after/bodyless clauses as well as flet, transparent prefixes, plain
+data aggregates and explicit data-context re-entry. Existing structured nested-
+block rejection remains the negative witness. No current-slice design decision
+is held, no gate/default/grammar change is authorized.
+
 ## Assignment history
 
 - Initial cc-prompt.md, issued 2026-11-29, predecessor none; superseded during intake.
 - cc-prompt-iteration01.md, issued 2026-11-29, predecessor cc-prompt.md; superseded during intake. Clarifies existing nested-block rejection and raw multiline block indentation. No source pass executed before clarification; refinement passes consumed: 0.
 - cc-prompt-iteration02.md, issued 2026-11-29, predecessor iteration01; superseded during implementation. Correct manifest header path to src/lfmt.hrl; no implementation pass consumed.
 - cc-prompt-iteration03.md, issued 2026-11-29, predecessor iteration02; returned for review f416454, changes required. First substantive corrective continuation during initial corpus self-review: annotation-aware block-argument classification, concrete eif idempotence mismatch and denominator accounting. Two intake-only clarifications consumed no source refinement; initial implementation was still active when this continuation issued.
-- cc-prompt-iteration04.md, issued 2026-11-29, predecessor iteration03; active.
+- cc-prompt-iteration04.md, issued 2026-11-29, predecessor iteration03; returned a9425f6, Review2 changes required.
   First stable-candidate CDC review rejected f416454 for R1–R4; preserve native
   and corpus success plus failed witnesses. This is the second substantive
   corrective assignment (two intake-only prompts did not consume refinements).
-Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration04.md`.
+- cc-prompt-iteration05.md, issued 2026-11-29, predecessor iteration04; active. Consolidated residual R2/R3/R4: binding-container metadata, both-context quote dispatch, compositional pending breaks and same-line trailing chains. Fourth source pass / third substantive corrective refinement; no cap reset.
+Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration05.md`.
 
 ## Version history
 
@@ -144,3 +154,5 @@ Current assignment: `arc2-fidelity/slice3-comment-rendering/cc-prompt-iteration0
   require complete nested annotation inspection. No acceptance weakening or
   grammar/default/provider expansion. See the four independently reproduced
   source witnesses in cdc-verification.md.
+
+- v1.2 — 2026-11-29, Review2: make transparent-prefix pending-break forwarding and closed-container consumption explicit across all sequence paths; preserve binding-container metadata and same-line trailing chains, and apply explicit quote contexts before both ordinary dispatches. These clarify original fidelity obligations; all8 rows remain open pending independent acceptance.
