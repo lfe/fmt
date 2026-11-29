@@ -46,11 +46,18 @@ naming which child surfaced them. Closing runs bottom-up with bubble-ups
 ## Project orientation
 
 `lfmt` is a multi-engine BEAM formatter. **Engine axis** (`lfmt_engine`
-behaviour, `lfmt:new/1`): `fezzik` (heuristic, shipped 0.4.0), `pe`
-(PrettyExpressive / Πₑ — the v0.5.0 work), `pc` (pretty-canny / symbolic-PWL,
-reserved v0.6.0). **Language axis** (v0.5.0): a `language` opts dimension makes
-`pe` multi-language — one reader + one rules module per language (LFE, Erlang,
-Markdown, JavaScript), each validated by a **differential oracle**. The engine
-and front-ends are **zero runtime deps** (`{deps, []}`); `lfe`/`erlfmt`/etc. are
-test-only oracles. The `pe_*` modules are now named `lfmt_pe_*`; arc3/slice2
-engine wiring is committed, with independent acceptance and arc closure pending.
+behaviour, `lfmt:new/1`): `fezzik` (shipped and still the default), `pe`
+(PrettyExpressive / Πₑ), and reserved `pc` (PrettyCanny / symbolic-PWL research).
+The existing `language` dimension is retained, but Project05 now focuses on
+**accurate LFE formatting, operator UAT and an eventual gated PE default**.
+Erlang, Markdown and JavaScript frontends are explicitly deferred by the
+operator's 2026-11-29 decision. Engine and LFE frontend remain **zero runtime
+deps** (`{deps, []}`); LFE stays a test-only oracle.
+
+The `lfmt_pe_*` rename and engine wiring are complete: arc3/slice2 is
+independently accepted and arc3 passed a separate fresh-context composition
+gate on 2026-11-29. See the planning worktree's arc3 close/reviewer records.
+Next is arc2/slice3 comment rendering; current PE output still strips comments.
+Provider backend selection, UAT, dependency adoption and changing the default
+remain later project gates. This planning/acceptance work does not switch the
+actual Fezzik default or publish a package.
