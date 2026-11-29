@@ -73,3 +73,13 @@ record or ledger closure was invented during this migration.
 Project05 remains broader unfinished work: LFE comment fidelity and acceptance,
 width/conventions work, and Erlang/Markdown/JavaScript frontends remain in its
 plan. Review the recovered slice and arc closure before resuming implementation.
+
+## Current Project05 position — 2026-11-29
+
+Project05 v1.3 focuses on accurate LFE formatting, explicit operator UAT and
+an eventual gated PE default migration. Other language frontends are deferred.
+Arc3/slice2 is independently accepted and arc3's separate fresh-context gate
+is ACCEPT; see its `closing-report.md` and `cdc-verification.md`. This updates
+the recovery-time pending state above without rewriting that historical check.
+The next implementation capability is arc2/slice3 comment rendering. No default,
+provider dependency, package publication or operator UAT outcome changed.

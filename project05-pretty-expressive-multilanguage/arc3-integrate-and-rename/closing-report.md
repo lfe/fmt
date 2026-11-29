@@ -2,12 +2,13 @@
 
 ## Candidate and verdict
 
-**Assembled 2026-11-29; independent composition gate pending.** Assembler:
+**CLOSED, 2026-11-29 — independent composition gate ACCEPT.** Assembler:
 Sofie / Codex CDC. Workflow: Two-Contributor. The assembler reviewed the
 historical CC source but does not independently sign off this arc assembly.
 The operator authorised one fresh reviewer subagent for the independent gate.
-Its actual context, reproduced evidence and verdict belong in
-`cdc-verification.md`; that filename identifies the review record, not the
+The fresh reviewer `/root/arc3_independent_gate` independently executed the
+composition and engineering checks and accepted all four arc rows in
+`cdc-verification.md`; that filename identifies the reviewer, not the
 assembler's self-review. No Operator UAT or project acceptance is implied.
 
 Source candidate: `3f5073b` on `release/0.5.x`; integration source `54e2e04`,
@@ -37,14 +38,14 @@ Two planned slices, two delivered and accepted. No slice was dropped, invented
 or silently narrowed. Slice1's low-similarity Git follow caveat remains disclosed;
 three files follow with a 10% rename threshold. No source history rewrite needed.
 
-## Composition evidence — executed by assembler, awaiting independent gate
+## Composition evidence — independently gated
 
 | Arc row | Current assembly result | Evidence |
 | --- | --- | --- |
 | A3-1 | child accepted | Slice1 reconciliation reproduces before/after rename CT283, EUnit375, PropEr8/8, compile/xref/Dialyzer; follow checks pass with disclosed threshold caveat. |
 | A3-2 | child accepted | Slice2 CDC record accounts for all 14 criteria, including comment no-op. |
 | A3-3 | assembled capability demonstrated | Public API formats whole church/ping-pong files; each output AST equals both its input CST AST and independent LFE reader AST; second formatting yields identical bytes on these examples. Legacy module names/calls absent, Fezzik parity unchanged, `pc` reserved. |
-| A3-4 | engine identity preserved | `engine() :: fezzik | pe | pc`; `engine_module(pe) -> lfmt_pe`; constructor accepts `pe`. |
+| A3-4 | engine identity preserved | `engine() :: fezzik \| pe \| pc`; `engine_module(pe) -> lfmt_pe`; constructor accepts `pe`. |
 
 The current source checks pass: `make check` (compile/xref/Dialyzer,
 CT287, EUnit375/0), `rebar3 as test proper` (8/8, 800 cases), and
@@ -69,7 +70,8 @@ git log --follow --find-renames=10% -- test/lfmt_pe_lfe_samples_tests.erl
 ```
 
 The replay script exercises production modules, with no substitute pipeline or
-fallback. Inputs are LFE2.2.2 `examples/church.lfe` (13 forms) and
+fallback. The retained replay now includes the reviewer's stronger check that
+independent LFE also parses each formatted output to the same AST. Inputs are LFE2.2.2 `examples/church.lfe` (13 forms) and
 `examples/ping-pong.lfe` (12 forms). It also checks deferred-language errors,
 unknown-language/`pc` rejection, malformed-source/encoding tagged errors,
 deliberate comment stripping, and default/explicit/direct Fezzik equality.
@@ -125,3 +127,21 @@ integration gate; this arc's original local verification commands were run.
 The current `make proper` target runs only saved regressions, so ordinary
 generated properties were run explicitly. Changing that target is a separately
 tracked follow-up, not a hidden source edit in this close.
+
+## Independent gate and finding dispositions — 2026-11-29
+
+Fresh reviewer `/root/arc3_independent_gate` records **ACCEPT** in
+`cdc-verification.md`, independently reproducing current CT287, EUnit375/0,
+PropEr8/8 and600/600 differential cost equality. Its random oracle run was
+596/600 byte-identical; the assembler's597/600 is a distinct retained run.
+Both meet the specified reported-cost equality gate; byte tie differences
+are not suppressed or presented as the same observation.
+
+Two nonblocking P3 record findings were corrected: literal union pipes in this
+table and slice1's historical ledger were escaped; A3-3 now records portable
+module/path/qualified-call checks and distinguishes10 legitimate CT-function
+text matches from old modules. The original criterion is unchanged. The
+replay artifact incorporates independent LFE output parsing demonstrated by
+that reviewer. Source/configuration bytes remain unchanged. The reviewer's final dated applicability addendum confirms both findings
+resolved, the strengthened replay passing, and the closed status accurate.
+No source repair or acceptance-scope change was needed.

@@ -27,9 +27,11 @@ shared research remains under the root `artifacts/research/`.
 
 Default to the Two-Contributor Workflow. Implementation attestation, current
 test reproduction, independent acceptance, arc composition and operator
-approval are distinct. The recovered project05 arc3/slice2 is committed and
-passes the recorded recovery checks; its original independent acceptance and
-arc-close obligations remain pending. Do not infer closure from the migration.
+approval are distinct. Project05 arc3/slice2 is independently accepted and arc3 is closed with a
+fresh-context composition gate on 2026-11-29. See the arc reviewer record; the
+migration itself did not establish acceptance. Project05 now prioritises LFE
+fidelity, UAT and eventual PE default migration; extra languages are deferred.
+Fezzik remains the actual default until the later safety/UAT/integration gates.
 
 Preserve unrelated work and commit explicit paths. Do not rewrite source
 branches or release tags when maintaining planning history.

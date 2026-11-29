@@ -10,8 +10,9 @@ main([Root]) ->
         A = ast(Source), A = ast(Out),
         {ok, OracleForms} = lfe_io:parse_file(File),
         A = [S || {S, _Line} <- OracleForms],
+        {ok, A} = lfe_io:read_string(binary_to_list(Out)),
         {ok, Again} = lfmt:format(Opts, Out), Out = iolist_to_binary(Again),
-        io:format("PASS whole-file ~s: ~p forms; CST+independent LFE AST equal; second format byte-identical~n", [File, length(A)])
+        io:format("PASS whole-file ~s: ~p forms; CST+independent LFE input/output AST equal; second format byte-identical~n", [File, length(A)])
     end, Files),
     lists:foreach(fun(L) ->
         {error, {language_not_available, L}} = lfmt:format(lfmt:new(#{engine => pe, language => L}), <<"(foo)">>)

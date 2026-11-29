@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.2 — 2026-11-29**. Operator-approved refocus: deliver an
+> Plan of record **v1.3 — 2026-11-29**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -81,7 +81,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | --- | --- | --- | --- |
 | `arc1-poc` | PE solver viability, reference oracles and data-driven rules | Delivered; historical independent arc composition gate still pending | — |
 | `arc2-fidelity` | Faithful LFE reading, comment rendering, corpus acceptance, width model and conventions | Active; reader slices1–2 accepted; slices3–6 resume after arc3 | arc1 capability; arc3 final names/API |
-| `arc3-integrate-and-rename` | Rename `pe_*` to `lfmt_pe_*`; wire PE, the language dimension and LFE registration into the API | Implemented; slice2 acceptance and arc gate being completed | arc2 reader; Project04 API |
+| `arc3-integrate-and-rename` | Rename `pe_*` to `lfmt_pe_*`; wire PE, the language dimension and LFE registration into the API | **Closed 2026-11-29**; both children accepted and fresh-context composition gate ACCEPT | arc2 reader; Project04 API |
 | `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc6-javascript` | JavaScript lexer/parser, frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
@@ -100,8 +100,8 @@ Source recovery commit `54e2e04` contains arc3/slice2's original implementation;
 OTP28. Today the public PE path still strips comments and the library/provider
 still defaults to Fezzik. No UAT or default migration is claimed.
 
-Finish slice2 acceptance and arc3 composition closure, then open arc2/slice3
-comment rendering. Arc2's remaining work is comment rendering, corpus-wide
+Arc3 is now closed: slice2 accepted, slice1 qualifications reconciled and the
+fresh-context arc gate ACCEPT. Next: open arc2/slice3 comment rendering. Arc2's remaining work is comment rendering, corpus-wide
 acceptance, width policy and conventions. Reconcile the older arc1 gate using
 its retained evidence and required composition check rather than redoing all
 accepted slices. The `#B` gap is assigned to arc07 and must be resolved before
@@ -123,6 +123,12 @@ it does not retrospectively change completed arc3 slice criteria.
 | P-5 | Duncan accepts LFE formatting on agreed real code, backed by retained expected-output regressions | Operator UAT verdict linked to exact source/provider candidate and fixtures | serious | operator scope amendment, 2026-11-29 | open | | arc07; testing alone cannot supply operator acceptance |
 
 ## Version History
+
+- **v1.3 — 2026-11-29** (arc3 bubble-up). Record arc3 closed after both child
+  acceptances and an independent composition gate; retain the deliberate comment
+  boundary and resume arc2/slice3 as the next capability. The reviewer corrected
+  a verifier recipe to distinguish CT function names from module identities;
+  no third arc3 slice or project scope change was needed.
 
 - **v1.2 — 2026-11-29** (operator-approved refocus after backend discussion).
   Defer arcs4–6 without assigning another release. Replace the four-language DoD

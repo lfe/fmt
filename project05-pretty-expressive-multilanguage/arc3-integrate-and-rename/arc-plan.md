@@ -5,6 +5,14 @@
 > LFE slices resume *after* this arc, on the new names). Per `project-plan.md`
 > v1.1 + the operator's **rename-first** direction (2026-06-28).
 
+## Current status — 2026-11-29
+
+**Closed.** Both slices are independently accepted; the separate fresh-context
+arc gate is ACCEPT in `cdc-verification.md` against the assembly at `73f5a6f`
+and source `3f5073b`. See `closing-report.md` for composition and bubble-up.
+The operator's Project05 v1.2 refocus defers extra languages; it does not change
+this arc's original engine/language-option integration capability.
+
 ## Capability
 
 After this arc, the PrettyExpressive engine is no longer a stand-alone `pe_*`
@@ -59,12 +67,38 @@ rename.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |----|-----------|--------|--------------|--------|--------|----------|-------|
-| A3-1 | slice1-rename closed | ptr: `slice1-rename/cdc-verification.md` | correctness | arc-plan | open | | attested at close |
-| A3-2 | slice2-pe-integration closed | ptr: `slice2-pe-integration/cdc-verification.md` | correctness | arc-plan | open | | attested at close |
-| A3-3 | **Compose:** `lfmt:new(#{engine => pe, language => lfe})` formats LFE end-to-end through the renamed pipeline; **zero `pe_*` module names** in `src`/`test`/`bench`; `fezzik` path unchanged; `pc` still reserved | arc-scale demo: a fresh `lfmt:format` call on a sample `.lfe` source via the pe engine, plus `grep -rE '\bpe_[a-z]' src test bench \| grep -v lfmt_pe` empty | serious | arc-plan | open | | **reproduce at arc scale** |
-| A3-4 | engine *atom* `pe` preserved (only module names renamed) | grep: `engine() :: fezzik \| pe \| pc` intact; `lfmt:new(#{engine=>pe})` accepted | serious | arc-plan | open | | rename ≠ atom rename |
+| A3-1 | slice1-rename closed | ptr: `slice1-rename/cdc-verification.md` | correctness | arc-plan | done | Child acceptance and qualification reconciliation: `slice1-rename/cdc-verification.md`; arc reviewer independently assessed applicability. | child closure attested by pointer |
+| A3-2 | slice2-pe-integration closed | ptr: `slice2-pe-integration/cdc-verification.md` | correctness | arc-plan | done | Independent slice2 acceptance: `slice2-pe-integration/cdc-verification.md`; arc reviewer independently assessed applicability. | child closure attested by pointer |
+| A3-3 | **Compose:** `lfmt:new(#{engine => pe, language => lfe})` formats LFE end-to-end through the renamed pipeline; **zero `pe_*` module names** in `src`/`test`/`bench`; `fezzik` path unchanged; `pc` still reserved | Whole-file public-API replay plus portable module/path/qualified-call scan; see verifier clarification below | serious | arc-plan | done | **Reproduced at arc scale** by fresh reviewer: `cdc-verification.md`; church/ping-pong AST/repeat-format checks, Fezzik parity and pc reservation pass. | literal broad grep has legitimate CT-function matches |
+| A3-4 | engine *atom* `pe` preserved (only module names renamed) | grep: `engine() :: fezzik \| pe \| pc` intact; `lfmt:new(#{engine=>pe})` accepted | serious | arc-plan | done | **Reproduced** by fresh arc reviewer: preserved type/dispatch identity and live PE constructor checks, `cdc-verification.md`. | rename ≠ atom rename |
+
+## Verification-method clarification — 2026-11-29
+
+The criterion remains **zero old Erlang module identities or module calls**.
+The original broad `pe_*` text grep is preserved as historical intent, but
+matches10 lines of legitimate `pe_lfe_*` / `pe_language_not_available` function
+names in `test/lfmt_SUITE.erl` after integration. Those are not modules.
+On this host `git grep -E` also does not interpret `\b` like `rg`; an empty
+result from that dialect-sensitive expression is not evidence. Use tracked old
+module filenames, declarations and qualified calls, plus xref and the API demo:
+
+```sh
+git ls-files 'src/pe*.erl' 'test/pe*.erl' 'test/prop_pe*.erl'
+git grep -nE '^-module\((pe|pe_[[:alnum:]_]+|prop_pe_[[:alnum:]_]+)\)|(^|[^[:alnum:]_])(pe|pe_[[:alnum:]_]+):' -- src test bench
+```
+
+Both scans have no matches (grep exit1 means no match). Broad text matches
+must be classified, not removed by renaming legitimate engine test cases.
+This is a verifier-method correction, not a weaker scope or acceptance rule.
 
 ## Version History
+
+- **v1.1 — 2026-11-29** (closure after recovered slice2). Record both accepted
+  children and the independently reproduced four-row composition gate; reconcile
+  slice1's old qualifications. Clarify the module-identity verifier after the
+  fresh reviewer found CT-function false positives and a regex dialect issue;
+  no capability, slice count or source criterion changed. Bubble up the LFE
+  fidelity handoff under Project05 v1.2.
 
 - **v1.0 — 2026-06-28** (initial). Two-slice arc (rename → integration),
   rename-first per operator direction; module naming **Option A (uniform
