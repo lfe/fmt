@@ -21,6 +21,9 @@ rebar3.crashdump
 workbench
 priv/images/drafts/
 
+# Misc
+.DS_Store
+
 # Rust differential-oracle crate (slice8): ignore build artifacts, keep source
 # + Cargo.lock (pinned mjl, for a reproducible oracle binary).
 test/oracle/target/
