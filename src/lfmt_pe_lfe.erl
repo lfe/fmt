@@ -242,6 +242,7 @@ from_cst_list([Head | Rest] = Children, code) ->
                             Adapter =
                                 case lfmt_pe_lfe_cst:value(Head) of
                                     'match-lambda' -> fun from_cst_defun_clause/1;
+                                    'cond' -> fun from_cst_cond_clause/1;
                                     _ -> fun from_cst_clause/1
                                 end,
                             {call, [from_cst(Head, code) | [Adapter(C) || C <- Rest]]};
@@ -270,7 +271,16 @@ from_cst_convention(Name, Head, Rest, Children) ->
         'if' ->
             {call, [HeadForm | [from_cst(E, code) || E <- Rest]]};
         'try' ->
-            {call, [HeadForm | [from_cst_try_section(E) || E <- Rest]]};
+            case Rest of
+                [Expr | Sections] ->
+                    {call, [
+                        HeadForm,
+                        from_cst(Expr, code)
+                        | [from_cst_try_section(E) || E <- Sections]
+                    ]};
+                [] ->
+                    {call, [HeadForm]}
+            end;
         'do' ->
             from_cst_do(HeadForm, Rest);
         N when N =:= lc; N =:= bc; N =:= 'list-comp'; N =:= 'binary-comp' ->
@@ -329,6 +339,47 @@ from_cst_try_section(C) ->
             end;
         _ ->
             from_cst(C, code)
+    end.
+
+from_cst_cond_clause(C) ->
+    case lfmt_pe_lfe_cst:kind(C) of
+        list ->
+            with_cst_trivia(
+                C,
+                case lfmt_pe_lfe_cst:children(C) of
+                    [Test | Body] ->
+                        {list, [from_cst_cond_test(Test) | [from_cst(E, code) || E <- Body]]};
+                    [] ->
+                        {list, []}
+                end
+            );
+        _ ->
+            from_cst(C, code)
+    end.
+
+from_cst_cond_test(Test) ->
+    case lfmt_pe_lfe_cst:kind(Test) of
+        list ->
+            case lfmt_pe_lfe_cst:children(Test) of
+                [Op, Pattern | Tail] ->
+                    case {lfmt_pe_lfe_cst:kind(Op), lfmt_pe_lfe_cst:value(Op)} of
+                        {atom, '?='} ->
+                            with_cst_trivia(
+                                Test,
+                                {list, [
+                                    from_cst(Op, code),
+                                    from_cst(Pattern, data)
+                                    | [from_cst(E, code) || E <- Tail]
+                                ]}
+                            );
+                        _ ->
+                            from_cst(Test, code)
+                    end;
+                _ ->
+                    from_cst(Test, code)
+            end;
+        _ ->
+            from_cst(Test, code)
     end.
 
 from_cst_do(Head, [Bindings, Termination | Body]) ->
@@ -458,22 +509,7 @@ from_cst_macro_binding(Binding) ->
     end.
 
 from_cst_macro_clause(C) ->
-    case lfmt_pe_lfe_cst:kind(C) of
-        string ->
-            from_cst(C, data);
-        list ->
-            case lfmt_pe_lfe_cst:children(C) of
-                [Head | _] ->
-                    case {lfmt_pe_lfe_cst:kind(Head), lfmt_pe_lfe_cst:value(Head)} of
-                        {atom, spec} -> from_cst(C, data);
-                        _ -> from_cst_clause(C)
-                    end;
-                _ ->
-                    from_cst_clause(C)
-            end;
-        _ ->
-            from_cst_clause(C)
-    end.
+    from_cst_clause(C).
 
 cst_macro_args(Args) ->
     case lfmt_pe_lfe_cst:kind(Args) of
@@ -787,6 +823,7 @@ from_sexpr_code([Head | Rest]) when is_atom(Head) ->
             Adapter =
                 case Head of
                     'match-lambda' -> fun defun_clause/1;
+                    'cond' -> fun cond_clause/1;
                     _ -> fun clause/1
                 end,
             {call, [{sym, Kw} | [Adapter(C) || C <- Rest]]};
@@ -807,7 +844,16 @@ from_sexpr_convention(Head, Rest) ->
         'if' ->
             {call, [H | [from_sexpr(E, code) || E <- Rest]]};
         'try' ->
-            {call, [H | [from_sexpr_try_section(E) || E <- Rest]]};
+            case Rest of
+                [Expr | Sections] ->
+                    {call, [
+                        H,
+                        from_sexpr(Expr, code)
+                        | [from_sexpr_try_section(E) || E <- Sections]
+                    ]};
+                [] ->
+                    {call, [H]}
+            end;
         'do' ->
             from_sexpr_do(H, Rest);
         N when N =:= lc; N =:= bc; N =:= 'list-comp'; N =:= 'binary-comp' ->
@@ -853,6 +899,21 @@ from_sexpr_try_section([Section | Rest]) when Section =:= 'after' ->
     {list, [from_sexpr(Section, code) | [from_sexpr(E, code) || E <- Rest]]};
 from_sexpr_try_section(Other) ->
     from_sexpr(Other, code).
+
+cond_clause(C) when is_list(C) ->
+    case split_improper(C, []) of
+        {proper, [Test | Body]} ->
+            {list, [cond_test(Test) | [from_sexpr(E, code) || E <- Body]]};
+        _ ->
+            from_sexpr(C, code)
+    end;
+cond_clause(C) ->
+    from_sexpr(C, code).
+
+cond_test(['?=' = Op, Pattern | Tail]) ->
+    {list, [from_sexpr(Op, code), from_sexpr(Pattern, data) | [from_sexpr(E, code) || E <- Tail]]};
+cond_test(Test) ->
+    from_sexpr(Test, code).
 
 from_sexpr_do(H, [Bindings, Termination | Body]) ->
     {call, [
@@ -955,12 +1016,9 @@ sexpr_macro_meta_form(_Form, _Rest) ->
     false.
 
 from_sexpr_macro_clause(C) when is_list(C) ->
-    case C of
-        [spec | _] -> from_sexpr(C, data);
-        _ -> clause(C)
-    end;
+    clause(C);
 from_sexpr_macro_clause(C) ->
-    from_sexpr(C, data).
+    clause(C).
 
 macro_args(A) when is_atom(A) -> traditional;
 macro_args(A) when is_list(A) ->
@@ -1679,16 +1737,20 @@ traditional_macro_args(Args) ->
             false
     end.
 
-split_macrolet_meta([{str, _} = Form | Rest], Acc) when Rest =/= [] ->
-    split_macrolet_meta(Rest, [Form | Acc]);
-split_macrolet_meta([{trivia, _Meta, {str, _}} = Form | Rest], Acc) when Rest =/= [] ->
-    split_macrolet_meta(Rest, [Form | Acc]);
-split_macrolet_meta([{list, [{sym, <<"spec">>} | _]} = Form | Rest], Acc) ->
-    split_macrolet_meta(Rest, [Form | Acc]);
-split_macrolet_meta([{trivia, _Meta, {list, [{sym, <<"spec">>} | _]}} = Form | Rest], Acc) ->
-    split_macrolet_meta(Rest, [Form | Acc]);
-split_macrolet_meta(Rest, Acc) ->
-    {lists:reverse(Acc), Rest}.
+split_macrolet_meta([Form | Rest], Acc) ->
+    case macrolet_meta_form(Form, Rest) of
+        true -> split_macrolet_meta(Rest, [Form | Acc]);
+        false -> {lists:reverse(Acc), [Form | Rest]}
+    end;
+split_macrolet_meta([], Acc) ->
+    {lists:reverse(Acc), []}.
+
+macrolet_meta_form(Form, Rest) ->
+    case unwrap_form(Form) of
+        {str, _} -> Rest =/= [];
+        {list, [Head | _]} -> head_symbol(Head) =:= {ok, <<"spec">>};
+        _ -> false
+    end.
 
 %% (defun name clause…) / (defun name (args) body…)
 def_form(Kw, [Name | Rest], Meta, Ctx, B) ->

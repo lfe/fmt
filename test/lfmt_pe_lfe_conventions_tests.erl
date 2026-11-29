@@ -29,14 +29,20 @@ registry_contains_convention_names_test() ->
     lists:foreach(fun({Name, Rule}) -> ?assertEqual(Rule, maps:get(Name, Rules)) end, Expected).
 
 invalid_distinguished_params_rejected_test() ->
-    Path = tmp_rules("{rules_version, 1}.\n{rule, \"prog1\", distinguished, [0]}.\n"),
-    try
-        ?assertError(
-            {invalid_style_params, distinguished, [0], "prog1"}, lfmt_pe_lfe:read_rules(Path)
+    with_scratch_dir(fun(Root) ->
+        with_exclusive_file(
+            Root,
+            "rules",
+            ".eterm",
+            <<"{rules_version, 1}.\n{rule, \"prog1\", distinguished, [0]}.\n">>,
+            fun(Path) ->
+                ?assertError(
+                    {invalid_style_params, distinguished, [0], "prog1"},
+                    lfmt_pe_lfe:read_rules(Path)
+                )
+            end
         )
-    after
-        file:delete(Path)
-    end.
+    end).
 
 narrow_palette_goldens_test_() ->
     Cases = [
@@ -81,6 +87,131 @@ ordinary_after_clause_is_not_receive_timeout_test() ->
     Form = first_form(Source),
     ?assertEqual(Form, first_sexpr(Source)),
     ?assertNotEqual(nomatch, binary:match(width(Source, 80), <<"(after first second)">>)).
+
+try_expression_is_code_before_contextual_sections_test() ->
+    Long = binary:copy(<<"x">>, 70),
+    TryIf = <<"(try (if condition ", Long/binary, " okay) (after done))">>,
+    TryCase = <<"(try (case subject (value result)) (after done))">>,
+    TryCatch = <<"(try (catch (error recover)) (after done))">>,
+    IfForm = first_form(TryIf),
+    ?assertMatch({call, [{sym, <<"try">>}, {call, [{sym, <<"if">>} | _]} | _]}, IfForm),
+    ?assertEqual(IfForm, first_sexpr(TryIf)),
+    ?assertMatch(
+        {call, [{sym, <<"try">>}, {call, [{sym, <<"case">>} | _]} | _]},
+        first_form(TryCase)
+    ),
+    ?assertEqual(first_form(TryCase), first_sexpr(TryCase)),
+    ?assertMatch(
+        {call, [{sym, <<"try">>}, {call, [{sym, <<"catch">>} | _]} | _]},
+        first_form(TryCatch)
+    ),
+    lists:foreach(fun(Source) -> _ = assert_public_roundtrip(Source) end, [TryIf, TryCase, TryCatch]),
+    ?assertEqual(
+        <<"(try (if condition\n  ", Long/binary, "\n  okay)\n  (after done))\n">>,
+        public_format(TryIf)
+    ),
+    ?assertEqual(
+        <<"(try (if condition\n  ", Long/binary, "\n  okay)\n  (after done))">>,
+        width(TryIf, 60)
+    ).
+
+cond_tests_are_code_and_question_patterns_are_structural_test() ->
+    Long = binary:copy(<<"x">>, 70),
+    Cond = <<"(cond ((if condition ", Long/binary, ") result))">>,
+    Question = <<"(cond ((?= (list if) (when (if condition yes no))) result))">>,
+    CondForm = first_form(Cond),
+    ?assertMatch(
+        {call, [{sym, <<"cond">>}, {list, [{call, [{sym, <<"if">>} | _]}, {sym, <<"result">>}]}]},
+        CondForm
+    ),
+    ?assertEqual(CondForm, first_sexpr(Cond)),
+    QuestionForm = first_form(Question),
+    ?assertMatch(
+        {call, [
+            {sym, <<"cond">>},
+            {list, [
+                {list, [
+                    {sym, <<"?=">>},
+                    {list, [{sym, <<"list">>}, {sym, <<"if">>}]},
+                    {call, [{sym, <<"when">>}, {call, [{sym, <<"if">>} | _]}]}
+                ]},
+                {sym, <<"result">>}
+            ]}
+        ]},
+        QuestionForm
+    ),
+    ?assertEqual(QuestionForm, first_sexpr(Question)),
+    _ = assert_public_roundtrip(Cond),
+    _ = assert_public_roundtrip(Question),
+    ?assertEqual(
+        <<"(cond\n  ((if condition\n    ", Long/binary, ")\n    result))\n">>,
+        public_format(Cond)
+    ).
+
+macrolet_metadata_prefix_and_later_spec_pattern_are_distinct_test() ->
+    Long = binary:copy(<<"x">>, 70),
+    LaterSpec = <<"(macrolet ((m (args (first x)) (spec (if condition yes no)))) (m value))">>,
+    LaterForm = first_form(LaterSpec),
+    ?assertMatch(
+        {call, [
+            {sym, <<"macrolet">>},
+            {list, [
+                {list, [
+                    {sym, <<"m">>},
+                    _,
+                    {list, [{sym, <<"spec">>}, {call, [{sym, <<"if">>} | _]}]}
+                ]}
+            ]},
+            _
+        ]},
+        LaterForm
+    ),
+    ?assertEqual(LaterForm, first_sexpr(LaterSpec)),
+    _ = assert_public_roundtrip(LaterSpec),
+    LaterLong =
+        <<"(macrolet ((m (args (first x)) (spec (if condition ", Long/binary,
+            " yes)))) (m value))">>,
+    _ = assert_public_roundtrip(LaterLong),
+    ?assertEqual(
+        <<"(macrolet\n  ((m\n     (args (first x))\n     (spec\n       (if condition\n         ",
+            Long/binary, "\n         yes))))\n  (m value))\n">>,
+        public_format(LaterLong)
+    ),
+    LeadingSpec = <<"(macrolet ((m (spec ; metadata\n (m (do 1))))) (m value))">>,
+    LeadingForm = first_form(LeadingSpec),
+    ?assertMatch(
+        {call, [
+            {sym, <<"macrolet">>},
+            {list, [
+                {list, [
+                    {sym, <<"m">>},
+                    {list, [
+                        {trivia, _, {sym, <<"spec">>}},
+                        {list, [{sym, <<"m">>}, {list, [{sym, <<"do">>}, {int, 1}]}]}
+                    ]}
+                ]}
+            ]},
+            _
+        ]},
+        LeadingForm
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"macrolet">>},
+            {list, [
+                {list, [
+                    {sym, <<"m">>},
+                    {list, [
+                        {sym, <<"spec">>},
+                        {list, [{sym, <<"m">>}, {list, [{sym, <<"do">>}, {int, 1}]}]}
+                    ]}
+                ]}
+            ]},
+            _
+        ]},
+        first_sexpr(LeadingSpec)
+    ),
+    _ = assert_public_roundtrip(LeadingSpec).
 
 defmodule_custom_attribute_is_data_test() ->
     Source = <<"(defmodule sample (custom (do 1)))">>,
@@ -313,7 +444,62 @@ public_default80_long_witnesses_test() ->
         }
     ],
     lists:foreach(
-        fun({Source, Expected}) -> ?assertEqual(Expected, public_format(Source)) end, Cases
+        fun({Source, Expected}) ->
+            _ = assert_public_roundtrip(Source),
+            ?assertEqual(Expected, public_format(Source))
+        end,
+        Cases
+    ).
+
+wide_palette_goldens_test_() ->
+    Cases = [
+        <<"(if (test x) (yes x) (no x))">>,
+        <<"(try (work x) (case (value (use value))) (catch (_ (recover))) (after (cleanup)))">>,
+        <<"(do ((x 0 (+ x 1))) ((done x) x) (tick x))">>,
+        <<"(lc ((<- x xs) (ok x)) (emit x))">>,
+        <<"(prog1 (first x) (side x) (finish))">>,
+        <<"(prog2 a b (side x) (finish))">>,
+        <<"(macrolet ((m (if (list 'quote if)) (_ (list 'quote 'fallback)))) (m a b))">>,
+        <<"(macrolet ((m args (list 'quote args))) (m a b))">>,
+        <<"(define-module sample (export (run 1)))">>
+    ],
+    [
+        {binary_to_list(Source), fun() -> ?assertEqual(Source, width(Source, 100)) end}
+     || Source <- Cases
+    ].
+
+ordinary_parent_keeps_nested_if_body_step_test() ->
+    Long = binary:copy(<<"x">>, 70),
+    Source = <<"(f (if condition ", Long/binary, " okay) tail)">>,
+    Expected = <<"(f (if condition\n     ", Long/binary, "\n     okay)\n   tail)\n">>,
+    _ = assert_public_roundtrip(Source),
+    ?assertEqual(Expected, public_format(Source)).
+
+comment_only_gaps_and_nested_block_prefix_composition_test() ->
+    Sources = [
+        <<"(do (; empty bindings\n) ((done result) result) (tick))">>,
+        <<"(begin (if test (begin ; nested block\n (prog1 first ; body line\n second))) (if other yes no))">>,
+        <<"(begin '( ; prefix trail\n (if condition yes no)) (if test (begin (prog2 a b))) )">>,
+        <<"(if ' #|one|# #|two|# ; tail\n condition yes no)">>
+    ],
+    lists:foreach(
+        fun(Source) ->
+            _ = assert_public_roundtrip(Source),
+            ?assertEqual(boundary_roles(Source), boundary_roles(public_format(Source)))
+        end,
+        Sources
+    ),
+    Roles = boundary_roles(lists:nth(4, Sources)),
+    ?assert(
+        lists:any(
+            fun
+                ({[1, 2], prefix_trail, block, <<"one">>}) -> true;
+                ({[1, 2], prefix_trail, block, <<"two">>}) -> true;
+                ({[1, 2], prefix_trail, line, <<" tail">>}) -> true;
+                (_) -> false
+            end,
+            Roles
+        )
     ).
 
 width(Source, Width) ->
@@ -354,19 +540,18 @@ read_utf8(Source) ->
     Forms.
 
 read_compiler_file(Source) ->
-    Path = tmp_source(Source),
-    try
-        {ok, FormLines} = lfe_io:parse_file(Path),
-        [Form || {Form, _Line} <- FormLines]
-    after
-        file:delete(Path)
-    end.
+    with_scratch_dir(fun(Root) ->
+        with_exclusive_file(Root, "source", ".lfe", Source, fun(Path) ->
+            {ok, FormLines} = lfe_io:parse_file(Path),
+            [Form || {Form, _Line} <- FormLines]
+        end)
+    end).
 
 comment_pairs(Source) ->
     [{Kind, Text} || {comment, {Kind, Text}, _Pos} <- lfmt_pe_lfe_scan:scan(Source)].
 
 boundary_roles(Source) ->
-    cst_comment_roles(lfmt_pe_lfe_cst:read(Source), []).
+    lists:sort(cst_comment_roles(lfmt_pe_lfe_cst:read(Source), [])).
 
 cst_comment_roles(Nodes, Parent) -> cst_comment_roles(Nodes, Parent, 1).
 
@@ -375,28 +560,63 @@ cst_comment_roles([], _Parent, _Index) ->
 cst_comment_roles([Node | Rest], Parent, Index) ->
     Path = Parent ++ [Index],
     Own = [
-        {Path, Field, comment_pairs_value(Cs)}
+        {Path, normalize_role(Field, Node), Kind, Text}
      || {Field, Cs} <- [
             {leading, lfmt_pe_lfe_cst:lead(Node)},
+            {prefix_trail, lfmt_pe_lfe_cst:prefix_trail(Node)},
+            {dot_lead, lfmt_pe_lfe_cst:dot_lead(Node)},
+            {dot_trail, lfmt_pe_lfe_cst:dot_trail(Node)},
             {interior, lfmt_pe_lfe_cst:interior(Node)},
             {pre_close, lfmt_pe_lfe_cst:pre_close(Node)},
             {trailing, lfmt_pe_lfe_cst:trail(Node)}
         ],
-        Cs =/= []
+        {Kind, Text, _Pos} <- Cs
     ],
     ChildRoles = cst_comment_roles(lfmt_pe_lfe_cst:children(Node), Path),
     Own ++ ChildRoles ++ cst_comment_roles(Rest, Parent, Index + 1).
 
-comment_pairs_value(Comments) -> [{Kind, Text} || {Kind, Text, _Pos} <- Comments].
+normalize_role(Field, Node) when Field =:= interior; Field =:= pre_close ->
+    case {lfmt_pe_lfe_cst:kind(Node), lfmt_pe_lfe_cst:children(Node)} of
+        {Kind, []} when Kind =:= list; Kind =:= tuple; Kind =:= map; Kind =:= binary_ctor ->
+            empty_interior;
+        _ ->
+            Field
+    end;
+normalize_role(Field, _Node) ->
+    Field.
 
-tmp_source(Source) ->
-    Name = "lfmt_conventions_src_" ++ integer_to_list(erlang:unique_integer([positive])) ++ ".lfe",
-    Path = filename:join(os:getenv("TMPDIR", "/tmp"), Name),
-    ok = file:write_file(Path, Source),
-    Path.
+with_scratch_dir(Fun) ->
+    {ok, Root} = create_scratch_dir(10),
+    try
+        Fun(Root)
+    after
+        _ = file:del_dir_r(Root)
+    end.
 
-tmp_rules(Content) ->
-    Name = "lfmt_conventions_" ++ integer_to_list(erlang:unique_integer([positive])) ++ ".eterm",
-    Path = filename:join(os:getenv("TMPDIR", "/tmp"), Name),
-    ok = file:write_file(Path, Content),
-    Path.
+create_scratch_dir(0) ->
+    error(scratch_collision_limit);
+create_scratch_dir(Attempts) ->
+    Temp = os:getenv("TMPDIR", "/private/tmp"),
+    Unique =
+        integer_to_list(erlang:unique_integer([positive, monotonic])) ++ "-" ++
+            integer_to_list(erlang:system_time(nanosecond)),
+    Path = filename:join(Temp, "fmt-arc2-s6-it02-" ++ Unique),
+    case file:make_dir(Path) of
+        ok -> {ok, Path};
+        {error, eexist} -> create_scratch_dir(Attempts - 1);
+        {error, Reason} -> error({scratch_create_failed, Reason})
+    end.
+
+with_exclusive_file(Root, Prefix, Extension, Bytes, Fun) ->
+    Name =
+        Prefix ++ "-" ++ integer_to_list(erlang:unique_integer([positive, monotonic])) ++ Extension,
+    Path = filename:join(Root, Name),
+    {ok, Device} = file:open(Path, [write, binary, exclusive]),
+    try
+        ok = file:write(Device, Bytes),
+        ok = file:close(Device),
+        Fun(Path)
+    after
+        _ = file:close(Device),
+        _ = file:delete(Path)
+    end.
