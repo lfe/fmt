@@ -1,6 +1,6 @@
 # Slice6 — deferred LFE conventions
 
-Version1.3 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.5 /
+Version1.4 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.5 /
 Project05 v1.5; prerequisite slices3–5 independently accepted. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
@@ -187,3 +187,27 @@ Changing the bundled registry may advance that private cache-generation key so
 an older loaded registry cannot masquerade as the new bundle in a long-lived
 VM. No new cache mechanism, public reload API or hot-upgrade promise is needed.
 Final prompt will bind the exact small change after current-source revalidation.
+
+## Existing binder-container dependency — draft v1.4
+
+The same source inventory shows flet/fletrec and let/let* are absent from
+special_form dispatch, leaving their production binding containers code-shaped.
+Their existing palettes already expect structural lists. New registered names
+must not become palette calls in function/variable binding positions. Include
+the minimal structural adapters for these existing binder containers alongside
+the new macrolet/core-pair adapters: retain every original outer/binding list's
+trivia, and keep actual value/definition/body expressions code-shaped. Mirror
+the structure in from_sexpr, preserving its established value/byte contracts.
+
+Pinned lfe_macro.erl:1015–1035 resolves flet/fletrec/macrolet's defun/defmacro
+forms; reuse the source arglist/matching-clause distinction already specified.
+For let/let*, lfe_lint.erl:1427–1438 explicitly accepts `[Pattern,Value]` or
+`[Pattern,[when|Guards],Value]`. Preserve that guarded binding shape rather
+than assuming every binding is a two-element pair; pattern positions do not
+dispatch code palette styles, while guards/value expressions do. Add source
+role/layout/comment witnesses using newly registered names in these binding
+positions, including a real nested code expression with the same name so a
+blanket data conversion cannot pass. This is a source-shaping dependency of
+the authorised new palette, not an additional registry family or grammar
+validator. Historical explicit-form80-row checks remain as already specified;
+actual changed public layout must follow the authored structural roles.
