@@ -1,0 +1,402 @@
+%%% @doc Public LFE convention palette and source-shaping regressions.
+-module(lfmt_pe_lfe_conventions_tests).
+
+-include_lib("eunit/include/eunit.hrl").
+
+registry_contains_convention_names_test() ->
+    Rules = lfmt_pe_lfe:load_rules(),
+    Expected = [
+        {<<"if">>, {conditional, []}},
+        {<<"try">>, {'try', []}},
+        {<<"do">>, {loop, []}},
+        {<<"lc">>, {comprehension, []}},
+        {<<"bc">>, {comprehension, []}},
+        {<<"list-comp">>, {comprehension, []}},
+        {<<"binary-comp">>, {comprehension, []}},
+        {<<"prog1">>, {distinguished, [1]}},
+        {<<"prog2">>, {distinguished, [2]}},
+        {<<"define-module">>, {distinguished, [1]}},
+        {<<"let-function">>, {'let-binds', []}},
+        {<<"letrec-function">>, {'let-binds', []}},
+        {<<"let-macro">>, {'let-binds', []}},
+        {<<"let-syntax">>, {'let-binds', []}},
+        {<<"macrolet">>, {'macro-binds', []}},
+        {<<"extend-module">>, {block, []}},
+        {<<"begin">>, {block, []}},
+        {<<"syntax-rules">>, {block, []}},
+        {<<"macro">>, {block, []}}
+    ],
+    lists:foreach(fun({Name, Rule}) -> ?assertEqual(Rule, maps:get(Name, Rules)) end, Expected).
+
+invalid_distinguished_params_rejected_test() ->
+    Path = tmp_rules("{rules_version, 1}.\n{rule, \"prog1\", distinguished, [0]}.\n"),
+    try
+        ?assertError(
+            {invalid_style_params, distinguished, [0], "prog1"}, lfmt_pe_lfe:read_rules(Path)
+        )
+    after
+        file:delete(Path)
+    end.
+
+narrow_palette_goldens_test_() ->
+    Cases = [
+        {12, <<"(if (test x) (yes x) (no x))">>, <<"(if (test x)\n  (yes x)\n  (no x))">>},
+        {20,
+            <<"(try (work x) (case (value (use value))) (catch (_ (recover))) (after (cleanup)))">>,
+            <<"(try (work x)\n  (case\n    (value\n      (use value)))\n  (catch\n    (_ (recover)))\n  (after (cleanup)))">>},
+        {34, <<"(do ((x 0 (+ x 1))) ((done x) x) (tick x))">>,
+            <<"(do ((x 0 (+ x 1))) ((done x) x)\n  (tick x))">>},
+        {26, <<"(lc ((<- x xs) (ok x)) (emit x))">>, <<"(lc ((<- x xs) (ok x))\n  (emit x))">>},
+        {20, <<"(prog1 (first x) (side x) (finish))">>,
+            <<"(prog1 (first x)\n  (side x)\n  (finish))">>},
+        {20, <<"(prog2 a b (side x) (finish))">>, <<"(prog2 a b\n  (side x)\n  (finish))">>},
+        {40, <<"(macrolet ((m (if (list 'quote if)) (_ (list 'quote 'fallback)))) (m a b))">>,
+            <<"(macrolet\n  ((m\n     (if (list 'quote if))\n     (_ (list 'quote 'fallback))))\n  (m a b))">>},
+        {26, <<"(macrolet ((m args (list 'quote args))) (m a b))">>,
+            <<"(macrolet\n  ((m args\n     (list 'quote args)))\n  (m a b))">>},
+        {20, <<"(define-module sample (export (run 1)))">>,
+            <<"(define-module sample\n  (export (run 1)))">>}
+    ],
+    [
+        {binary_to_list(Source), fun() -> ?assertEqual(Expected, width(Source, W)) end}
+     || {W, Source, Expected} <- Cases
+    ].
+
+from_sexpr_matches_cst_roles_test_() ->
+    Sources = [
+        <<"(if (test x) (yes x) (no x))">>,
+        <<"(try (work x) (case (value (use value))) (catch (_ (recover))) (after (cleanup)))">>,
+        <<"(do ((x 0 (+ x 1))) ((done x) x) (tick x))">>,
+        <<"(lc ((<- x xs) (ok x)) (emit x))">>,
+        <<"(binary-comp ((<= (binary x) (binary-source x))) (emit x))">>,
+        <<"(prog1 (first x) (side x) (finish))">>,
+        <<"(prog2 a b (side x) (finish))">>,
+        <<"(macrolet ((m args (list 'quote args))) (m a b))">>,
+        <<"(macrolet ((m (if (list 'quote if)) (_ (list 'quote 'fallback)))) (m a b))">>
+    ],
+    [?_assertEqual(width(Source, 26), sexpr_width(Source, 26)) || Source <- Sources].
+
+ordinary_after_clause_is_not_receive_timeout_test() ->
+    Source = <<"(case subject (value (after first second)))">>,
+    Form = first_form(Source),
+    ?assertEqual(Form, first_sexpr(Source)),
+    ?assertNotEqual(nomatch, binary:match(width(Source, 80), <<"(after first second)">>)).
+
+defmodule_custom_attribute_is_data_test() ->
+    Source = <<"(defmodule sample (custom (do 1)))">>,
+    Expected =
+        {call, [
+            {sym, <<"defmodule">>},
+            {sym, <<"sample">>},
+            {list, [{sym, <<"custom">>}, {list, [{sym, <<"do">>}, {int, 1}]}]}
+        ]},
+    ?assertEqual(Expected, first_form(Source)),
+    ?assertEqual(Expected, first_sexpr(Source)),
+    ?assertEqual(<<"(defmodule sample (custom (do 1)))\n">>, public_format(Source)).
+
+defmodule_attribute_comments_roundtrip_test() ->
+    Source = <<"(defmodule sample ; module name\n (custom ; attribute\n (do 1)))">>,
+    Output = public_format(Source),
+    ?assertEqual(read_utf8(Source), read_utf8(Output)),
+    ?assertEqual(read_compiler_file(Source), read_compiler_file(Output)),
+    ?assertEqual(comment_pairs(Source), comment_pairs(Output)),
+    ?assertEqual(Output, public_format(Output)),
+    ?assertEqual(boundary_roles(Source), boundary_roles(Output)),
+    ?assertEqual(
+        <<"(defmodule sample (custom (do 1)))\n">>,
+        public_format(<<"(defmodule sample (custom (do 1)))">>)
+    ).
+
+lambda_argument_symbols_are_data_but_body_is_code_test() ->
+    Source = <<"(lambda (if ; argument name\n x y) (if x yes no))">>,
+    Form = first_form(Source),
+    ?assertMatch(
+        {call, [{sym, <<"lambda">>}, {list, [{trivia, _, {sym, <<"if">>}} | _]}, {call, _}]}, Form
+    ),
+    Output = assert_public_roundtrip(Source),
+    Narrow = width(Source, 16),
+    ?assertNotEqual(nomatch, binary:match(Narrow, <<"if x">>)),
+    ?assert(byte_size(Output) > 0).
+
+match_lambda_arguments_and_flet_matching_are_structural_test() ->
+    MatchLambda = <<"(match-lambda ((if) (use if)) ((_ ) (fallback)))">>,
+    Flet = <<"(flet ((f ((if) (use if)) ((_ ) (fallback)))) (f value))">>,
+    ?assertMatch({call, [{sym, <<"match-lambda">>} | _]}, first_form(MatchLambda)),
+    ?assertEqual(read_utf8(MatchLambda), read_utf8(assert_public_roundtrip(MatchLambda))),
+    ?assertEqual(read_utf8(Flet), read_utf8(assert_public_roundtrip(Flet))).
+
+flet_and_fletrec_exp_meta_are_data_test() ->
+    Flet = <<"(flet ((f (x) \"doc\" (spec (f 1)) (if x yes no))) (f value))">>,
+    FletRec = <<"(fletrec ((f \"doc\" (spec (f 1)) ((x) (if x yes no)))) (f value))">>,
+    lists:foreach(
+        fun(Source) ->
+            ?assertEqual(first_form(Source), first_sexpr(Source)),
+            _ = assert_public_roundtrip(Source)
+        end,
+        [Flet, FletRec]
+    ),
+    Commented =
+        <<"(flet ((f (x) ; doc follows\n \"doc\" ; spec follows\n (spec (f 1)) ; body follows\n (if x yes no))) (f value))">>,
+    _ = assert_public_roundtrip(Commented).
+
+guarded_let_and_core_pair_binders_keep_roles_test() ->
+    Let = <<"(let ((if (when (guard x)) (if x yes no))) (if x yes no))">>,
+    LetFunction = <<"(let-function ((f (lambda (x) (if x yes no)))) (f value))">>,
+    LetRec = <<"(letrec-function ((f (lambda (x) (if x yes no)))) (f value))">>,
+    LetMacro = <<"(let-macro ((m (lambda (args) (if args yes no)))) (m value))">>,
+    ?assertMatch(
+        {call, [{sym, <<"let">>}, {list, [{list, [{sym, <<"if">>}, {call, _}, {call, _}]}]} | _]},
+        first_form(Let)
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"let-function">>},
+            {list, [{list, [{sym, <<"f">>}, {call, [{sym, <<"lambda">>} | _]}]}]}
+            | _
+        ]},
+        first_form(LetFunction)
+    ),
+    lists:foreach(
+        fun(Source) ->
+            Output = assert_public_roundtrip(Source),
+            ?assert(byte_size(Output) > 0)
+        end,
+        [Let, LetFunction, LetRec, LetMacro]
+    ).
+
+commented_convention_boundaries_roundtrip_test() ->
+    Sources = [
+        <<"(if ; head\n (test x) ; condition\n (yes x) ; branch\n (no x))">>,
+        <<"(try (work x) ; expression\n (case ; section head\n (value (use value))) (after (cleanup)))">>,
+        <<"(do ((x 0 1 ; binding\n)) ((done x) x) (tick x))">>,
+        <<"(macrolet ((m args ; macro args\n (list 'quote args))) (m a b))">>,
+        <<"(macrolet ((m \"doc\" ; metadata\n (spec (m 1)) (args (if args yes no)))) (m x))">>
+    ],
+    lists:foreach(
+        fun(Source) -> ?assert(byte_size(assert_public_roundtrip(Source)) > 0) end, Sources
+    ).
+
+traditional_macrolet_meta_is_data_and_body_is_code_test() ->
+    Source = <<"(macrolet ((m (x) \"doc\" (spec (m (do 1))) (if x yes no))) (m value))">>,
+    ExpectedBinding =
+        {list, [
+            {sym, <<"m">>},
+            {list, [{sym, <<"x">>}]},
+            {str, <<"doc">>},
+            {list, [
+                {sym, <<"spec">>},
+                {list, [{sym, <<"m">>}, {list, [{sym, <<"do">>}, {int, 1}]}]}
+            ]},
+            {call, [{sym, <<"if">>}, {sym, <<"x">>}, {sym, <<"yes">>}, {sym, <<"no">>}]}
+        ]},
+    ?assertMatch(
+        {call, [{sym, <<"macrolet">>}, {list, [ExpectedBinding]} | _]},
+        first_form(Source)
+    ),
+    ?assertMatch(
+        {call, [{sym, <<"macrolet">>}, {list, [ExpectedBinding]} | _]},
+        first_sexpr(Source)
+    ),
+    Commented =
+        <<"(macrolet ((m (x) ; doc follows\n \"doc\" ; spec follows\n (spec (m (do 1))) ; body follows\n (if x yes no))) (m value))">>,
+    _ = assert_public_roundtrip(Commented).
+
+macrolet_after_pattern_is_not_a_timeout_test() ->
+    Source = <<"(macrolet ((m (after (first x) (second x)))) (m a b))">>,
+    Output = assert_public_roundtrip(Source),
+    Narrow = width(Source, 20),
+    ?assertNotEqual(nomatch, binary:match(Narrow, <<"(after\n">>)),
+    ?assertNotEqual(nomatch, binary:match(Narrow, <<"(first x)">>)),
+    ?assertNotEqual(nomatch, binary:match(Narrow, <<"(second x)">>)),
+    ?assert(byte_size(Output) > 0).
+
+try_after_pattern_and_receive_timeout_are_contextual_test() ->
+    Try = <<"(try value (case (after (first x) (second x))) (after cleanup))">>,
+    Receive = <<"(receive (msg (case msg ((ok x) x))) (after 100 timeout))">>,
+    TryOut = assert_public_roundtrip(Try),
+    ReceiveOut = assert_public_roundtrip(Receive),
+    TryNarrow = width(Try, 20),
+    ReceiveNarrow = width(Receive, 18),
+    ?assertNotEqual(nomatch, binary:match(TryNarrow, <<"(after\n">>)),
+    ?assertNotEqual(nomatch, binary:match(ReceiveNarrow, <<"(after 100">>)),
+    ?assert(byte_size(TryOut) > 0 andalso byte_size(ReceiveOut) > 0).
+
+quoted_names_stay_data_and_comma_reenters_code_test() ->
+    Quoted = <<"'(if (test x) (yes x) (no x))">>,
+    Unquoted = <<"`(, (if (test x) (yes x) (no x)))">>,
+    ?assertMatch({quote, {list, _}}, first_form(Quoted)),
+    ?assertEqual(read_utf8(Quoted), read_utf8(assert_public_roundtrip(Quoted))),
+    ?assertEqual(read_utf8(Unquoted), read_utf8(assert_public_roundtrip(Unquoted))).
+
+comprehension_aliases_reach_the_same_palette_test() ->
+    Sources = [
+        <<"(lc ((<- x xs)) (emit x))">>,
+        <<"(bc ((<- x xs)) (emit x))">>,
+        <<"(list-comp ((<- if xs)) (if if yes no))">>,
+        <<"(binary-comp ((<= (binary x) (binary-source x))) (emit x))">>
+    ],
+    lists:foreach(
+        fun(Source) ->
+            ?assertEqual(read_utf8(Source), read_utf8(assert_public_roundtrip(Source)))
+        end,
+        Sources
+    ).
+
+distinguished_module_and_old_style_roles_test() ->
+    DefineModule = <<"(define-module sample (export (run 1)))">>,
+    ?assertMatch(
+        {call, [{sym, <<"define-module">>}, {sym, <<"sample">>}, {list, _}]},
+        first_form(DefineModule)
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"define-module">>},
+            {sym, <<"sample">>},
+            {list, [{sym, <<"custom">>}, {list, [{sym, <<"do">>}, {int, 1}]}]}
+        ]},
+        first_form(<<"(define-module sample (custom (do 1)))">>)
+    ),
+    ?assertEqual(<<"(define-module sample\n  (export (run 1)))">>, width(DefineModule, 20)),
+    lists:foreach(fun(Source) -> ?assert(byte_size(assert_public_roundtrip(Source)) > 0) end, [
+        <<"(begin (if test yes no))">>,
+        <<"(extend-module sample (custom (do 1)))">>,
+        <<"(let-syntax ((m (syntax-rules () ((m x) x)))) (m value))">>,
+        <<"(syntax-rules () ((rule x) (do x)))">>,
+        <<"(macro (pattern template))">>
+    ]).
+
+comment_before_new_form_closer_is_safe_test() ->
+    Source = <<"(if condition (yes value) (no value ; final branch\n))">>,
+    Output = assert_public_roundtrip(Source),
+    ?assertNotEqual(nomatch, binary:match(Output, <<"; final branch\n">>)).
+
+new_names_under_quote_are_data_and_splices_are_code_test() ->
+    Quoted =
+        <<"'(if try do lc bc list-comp binary-comp prog1 prog2 define-module let-function letrec-function let-macro macrolet extend-module begin let-syntax syntax-rules macro)">>,
+    ?assertMatch({quote, {list, _}}, first_form(Quoted)),
+    ?assertEqual(read_utf8(Quoted), read_utf8(assert_public_roundtrip(Quoted))),
+    lists:foreach(
+        fun(Source) ->
+            ?assertEqual(read_utf8(Source), read_utf8(assert_public_roundtrip(Source)))
+        end,
+        [<<"`(,(if test yes no))">>, <<"`(,@(prog1 first second))">>]
+    ).
+
+empty_structural_containers_roundtrip_test() ->
+    lists:foreach(fun(Source) -> ?assert(byte_size(assert_public_roundtrip(Source)) > 0) end, [
+        <<"(do () (done result) (tick))">>,
+        <<"(lc () (emit value))">>,
+        <<"(let-function () (work))">>,
+        <<"(macrolet () (work))">>
+    ]).
+
+public_default80_long_witnesses_test() ->
+    Long = binary:copy(<<"x">>, 70),
+    Cases = [
+        {
+            <<"(if condition ", Long/binary, " okay)">>,
+            <<"(if condition\n  ", Long/binary, "\n  okay)\n">>
+        },
+        {
+            <<"(do ((x 0 1)) ((done x) x) ", Long/binary, ")">>,
+            <<"(do ((x 0 1)) ((done x) x)\n  ", Long/binary, ")\n">>
+        },
+        {<<"(lc ((<- x xs)) ", Long/binary, ")">>, <<"(lc ((<- x xs))\n  ", Long/binary, ")\n">>},
+        {<<"(prog1 first ", Long/binary, ")">>, <<"(prog1 first\n  ", Long/binary, ")\n">>},
+        {
+            <<"(try (work x) (after ", Long/binary, "))">>,
+            <<"(try (work x)\n  (after\n    ", Long/binary, "))\n">>
+        },
+        {
+            <<"(macrolet ((m (x) x)) (m ", Long/binary, "))">>,
+            <<"(macrolet\n  ((m (x) x))\n  (m ", Long/binary, "))\n">>
+        }
+    ],
+    lists:foreach(
+        fun({Source, Expected}) -> ?assertEqual(Expected, public_format(Source)) end, Cases
+    ).
+
+width(Source, Width) ->
+    Dag = lfmt_pe_lfe:to_doc(first_form(Source)),
+    {Bin, _, _} = lfmt_pe:format_doc_binary(Dag, #{width => Width}),
+    Bin.
+
+sexpr_width(Source, Width) ->
+    {ok, [Term]} = lfe_io:read_string(unicode:characters_to_list(Source)),
+    Dag = lfmt_pe_lfe:to_doc(lfmt_pe_lfe:from_sexpr(Term)),
+    {Bin, _, _} = lfmt_pe:format_doc_binary(Dag, #{width => Width}),
+    Bin.
+
+first_form(Source) ->
+    [Cst | _] = lfmt_pe_lfe_cst:read(Source),
+    lfmt_pe_lfe:from_cst(Cst).
+
+first_sexpr(Source) ->
+    {ok, [Term]} = lfe_io:read_string(unicode:characters_to_list(Source)),
+    lfmt_pe_lfe:from_sexpr(Term).
+
+public_format(Source) ->
+    Handle = lfmt:new(#{engine => pe, language => lfe}),
+    {ok, Iodata} = lfmt:format(Handle, Source),
+    iolist_to_binary(Iodata).
+
+assert_public_roundtrip(Source) ->
+    Output = public_format(Source),
+    ?assertEqual(read_utf8(Source), read_utf8(Output)),
+    ?assertEqual(read_compiler_file(Source), read_compiler_file(Output)),
+    ?assertEqual(comment_pairs(Source), comment_pairs(Output)),
+    ?assertEqual(boundary_roles(Source), boundary_roles(Output)),
+    ?assertEqual(Output, public_format(Output)),
+    Output.
+
+read_utf8(Source) ->
+    {ok, Forms} = lfe_io:read_string(unicode:characters_to_list(Source, utf8)),
+    Forms.
+
+read_compiler_file(Source) ->
+    Path = tmp_source(Source),
+    try
+        {ok, FormLines} = lfe_io:parse_file(Path),
+        [Form || {Form, _Line} <- FormLines]
+    after
+        file:delete(Path)
+    end.
+
+comment_pairs(Source) ->
+    [{Kind, Text} || {comment, {Kind, Text}, _Pos} <- lfmt_pe_lfe_scan:scan(Source)].
+
+boundary_roles(Source) ->
+    cst_comment_roles(lfmt_pe_lfe_cst:read(Source), []).
+
+cst_comment_roles(Nodes, Parent) -> cst_comment_roles(Nodes, Parent, 1).
+
+cst_comment_roles([], _Parent, _Index) ->
+    [];
+cst_comment_roles([Node | Rest], Parent, Index) ->
+    Path = Parent ++ [Index],
+    Own = [
+        {Path, Field, comment_pairs_value(Cs)}
+     || {Field, Cs} <- [
+            {leading, lfmt_pe_lfe_cst:lead(Node)},
+            {interior, lfmt_pe_lfe_cst:interior(Node)},
+            {pre_close, lfmt_pe_lfe_cst:pre_close(Node)},
+            {trailing, lfmt_pe_lfe_cst:trail(Node)}
+        ],
+        Cs =/= []
+    ],
+    ChildRoles = cst_comment_roles(lfmt_pe_lfe_cst:children(Node), Path),
+    Own ++ ChildRoles ++ cst_comment_roles(Rest, Parent, Index + 1).
+
+comment_pairs_value(Comments) -> [{Kind, Text} || {Kind, Text, _Pos} <- Comments].
+
+tmp_source(Source) ->
+    Name = "lfmt_conventions_src_" ++ integer_to_list(erlang:unique_integer([positive])) ++ ".lfe",
+    Path = filename:join(os:getenv("TMPDIR", "/tmp"), Name),
+    ok = file:write_file(Path, Source),
+    Path.
+
+tmp_rules(Content) ->
+    Name = "lfmt_conventions_" ++ integer_to_list(erlang:unique_integer([positive])) ++ ".eterm",
+    Path = filename:join(os:getenv("TMPDIR", "/tmp"), Name),
+    ok = file:write_file(Path, Content),
+    Path.

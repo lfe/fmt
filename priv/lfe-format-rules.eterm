@@ -46,3 +46,24 @@
 %%     code — proving form-addition is a data-only edit. `catch` lays its body
 %%     out as a vertical block, matching lfe-indent.el's `(catch 0)`.
 {rule, "catch",              block,        []}.
+
+%% --- Conventions slice: deferred LFE forms with named palette shapes. ---
+{rule, "if",                conditional,  []}.
+{rule, "try",               'try',        []}.
+{rule, "do",                loop,         []}.
+{rule, "lc",                comprehension,[]}.
+{rule, "bc",                comprehension,[]}.
+{rule, "list-comp",         comprehension,[]}.
+{rule, "binary-comp",       comprehension,[]}.
+{rule, "prog1",             distinguished,[1]}.
+{rule, "prog2",             distinguished,[2]}.
+{rule, "define-module",     distinguished,[1]}.
+{rule, "let-function",      'let-binds',  []}.
+{rule, "letrec-function",   'let-binds',  []}.
+{rule, "let-macro",         'let-binds',  []}.
+{rule, "macrolet",          'macro-binds',[]}.
+{rule, "extend-module",     block,        []}.
+{rule, "begin",             block,        []}.
+{rule, "let-syntax",        'let-binds',  []}.
+{rule, "syntax-rules",      block,        []}.
+{rule, "macro",             block,        []}.

@@ -13,16 +13,76 @@
 %% Every `lfmt_pe_lfe_samples' form x width renders byte-identically to the bytes the
 %% pre-slice9 hardcoded dispatch produced (committed baseline). One generated
 %% case per row so a regression names the exact sample+width.
-behaviour_preserved_vs_baseline_test_() ->
+pre_slice6_seed_preserves_historical_baseline_test_() ->
     {ok, [Baseline]} = file:consult("test/fixtures/lfe_format_baseline.eterm"),
+    Rules = lfmt_pe_lfe:load_rules(),
+    Keys = frozen_rule_keys(),
+    ?assertEqual(frozen_old_rules(), maps:with(Keys, Rules)),
+    Seed = maps:with(Keys, Rules),
     [
         {lists:flatten(io_lib:format("~p @ w=~p", [Id, W])), fun() ->
-            Dag = lfmt_pe_lfe_samples:build(lfmt_pe_lfe_samples:by_id(Id)),
+            Form = lfmt_pe_lfe_samples:form(lfmt_pe_lfe_samples:by_id(Id)),
+            Dag = lfmt_pe_lfe:to_doc(Form, #{registry => Seed}),
             {Bin, _, _} = lfmt_pe:format_doc_binary(Dag, #{width => W}),
             ?assertEqual(Expected, Bin)
         end}
      || {Id, W, Expected} <- Baseline
     ].
+
+new_default_matches_all_but_authored_conditional_test_() ->
+    {ok, [Baseline]} = file:consult("test/fixtures/lfe_format_baseline.eterm"),
+    [
+        {lists:flatten(io_lib:format("default ~p @ w=~p", [Id, W])), fun() ->
+            Form = lfmt_pe_lfe_samples:form(lfmt_pe_lfe_samples:by_id(Id)),
+            {Bin, _, _} = lfmt_pe:format_doc_binary(lfmt_pe_lfe:to_doc(Form), #{width => W}),
+            case {Id, W} of
+                {lfe_06_cond, 40} ->
+                    ?assertEqual(authored_conditional_default(), Bin);
+                _ ->
+                    ?assertEqual(Expected, Bin)
+            end
+        end}
+     || {Id, W, Expected} <- Baseline
+    ].
+
+frozen_rule_keys() ->
+    [
+        <<"defun">>,
+        <<"defmacro">>,
+        <<"lambda">>,
+        <<"match-lambda">>,
+        <<"let">>,
+        <<"let*">>,
+        <<"flet">>,
+        <<"fletrec">>,
+        <<"case">>,
+        <<"receive">>,
+        <<"cond">>,
+        <<"progn">>,
+        <<"eval-when-compile">>,
+        <<"catch">>
+    ].
+
+frozen_old_rules() ->
+    #{
+        <<"defun">> => {define, []},
+        <<"defmacro">> => {define, []},
+        <<"lambda">> => {lambda, []},
+        <<"match-lambda">> => {clauses, []},
+        <<"let">> => {'let-binds', []},
+        <<"let*">> => {'let-binds', []},
+        <<"flet">> => {'flet-binds', []},
+        <<"fletrec">> => {'flet-binds', []},
+        <<"case">> => {subject, []},
+        <<"receive">> => {'receive', []},
+        <<"cond">> => {clauses, []},
+        <<"progn">> => {block, []},
+        <<"eval-when-compile">> => {block, []},
+        <<"catch">> => {block, []}
+    }.
+
+authored_conditional_default() ->
+    <<"(defmacro cond\n  ((c) c)\n  ((('else . body) . _)\n    `(progn . ,body))\n  (((test . body) . clauses)\n    `(if ,test\n      (progn . ,body)\n      (cond . ,clauses))))">>.
 
 %%%-------------------------------------------------------------------
 %%% A1S9-2: loader + atom discipline

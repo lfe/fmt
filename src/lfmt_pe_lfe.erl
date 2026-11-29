@@ -55,7 +55,20 @@ call/special-form heads are inspectable without parsing text.
 
 -doc "A style tag in the fixed layout palette (a closed, developer set).".
 -type style_tag() ::
-    define | lambda | clauses | 'let-binds' | 'flet-binds' | subject | 'receive' | block.
+    define
+    | lambda
+    | clauses
+    | 'let-binds'
+    | 'flet-binds'
+    | subject
+    | 'receive'
+    | block
+    | conditional
+    | 'try'
+    | loop
+    | comprehension
+    | distinguished
+    | 'macro-binds'.
 
 -doc "A loaded rule registry: form-name binary -> {style tag, params}.".
 -type registry() :: #{binary() => {style_tag(), [term()]}}.
@@ -67,9 +80,22 @@ call/special-form heads are inspectable without parsing text.
 
 %% Base rules file (in priv/), and the closed palette tag set.
 -define(RULES_FILE, "lfe-format-rules.eterm").
--define(RULES_CACHE, {?MODULE, base_rules_v1}).
+-define(RULES_CACHE, {?MODULE, base_rules_v2}).
 -define(STYLE_TAGS, [
-    define, lambda, clauses, 'let-binds', 'flet-binds', subject, 'receive', block
+    define,
+    lambda,
+    clauses,
+    'let-binds',
+    'flet-binds',
+    subject,
+    'receive',
+    block,
+    conditional,
+    'try',
+    loop,
+    comprehension,
+    distinguished,
+    'macro-binds'
 ]).
 
 %%%-------------------------------------------------------------------
@@ -213,7 +239,12 @@ from_cst_list([Head | Rest] = Children, code) ->
                         {defun, _} ->
                             from_cst_defun(Head, Rest);
                         {clauses, _} ->
-                            {call, [from_cst(Head, code) | [from_cst_clause(C) || C <- Rest]]};
+                            Adapter =
+                                case lfmt_pe_lfe_cst:value(Head) of
+                                    'match-lambda' -> fun from_cst_defun_clause/1;
+                                    _ -> fun from_cst_clause/1
+                                end,
+                            {call, [from_cst(Head, code) | [Adapter(C) || C <- Rest]]};
                         {subject, _} ->
                             case Rest of
                                 [Subject | Clauses] ->
@@ -226,11 +257,359 @@ from_cst_list([Head | Rest] = Children, code) ->
                                     {call, [from_cst(Head, code)]}
                             end;
                         none ->
-                            {call, [from_cst(E, code) || E <- Children]}
+                            from_cst_convention(lfmt_pe_lfe_cst:value(Head), Head, Rest, Children)
                     end
             end;
         _ ->
             {call, [from_cst(E, code) || E <- Children]}
+    end.
+
+from_cst_convention(Name, Head, Rest, Children) ->
+    HeadForm = from_cst(Head, code),
+    case Name of
+        'if' ->
+            {call, [HeadForm | [from_cst(E, code) || E <- Rest]]};
+        'try' ->
+            {call, [HeadForm | [from_cst_try_section(E) || E <- Rest]]};
+        'do' ->
+            from_cst_do(HeadForm, Rest);
+        N when N =:= lc; N =:= bc; N =:= 'list-comp'; N =:= 'binary-comp' ->
+            from_cst_comprehension(HeadForm, Rest);
+        N when N =:= prog1; N =:= prog2 ->
+            {call, [HeadForm | [from_cst(E, code) || E <- Rest]]};
+        'define-module' ->
+            {call, [HeadForm | [from_cst(E, data) || E <- Rest]]};
+        'defmodule' ->
+            case Rest of
+                [ModuleName | Attributes] ->
+                    {call, [
+                        HeadForm,
+                        from_cst(ModuleName, data)
+                        | [from_cst(E, data) || E <- Attributes]
+                    ]};
+                [] ->
+                    {call, [HeadForm]}
+            end;
+        'lambda' ->
+            from_cst_lambda(HeadForm, Rest);
+        N when N =:= 'let'; N =:= 'let*' -> from_cst_let(HeadForm, Rest);
+        N when N =:= flet; N =:= fletrec -> from_cst_flet(HeadForm, Rest);
+        N when
+            N =:= 'let-function';
+            N =:= 'letrec-function';
+            N =:= 'let-macro';
+            N =:= 'let-syntax'
+        ->
+            from_cst_pair_binder(HeadForm, Rest);
+        'macrolet' ->
+            from_cst_macrolet(HeadForm, Rest);
+        'extend-module' ->
+            {call, [HeadForm | [from_cst(E, data) || E <- Rest]]};
+        N when N =:= 'syntax-rules'; N =:= 'macro' ->
+            {call, [HeadForm | [from_cst(E, data) || E <- Rest]]};
+        _ ->
+            {call, [from_cst(E, code) || E <- Children]}
+    end.
+
+from_cst_try_section(C) ->
+    case lfmt_pe_lfe_cst:kind(C) of
+        list ->
+            case lfmt_pe_lfe_cst:children(C) of
+                [Head | Rest] ->
+                    Name = lfmt_pe_lfe_cst:value(Head),
+                    Tail =
+                        case Name of
+                            'case' -> [from_cst_clause(E) || E <- Rest];
+                            'catch' -> [from_cst_clause(E) || E <- Rest];
+                            _ -> [from_cst(E, code) || E <- Rest]
+                        end,
+                    with_cst_trivia(C, {list, [from_cst(Head, code) | Tail]});
+                [] ->
+                    from_cst(C, code)
+            end;
+        _ ->
+            from_cst(C, code)
+    end.
+
+from_cst_do(Head, [Bindings, Termination | Body]) ->
+    {call, [
+        Head,
+        from_cst_do_bindings(Bindings),
+        from_cst_do_termination(Termination)
+        | [from_cst(E, code) || E <- Body]
+    ]};
+from_cst_do(Head, Rest) ->
+    {call, [Head | [from_cst(E, code) || E <- Rest]]}.
+
+from_cst_do_bindings(C) ->
+    cst_container(C, fun(E) ->
+        case lfmt_pe_lfe_cst:kind(E) of
+            list ->
+                case lfmt_pe_lfe_cst:children(E) of
+                    [Var, Init, Step] ->
+                        with_cst_trivia(
+                            E,
+                            {list, [
+                                from_cst(Var, data), from_cst(Init, code), from_cst(Step, code)
+                            ]}
+                        );
+                    _ ->
+                        from_cst(E, code)
+                end;
+            _ ->
+                from_cst(E, code)
+        end
+    end).
+
+from_cst_do_termination(C) ->
+    cst_container(C, fun(E) -> from_cst(E, code) end).
+
+from_cst_comprehension(Head, [Qualifiers, Result]) ->
+    {call, [Head, from_cst_qualifiers(Qualifiers), from_cst(Result, code)]};
+from_cst_comprehension(Head, Rest) ->
+    {call, [Head | [from_cst(E, code) || E <- Rest]]}.
+
+from_cst_qualifiers(C) ->
+    cst_container(C, fun(E) ->
+        case lfmt_pe_lfe_cst:kind(E) of
+            list ->
+                case lfmt_pe_lfe_cst:children(E) of
+                    [Op, Pattern | Tail] when Tail =/= [] ->
+                        case {lfmt_pe_lfe_cst:kind(Op), lfmt_pe_lfe_cst:value(Op)} of
+                            {atom, '<-'} ->
+                                with_cst_trivia(
+                                    E,
+                                    {list, [
+                                        from_cst(Op, code),
+                                        from_cst(Pattern, data)
+                                        | [from_cst(T, code) || T <- Tail]
+                                    ]}
+                                );
+                            {atom, '<='} ->
+                                with_cst_trivia(
+                                    E,
+                                    {list, [
+                                        from_cst(Op, code),
+                                        from_cst(Pattern, data)
+                                        | [from_cst(T, code) || T <- Tail]
+                                    ]}
+                                );
+                            _ ->
+                                from_cst(E, code)
+                        end;
+                    _ ->
+                        from_cst(E, code)
+                end;
+            _ ->
+                from_cst(E, code)
+        end
+    end).
+
+from_cst_pair_binder(Head, [Bindings | Body]) ->
+    Pairs = cst_container(Bindings, fun(Pair) ->
+        case lfmt_pe_lfe_cst:kind(Pair) of
+            list ->
+                case lfmt_pe_lfe_cst:children(Pair) of
+                    [Name, Definition] ->
+                        with_cst_trivia(
+                            Pair,
+                            {list, [from_cst(Name, data), from_cst(Definition, code)]}
+                        );
+                    _ ->
+                        from_cst(Pair, code)
+                end;
+            _ ->
+                from_cst(Pair, code)
+        end
+    end),
+    {call, [Head, Pairs | [from_cst(E, code) || E <- Body]]};
+from_cst_pair_binder(Head, []) ->
+    {call, [Head]}.
+
+from_cst_macrolet(Head, [Bindings | Body]) ->
+    Shaped = cst_container(Bindings, fun from_cst_macro_binding/1),
+    {call, [Head, Shaped | [from_cst(E, code) || E <- Body]]};
+from_cst_macrolet(Head, []) ->
+    {call, [Head]}.
+
+from_cst_macro_binding(Binding) ->
+    case lfmt_pe_lfe_cst:kind(Binding) of
+        list ->
+            case lfmt_pe_lfe_cst:children(Binding) of
+                [Name, First | Rest] ->
+                    Tail =
+                        case cst_macro_args(First) of
+                            traditional ->
+                                {MetaForms, BodyForms} = split_cst_macro_meta(Rest, []),
+                                [from_cst_arglist(First)] ++
+                                    [from_cst(E, data) || E <- MetaForms] ++
+                                    [from_cst(E, code) || E <- BodyForms];
+                            matching ->
+                                {MetaForms, Clauses} = split_cst_macro_meta([First | Rest], []),
+                                [from_cst(E, data) || E <- MetaForms] ++
+                                    [from_cst_macro_clause(C) || C <- Clauses]
+                        end,
+                    with_cst_trivia(Binding, {list, [from_cst(Name, data) | Tail]});
+                _ ->
+                    from_cst(Binding, code)
+            end;
+        _ ->
+            from_cst(Binding, code)
+    end.
+
+from_cst_macro_clause(C) ->
+    case lfmt_pe_lfe_cst:kind(C) of
+        string ->
+            from_cst(C, data);
+        list ->
+            case lfmt_pe_lfe_cst:children(C) of
+                [Head | _] ->
+                    case {lfmt_pe_lfe_cst:kind(Head), lfmt_pe_lfe_cst:value(Head)} of
+                        {atom, spec} -> from_cst(C, data);
+                        _ -> from_cst_clause(C)
+                    end;
+                _ ->
+                    from_cst_clause(C)
+            end;
+        _ ->
+            from_cst_clause(C)
+    end.
+
+cst_macro_args(Args) ->
+    case lfmt_pe_lfe_cst:kind(Args) of
+        atom ->
+            traditional;
+        list ->
+            case
+                lists:all(
+                    fun(E) -> lfmt_pe_lfe_cst:kind(E) =:= atom end,
+                    lfmt_pe_lfe_cst:children(Args)
+                )
+            of
+                true -> traditional;
+                false -> matching
+            end;
+        _ ->
+            matching
+    end.
+
+split_cst_macro_meta([Form | Rest], Acc) ->
+    case cst_macro_meta_form(Form, Rest) of
+        true -> split_cst_macro_meta(Rest, [Form | Acc]);
+        false -> {lists:reverse(Acc), [Form | Rest]}
+    end;
+split_cst_macro_meta([], Acc) ->
+    {lists:reverse(Acc), []}.
+
+cst_macro_meta_form(Form, Rest) ->
+    case lfmt_pe_lfe_cst:kind(Form) of
+        string ->
+            Rest =/= [];
+        list ->
+            case lfmt_pe_lfe_cst:children(Form) of
+                [Head | _] ->
+                    lfmt_pe_lfe_cst:kind(Head) =:= atom andalso
+                        lfmt_pe_lfe_cst:value(Head) =:= spec;
+                [] ->
+                    false
+            end;
+        _ ->
+            false
+    end.
+
+cst_container(C, Fun) ->
+    case lfmt_pe_lfe_cst:kind(C) of
+        list -> with_cst_trivia(C, {list, [Fun(E) || E <- lfmt_pe_lfe_cst:children(C)]});
+        _ -> from_cst(C, code)
+    end.
+
+from_cst_let(Head, [Bindings | Body]) ->
+    Shaped = cst_container(Bindings, fun(Binding) ->
+        case lfmt_pe_lfe_cst:kind(Binding) of
+            list ->
+                case lfmt_pe_lfe_cst:children(Binding) of
+                    [Pattern, Value] ->
+                        with_cst_trivia(
+                            Binding,
+                            {list, [from_cst(Pattern, data), from_cst(Value, code)]}
+                        );
+                    [Pattern, GuardForm, Value] ->
+                        with_cst_trivia(
+                            Binding,
+                            {list, [
+                                from_cst(Pattern, data),
+                                from_cst(GuardForm, code),
+                                from_cst(Value, code)
+                            ]}
+                        );
+                    _ ->
+                        from_cst(Binding, code)
+                end;
+            _ ->
+                from_cst(Binding, code)
+        end
+    end),
+    {call, [Head, Shaped | [from_cst(E, code) || E <- Body]]};
+from_cst_let(Head, []) ->
+    {call, [Head]}.
+
+from_cst_lambda(Head, [Args | Body]) ->
+    {call, [Head, from_cst_arglist(Args) | [from_cst(E, code) || E <- Body]]};
+from_cst_lambda(Head, []) ->
+    {call, [Head]}.
+
+from_cst_flet(Head, [Bindings | Body]) ->
+    Shaped = cst_container(Bindings, fun from_cst_flet_binding/1),
+    {call, [Head, Shaped | [from_cst(E, code) || E <- Body]]};
+from_cst_flet(Head, []) ->
+    {call, [Head]}.
+
+from_cst_flet_binding(Binding) ->
+    case lfmt_pe_lfe_cst:kind(Binding) of
+        list ->
+            case lfmt_pe_lfe_cst:children(Binding) of
+                [Name, First | Rest] ->
+                    case cst_defun_arglist(First) of
+                        true ->
+                            {MetaForms, BodyForms} = split_cst_macro_meta(Rest, []),
+                            with_cst_trivia(
+                                Binding,
+                                {list, [
+                                    from_cst(Name, data),
+                                    from_cst_arglist(First)
+                                    | [from_cst(E, data) || E <- MetaForms] ++
+                                        [from_cst(E, code) || E <- BodyForms]
+                                ]}
+                            );
+                        false ->
+                            {MetaForms, Clauses} = split_cst_macro_meta([First | Rest], []),
+                            with_cst_trivia(
+                                Binding,
+                                {list, [
+                                    from_cst(Name, data)
+                                    | [from_cst(E, data) || E <- MetaForms] ++
+                                        [from_cst_defun_clause(C) || C <- Clauses]
+                                ]}
+                            )
+                    end;
+                [Name] ->
+                    with_cst_trivia(Binding, {list, [from_cst(Name, data)]});
+                _ ->
+                    from_cst(Binding, code)
+            end;
+        _ ->
+            from_cst(Binding, code)
+    end.
+
+cst_defun_arglist(Args) ->
+    case lfmt_pe_lfe_cst:kind(Args) of
+        list ->
+            lists:all(
+                fun(E) -> lfmt_pe_lfe_cst:kind(E) =:= atom end,
+                lfmt_pe_lfe_cst:children(Args)
+            );
+        _ ->
+            false
     end.
 
 explicit_quote_head(Head) ->
@@ -311,7 +690,12 @@ from_cst_clause(C) ->
         list ->
             with_cst_trivia(
                 C,
-                {list, [from_cst(E, code) || E <- lfmt_pe_lfe_cst:children(C)]}
+                case lfmt_pe_lfe_cst:children(C) of
+                    [Pattern | Body] ->
+                        {list, [from_cst(Pattern, data) | [from_cst(E, code) || E <- Body]]};
+                    [] ->
+                        {list, []}
+                end
             );
         _ ->
             from_cst(C, code)
@@ -397,16 +781,268 @@ from_sexpr_list(L, Ctx) ->
 %% Code-position lists: clause-bearing special forms get {list} clauses.
 from_sexpr_code([Head | Rest]) when is_atom(Head) ->
     case special_form(Head) of
-        {defun, Kw} -> def_convert(Kw, Rest);
-        {clauses, Kw} -> {call, [{sym, Kw} | [clause(C) || C <- Rest]]};
-        {subject, Kw} -> subject_convert(Kw, Rest);
-        none -> generic_call_form([Head | Rest])
+        {defun, Kw} ->
+            def_convert(Kw, Rest);
+        {clauses, Kw} ->
+            Adapter =
+                case Head of
+                    'match-lambda' -> fun defun_clause/1;
+                    _ -> fun clause/1
+                end,
+            {call, [{sym, Kw} | [Adapter(C) || C <- Rest]]};
+        {subject, Kw} ->
+            subject_convert(Kw, Rest);
+        none ->
+            from_sexpr_convention(Head, Rest)
     end;
 from_sexpr_code(Elems) ->
     generic_call_form(Elems).
 
 generic_call_form(Elems) ->
     {call, [from_sexpr(E, code) || E <- Elems]}.
+
+from_sexpr_convention(Head, Rest) ->
+    H = from_sexpr(Head, code),
+    case Head of
+        'if' ->
+            {call, [H | [from_sexpr(E, code) || E <- Rest]]};
+        'try' ->
+            {call, [H | [from_sexpr_try_section(E) || E <- Rest]]};
+        'do' ->
+            from_sexpr_do(H, Rest);
+        N when N =:= lc; N =:= bc; N =:= 'list-comp'; N =:= 'binary-comp' ->
+            from_sexpr_comprehension(H, Rest);
+        N when N =:= prog1; N =:= prog2 -> {call, [H | [from_sexpr(E, code) || E <- Rest]]};
+        'define-module' ->
+            {call, [H | [from_sexpr(E, data) || E <- Rest]]};
+        'defmodule' ->
+            case Rest of
+                [ModuleName | Attributes] ->
+                    {call, [
+                        H,
+                        from_sexpr(ModuleName, data)
+                        | [from_sexpr(E, data) || E <- Attributes]
+                    ]};
+                [] ->
+                    {call, [H]}
+            end;
+        'lambda' ->
+            from_sexpr_lambda(H, Rest);
+        N when N =:= 'let'; N =:= 'let*' -> from_sexpr_let(H, Rest);
+        N when N =:= flet; N =:= fletrec -> from_sexpr_flet(H, Rest);
+        N when
+            N =:= 'let-function';
+            N =:= 'letrec-function';
+            N =:= 'let-macro';
+            N =:= 'let-syntax'
+        ->
+            from_sexpr_pair_binder(H, Rest);
+        'macrolet' ->
+            from_sexpr_macrolet(H, Rest);
+        'extend-module' ->
+            {call, [H | [from_sexpr(E, data) || E <- Rest]]};
+        N when N =:= 'syntax-rules'; N =:= 'macro' ->
+            {call, [H | [from_sexpr(E, data) || E <- Rest]]};
+        _ ->
+            generic_call_form([Head | Rest])
+    end.
+
+from_sexpr_try_section([Section | Rest]) when Section =:= 'case'; Section =:= 'catch' ->
+    {list, [from_sexpr(Section, code) | [clause(C) || C <- Rest]]};
+from_sexpr_try_section([Section | Rest]) when Section =:= 'after' ->
+    {list, [from_sexpr(Section, code) | [from_sexpr(E, code) || E <- Rest]]};
+from_sexpr_try_section(Other) ->
+    from_sexpr(Other, code).
+
+from_sexpr_do(H, [Bindings, Termination | Body]) ->
+    {call, [
+        H,
+        from_sexpr_do_bindings(Bindings),
+        from_sexpr_termination(Termination)
+        | [from_sexpr(E, code) || E <- Body]
+    ]};
+from_sexpr_do(H, Rest) ->
+    {call, [H | [from_sexpr(E, code) || E <- Rest]]}.
+
+from_sexpr_do_bindings(Bindings) when is_list(Bindings) ->
+    {list, [
+        case B of
+            [Var, Init, Step] ->
+                {list, [from_sexpr(Var, data), from_sexpr(Init, code), from_sexpr(Step, code)]};
+            _ ->
+                from_sexpr(B, code)
+        end
+     || B <- Bindings
+    ]};
+from_sexpr_do_bindings(Other) ->
+    from_sexpr(Other, code).
+
+from_sexpr_termination([Test, Result]) ->
+    {list, [from_sexpr(Test, code), from_sexpr(Result, code)]};
+from_sexpr_termination(Other) ->
+    from_sexpr(Other, code).
+
+from_sexpr_comprehension(H, [Qualifiers, Result]) when is_list(Qualifiers) ->
+    Qs = [
+        case Q of
+            [Op, Pattern | Tail] when (Op =:= '<-' orelse Op =:= '<='), Tail =/= [] ->
+                {list, [
+                    from_sexpr(Op, code),
+                    from_sexpr(Pattern, data)
+                    | [from_sexpr(E, code) || E <- Tail]
+                ]};
+            _ ->
+                from_sexpr(Q, code)
+        end
+     || Q <- Qualifiers
+    ],
+    {call, [H, {list, Qs}, from_sexpr(Result, code)]};
+from_sexpr_comprehension(H, Rest) ->
+    {call, [H | [from_sexpr(E, code) || E <- Rest]]}.
+
+from_sexpr_pair_binder(H, [Bindings | Body]) when is_list(Bindings) ->
+    Pairs = [
+        case Binding of
+            [Name, Def] -> {list, [from_sexpr(Name, data), from_sexpr(Def, code)]};
+            _ -> from_sexpr(Binding, code)
+        end
+     || Binding <- Bindings
+    ],
+    {call, [H, {list, Pairs} | [from_sexpr(E, code) || E <- Body]]};
+from_sexpr_pair_binder(H, Rest) ->
+    {call, [H | [from_sexpr(E, code) || E <- Rest]]}.
+
+from_sexpr_macrolet(H, [Bindings | Body]) when is_list(Bindings) ->
+    {call, [
+        H,
+        {list, [from_sexpr_macro_binding(B) || B <- Bindings]}
+        | [from_sexpr(E, code) || E <- Body]
+    ]};
+from_sexpr_macrolet(H, Rest) ->
+    {call, [H | [from_sexpr(E, code) || E <- Rest]]}.
+
+from_sexpr_macro_binding([Name, First | Rest]) ->
+    Tail =
+        case macro_args(First) of
+            traditional ->
+                {MetaForms, BodyForms} = split_sexpr_macro_meta(Rest, []),
+                [arglist(First)] ++
+                    [from_sexpr(E, data) || E <- MetaForms] ++
+                    [from_sexpr(E, code) || E <- BodyForms];
+            matching ->
+                {MetaForms, Clauses} = split_sexpr_macro_meta([First | Rest], []),
+                [from_sexpr(E, data) || E <- MetaForms] ++
+                    [from_sexpr_macro_clause(C) || C <- Clauses]
+        end,
+    {list, [from_sexpr(Name, data) | Tail]};
+from_sexpr_macro_binding(Other) ->
+    from_sexpr(Other, code).
+
+split_sexpr_macro_meta([Form | Rest], Acc) ->
+    case sexpr_macro_meta_form(Form, Rest) of
+        true -> split_sexpr_macro_meta(Rest, [Form | Acc]);
+        false -> {lists:reverse(Acc), [Form | Rest]}
+    end;
+split_sexpr_macro_meta([], Acc) ->
+    {lists:reverse(Acc), []}.
+
+sexpr_macro_meta_form(Form, Rest) when is_list(Form) ->
+    case Form of
+        [spec | _] -> true;
+        _ -> io_lib:printable_unicode_list(Form) andalso Rest =/= []
+    end;
+sexpr_macro_meta_form(_Form, _Rest) ->
+    false.
+
+from_sexpr_macro_clause(C) when is_list(C) ->
+    case C of
+        [spec | _] -> from_sexpr(C, data);
+        _ -> clause(C)
+    end;
+from_sexpr_macro_clause(C) ->
+    from_sexpr(C, data).
+
+macro_args(A) when is_atom(A) -> traditional;
+macro_args(A) when is_list(A) ->
+    case split_improper(A, []) of
+        {proper, Es} ->
+            case lists:all(fun is_atom/1, Es) of
+                true -> traditional;
+                false -> matching
+            end;
+        _ ->
+            matching
+    end;
+macro_args(_) ->
+    matching.
+
+from_sexpr_let(H, [Bindings | Body]) when is_list(Bindings) ->
+    Shaped = [
+        case Binding of
+            [Pattern, Value] ->
+                {list, [from_sexpr(Pattern, data), from_sexpr(Value, code)]};
+            [Pattern, ['when' | Guards], Value] ->
+                {list, [
+                    from_sexpr(Pattern, data),
+                    {list, [
+                        from_sexpr('when', code)
+                        | [from_sexpr(G, code) || G <- Guards]
+                    ]},
+                    from_sexpr(Value, code)
+                ]};
+            _ ->
+                from_sexpr(Binding, code)
+        end
+     || Binding <- Bindings
+    ],
+    {call, [H, {list, Shaped} | [from_sexpr(E, code) || E <- Body]]};
+from_sexpr_let(H, Rest) ->
+    {call, [H | [from_sexpr(E, code) || E <- Rest]]}.
+
+from_sexpr_lambda(H, [Args | Body]) ->
+    {call, [H, arglist(Args) | [from_sexpr(E, code) || E <- Body]]};
+from_sexpr_lambda(H, []) ->
+    {call, [H]}.
+
+from_sexpr_flet(H, [Bindings | Body]) when is_list(Bindings) ->
+    Shaped = [from_sexpr_flet_binding(B) || B <- Bindings],
+    {call, [H, {list, Shaped} | [from_sexpr(E, code) || E <- Body]]};
+from_sexpr_flet(H, Rest) ->
+    {call, [H | [from_sexpr(E, code) || E <- Rest]]}.
+
+from_sexpr_flet_binding([Name | Rest]) ->
+    case Rest of
+        [First | Tail] ->
+            case sexpr_defun_arglist(First) of
+                true ->
+                    {MetaForms, BodyForms} = split_sexpr_macro_meta(Tail, []),
+                    {list, [
+                        from_sexpr(Name, data),
+                        arglist(First)
+                        | [from_sexpr(E, data) || E <- MetaForms] ++
+                            [from_sexpr(E, code) || E <- BodyForms]
+                    ]};
+                false ->
+                    {MetaForms, Clauses} = split_sexpr_macro_meta(Rest, []),
+                    {list, [
+                        from_sexpr(Name, data)
+                        | [from_sexpr(E, data) || E <- MetaForms] ++
+                            [defun_clause(C) || C <- Clauses]
+                    ]}
+            end;
+        [] ->
+            {list, [from_sexpr(Name, data)]}
+    end;
+from_sexpr_flet_binding(Other) ->
+    from_sexpr(Other, code).
+
+sexpr_defun_arglist(Args) when is_list(Args) ->
+    case split_improper(Args, []) of
+        {proper, Elems} -> lists:all(fun is_atom/1, Elems);
+        _ -> false
+    end;
+sexpr_defun_arglist(_) ->
+    false.
 
 special_form(defun) -> {defun, <<"defun">>};
 special_form(defmacro) -> {defun, <<"defmacro">>};
@@ -428,8 +1064,10 @@ subject_convert(Kw, []) ->
 %% lower_clause requires; the pattern and body stay code-shaped.
 clause(C) when is_list(C) ->
     case split_improper(C, []) of
-        {proper, [_, _ | _] = Elems} -> {list, [from_sexpr(E, code) || E <- Elems]};
-        _ -> from_sexpr(C, code)
+        {proper, [Pattern | Body]} when Body =/= [] ->
+            {list, [from_sexpr(Pattern, data) | [from_sexpr(E, code) || E <- Body]]};
+        _ ->
+            from_sexpr(C, code)
     end;
 clause(C) ->
     from_sexpr(C, code).
@@ -545,11 +1183,20 @@ parse_rules([{rule, Name, Tag, Params} | Rest], Registry) when
     is_list(Name), is_atom(Tag), is_list(Params)
 ->
     case lists:member(Tag, ?STYLE_TAGS) of
-        true -> parse_rules(Rest, Registry#{list_to_binary(Name) => {Tag, Params}});
-        false -> error({unknown_style_tag, Tag, Name})
+        true ->
+            validate_rule_params(Tag, Params, Name),
+            parse_rules(Rest, Registry#{list_to_binary(Name) => {Tag, Params}});
+        false ->
+            error({unknown_style_tag, Tag, Name})
     end;
 parse_rules([Bad | _], _Registry) ->
     error({malformed_rule, Bad}).
+
+validate_rule_params(distinguished, [Count], _Name) when Count =:= 1; Count =:= 2 -> ok;
+validate_rule_params(distinguished, Params, Name) ->
+    error({invalid_style_params, distinguished, Params, Name});
+validate_rule_params(_Tag, _Params, _Name) ->
+    ok.
 
 base_rules_path() ->
     filename:join(code:priv_dir(lfmt), ?RULES_FILE).
@@ -894,7 +1541,154 @@ apply_style(subject, _Params, Head, Args, Meta, Ctx, B) ->
 apply_style('receive', _Params, Head, Args, Meta, Ctx, B) ->
     receive_form(Head, Args, Meta, Ctx, B);
 apply_style(block, _Params, Head, Args, Meta, Ctx, B) ->
-    body_block([Head], Args, Meta, Ctx, B).
+    body_block([Head], Args, Meta, Ctx, B);
+apply_style(conditional, _Params, Head, [Test | Branches], Meta, Ctx, B) ->
+    conditional_form(Head, Test, Branches, Meta, Ctx, B);
+apply_style('try', _Params, Head, [Expr | Sections], Meta, Ctx, B) ->
+    try_form(Head, Expr, Sections, Meta, Ctx, B);
+apply_style(loop, _Params, Head, [Bindings, Termination | Body], Meta, Ctx, B) ->
+    loop_form(Head, Bindings, Termination, Body, Meta, Ctx, B);
+apply_style(comprehension, _Params, Head, [Qualifiers, Result], Meta, Ctx, B) ->
+    comprehension_form(Head, Qualifiers, Result, Meta, Ctx, B);
+apply_style(distinguished, Params, Head, Args, Meta, Ctx, B) ->
+    distinguished_form(Params, Head, Args, Meta, Ctx, B);
+apply_style('macro-binds', _Params, Head, Args, Meta, Ctx, B) ->
+    macrolet_form(Head, Args, Meta, Ctx, B).
+
+conditional_form(Head, Test, Branches, Meta, Ctx, B0) ->
+    body_block([Head, Test], Branches, Meta, Ctx, B0).
+
+try_form(Head, Expr, Sections, Meta, Ctx, B0) ->
+    {SectionIds, B1} = lower_try_sections(Sections, Ctx, B0),
+    block([Head, Expr], Sections, SectionIds, Meta, Ctx, B1).
+
+lower_try_sections([], _Ctx, B) ->
+    {[], B};
+lower_try_sections([Section | Rest], Ctx, B0) ->
+    {Id, B1} = lower_try_section(Section, Ctx, B0),
+    {Ids, B2} = lower_try_sections(Rest, Ctx, B1),
+    {[Id | Ids], B2}.
+
+lower_try_section({trivia, Meta, Core}, Ctx, B0) ->
+    lower_try_section_core(Core, Meta, Ctx, B0);
+lower_try_section(Core, Ctx, B) ->
+    lower_try_section_core(Core, #{}, Ctx, B).
+
+lower_try_section_core({list, [Head | Clauses]}, Meta, Ctx, B0) ->
+    case head_symbol(Head) of
+        {ok, <<"case">>} ->
+            clauses_block([Head], Clauses, Meta, Ctx, B0);
+        {ok, <<"catch">>} ->
+            clauses_block([Head], Clauses, Meta, Ctx, B0);
+        {ok, <<"after">>} ->
+            body_block([Head], Clauses, Meta, Ctx, B0);
+        _ ->
+            {Id, B1} = lower({list, [Head | Clauses]}, Ctx, B0),
+            compose_annotations(Id, Meta, B1)
+    end;
+lower_try_section_core(Core, Meta, Ctx, B0) ->
+    {Id, B1} = lower(Core, Ctx, B0),
+    compose_annotations(Id, Meta, B1).
+
+loop_form(Head, Bindings, Termination, Body, Meta, Ctx, B0) ->
+    body_block([Head, Bindings, Termination], Body, Meta, Ctx, B0).
+
+comprehension_form(Head, Qualifiers, Result, Meta, Ctx, B0) ->
+    body_block([Head, Qualifiers], [Result], Meta, Ctx, B0).
+
+distinguished_form([Count], Head, Args, Meta, Ctx, B0) when Count =:= 1; Count =:= 2 ->
+    case length(Args) >= Count of
+        true ->
+            {Headers, Body} = lists:split(Count, Args),
+            body_block([Head | Headers], Body, Meta, Ctx, B0);
+        false ->
+            body_block([Head | Args], [], Meta, Ctx, B0)
+    end;
+distinguished_form(Params, Head, _Args, _Meta, _Ctx, _B) ->
+    error({invalid_style_params, distinguished, Params, head_name(Head)}).
+
+head_name(Head) ->
+    case head_symbol(Head) of
+        {ok, Name} -> binary_to_list(Name);
+        error -> "<unknown>"
+    end.
+
+macrolet_form(Head, [Bindings0 | Body], Meta, Ctx, B0) ->
+    case unwrap_form(Bindings0) of
+        {list, Bindings} ->
+            {BindingIds, B1} = lower_macrolet_bindings(Bindings, Ctx, B0),
+            BindingMeta = form_meta(Bindings0),
+            {BindingsId, B2} = annotated_brackets_ids(
+                <<"(">>, <<")">>, Bindings, BindingIds, BindingMeta, B1
+            ),
+            {BodyIds, B3} = lower_list(Body, Ctx, B2),
+            block([Head], [Bindings0 | Body], [BindingsId | BodyIds], Meta, Ctx, B3);
+        _ ->
+            body_block([Head, Bindings0], Body, Meta, Ctx, B0)
+    end;
+macrolet_form(Head, [], Meta, Ctx, B) ->
+    block([Head], [], [], Meta, Ctx, B).
+
+form_meta({trivia, Meta, _}) -> Meta;
+form_meta(_) -> #{}.
+
+lower_macrolet_bindings([], _Ctx, B) ->
+    {[], B};
+lower_macrolet_bindings([Binding | Rest], Ctx, B0) ->
+    {Id, B1} = lower_macrolet_binding(Binding, Ctx, B0),
+    {Ids, B2} = lower_macrolet_bindings(Rest, Ctx, B1),
+    {[Id | Ids], B2}.
+
+lower_macrolet_binding({trivia, Meta, Core}, Ctx, B0) ->
+    lower_macrolet_binding_core(Core, Meta, Ctx, B0);
+lower_macrolet_binding(Core, Ctx, B) ->
+    lower_macrolet_binding_core(Core, #{}, Ctx, B).
+
+lower_macrolet_binding_core({list, [Name, First | Rest]}, Meta, Ctx, B0) ->
+    case traditional_macro_args(First) of
+        true ->
+            {MetaForms, Body} = split_macrolet_meta(Rest, []),
+            {MetaIds, B1} = lower_list(MetaForms, Ctx, B0),
+            {BodyIds, B2} = lower_list(Body, Ctx, B1),
+            block([Name, First], MetaForms ++ Body, MetaIds ++ BodyIds, Meta, Ctx, B2);
+        false ->
+            {MetaForms, Clauses} = split_macrolet_meta([First | Rest], []),
+            {ClauseIds, B1} = lower_clauses(Clauses, ordinary, Ctx, B0),
+            {MetaIds, B2} = lower_list(MetaForms, Ctx, B1),
+            block([Name], MetaForms ++ Clauses, MetaIds ++ ClauseIds, Meta, Ctx, B2)
+    end;
+lower_macrolet_binding_core(Core, Meta, Ctx, B0) ->
+    {Id, B1} = lower(Core, Ctx, B0),
+    compose_annotations(Id, Meta, B1).
+
+traditional_macro_args(Args) ->
+    case unwrap_form(Args) of
+        {sym, _} ->
+            true;
+        {list, Forms} ->
+            lists:all(
+                fun(F) ->
+                    case unwrap_form(F) of
+                        {sym, _} -> true;
+                        _ -> false
+                    end
+                end,
+                Forms
+            );
+        _ ->
+            false
+    end.
+
+split_macrolet_meta([{str, _} = Form | Rest], Acc) when Rest =/= [] ->
+    split_macrolet_meta(Rest, [Form | Acc]);
+split_macrolet_meta([{trivia, _Meta, {str, _}} = Form | Rest], Acc) when Rest =/= [] ->
+    split_macrolet_meta(Rest, [Form | Acc]);
+split_macrolet_meta([{list, [{sym, <<"spec">>} | _]} = Form | Rest], Acc) ->
+    split_macrolet_meta(Rest, [Form | Acc]);
+split_macrolet_meta([{trivia, _Meta, {list, [{sym, <<"spec">>} | _]}} = Form | Rest], Acc) ->
+    split_macrolet_meta(Rest, [Form | Acc]);
+split_macrolet_meta(Rest, Acc) ->
+    {lists:reverse(Acc), Rest}.
 
 %% (defun name clause…) / (defun name (args) body…)
 def_form(Kw, [Name | Rest], Meta, Ctx, B) ->
@@ -951,7 +1745,7 @@ subject_block(Kw, [], Meta, Ctx, B) ->
 
 %% (receive clause… [(after timeout body…)])
 receive_form(Kw, Clauses, Meta, Ctx, B0) ->
-    {ClauseIds, B1} = lower_clauses(Clauses, Ctx, B0),
+    {ClauseIds, B1} = lower_clauses(Clauses, 'receive', Ctx, B0),
     block([Kw], Clauses, ClauseIds, Meta, Ctx, B1).
 
 unwrap_form({trivia, _Meta, Core}) -> unwrap_form(Core);
@@ -970,7 +1764,7 @@ body_block(HeadForms, BodyForms, Meta, Ctx, B0) ->
 %% A block whose body forms are clauses ((pattern body…)), each laid out as a
 %% nested clause (defun/defmacro multi-clause, match-lambda, case, cond).
 clauses_block(HeadForms, ClauseForms, Meta, Ctx, B0) ->
-    {ClauseIds, B1} = lower_clauses(ClauseForms, Ctx, B0),
+    {ClauseIds, B1} = lower_clauses(ClauseForms, ordinary, Ctx, B0),
     block(HeadForms, ClauseForms, ClauseIds, Meta, Ctx, B1).
 
 %% Assemble "(" head <nest(nl body…)> ")" as a group: a head line, then a
@@ -1016,23 +1810,23 @@ join_header_forms([Form, NextForm | Forms], [Id | Ids], #{indent := Indent} = Ct
 
 %% Lower a clause form ((pattern body…) / (after timeout body…)) to a nested
 %% clause document.
-lower_clause({list, [{sym, <<"after">>} = After, Timeout | Body]}, Ctx, B0) ->
+lower_clause({list, [{sym, <<"after">>} = After, Timeout | Body]}, 'receive', Ctx, B0) ->
     %% receive's after branch: keep the timeout on the head line.
     {HeadIds, B1} = lower_list([After, Timeout], Ctx, B0),
     {HeadDoc, B2} = join_header_forms([After, Timeout], HeadIds, Ctx, B1),
     {BodyIds, B3} = lower_list(Body, Ctx, B2),
     block_doc(HeadDoc, Body, BodyIds, #{head_trailing => form_trailing(Timeout)}, Ctx, B3);
-lower_clause({trivia, Meta, {list, [Pattern | Body]}}, Ctx, B0) ->
-    lower_clause_annotated(Pattern, Body, Meta, Ctx, B0);
-lower_clause({trivia, Meta, Core}, Ctx, B0) ->
+lower_clause({trivia, Meta, {list, [Pattern | Body]}}, Mode, Ctx, B0) ->
+    lower_clause_annotated(Pattern, Body, Meta, Mode, Ctx, B0);
+lower_clause({trivia, Meta, Core}, _Mode, Ctx, B0) ->
     {Id, B1} = lower(Core, Ctx, B0),
     compose_annotations(Id, Meta, B1);
-lower_clause({list, [Pattern | Body]}, Ctx, B0) ->
-    lower_clause_annotated(Pattern, Body, #{}, Ctx, B0).
+lower_clause({list, [Pattern | Body]}, Mode, Ctx, B0) ->
+    lower_clause_annotated(Pattern, Body, #{}, Mode, Ctx, B0).
 
-lower_clause_annotated(Pattern, [Timeout | Body], Meta, Ctx, B0) ->
+lower_clause_annotated(Pattern, [Timeout | Body], Meta, Mode, Ctx, B0) ->
     case head_symbol(Pattern) of
-        {ok, <<"after">>} ->
+        {ok, <<"after">>} when Mode =:= 'receive' ->
             {HeadIds, B1} = lower_list([Pattern, Timeout], Ctx, B0),
             {HeadDoc, B2} = join_header_forms([Pattern, Timeout], HeadIds, Ctx, B1),
             {BodyIds, B3} = lower_list(Body, Ctx, B2),
@@ -1056,7 +1850,7 @@ lower_clause_annotated(Pattern, [Timeout | Body], Meta, Ctx, B0) ->
                 B2
             )
     end;
-lower_clause_annotated(Pattern, [], Meta, Ctx, B0) ->
+lower_clause_annotated(Pattern, [], Meta, _Mode, Ctx, B0) ->
     {PatId, B1} = lower(Pattern, Ctx, B0),
     block_doc(PatId, [], [], Meta#{head_trailing => form_trailing(Pattern)}, Ctx, B1).
 
@@ -1076,27 +1870,91 @@ lower_flet_binding({trivia, Meta, Core}, Ctx, B0) ->
 lower_flet_binding(Binding, Ctx, B) ->
     lower_flet_binding_core(Binding, #{}, Ctx, B).
 
-lower_flet_binding_core({list, [Name, Args0, FirstBody | RestBody]}, Meta, Ctx, B0) ->
+lower_flet_binding_core({list, [Name | DefForms]} = Binding, Meta, Ctx, B0) ->
+    case DefForms of
+        [First | Rest] ->
+            case flet_arglist(First) of
+                true ->
+                    {MetaForms, BodyForms} = split_macrolet_meta(Rest, []),
+                    lower_flet_single_binding(
+                        Binding, Name, First, BodyForms, MetaForms, Meta, Ctx, B0
+                    );
+                false ->
+                    {MetaForms, Clauses} = split_macrolet_meta(DefForms, []),
+                    case Clauses of
+                        [Clause | _] ->
+                            case clause_head_is_list(Clause) of
+                                true ->
+                                    {MetaIds, B1} = lower_list(MetaForms, Ctx, B0),
+                                    {ClauseIds, B2} = lower_clauses(Clauses, ordinary, Ctx, B1),
+                                    block(
+                                        [Name],
+                                        MetaForms ++ Clauses,
+                                        MetaIds ++ ClauseIds,
+                                        Meta,
+                                        Ctx,
+                                        B2
+                                    );
+                                false ->
+                                    lower_default_flet_binding(Binding, Meta, Ctx, B0)
+                            end;
+                        [] ->
+                            lower_default_flet_binding(Binding, Meta, Ctx, B0)
+                    end
+            end;
+        [] ->
+            block([Name], [], [], Meta, Ctx, B0)
+    end;
+lower_flet_binding_core(Binding, Meta, Ctx, B) ->
+    lower_default_flet_binding(Binding, Meta, Ctx, B).
+
+flet_arglist(Args0) ->
+    case unwrap_form(Args0) of
+        {list, Forms} ->
+            lists:all(
+                fun(Form) ->
+                    case unwrap_form(Form) of
+                        {sym, _} -> true;
+                        _ -> false
+                    end
+                end,
+                Forms
+            );
+        _ ->
+            false
+    end.
+
+lower_flet_single_binding(Binding, Name, Args0, BodyForms, MetaForms, Meta, Ctx, B0) ->
     case unwrap_form(Args0) of
         {list, _} ->
             {NameId, B1} = lower(Name, Ctx, B0),
             {ArgsId, B2} = lower(Args0, Ctx, B1),
             {HeadDoc, B3} = join_header_forms([Name, Args0], [NameId, ArgsId], Ctx, B2),
-            BodyForms = [FirstBody | RestBody],
-            {BodyIds, B4} = lower_list(BodyForms, Ctx, B3),
-            block_doc(
-                HeadDoc,
-                BodyForms,
-                BodyIds,
-                Meta#{head_trailing => form_trailing(Args0)},
-                Ctx,
-                B4
-            );
+            AllBodyForms = MetaForms ++ BodyForms,
+            case AllBodyForms of
+                [] ->
+                    block_doc(
+                        HeadDoc,
+                        [],
+                        [],
+                        Meta#{head_trailing => form_trailing(Args0)},
+                        Ctx,
+                        B3
+                    );
+                _ ->
+                    {BodyIds, B4} = lower_list(AllBodyForms, Ctx, B3),
+                    block_doc(
+                        HeadDoc,
+                        AllBodyForms,
+                        BodyIds,
+                        Meta#{head_trailing => form_trailing(Args0)},
+                        Ctx,
+                        B4
+                    )
+            end;
         _ ->
-            lower_default_flet_binding({list, [Name, Args0, FirstBody | RestBody]}, Meta, Ctx, B0)
-    end;
-lower_flet_binding_core(Binding, Meta, Ctx, B) ->
-    lower_default_flet_binding(Binding, Meta, Ctx, B).
+            lower_default_flet_binding(Binding, Meta, Ctx, B0)
+    end.
 
 lower_default_flet_binding(Binding, Meta, Ctx, B0) ->
     {Id, B1} = lower(Binding, Ctx, B0),
@@ -1395,13 +2253,13 @@ lower_list([F | Fs], Ctx, B0) ->
     {Ids, B2} = lower_list(Fs, Ctx, B1),
     {[Id | Ids], B2}.
 
--spec lower_clauses([form()], ctx(), lfmt_pe_doc:builder()) ->
+-spec lower_clauses([form()], ordinary | 'receive', ctx(), lfmt_pe_doc:builder()) ->
     {[lfmt_pe_doc:id()], lfmt_pe_doc:builder()}.
-lower_clauses([], _Ctx, B) ->
+lower_clauses([], _Mode, _Ctx, B) ->
     {[], B};
-lower_clauses([C | Cs], Ctx, B0) ->
-    {Id, B1} = lower_clause(C, Ctx, B0),
-    {Ids, B2} = lower_clauses(Cs, Ctx, B1),
+lower_clauses([C | Cs], Mode, Ctx, B0) ->
+    {Id, B1} = lower_clause(C, Mode, Ctx, B0),
+    {Ids, B2} = lower_clauses(Cs, Mode, Ctx, B1),
     {[Id | Ids], B2}.
 
 lower_flet_bindings([], _Ctx, B) ->
