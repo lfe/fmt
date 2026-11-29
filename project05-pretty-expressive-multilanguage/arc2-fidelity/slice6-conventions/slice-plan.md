@@ -1,6 +1,6 @@
 # Slice6 — deferred LFE conventions
 
-Version1.6, 2026-11-29. Opened after independent slice5 ACCEPT at5efc853.
+Version1.7, 2026-11-29. Opened after independent slice5 ACCEPT at5efc853.
 Parent arc2 v1.7 / Project05 v1.7; prerequisites3–5 closed. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
@@ -101,9 +101,10 @@ slices close. No parser grammar/solver/default/provider/dependency/language/
 publication changes. No durable supporting artifact beyond product tests.
 CDC owns planning/index; CC alone owns source/index/build on explicit assignment,
 with named Intake/closing-report planning writes after notification. Preserve
-all issued prompts and per-slice five-pass cap. Current initial assignment:
-cc-prompt.md, source pass1/cap5; clean source5efc85362b9415f0b627ff54fb5ea448a60068d9.
-Explicit dispatch alone transfers source/index/build to CC.
+all issued prompts and per-slice five-pass cap. Current assignment:
+cc-prompt-iteration01.md, source pass2/refinement1 under cap5. Stable ancestor
+5efc85362b9415f0b627ff54fb5ea448a60068d9 plus CC-owned in-progress implementation;
+source/index/build stays exclusively with CC until a stable return.
 
 
 ## Historical registry baseline refinement — draft v1.1
@@ -287,3 +288,22 @@ findings explicitly, tests source and ASCII from_sexpr paths, and preserves the
 precise historical80/default79+one distinction. No held design, model or
 operator-scope decision remains. Draft versions1.0–1.5 were not dispatched;
 v1.6 opens the first actual source pass after accepted prerequisites.
+
+## Existing defmodule metadata dependency — v1.7
+
+During initial implementation CDC found one more concrete data-role boundary:
+existing defmodule custom attribute payloads still use generic code shaping.
+Pinned lfe_macro:991–995/1197–1213 and lfe_lint:359–364 establish that arbitrary
+custom attribute values are data. `(defmodule sample (custom (do 1)))` must not
+invoke the new loop palette inside its datum. Extend only the existing module
+source adapter, mirrored in from_sexpr, preserving all trivia; keep defmodule's
+generic outer style and the exact19 added registry names. No20th rule, new
+source path, grammar expansion or default policy is introduced.
+
+CC confirmed the omission and added the narrow branch immediately before the
+hold for a recorded refinement. The original prompt did not contain this
+specific existing-form dependency; that timing remains explicit. Initial
+compile had passed, but no full candidate return/gate/acceptance existed.
+Iteration01 records the source-guided case, matching regression and unchanged
+original obligations as source pass2/refinement1, with no cap reset. CDC owns
+this authoring refinement; no inferred model/reading blame or scope waiver.
