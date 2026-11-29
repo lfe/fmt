@@ -237,3 +237,64 @@ source repair by CDC. General #B/AF-8 and #;/AF-9 remain arc07/before-default.
 CC's diagnostic wrong LFE API call may have overwritten its existing ignored
 crash dump; preserve the honest chronology and do not reconstruct it. Future
 unexpected VM errors use a fresh /tmp dump destination and remain visible.
+
+## Review3 — CHANGES REQUIRED, 2026-11-29
+
+Stable candidate `d336f24ca6523c214e11f4fbc9928a4d873a7a59`, active iteration05,
+planning033baed; same independent CDC selected model. CC explicitly returned
+clean source/index/build ownership. CDC made no source repair. Read the full
+two-file correction delta and the surrounding source/shape/header/container/
+prefix paths plus complete dated return (recovered truncated output).
+
+Fresh reviewer `rebar3 as test eunit --module=lfmt_pe_lfe_comment_tests` passes
+23/23, log `/private/tmp/fmt-arc2-cdc3-focused.log`, same isolated cache. The
+inspected code fixes the exposed R2 metadata loss, R3 context issues and R4
+pending-break propagation/container consumption. Native408/CT287/generated8x100
+and35/830/2062 full corpus are CC's successful current **attestations**, not new
+CDC executions in this review. No need to rerun every broad gate on a known
+rejected candidate; final repaired candidate must receive affected fresh gates.
+
+### Remaining R4 prefix composition gap
+
+Independent real `lfmt:new(#{engine=>pe,language=>lfe})`/format probes, independent
+LFE reading and typed CST role signatures confirm three ownership failures:
+
+| Source (LF shown as escape) | Actual output | Ownership failure |
+| --- | --- | --- |
+| `(f ' #\|one\|# #\|two\|# a)` | `(f '#\|one\|#\n   #\|two\|#\n   a)\n` | second block moves from prefix trail at path[1,2] to child leading at[1,2,1] |
+| `(f ' #\|one\|# ; two\n a)` | `(f '#\|one\|#\n   ; two\n   a)\n` | same prefix-to-child role movement for the line comment |
+| `(f\n ; wrapper\n '\n ; child\n a b)` | `(f\n  ; wrapper\n  '; child\n  a\n  b)\n` | child leading line comment moves to prefix trail when the prefix has its own outer annotation |
+
+All three preserve AST, ordered raw comments and byte idempotence: those
+properties alone cannot detect this defect. The table escapes block delimiter
+pipes only for Markdown; real source uses ordinary #| and |# bytes.
+
+Cause: prefix_annotated still uses comments_doc (one line per comment) for its
+prefix-token trailing chain, while ordinary trailing and dot-token chains now
+use comments_doc_no_final_nl plus physical relationship separators. It also
+bypasses plain prefix's child-leading transition whenever any outer annotation
+selects the annotated path. These are remaining obligations explicitly assigned
+in iteration05, not a new scope or a width/style decision. Unify the plain and
+annotated prefix composer; preserve token trails and child leading separately.
+
+Positive counterexamples on this same revision: dot block/block ownership,
+EOF block plus consecutive later line-comment ownership, and nested quote-child
+trailing breaks all match source/output accessor roles and real AST/idempotence.
+The body-step/alignment goldens in the focused suite remain unchanged and pass.
+Do not undo these repaired boundaries or bless moved-prefix ownership.
+
+All8 original rows remain accounted for: A2S3-1/2/3 have strong repaired-source/
+focused evidence but remain under unit acceptance; A2S3-4 is blocked by the
+three concrete R4 cases; A2S3-5 retains current CC corpus attestation, requiring
+fresh affected proof on repair; A2S3-6's fresh23 cases pass but omit these
+interactions; A2S3-7 has current CC engineering attestation, fresh reviewer floor
+to follow on repair; A2S3-8 remains pending final accepted close/Bubble-up.
+No deferral or criterion removal. Preserve all earlier rejected candidates.
+
+Iteration06 is the **fifth and final source pass / fourth substantive corrective
+refinement** under cap5. Iteration01/02 remain intake-only. Its unified witness
+matrix covers all four prefixes with outer annotations, prefix block/block and
+block/line trails, own-line child leading, transparent child trailing and nested
+closed-container composition. If required criteria remain unresolved after that
+pass, preserve source/review and pause dependent work for Operator decision;
+no role change or prompt numbering resets the cap. AF-8/9 remain unchanged.
