@@ -12,7 +12,7 @@ in the source checkout, currently on `release/0.5.x`.
 | `docs/planning/v0.2.0` | [project02-refined-brute-baseline](project02-refined-brute-baseline/project-plan.md) | Place the refined-brute design record and source-history tag. |
 | `docs/planning/v0.3.0` | [project03-lfmt-namespace-and-harness](project03-lfmt-namespace-and-harness/project-plan.md) | Rename the application and modules; repair the Unicode test harness. |
 | `docs/planning/v0.4.0` | [project04-fezzik-release-and-integration](project04-fezzik-release-and-integration/project-plan.md) | Split the renderer, publish the multi-engine API, and integrate rebar3_lfe. |
-| `docs/planning/v0.5.0` | [project05-pretty-expressive-multilanguage](project05-pretty-expressive-multilanguage/project-plan.md) | Deliver the PE engine, faithful LFE formatting and additional language frontends. |
+| `docs/planning/v0.5.0` | [project05-pretty-expressive-multilanguage](project05-pretty-expressive-multilanguage/project-plan.md) | Deliver accurate LFE formatting, UAT and eventual PE default migration; additional languages deferred (Project05 v1.2). |
 
 Project numbers are stable local identities; original version labels remain
 historical release targets. Project plan status sections are preserved records,

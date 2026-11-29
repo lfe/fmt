@@ -1,112 +1,136 @@
-# v0.5.0 — project plan (the `pe` engine: research-grade LFE + language-agnostic BEAM formatting)
+# Project05 — accurate LFE formatting and the PE default
 
-> Plan-of-record for **v0.5.0**: land the **`pe` (PrettyExpressive) engine** —
-> the BEAM port of Πₑ proven viable in `arc1-poc` — as a first-class `lfmt`
-> engine, and use it to deliver **two flagship results**:
->
-> 1. **A research-driven LFE formatter** built on pretty-expressive — for LFE
->    programmers and the pride of the LFE community.
-> 2. **Language-agnostic support** — **Erlang, Markdown, and JavaScript** — for
->    the wider BEAM community, demonstrating that the engine is *not* LFE-specific
->    and doubling as a demanding cross-language test of the engine. (Operator
->    direction 2026-06-28: all three ship in 0.5.0.)
->
-> Plus the **`pe_* → lfmt_pe_*` rename** deferred to here from v0.3.0/v0.4.0.
-> Builds on the **0.4.0 multi-engine API** (`lfmt_engine` behaviour, `lfmt:new/1`,
-> the reserved `pe` engine line). `pc` (pretty-canny / symbolic-PWL — slice7's
-> demoted-to-optional optimisation) stays reserved for **v0.6.0**.
+> Plan of record **v1.2 — 2026-11-29**. Operator-approved refocus: deliver an
+> accurate, comment-preserving LFE formatter, refine its conventions through
+> concrete UAT examples, and migrate the formatter/provider default to PE after
+> acceptance. Additional language frontends are explicitly deferred.
 
-## Base branch (operator constraint)
+- **Project:** `project05-pretty-expressive-multilanguage` (existing directory
+  identity retained; its historical slug does not define current scope).
+- **Status:** active.
+- **Depends on:** Project04's multi-engine API and existing Fezzik integration.
+- **Blocks:** accepted PE-as-default LFE formatting through `rebar3_lfe`.
+- **Related:** deferred Erlang/Markdown/JavaScript arcs; PrettyCanny research.
 
-v0.5.0 is cut as **`release/0.5.x`** (operator-created 2026-06-28) off the 0.4.0
-`main` (which carries the `lfmt_fezzik*` engine + the multi-engine API + reserved
-`pe`/`pc`). The `pe` engine sources (`pe_*`, `pe_lfe*`) and all v0.5.0 planning
-already live in-tree (`docs/planning/v0.5.0/`), carried from the original PoC.
+## Scope change and preserved decisions
 
-## The architecture: engine × language
+**Supersedes v1.1's four-language delivery requirement.** The former goal was
+LFE, Erlang, Markdown and JavaScript in the same release line. Arcs4–6 remain
+recorded below as deferred, without a promised release or resumption date.
 
-The 0.4.0 API gives us the *engine* axis (`fezzik` heuristic, `pe` optimal, `pc`
-reserved). Language-agnostic support adds a second, orthogonal axis — **language**
-— to the same API:
+**Supersedes v1.1's exclusion of the provider default switch.** The eventual PE
+library/provider default is now a project outcome, gated on fidelity, explicit
+backend selection for UAT, operator acceptance and cross-repository integration.
+This plan change authorises planning that work; it does not switch a default,
+publish a package, modify the provider, or start UAT implementation today.
 
-- A new `language` field on `#lfmt_opts{}` (`lfe | erlang | markdown |
-  javascript`), so `lfmt:new(#{engine => pe, language => erlang})` selects the
-  `pe` engine with the Erlang front-end.
-- The `pe` engine becomes **multi-language**: one *reader* (source → faithful
-  AST/CST) + one *rules* module (AST → `pe_doc` combinators) per language. LFE's
-  are done/in-progress (the `arc2-fidelity` reader + the slice9 rule registry);
-  Erlang/Markdown/JavaScript are new front-ends.
-- `fezzik` stays LFE-only (it is the LFE brute formatter by nature).
+Retain the engine API (`fezzik | pe | pc`) and existing language dimension.
+LFE is the only implemented language required here; known deferred languages
+continue to return explicit unavailable errors. Fezzik remains available during
+migration; PrettyCanny remains reserved and is not needed for LFE accuracy.
 
-Each language front-end follows the same proven template: **a faithful reader
-validated by a differential oracle** (LFE↔`lfe_io`; Erlang↔`erl_scan`/`erl_parse`
-+ `erlfmt`; Markdown↔a CommonMark reference; JavaScript↔Prettier), then a rules
-layer, comments, and acceptance (idempotence + semantic round-trip).
+Source development continues on `release/0.5.x`; planning lives on branch
+`planning`, worktree `.worktrees/planning`. Historical version labels identify
+release-line intent, not a requirement to ship deferred languages. Existing
+project, arc and slice directory identities and issued prompts are preserved.
 
-## Definition of done, and boundaries
+## Architecture and acceptance boundaries
 
-**v0.5.0 delivers:**
+The PE engine chooses a least-cost layout among alternatives produced by the
+LFE conventions layer. Its solver's optimality does not establish preferred
+style or source fidelity. Three distinct obligations are required:
 
-- The **`pe` engine wired** into `lfmt_engine` — `lfmt:new(#{engine => pe, …})`
-  formats (no longer `{engine_not_available, pe}`).
-- The **`language` opts dimension** + a **multi-language `pe` front-end
-  architecture** (reader + rules per language).
-- The **`pe_* → lfmt_pe_*` rename** complete — zero `pe_*` module names remain
-  (history-preserving `git mv`, per the v0.3.0 Fezzik-rename precedent).
-- A **research-grade LFE formatter**: faithful, idempotent, semantic-round-trip
-  and **comment-preserving** output, validated across the real LFE corpus.
-- **Erlang, Markdown, and JavaScript front-ends** — each with a faithful reader,
-  rules, comment preservation, and an acceptance suite against its differential
-  oracle.
-- Engine + every front-end zero-runtime-dep (`{deps, []}`); `lfe`/`erlfmt`/etc.
-  stay test-only oracles.
+1. **Fidelity:** preserved meaning and comments, supported valid reader forms,
+   and idempotence across the LFE corpus and targeted edge cases.
+2. **Conventions:** concrete input/expected-output fixtures derived from Duncan's
+   formatting examples, with regressions retained as UAT improves the rules.
+3. **Integration:** explicit backend selection through the provider for UAT,
+   then an operator-accepted default migration against an adoptable dependency.
 
-**v0.5.0 explicitly does NOT:** build the `pc` engine (→ v0.6.0); publish to hex
-(the line's release cadence is a separate operator step); rewire `rebar3_lfe`'s
-default engine to `pe` (provider-design question, post-0.5.0).
+Runtime dependencies remain empty (`{deps, []}`); LFE and other reference tools
+remain test-only oracles. Public source options must reach the rules/renderer
+when exposed; low-level width/registry support alone is not a provider option.
+
+## Definition of done
+
+- PE is selectable through `lfmt_engine`, on consistent `lfmt_pe_*` names.
+- LFE output preserves semantics and comments and is idempotent across the
+  agreed real-source corpus and edge-case regressions.
+- Width/Unicode policy and idiomatic LFE conventions are specified and tested.
+- Reader limitations affecting valid LFE input, including the known richer
+  `#B` segment gap, are resolved before the PE default gate.
+- Duncan's agreed formatting expectations pass reproducible fixtures, followed
+  by explicit operator UAT acceptance.
+- The provider supports explicit backend selection for comparative UAT. A
+  tested, accepted integration adopts PE and changes the intended library and
+  provider defaults together, with Fezzik still explicitly selectable.
+- Compile, xref, Dialyzer, generated properties, Common Test, EUnit, relevant
+  oracles and the supported OTP CI matrix pass for the integrated candidate.
+- Required slice/arc composition and independent/operator gates are recorded;
+  deferrals and carried recommendations are dispositioned without silent drops.
+
+**Deferred:** Erlang, Markdown and JavaScript frontends; PrettyCanny and other
+speculative solver optimisations. Older OTP backports and unrelated coverage /
+research audits remain tracked hardening decisions, not newly imposed blockers
+for arc3. Package publication remains a separate explicit operator action; the
+integration plan must name how the provider adopts the accepted dependency.
 
 ## Arc roadmap
 
 | Arc | Capability | Status | Depends on |
-|-----|-----------|--------|------------|
-| `arc1-poc` | `pe` engine viability — correct (oracle), fast (25–60 ms whole-file), frontiers tame (`max \|mset\|`=7), Rust-cross-validated, data-driven rule registry | **done** (slices 1–9, all CDC'd) | — |
-| `arc2-fidelity` | The research-grade **LFE formatter** — faithful reader (lossless `form()` + positioned comment-bearing CST), then comment rendering, acceptance (idempotence + semantic round-trip + comment-preservation), width model, conventions | **in progress** (reader done thru slice2; remaining slices **resume after arc3**, on `lfmt_pe_*` names) | arc1-poc ✓ |
-| `arc3-integrate-and-rename` | Wire `pe` into `lfmt_engine`; add the `language` opts dimension; register LFE as language #1; **`pe_* → lfmt_pe_*` rename** | **next** (operator: rename-first, 2026-06-28) | arc2 reader ✓; 0.4.0 multi-engine API ✓ |
-| `arc4-erlang` | Erlang front-end — `erl_scan`/`erl_parse` reader + rules + comments + acceptance vs `erlfmt` oracle | planned | arc3 |
-| `arc5-markdown` | Markdown front-end — CommonMark reader + reflow rules + acceptance | planned | arc3 |
-| `arc6-javascript` | JavaScript front-end — a **from-scratch BEAM JS lexer+parser** + rules + acceptance vs Prettier (the largest arc) | planned | arc3 |
+| --- | --- | --- | --- |
+| `arc1-poc` | PE solver viability, reference oracles and data-driven rules | Delivered; historical independent arc composition gate still pending | — |
+| `arc2-fidelity` | Faithful LFE reading, comment rendering, corpus acceptance, width model and conventions | Active; reader slices1–2 accepted; slices3–6 resume after arc3 | arc1 capability; arc3 final names/API |
+| `arc3-integrate-and-rename` | Rename `pe_*` to `lfmt_pe_*`; wire PE, the language dimension and LFE registration into the API | Implemented; slice2 acceptance and arc gate being completed | arc2 reader; Project04 API |
+| `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
+| `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
+| `arc6-javascript` | JavaScript lexer/parser, frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
+| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Planned at project scale; no implementation prompt issued | arc2 fidelity; arc3 integration |
+| `arc08-pe-default` | Provider engine selection for UAT, dependency adoption and accepted PE default migration, retaining Fezzik choice | Planned at project scale; stage selection before UAT sign-off and default change after it | arc3; arc2 safety; arc07 examples/sign-off; rebar3_lfe coordination |
 
-Numbering continues from the in-tree PoC arcs. **arc2-fidelity is the full LFE
-formatter** (reader + comments + acceptance + width + conventions) — its
-remaining slices interleave *after* arc3's rename and resume on `lfmt_pe_*`
-names; it establishes the per-language template the language arcs replicate.
-Sequencing after arc3: finish arc2 (LFE), then arc4→6 by ascending reader cost
-(Erlang cheapest via OTP; JavaScript dearest — its own parser).
+Arc07/08 are new roadmap entries, not newly opened directories or assignments.
+Arc08's selection work may precede the final arc07 UAT gate, so the operator
+can exercise the real provider without a premature default switch. Detailed
+arc plans must record that staged dependency before implementation.
 
-## Current status
+## Current status and next work
 
-`arc1-poc` done and fully CDC'd. `arc2-fidelity` reader done through slice2
-(`pe_lfe_scan` 33/33 token differential; `pe_lfe_cst` 739/739 AST differential,
-1826/1826 comments captured). **Immediate next: `arc3-integrate-and-rename`** —
-per operator direction, rename + engine-wiring lands before any further `pe`
-code, so arc2's remaining LFE work and all language front-ends are built on
-`lfmt_pe_*` names and the multi-language API.
+Source recovery commit `54e2e04` contains arc3/slice2's original implementation;
+`49aa3c8` preserves its historical close records. Recovery checks passed on local
+OTP28. Today the public PE path still strips comments and the library/provider
+still defaults to Fezzik. No UAT or default migration is claimed.
 
-## Project Ledger (DoD composition rows — LEDGER-DISCIPLINE Section C)
+Finish slice2 acceptance and arc3 composition closure, then open arc2/slice3
+comment rendering. Arc2's remaining work is comment rendering, corpus-wide
+acceptance, width policy and conventions. Reconcile the older arc1 gate using
+its retained evidence and required composition check rather than redoing all
+accepted slices. The `#B` gap is assigned to arc07 and must be resolved before
+arc08's default switch. Remove stale references to a numbered `arc3-release`
+when resuming arc2; arc3 is integration, not release hardening.
 
-> Opens here; closes (per-row walk) in `closing-report.md`.
+## Project Ledger (DoD composition rows)
 
-Definition of done: *`pe` is a wired, multi-language `lfmt` engine on
-`lfmt_pe_*` names; LFE/Erlang/Markdown/JavaScript each format faithfully (reader
-oracle-validated) with comments preserved + acceptance green; zero runtime deps.*
+The existing embedded ledger is retained as the project record. The operator's
+v1.2 scope amendment changes P-1/P-2 to active LFE delivery and adds P-4/P-5;
+it does not retrospectively change completed arc3 slice criteria.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
-|----|-----------|--------|--------------|--------|--------|----------|-------|
-| P-1 | every arc closed + composed | ptrs: each `arcN/closing-report.md` | correctness | project-plan | open | | class-(a) |
-| P-2 | **DoD at project scale**: `lfmt:new(#{engine=>pe, language=>L})` formats for `L ∈ {lfe, erlang, markdown, javascript}`; each front-end's reader oracle-validated + comments preserved + acceptance (idempotence + round-trip) green on its corpus; zero `pe_*` names; `{deps,[]}`; compile/ct/xref/dialyzer + CI clean | project-scale demo across 4 languages + CI | serious | project-plan | open | | class-(b) |
-| P-3 | findings dispositioned (arc2 `#B` corpus-scoping → general bit-syntax; carried arc1 running-recs; any bubble-ups) | ptr: Version History + arc running-recs | correctness | bubble-up | open | | class-(c) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P-1 | Active arcs1/2/3/07/08 closed and composed; arcs4–6 explicitly deferred | Child close reports and independent/operator gates | correctness | project-plan v1.2 | open | | Historical arc1 gate remains pending |
+| P-2 | PE LFE fidelity and conventions hold at project scale: semantic round-trip, idempotence, comments, width policy, expected formatting fixtures, zero runtime deps, current module names and engineering/CI floor | Whole-file/project demonstrations through public API and provider; independent composition review | serious | operator scope amendment, 2026-11-29 | open | | Replaces former four-language demo requirement |
+| P-3 | Findings and carried recommendations dispositioned, including general `#B` handling and historical acceptance loose ends | Plan changes, owning acceptance records and running recommendations | correctness | bubble-up | open | | `#B` → arc07, gate before default switch |
+| P-4 | Provider supports explicit PE/Fezzik selection; accepted dependency and intended defaults use PE while explicit Fezzik remains available | Cross-repository integration tests, default/selection checks and adoption evidence | serious | operator scope amendment, 2026-11-29 | open | | arc08; no switch authorised before safety/UAT gates |
+| P-5 | Duncan accepts LFE formatting on agreed real code, backed by retained expected-output regressions | Operator UAT verdict linked to exact source/provider candidate and fixtures | serious | operator scope amendment, 2026-11-29 | open | | arc07; testing alone cannot supply operator acceptance |
 
 ## Version History
+
+- **v1.2 — 2026-11-29** (operator-approved refocus after backend discussion).
+  Defer arcs4–6 without assigning another release. Replace the four-language DoD
+  with accurate LFE formatting, explicit UAT and eventual PE default integration.
+  Retain backend/language APIs and Fezzik availability. Add arc07/08 roadmap
+  outcomes, assign the known `#B` gap, preserve historical identifiers and scope,
+  and expose arc1's still-pending independent arc gate. Arc3's original slice
+  contract remains unchanged; its close feeds the resumed arc2 work.
 
 - **v1.1 — 2026-06-28** (operator direction + methodology adoption). **Folded
   `arc4-lfe-fidelity` back into `arc2-fidelity`** — arc2 is the *full* LFE

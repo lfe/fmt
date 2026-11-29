@@ -3,8 +3,8 @@
 > The arc that turns the proven Πₑ engine into a **correct LFE formatter**:
 > faithful input, meaning-preserving + idempotent + comment-preserving output,
 > verified against the real LFE corpus. Successor to `arc1-poc`. Same version
-> line (`v0.5.0`). Release-hardening is explicitly *out of scope* → future
-> `arc3-release`.
+> line (`v0.5.0`). Release-hardening is tracked separately; see the updated routing below
+> (the old `arc3-release` label is superseded).
 
 ## Why this arc (and why it's not arc1-poc anymore)
 
@@ -82,7 +82,7 @@ real LFE corpus (examples + test + cl/clj).
 | AF-5 | slice5 width-model closed | ptr: slice5 `cdc-verification.md` | correctness | arc-plan | open | | |
 | AF-6 | slice6 conventions closed | ptr: slice6 `cdc-verification.md` | polish | arc-plan | open | | |
 | AF-7 | **Compose:** the three fidelity properties hold corpus-wide — `format∘format==format`, `read∘format≡read`, every input comment preserved — over examples + test + cl/clj | the slice4 acceptance suite, run end-to-end at arc scale | serious | arc-plan | open | | **reproduce at arc scale** (never inherited from slices) |
-| AF-8 | slice2 bubble-up: the `#B` binary-ctor corpus-scoping (crashes on richer bit-specs: `(size N)`/`(unit N)`/signed/endianness) routed | ptr: Version History; routed to a later release-hardening arc | serious | bubble-up | deferred | | re-entry: general LFE bit-syntax constructor (release-hardening) |
+| AF-8 | slice2 bubble-up: the `#B` binary-ctor corpus-scoping (crashes on richer bit-specs: `(size N)`/`(unit N)`/signed/endianness) routed | ptr: Version History; Project05 v1.2 routes to arc07-lfe-uat | serious | bubble-up | deferred | | re-entry: general LFE bit-syntax constructor in arc07, before arc08 PE default |
 
 ## Carried forward from arc1 running-recommendations
 
@@ -91,11 +91,20 @@ real LFE corpus (examples + test + cl/clj).
 - **A1-R018** (newline-cost divergence from mjl, kept ours) → watch; revisit if
   acceptance output looks wrong.
 
-## Out of scope → future arc3-release
+## Hardening and integration routing — updated 2026-11-29
 
-OTP 22–29 backport (A1-R005), coverage gate, CAP strength audit, packaging /
-JSR-npm-Hex publish, and **wiring the reader into the user-facing CLI /
-`rebar3_lfe` provider**. These are release-hardening, not fidelity.
+The former **`arc3-release`** label is superseded: arc3 is integration and
+rename. Project05 v1.2 defers extra languages and adds LFE UAT (arc07) and
+provider/default migration (arc08). Arc2's six-slice fidelity scope is unchanged.
+
+- The known general `#B` segment gap (AF-8) is assigned to arc07 and must be
+  resolved before the PE default gate in arc08.
+- Provider backend selection for UAT and eventual default migration are arc08
+  outcomes; operator UAT acceptance belongs to arc07. Fidelity precedes the
+  default switch.
+- Older OTP backports, coverage/audit work and publication remain separately
+  tracked hardening decisions. Publication still requires explicit operator
+  authorisation; these do not become arc3 close requirements.
 
 ## The dependency-posture decision (RESOLVED by the adapted reader)
 
@@ -114,7 +123,7 @@ This is a strict improvement over the slice1 posture (slice1's `lfe_io`-based
 reader stays as the test oracle; the slice2 adapted reader is the production
 path). Licensing: `lfe_scan` is Apache-2.0 (Robert Virding) — adapt with a
 source attribution + NOTICE entry. Wiring the production reader into the
-user-facing CLI / `rebar3_lfe` provider remains an arc3-release step.
+`rebar3_lfe` provider is now assigned to arc08-pe-default.
 
 ## How we work (unchanged)
 
@@ -124,6 +133,12 @@ verified; iteration cap 5/slice. Sandbox cannot mutate git — hand Duncan any
 `git`/`rm`. Load erlang-guidelines (`11-anti-patterns` first).
 
 ## Version History
+
+- **v1.2 — 2026-11-29** (Project05 operator refocus). Preserve arc2 fidelity
+  scope; route the general `#B` gap to arc07 before the arc08 default gate,
+  route provider selection/default work to arc08, and replace the obsolete
+  `arc3-release` hardening label. Additional languages are deferred at project
+  scale. This changes routing, not prior reader acceptance or issued prompts.
 
 - **v1.1 — 2026-06-28** (methodology adoption). Added the **Arc Ledger section**
   (LEDGER-DISCIPLINE v2.0 Section B): class (a)/(b)/(c) rows; slices 1–2
