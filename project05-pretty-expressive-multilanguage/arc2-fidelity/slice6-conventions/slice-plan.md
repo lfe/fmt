@@ -1,0 +1,101 @@
+# Slice6 — deferred LFE conventions
+
+Version1.0 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.4 /
+Project05 v1.4; prerequisite slices3–5 independently accepted. Own A1-R020's
+19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
+built-in Codex, same Autonomous scope through this arc endpoint.
+
+## Authored convention decisions
+
+The existing body step is2. A broken form keeps distinguished header arguments
+with its keyword, then body forms/branches at the body step. Header arguments
+can themselves break through existing align/nest; no new hardcoded input-column
+alignment. Wide groups may flatten when safe. Comments keep the accepted
+annotation, pending-break and ownership rules. Quoted/data forms do not acquire
+code palette styles except actual comma/splice re-entry.
+
+| Source form(s) | Named palette behavior |
+| --- | --- |
+| if | new conditional function/tag: condition distinguished, then/else branches form the nested body |
+| try | new try function/tag: expression distinguished, context-specific case/catch/after sections nested as described below |
+| do | new loop function/tag: binding container and termination/result container are two distinguished headers, loop body nested |
+| lc, bc, list-comp, binary-comp | new comprehension function/tag: qualifier container distinguished, result expression nested |
+| prog1, prog2 | new distinguished-head function/tag with validated count1/count2; remaining body nested |
+| let-function, letrec-function, let-macro | pair-definition binder behavior: structural binding list of name+definition, definitions retain lambda/match-lambda code styles |
+| macrolet | existing flet-binds shape: name+arglist/body or name+matching clauses, preserving original containers/heads |
+| define-module | distinguished-head count1 for module name; metadata/attributes are data-shaped and nested |
+| extend-module | block style, metadata/attributes data-shaped |
+| begin | existing block style with code body |
+| let-syntax | pair-binding header/body behavior, retaining source metadata |
+| syntax-rules, macro | existing block shape for the old-style forms; pattern/template payloads retain data shaping |
+
+Each genuinely new shape has its own palette function and apply_style clause,
+closed style-tag declaration/validation, and authored wide/narrow golden. Common
+body-block machinery can be shared. A registry row/count alone does not deliver
+the behavior. Keep loader unknown-style/malformed-row/overlay semantics; validate
+new distinguished-head parameters rather than accepting arbitrary arity data.
+
+## Source-grounded structural dependency
+
+LFE emacs/lfe-indent.el define-lfe-indent lines161–210 supplies the distinguished
+counts and the old-style entries. Current LFE2.2.2 lfe_macro.erl source resolves
+shapes that a naive registry alias gets wrong:
+
+- exp_try lines718–734: try's case/catch sections contain clauses **without an
+  ordinary case subject**, while after contains expressions. Shape/lower them
+  in the enclosing try context, preserving section/head/container annotations.
+  Standalone case/catch keep their existing meaning/styles. A shared section
+  builder should use clauses_block for case/catch and body_block for after.
+- do_exp_let_function around645 and exp_let_macro around671: core bindings are
+  `(name lambda-definition)` pairs. exp_predef flet/macrolet around1015–1035
+  starts instead with name+defun/defmacro arglist/body syntax. Refine A1-R020's
+  suggested let-function->flet alias accordingly; do not pass lambda as an
+  arglist or silently use generic binding fallback.
+- exp_do around1178: actual do bindings are `(var init step)` triples and
+  termination is `(test result)`. Keep containers structural while init/step/
+  test/result expressions remain code; real reader/AST fidelity still applies.
+- exp_list_comprehension/exp_binary_comprehension around741 and core dispatch
+  around493: qualifier list precedes expression; preserve qualifier containers,
+  patterns and expression subforms rather than treating the container as a call.
+
+Use dedicated source-shaping helpers to represent structural containers as
+annotated lists while their expression positions remain code. Never unwrap
+and then discard metadata. Keep from_cst's production path authoritative;
+public from_sexpr must also support the new styles for callers of the explicit
+term model, without altering old baseline goldens. No source echo or genericise
+retry is allowed. Existing flet/comment fixes must remain intact.
+
+## Discriminating evidence
+
+Named mapping checks cover all19 forms; actual source-derived goldens cover each
+new shape at wide/narrow widths, distinguishing generic argument alignment from
+body-step layout. Include a public default80 long-form case per new family so
+hand-built form terms alone cannot supply production acceptance. Add comment-
+bearing heads/containers/sections/clauses and quoted forms with same names.
+Check original/output comment ownership, independent UTF-8-aware LFE AST and
+byte idempotence for these fixtures.
+
+Try tests must distinguish a clause-only case section from an ordinary case
+subject, and case/catch clauses from after expressions. Pair binder tests must
+use actual lambda/match-lambda definitions, while macrolet tests use actual
+name+arglist/body syntax. Do fixtures use valid triples/termination pairs.
+Comprehension aliases must reach the new palette through production shaping,
+not merely exist as map keys. Empty legal containers and comment-only gaps
+retain metadata; transparent prefixes and closed containers keep the accepted
+terminal-break invariant. Preserve every old no-comment baseline golden.
+
+Run focused convention/registry tests, full formal fidelity audit, make check,
+generated proper, and fresh bounded Rust cost differential at arc composition.
+Goldens reflect the authored policy; they do not supply Duncan's later arc07
+operator UAT verdict. Known #B/AF-8 and #;/AF-9 remain arc07/before default.
+
+## Scope and readiness
+
+Planned source owners: lfmt_pe_lfe.erl, priv/lfe-format-rules.eterm, focused new
+convention tests and affected registry tests. Final prompt will name exact paths,
+source pin, concrete fixture expectations and full read manifest after prior
+slices close. No parser grammar/solver/default/provider/dependency/language/
+publication changes. No durable supporting artifact beyond product tests.
+CDC owns planning/index; CC alone owns source/index/build on explicit assignment,
+with named Intake/closing-report planning writes after notification. Preserve
+all issued prompts and per-slice five-pass cap. Current assignment: none.

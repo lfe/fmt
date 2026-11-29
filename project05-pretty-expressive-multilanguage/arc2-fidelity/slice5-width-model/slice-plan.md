@@ -1,0 +1,94 @@
+# Slice5 — additive Unicode scalar-column width
+
+Version1.0 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.4 /
+Project05 v1.4; prerequisite slices3/4 independently accepted. A1-R008 owner.
+CDC gpt-6.1-sol/high, CC gpt-6-luna/high, same built-in Codex Autonomous Mode.
+
+## Source-grounded decision
+
+Choose **Unicode scalar columns** for PE: each valid Unicode scalar value
+advances the logical column by1; LF is a document newline. UTF-8 byte size,
+grapheme clusters and terminal cell widths are distinct quantities. CJK,
+combining marks, emoji, ZWJ and tabs/other non-LF controls each count by scalar,
+with no tab-stop expansion or normalization. CR counts1; LF is represented by
+newline nodes. This is an additive logical width policy, not a terminal-cell
+or pixel measurement promise. Page width is the solver's soft target;
+unbreakable tokens/comments may overflow.
+
+Source inspection found string:length in exactly three owning paths:
+lfmt_pe_doc:text/2 payload width, lfmt_pe_measure:measure_term/5 direct leaf
+measurement, and lfmt_pe_render text column advance. It counts grapheme
+clusters, which are not additive across arbitrary text chunk boundaries:
+separate e + U+0301 count2 while concatenation counts1. Smart text merging
+therefore changes measures/alignment under the existing policy. The solver
+requires additive cached widths. Scalar counting resolves that invariant
+without grapheme-boundary state in every measure/DAG operation. The Rust
+pretty-expressive dependency itself counts Rust chars (scalars); its current
+wire parser is ASCII-only, so existing differential evidence cannot establish
+Unicode parity. Keep that limitation explicit rather than broadening wire work.
+
+## Binding implementation
+
+Add one small pure shared owner, `src/lfmt_pe_width.erl`, exporting typed
+`columns/1` for single-line valid UTF-8. Count Unicode scalars consistently in
+all three paths above, including arbitrary direct choiceless documents.
+Reject invalid UTF-8 and embedded LF explicitly; no replacement character,
+byte-count fallback or silently wrong measure. Update relevant types/docs to
+say scalar columns and the single-line text precondition. No solver algorithm,
+measure representation, cost rule or new runtime dependency is needed.
+
+The frontend currently emits literal physical LF inside text for strings and
+quoted symbols; simply rejecting LF would break accepted input. Add a shared
+frontend literal-document builder for rendered symbol/string literals: split
+rendered bytes on LF, emit text segments and hard_nl, and reset indentation
+around each internal newline/segment so original literal-internal bytes stay
+exact (including existing spaces/tabs). Preserve delimiters/escaping and AST;
+do not add formatting indentation inside a literal. A literal with LF cannot
+flatten. Existing block comments already use this principle. Binary literals
+use printable ASCII or numeric constructor representation; inspect all emitted
+text paths for the same single-line precondition. Public source errors stay
+under the existing tagged boundary.
+
+PE source formatting continues at its current fixed default80. The low-level
+DAG width option already exists and receives this declared unit. This slice
+does not invent an unthreaded source-handle/provider width option. Fezzik keeps
+its existing policy/default. Document PE's chosen unit and limits in README
+and owning module docs; do not imply all engine behavior changed.
+
+## Discriminating checks
+
+Meaningful cases must distinguish scalar count from bytes and graphemes:
+ASCII, precomposed e-acute1, decomposed e + acute2, CJK1 each, astral emoji1,
+ZWJ sequence by its actual scalar count, tab1/control1, empty0; no normalization.
+Test invalid/incomplete UTF-8 and LF rejection with exact error class/reason.
+Use explicit expected counts/bytes, not only the new helper as its own oracle.
+
+Prove merged and deliberately unmerged text chunks have equal costs/last
+columns; independently measure a direct concat and a builder-merged DAG.
+Use align+nested newline examples with combining marks to inspect actual spaces,
+and resolver/direct-measure/render agreement under narrow widths. Keep all
+ASCII no-comment convention goldens byte-identical. Add source Unicode symbols/
+strings/comments and literal physical LF cases that independently LFE-read
+input/output after UTF-8 decoding, preserve exact literal values/raw comments,
+and are byte-idempotent. Include multiline literals followed by code so reset
+scope does not corrupt surrounding alignment. Formal slice4 audit remains green.
+
+Required gates: focused width/doc/measure/render/frontend tests; make check;
+rebar3 as test proper; full public fidelity audit; fresh make diff-oracle
+(600 cost-equal ASCII cases under existing newline/indent bounds). Rust output
+byte tie equality is diagnostic, reported optimal cost is the gate. No OTP27/29
+CI claim from local OTP28. No Unicode Rust parity claim from ASCII wire input.
+
+## Boundaries and ownership
+
+Planned paths: new width module; doc/measure/render owners and their tests;
+frontend literal builder plus focused literal/width tests; README. Final prompt
+will list exact paths after accepted prerequisites. No external library, default/
+provider/API-handle option change, other language or publication. AF-8 richer
+#B and AF-9 #; remain arc07 before default. Do not implement them here.
+
+CDC owns planning/index; assigned CC alone owns source/index/build until stable
+return, with named Intake/closing-report writes after notification. No durable
+supporting artifacts expected. Preserve every issued prompt; five source passes
+per slice. Current assignment: none (draft preparation). Final source pin,
+complete read manifest and author readiness are required before dispatch.
