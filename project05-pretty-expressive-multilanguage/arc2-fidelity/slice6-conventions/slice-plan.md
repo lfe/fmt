@@ -1,6 +1,6 @@
 # Slice6 — deferred LFE conventions
 
-Version1.2 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.5 /
+Version1.3 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.5 /
 Project05 v1.5; prerequisite slices3–5 independently accepted. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
@@ -161,3 +161,29 @@ name/arglist HeadForms, and matching bindings clauses_block with original name;
 this retains the repaired form-aware header/closer rules rather than rebuilding
 opaque header IDs. Core name+lambda-definition pairs remain a separate shape.
 Final prompt/readiness must revalidate these current helpers after accepted5.
+
+Pinned LFE2.2.2 lfe_lint.erl:1368–1376 checks lambda arguments as a symbol list;
+pat_symb at2055–2057 adds symbols without a special-form-name exclusion. This
+grounds the `if` variable witness in the actual compiler contract. For
+comprehensions, lfe_macro.erl:757–778 distinguishes structural qualifier lists,
+`<-`/`<=` clause-like generators and ordinary expression tests. Preserve that
+distinction when shaping the outer qualifier container; generator expression
+positions must still reach code shaping, while their source pattern/container
+annotations stay intact.
+
+## Parent-call layout boundary — draft v1.3
+
+Keep generic_call's existing block_valued_arg membership (lambda, match-lambda,
+case, receive, cond) unchanged. The authorised new palette supplies each new
+form's own distinguished headers/body-step layout inside the existing enclosing
+call context. Expanding the parent's special reflow list would introduce a
+second layout policy and additional historical default changes beyond the
+authored one-row baseline disposition. New goldens must include nested new
+forms as ordinary-call arguments so this boundary is observable. This does not
+override established group flattening or comment-forced breaks.
+
+The source base registry is cached under a module/version persistent_term key.
+Changing the bundled registry may advance that private cache-generation key so
+an older loaded registry cannot masquerade as the new bundle in a long-lived
+VM. No new cache mechanism, public reload API or hot-upgrade promise is needed.
+Final prompt will bind the exact small change after current-source revalidation.
