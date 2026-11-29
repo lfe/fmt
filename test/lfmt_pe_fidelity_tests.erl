@@ -8,7 +8,7 @@
 
 -spec audit() -> report().
 audit() ->
-    Root = code:lib_dir(lfe),
+    Root = filename:absname(code:lib_dir(lfe)),
     Paths = selected_paths(Root),
     %% Finish all input preparation before any formatting call.
     Prepared = [prepare(Path, Root) || Path <- Paths],
@@ -22,7 +22,7 @@ audit() ->
         input_totals => totals(Prepared),
         format_success => count(Results, format_ok),
         verified => count(Results, verified),
-        failures => lists:flatmap(fun row_failures/1, Results),
+        failures => selection_failures(Root) ++ lists:flatmap(fun row_failures/1, Results),
         rows => Results
     },
     io:format("~nLFE fidelity audit: ~tp~n", [maps:without([rows], Report)]),
@@ -38,6 +38,10 @@ audit_test_() ->
         ?assertEqual([], maps:get(failures, Report))
     end}.
 
+canonical_public_output_test() ->
+    {ok, Output} = public_format(<<"(f    a)\n">>),
+    ?assertEqual(<<"(f a)\n">>, Output).
+
 selected_paths(Root) ->
     Example = filelib:wildcard(filename:join([Root, "examples", "*.lfe"])),
     Tests = filelib:wildcard(filename:join([Root, "test", "*.lfe"])),
@@ -47,6 +51,17 @@ selected_paths(Root) ->
     ],
     Candidates = lists:usort(Example ++ Tests ++ Required),
     [Path || Path <- Candidates, lists:member(Path, Required) orelse filelib:is_regular(Path)].
+
+selection_failures(Root) ->
+    Examples = filelib:wildcard(filename:join([Root, "examples", "*.lfe"])),
+    Tests = filelib:wildcard(filename:join([Root, "test", "*.lfe"])),
+    Core = [filename:join([Root, "src", "cl.lfe"]), filename:join([Root, "src", "clj.lfe"])],
+    Checks =
+        [
+            {Examples =/= [], examples_population_nonempty, length(Examples)},
+            {Tests =/= [], tests_population_nonempty, length(Tests)}
+        ] ++ [{filelib:is_regular(Path), required_core_file, Path} || Path <- Core],
+    [failure(selection, Property, Value, []) || {false, Property, Value} <- Checks].
 
 lfe_version() ->
     case application:get_key(lfe, vsn) of
@@ -399,7 +414,9 @@ utf8_and_compiler_file_modes_are_independent_test() ->
     Utf8String = <<$\", 195, 169, $\">>,
     ?assertEqual(equal, utf8_pair(Utf8String, Utf8String)),
     {ok, StringForms} = file_ast(Utf8String),
-    ?assertEqual(equal, file_pair({ok, StringForms}, Utf8String)).
+    ?assertEqual(equal, file_pair({ok, StringForms}, Utf8String)),
+    {ok, {ok, Utf8Forms}} = utf8_read(Utf8String),
+    ?assertNotEqual(Utf8Forms, StringForms).
 
 dual_mode_pair(InputBytes, FileForms, OutputBytes) ->
     #{
