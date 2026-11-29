@@ -1,6 +1,6 @@
 # Slice6 — deferred LFE conventions
 
-Version1.4 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.5 /
+Version1.5 draft, 2026-11-29. Prepared, not dispatched. Parent arc2 v1.5 /
 Project05 v1.5; prerequisite slices3–5 independently accepted. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
@@ -23,8 +23,8 @@ call retains palette dispatch, unlike production from_cst data-list shaping.
 | do | new loop function/tag: binding container and termination/result container are two distinguished headers, loop body nested |
 | lc, bc, list-comp, binary-comp | new comprehension function/tag: qualifier container distinguished, result expression nested |
 | prog1, prog2 | new distinguished-head function/tag with validated count1/count2; remaining body nested |
-| let-function, letrec-function, let-macro | pair-definition binder behavior: structural binding list of name+definition, definitions retain lambda/match-lambda code styles |
-| macrolet | existing flet-binds shape: name+arglist/body or name+matching clauses, preserving original containers/heads |
+| let-function, letrec-function, let-macro | existing let-binds outer header/body, structural name+definition pairs; definitions retain lambda/match-lambda code styles |
+| macrolet | grammar-aware macro-binds palette: traditional symbol/all-symbol arglist or whole-argument matching clauses; share flet machinery where semantics coincide |
 | define-module | distinguished-head count1 for module name; metadata/attributes are data-shaped and nested |
 | extend-module | block style, metadata/attributes data-shaped |
 | begin | existing block style with code body |
@@ -154,12 +154,13 @@ AST/idempotence, and equivalent matching-clause/binder cases. Existing explicit
 sample forms already carry structural lists, so historical80-row preservation
 remains the gate specified above.
 
-For macrolet/flet-like binding lowering, detect matching clauses using the
-current annotation-aware clause_head_is_list before treating the first list as
-an ordinary arglist. Single-clause bindings can reuse body_block with original
-name/arglist HeadForms, and matching bindings clauses_block with original name;
-this retains the repaired form-aware header/closer rules rather than rebuilding
-opaque header IDs. Core name+lambda-definition pairs remain a separate shape.
+For flet/fletrec binding lowering, detect matching clauses using the current
+annotation-aware clause_head_is_list before treating the first list as an
+ordinary arglist. Macrolet's broader grammar requires the dedicated distinction
+below. Single-clause bindings can reuse body_block with original name/arglist
+HeadForms, and matching bindings clauses_block with original name; this retains
+the repaired form-aware header/closer rules rather than rebuilding opaque header
+IDs. Core name+lambda-definition pairs remain a separate shape.
 Final prompt/readiness must revalidate these current helpers after accepted5.
 
 Pinned LFE2.2.2 lfe_lint.erl:1368–1376 checks lambda arguments as a symbol list;
@@ -211,3 +212,47 @@ blanket data conversion cannot pass. This is a source-shaping dependency of
 the authorised new palette, not an additional registry family or grammar
 validator. Historical explicit-form80-row checks remain as already specified;
 actual changed public layout must follow the authored structural roles.
+
+## Advisory-driven grammar/context refinement — draft v1.5
+
+A read-only independent built-in Codex gpt-6.1-sol/high advisory inspected draft
+8758572edd81fbd6ed354a1e63ca8cb459d6252c against immutable0ab7b2d. Its named risk
+was palette dispatch leaking into structural/binding/try roles or losing their
+annotations. Two concrete findings were adopted after CDC inspected the owning
+macro/linter and lowering source; no implementation or builds were reviewed.
+A different fresh context remains required for the final arc composition gate.
+
+1. **Ordinary clauses versus receive timeout.** Current lower_clause treats a
+   pattern symbol `after` as a timeout header regardless of enclosing form.
+   Try case/catch must use ordinary clause semantics. Make receive's special
+   handling an explicit immediate-clause mode; clauses_block uses ordinary
+   mode. Do not propagate a context flag through nested body lowering, where
+   it could leak into case/try. Both plain and annotated branches obey the
+   same rule. Witness: `(try 1 (case (after (erlang:display after)
+   (erlang:display after))) (after (erlang:display 'done)))`. Its case pattern
+   is a legal symbol (lfe_lint:1650–1653,2043–2057), so both display expressions
+   belong to the clause body, while the actual enclosing after section contains
+   expressions. Include nested ordinary case inside receive and retain the
+   actual receive `(after Timeout Body...)` header golden, with comments.
+2. **Macrolet grammar is not defun grammar.** lfe_macro:1288–1306 chooses
+   traditional macro syntax when the first argument specification is an atom
+   or a proper all-symbol list; otherwise each matching clause has an arbitrary
+   whole-argument-list pattern, including a symbol. A clause_head_is_list test
+   cannot distinguish it. Add a named macro-binds palette/dispatch and
+   macrolet-specific shaping/lowering using that actual distinction. Witness:
+   `(macrolet ((m (if (list 'quote if)) (_ (list 'quote 'fallback)))) (m a b))`.
+   Here `if` is a whole-arguments pattern, not an arglist or conditional call.
+   Cover traditional `(m args Body...)`, ordinary `(m (x y) Body...)`, and
+   matching symbol/list patterns, including comments on containers/heads.
+   Retain exp_meta's doc/spec forms as original source metadata/forms where
+   present, rather than forcing them through a clause-only function. Pattern
+   positions stay structural/data; real bodies retain code/palette dispatch.
+
+Common flet binder-container assembly may be shared, while flet/fletrec keep
+their function grammar. Core pairs use let-binds, not the flet argument grammar.
+This source-grounded refinement adds a necessary macro-specific palette shape
+within the already authorised19 forms; it does not add a language family,
+compiler/grammar validator, general reader repair or provider/default change.
+The mandatory conditional/try/loop/comprehension/distinguished-head functions
+and their authored goldens remain required. Baseline14-key/80-row and precisely
+one declared default-row change remain unchanged and must be revalidated.
