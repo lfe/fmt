@@ -101,3 +101,103 @@ All six slice rows remain OPEN. Issue iteration02 sourcepass2/refinement1/cap5
 against5a7; source-gated targeted red/green first, then full repaired-byte floor.
 Same five paths/models/endpoint, no constructor/encoding/UAT/default expansion.
 CDC wrote no source code and makes no self-independent acceptance claim.
+
+## Review2 — 2026-11-30, independent ACCEPTbe317ca
+
+Independently ACCEPT source be317ca526d53316c9709030f03ae4d0598ad6d9, tree
+74e4254c2272fad0a1ae3ec118e1bc95b0041ae8. Source/index/build handed back clean
+before review; exact five paths and both adjacent semantic credits confirmed
+(b85627). All6 rows done locally. No CDC source repair or substituted review.
+First candidate5a7 remains rejected history; this is sourcepass2/refinement1
+of cap5, with initial prompt and both numbered prompts preserved.
+
+### Source and durable-data review
+
+Read complete corrective production/test diffs (694957/76134c) against5a7,
+retaining prior baseline/full-source review. Confirmed ordinary comment type,
+exported trivia_item3tuple, seven getter/record specs, frontend metadata type,
+ordinary-only comments/1 and matching generic clause order. Both syntax-domain
+prepare and actual Output verification directly compare UNFILTERED scanner/CST
+ordinary triples with positions; capture errors prevent ready/verified. Different
+source/output occurrences compare kind/text and inner signatures without global
+positions. The actual Output is projected/read; five same-route controls include
+semantic-only y→z that fails both reader AST properties with raw/owner/repeat
+checks intact. No genericization or test-only production fallback.
+
+Callgraph confirms ONE production LineStartMap created in read and passed to
+collapse/source_text; one scan, binary:copy per bounded outer raw region, one
+threaded reverse ordinary-comment accumulator through nested regions, no nested
+list append and one reverse per outer region. Proper/list state, live-head dot
+requirement, supported leaf/four-prefix whitelist, exact error2tuple, and removal
+of old parser erasure branch match the original contract. No evaluator/runtime
+LFE import/default/registry/solver/dependency change. Historical whole-CST format
+drift is outside the AGENTS gate; changed snippets/diff --check reviewed, no
+unrelated blanket reflow.
+
+Durable identity check d0c120 parses committed Erlang constant ASTs (does not
+export fixtures or run tests): EXACT ordered27 source/live pairs,27 raw/start/
+path/role tables and27 exclusive-end tables match canonical plan JSON. Separate
+P01 numeric binary literals exactly match canonical source/live; its raw/start/
+end/path/role assertions were read and match. Thus runtime canonical success is
+not masking fixture transcription loss. Original27/P01 bytes unchanged.
+
+### Actual independent reproduction on committed bytes
+
+Preflight15270d: actual task cwd/cache, read-only bounded ps/lsof reports no
+active task-native process/no unresolved cwd. One CDC build owner, all commands
+serial and retained to terminal. Every relevant command uses exact
+REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache, unique absolute dump.
+No owner checkout/cache reconstruction/unknown cleanup.
+
+| Independent check | Actual result/evidence |
+| --- | --- |
+| Default production recompile1b90a3 | exit0 rebar3 compile, task default ebin |
+| Default-profile production eebcea | exit0; all CANONICAL27+P01 through public PE;28 raw/live-CST/repeat positives,56 strict scanner/CST captures,6 exact malformed/unsupported errors; exact default lfmt/CST paths; LFE4 non_existing/unloaded/appundefined before=after |
+| Test-profile compile81578 | terminal0 before native-data run |
+| Canonical data/native82e8f6 | exit0;28 verified,39 regions/40 markers/10 ordinary comments; exact authored raw/start/end/owner; both original readers reject28, both authored live/projected Source/projected Output values agree within each mode;1 cross-mode Unicode meaning difference retained |
+| Full make check10147 | terminal0; CT287, EUnit738, xref/Dialyzer and final Erlang checks pass; /private/tmp/fmt-arc07-s05-cdc-r2-check.log |
+| Generated Proper10086 | terminal0; exact8 properties×100; /private/tmp/fmt-arc07-s05-cdc-r2-proper.log |
+| Genuine cold98292 | terminal0; -no_dot_erlang, LFE4 initially unloaded/appundefined; actual audit then loads readers/app2.2.2; selected/read/prepared/formatted/verified35,830 forms EACH mode,2062 comments,datum0,all unknown0/failures0; full sorted population inspected; /private/tmp/fmt-arc07-s05-cdc-r2-cold.log |
+| Actual task preview591e3e after acceptance | same3 unmodified LFE2.2.2 excerpts;3/3 actual public outputs byte-match recorded fa8 After blocks, actual UTF8/file meanings and repeat preserved; existing shared preview updated |
+| Cleanliness/scope7a0457 | source clean, cumulative diff --check passes, five paths only |
+
+Canonical runtime inputs were extracted from the independent plan JSON into one
+owned temporary term file, not copied from CC test fixtures. Native probe uses
+real audit_datum_source/public production pipeline and independently checks
+expected endpoints. Original #; native counts stay rejected/unknown, not zero
+or relabelled projection counts. No original compiler acceptance claim.
+
+### Six-row close and scope-as-delivered
+
+| Row | Final | Reproduced evidence |
+| --- | --- | --- |
+| S05-1 | done | exact canonical raw/start/end/owner39 regions, strict grammar/error6, one-map/accumulator source proof |
+| S05-2 | done | ordinary-only API +typed3tuple getters,56 same-source capture comparisons, source/output raw/inner/owner preservation |
+| S05-3 | done | actual default-profile public28/raw/live/repeat/noLFE, native canonical28, noecho/discarded-call controls in full EUnit |
+| S05-4 | done | actual existing shared verifier both modes, original rejection boundary, unfiltered capture and five wrong-output controls/durable exact data |
+| S05-5 | done | own full CT287/EUnit738,8×100,cold35 and default noLFE; defaults/deps/registry preserved |
+| S05-6 | done | clean be317/trailers/ownership, all6 accounted, current close/retro and parent updates; boundaries below explicit |
+
+### Bubble-up to the arc / inventory
+
+1. YES: assigned AF9 capability is usable in opt-in public PE at accepted local
+be317: complete terminal/nested discarded syntax and inner ordinary comments
+persist while live code formats. Integration/new supported matrix are root-
+owned/PENDING, not inferred from older ecf CI. Scope is defined extension grammar;
+pinned2.2.2 still rejects original #;, and projected-reader success is separate.
+2. Implementation uncovered no additional structural slice need. Pre-edit source
+projection required neutral spaces to retain token boundaries; Review1 restored
+the already-authored interface/grammar/resource invariants. Record status and
+proof in arcv1.19, retaining original decisions and remaining03/06/07 owners.
+3. No silent drops among6 criteria; no slice deferrals/no-ops. Unsupported scanner
+forms stay explicit errors, no universal native-reader support or evaluator is
+claimed. Unicode-character/coupling is03/fullAF10; computed-constructor evaluation
+is07/fullAF8; actual conventions/personal verdict06 and provider selection arc08
+before final UAT remain held. Fresh arc composition is NOT supplied by this close.
+
+No durable slice supporting artifacts were produced (checked actual slice tree/
+source diff); canonical prompts/plan/ledger/returns/verification/retro are first-
+class files. Shared existing arc/artifacts/uat-preview.md is revalidated only,
+not a new example/fixture or inferred Operator verdict. Temporary data derives
+from canonical records; no new receipt/harness artifact. CDC retrospective is
+[cdc-retrospective.md](./cdc-retrospective.md).

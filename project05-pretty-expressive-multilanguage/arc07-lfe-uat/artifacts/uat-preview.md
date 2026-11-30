@@ -132,3 +132,15 @@ After (actual PE candidate):
       ((list (list patt test) then) (exp-if-let patt test then `'undefined))
       ((list (list patt test) then else) (exp-if-let patt test then else)))))
 ```
+
+## Accepted-source revalidation — 2026-11-30
+
+After independent local source05 acceptance at
+be317ca526d53316c9709030f03ae4d0598ad6d9, CDC reran the SAME three unmodified
+LFE2.2.2 source excerpts/line ranges through the actual public PE route. All3
+outputs byte-match the recorded fa8 After blocks above; both native UTF8 and
+actual compiler/file meanings and public repeat bytes pass3/3 (tool591e3e).
+The real CST changed, so this was actual reproduction, not source-tree
+equivalence inference. No new examples or agreed style expectations; this
+still awaits Duncan's preference/verdict and arc08 provider selection before
+final real-provider UAT. Root integration/new matrix for be317 remain separate.

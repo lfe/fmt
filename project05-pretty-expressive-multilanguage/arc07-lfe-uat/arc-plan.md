@@ -1,11 +1,12 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.18, opened2026-11-30. Status active; slice01 and supported source-
-encoding02 and common literal04 independently closed. Current clean accepted
-sourceecf7025 fixes two test assertions only; root integrated/pushed it and
-planninga9deeb4. Actual rootCI46429798948 now ALL6 SUCCESS; source05 issued. Supported02 source46dc120 remains its accepted history. Project05 v1.19
-records this complete arc in the same Autonomous Mode. Supported02 is now
-integrated/pushed by root; actual46dc CI46396270005 passes all6 jobs.
+Plan v1.19, opened2026-11-30. ACTIVE, not closed.01/02/common04 and bounded
+datum05 independently closed locally; accepted task sourcebe317ca clean,
+planning/source ownership CDC, root integration/new matrix pending. Protected
+root releaseecf remains clean/pushed with actual all6 greenCI46429798948.
+Project05 v1.20 retains this whole arc in the same Autonomous configuration.
+Full03/07 policy decisions and06 personal preferences/UAT remain unanswered;
+fresh independent arc composition and final close/retro remain OPEN.
 
 ## Outcome, ownership and endpoint
 
@@ -55,7 +56,7 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | 02 source-encoding | Supported nonASCII binary/symbol/funref normalization preserves both readable modes; Unicode-character error explicit | Exact leaf spelling/physical spans/shared audit; AF-10 partial |
 | 03 encoding-boundaries | Approved source-region or encoding-mode policy handles Unicode-character lexical coupling | Explicit Operator decision; actual #\\éx differs in token population across reader modes; AF-10 remaining |
 | 04 binary-constructors | accepted-local ecf: standard literal bridge/tails/size-only docs plus portable test assertions | Review4/pass4 accepted; src identical fa8, root46429798948 all6 success; full07 held |
-| 05 datum-comments | ISSUED sourceecf, initial pass1/cap5: preserve #; discarded syntax/comments/terminal/repeat | frozen27 authored raw/owner/live controls, explicit syntax-domain shared verifier; pinned2.2.2 reader rejects originals |
+| 05 datum-comments | CLOSED LOCAL ACCEPTbe317ca,6/6rows; actual public #; raw/ordinary/owners/terminal/live/repeat | independent canonical27+P01/default/native/full/gen/cold; root integration/new matrix pending; original native rejection explicit |
 | 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
 | 07 constructor-evaluation | Resolve full AF8 evaluation/unsupported contract and compose with standard literal04 | Explicit Operator choice still held; standard common04 does not adopt a narrowed final contract |
 
@@ -109,7 +110,7 @@ Root owns the remote integration/matrix; the first slice has no remote authority
 No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
-## Current05 source assignment
+## Historical05 first assignment — superseded by v1.19 close
 
 Opened slice05 planv1.0/ledger/cc-prompt.md at accepted ecf source. Effective
 selected CC gpt-6-luna/high, CDC gpt-6.1-sol/high unchanged; initial source pass1
@@ -121,6 +122,12 @@ actual supported-CI corrective run remains root-owned/pending. Held03/07/06 do
 not block ready AF9 implementation or grant broader policy/UAT approval.
 
 ## Version history
+
+- v1.19,2026-11-30: close05 independent ACCEPTbe317ca,6/6rows/CDCretro;
+  exact canonical/durable data28, default noLFE and full native/gen/cold verified.
+  SAME3 preview revalidated byte-identical to recordedfa8 outputs, no Operator
+  preference inferred. No new ready source while03/07 policy/06 UAT inputs are
+  held; AU4done within bounded grammar, final composition/close remain open.
 
 - v1.18,2026-11-30: independent Review1 REJECT05 source5a7da31; preserve full
   native/generator/cold/public subproofs while original ordinary/type/census/
@@ -387,10 +394,23 @@ final floor/source handoff still pending. No source scope/cap/dataset change.
 Root published planning7c26a78 after actual ecf matrixgreen; protected releaseecf
 unchanged. No local CDC/root source build overlaps current CC implementation.
 
-## Current05 corrective assignment
+## Historical05 corrective assignment — superseded by v1.19 close
 
 Clean candidate5a7da31 REJECTED; source/build CDC-owned until explicit selectedCC
 iteration02 handoff. Frozen27/P01 remain; exact typed ordinary-vs-datum boundary,
 strict per-source scanner capture, one-map/accumulator and structural grammar
 restored together. See05planv1.2/Review1/promptiteration02. Sourcepass2 of5,
 no reset; protected accepted releaseecf remains green/unmodified.
+
+## Ready-work / endpoint disposition after05
+
+No remaining source implementation is genuinely READY without the already-
+requested Operator inputs.03 owns Unicode-character/file ambiguity policy;07
+owns full computed constructor/evaluation boundary;06 owns actual preferences/
+expected outputs and personal UAT verdict. Current preview3 is validated at be
+but is candidate output, not approval. Arc08 explicit provider selection must
+precede final real-provider UAT; no provider/default/next-arc mutation authorized
+by this run. Root may integrate accepted be and monitor actual new matrix while
+these decisions wait. Do not narrow AF8/AF10, invent a style verdict or commission
+a fresh final gate pretending unfinished children compose. Final AU7/8, fresh
+selected-CDC composition and CDC arc retrospective stay outstanding.

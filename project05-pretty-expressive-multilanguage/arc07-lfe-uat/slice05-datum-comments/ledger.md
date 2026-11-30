@@ -1,18 +1,18 @@
 # Slice05 ledger — datum-comment syntax fidelity
 
 Opened/issued2026-11-30 at accepted source ecf7025, production-equivalent fa8.
-All27 author queries complete. Initial cc-prompt.md preserved; iteration02 active after Review1 REJECT5a7, sourcepass2/refinement1/cap5; selected
-CC gets exclusive source/index/build only at explicit handoff. CDC planning/index/
-independent acceptance; all six statuses remain open, no implementation verdict.
+All27 author queries complete. Initial cc-prompt.md preserved; iteration02 CLOSED at be317 after Review1 REJECT5a7, sourcepass2/refinement1/cap5;
+source/index/build returned to CDC. CDC planning/index/
+independent acceptance; all6 rows independently DONE at accepted local be317ca; root integration/matrix pending.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| S05-1 | Discarded syntax has exact disjoint lexical spans and no live children | finite grammar, original source/raw endpoints, terminal/nested/dot/prefix/error controls | serious | AF9 | open | |
-| S05-2 | Ordinary comments and datum owners captured/emitted exactly once | per-source scanner/CST positions plus cross-source raw/inner/normalized owner streams | serious | AF9 comment loss | open | |
-| S05-3 | Actual public production formatting preserves syntax and live layout | complete positive matrix, noecho, metadata roles, terminal/file_end, actual repeat bytes | serious | public PE contract | open | |
-| S05-4 | Honest independent syntax-domain verifier rejects loss/reownership | authored live projections both modes; original native rejection; same-route negative controls | serious | rejected native #; boundary | open | |
-| S05-5 | Existing native floor/defaults/deps/encoding/bits/registry survive | focused, make check, generated100, cold native census, production-only no-LFE | correctness | earlier accepted work | open | |
-| S05-6 | Independent close/retro/bubbleup with all remaining owners explicit | stable source/ownership/trailers and6row close; AF9 claim bounds | correctness | Autonomous/arc AU4 | open | |
+| S05-1 | Discarded syntax has exact disjoint lexical spans and no live children | finite grammar, original source/raw endpoints, terminal/nested/dot/prefix/error controls | serious | AF9 | done | Review2 code +canonical82e8f6 exact39regions/40markers/start/end/owner, grammar/error6, one-map/acc source proof |
+| S05-2 | Ordinary comments and datum owners captured/emitted exactly once | per-source scanner/CST positions plus cross-source raw/inner/normalized owner streams | serious | AF9 comment loss | done | Review2 default eebcea/canonical82e8f6: ordinary-only API/type3 getters,56 strict same-source captures, raw/inner/owners preserved |
+| S05-3 | Actual public production formatting preserves syntax and live layout | complete positive matrix, noecho, metadata roles, terminal/file_end, actual repeat bytes | serious | public PE contract | done | Review2 real default public28/noLFE/raw/live/repeat; native28; full EUnit noecho/discarded-call controls |
+| S05-4 | Honest independent syntax-domain verifier rejects loss/reownership | authored live projections both modes; original native rejection; same-route negative controls | serious | rejected native #; boundary | done | Review2 existing shared input/output verifier, all5wrong-output controls, actual both-mode reads; durable identities d0c120 |
+| S05-5 | Existing native floor/defaults/deps/encoding/bits/registry survive | focused, make check, generated100, cold native census, production-only no-LFE | correctness | earlier accepted work | done | Independent make10147 CT287/EUnit738/xref/Dialyzer; Proper10086 8x100; cold98292 35/830each/2062; default noLFE eebcea |
+| S05-6 | Independent close/retro/bubbleup with all remaining owners explicit | stable source/ownership/trailers and6row close; AF9 claim bounds | correctness | Autonomous/arc AU4 | done | Review2 six-row local ACCEPTbe317, CDCretro/currentreport/arc-projectbubbleup; rootmatrix/03/06/07/fresharc gates explicit |
 
 ## Author readiness / Intake
 
@@ -226,3 +226,67 @@ focused/cold/prod results are historical subproofs, not acceptance.45a3bc's
 current earlier separate94239datum2/89653fidelity8,combined70957total10.
 No rerun for wording. Author initial projection fusion correction remains
 pre-edit, not an extra executed source pass.
+
+### CC iteration02 Intake and first corrective self-check — 2026-11-30
+
+Read the full committed iteration02 packet, plan v1.2, ledger, and CDC Review1;
+retained the initial prompt, iteration01, and frozen27/P01 data. Loaded the
+required CST type/accessor/walker/attachment/legacy-fallback/token-span extents,
+frontend trivia/rendering routes, fidelity prepare/project/output/role routes,
+and the complete datum test module. The source contract keeps ordinary
+`comment()` at `{line|block,binary(),pos()}` and puts datum syntax in the
+separate `{datum,{Raw,InnerOrdinaryTriples},pos()}` `trivia_item()` returned by
+all seven trivia accessors. `comments/1` expands only inner ordinary triples;
+same-source scanner/CST capture compares the unfiltered `{Kind,Text,Pos}` lists,
+while comparisons across changed source/output bytes ignore positions. The
+walker distinguishes list and proper constructors, tracks a live list head
+before dot, accepts only supported leaf and quote-family tokens, shares one
+reverse comment accumulator, and returns `{invalid_datum_comment,MarkerPos}`.
+`read/1` builds one line-start map for collapse and source-text spans.
+
+**Chronology correction:** source work started before this Intake append.
+Required reads/readback had completed, but I incorrectly treated that as
+sufficient to proceed without first appending Intake. Test-only iteration02
+edits preceded the red command; the red command was pre-production-repair, not
+pre-all-source-edits. Production changes followed that red run. The Intake is
+written late and is not backdated.
+
+Pre-production-repair red on rejected5a7 bytes: assigned-cache focused datum
+command session97475, exit1 (6 tests,5 failures). The test module already had
+iteration02 test edits. This run reproduced the wrong three-part error,
+`comments/1` returning datum syntax, and accepted malformed/unsupported forms
+`#;(. x) three`, `#;#(a . b) three`, and `#;#.x three`. The combined test
+stopped within the row02 test after row09 failed, so it did not reach frozen02.
+The source-grounded baseline witness is also in CDC Review1.
+
+Initial corrective compile session68038 failed because the new read path
+lacked its `collapse_datum_comments/3` wrapper; that wrapper was added.
+Focused session1165 compiled but failed one positive assertion because
+cross-source comment comparison still included positions; the actual
+difference was a trailing file comment moving to another line. A direct
+diagnostic invocation then exited1 because it called non-exported `fixtures/0`;
+this is a harness failure, not product evidence. The positive-row assertion was
+made to retain row errors; cross-source equality now compares only comment
+kind/text, while exact positions remain checked within each source.
+
+Current-byte self-checks: focused datum command session4582 exited0 (6/0),
+covering frozen27 plus P01, expected exclusive endpoints, three exact public
+errors, lexical string/block cases through `audit_source`, and the
+ordinary-vs-datum trivia accessor contract. Focused fidelity command session37629
+exited0 (8/0), including the existing five same-verifier wrong-output controls
+and the same-source mutated-live control. Exact scanner/CST comment lists are
+retained in input and output rows. These are doer self-checks, not independent
+acceptance. All six ledger statuses remain open; broader current-byte gates and
+CDC review are pending. The previous pass1 cold report's “still unloaded after
+audit” sentence is historical and overclaims: session7033 asserted unloaded
+modules and undefined app metadata only before audit; post-audit state was not
+measured.
+
+## Final local close — 2026-11-30
+
+Independent Review2 ACCEPTbe317ca, all6 opening rows →6done,0deferred/0no-op.
+Two executed sourcepasses/one executed refinement; initial+pre-edit01+corrective02
+preserved, no reset. Nativeoriginal #; still rejected; explicit live syntax
+projection/ordinary capture are independent evidence. All code repairs CC-owned.
+See current cdc-verification/closing-report/cdc-retrospective. Root integration/
+new supported matrix pending; final arc/personal UAT NOT closed.

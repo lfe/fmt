@@ -137,3 +137,174 @@ criterion is:
 The source pass count remains pass1/cap5. This close records an unaccepted
 candidate and its unresolved contracts; a corrective pass must be separately
 issued by CDC without resetting the count.
+
+## CC iteration02 doer return — 2026-11-30
+
+Iteration02 is sourcepass2/refinement1 under the original cap5. The first
+candidate return and rejection remain unchanged above. Current source is
+committed at `be317ca526d53316c9709030f03ae4d0598ad6d9` on
+`codex/lfmt-arc07-uat`, with only the five allowed paths: `README.md`,
+`src/lfmt_pe_lfe.erl`, `src/lfmt_pe_lfe_cst.erl`,
+`test/lfmt_pe_fidelity_tests.erl`, and `test/lfmt_pe_lfe_datum_tests.erl`.
+The worktree was clean at return. Both adjacent `Co-authored-by` trailers are
+recognized by Git's trailer parser. Source, index, and build ownership were
+explicitly handed back to CDC before this planning-only report append. All six
+ledger row statuses remain CDC-owned and open pending independent review.
+
+### Source changes and bound contracts
+
+The ordinary `comment()` type is again exactly `{line|block,binary(),pos()}`.
+The exported `trivia_item()` carries ordinary comments or
+`{datum,{Raw,InnerOrdinaryTriples},pos()}`; each of the seven CST trivia
+accessors uses that shape. `comments/1` expands only inner ordinary comments
+and never returns datum raw or a datum record. Frontend comment rendering handles
+the datum triple before the generic ordinary triple and retains `literal_doc`
+raw bytes. README documents the tuple and census boundary.
+
+The CST `read/1` scan creates a single line-start map and passes it to both
+datum collapsing and non-ASCII source-token span construction. Nested discarded
+regions receive and update one reverse ordinary-comment accumulator, including
+trailing-trivia collection; source inspection confirms no nested `++` merge.
+The source-guided non-evaluating walker distinguishes list delimiters from
+proper tuple/map/binary sequences, tracks whether a live list head exists before
+accepting dot, requires one active dotted tail, and dispatches only the supported
+symbol/number/string/binary/funref leaves and normal quote-family prefixes. The
+obsolete parser erasure branch is removed. Public malformed syntax errors are
+exactly `{error,{invalid_datum_comment,MarkerPos}}`.
+
+Both datum audit lanes now retain the scanner's complete ordinary
+`{Kind,Text,Pos}` list and direct `comments(Csts)` result, and compare them
+unfiltered for that same source or output. Capture mismatches prevent input
+readiness or output verification. Cross-source comment comparisons compare
+kind/text only because formatting moves positions. The actual lists and error
+reasons are retained in their existing audit rows.
+
+### Self-checks and chronology
+
+The late Intake append records required reads/readback and explains that
+iteration02 test edits preceded the red run, production edits followed it, and
+the Intake itself was appended after source editing began. Do not reinterpret
+session97475 as pre-all-source-edits. That assigned-cache red run on rejected
+5a7da31 exited1 (6 tests,5 failures) and reproduced the wrong error tuple,
+datum records in `comments/1`, and successful formatting of the three malformed
+or unsupported forms. It did not reach frozen02 because row09 failed first.
+
+Initial compile session68038 failed because a `collapse_datum_comments/3`
+wrapper was missing; it was added. Focused session1165 compiled but failed on
+one cross-source comparison that incorrectly included a moved comment line
+position. A direct diagnostic BEAM invocation exited1 by calling the private,
+non-exported `fixtures/0`; it is a harness failure. Corrected targeted runs then
+passed: datum module session4582, 6/0; fidelity module session37629, 8/0; and
+combined current-byte command session62830, 14 EUnit test functions/0 failures.
+The generated datum loop exercised all frozen27 rows plus P01 and their
+independent exclusive-endpoint offsets; it includes the three exact two-tuple
+public errors, lexical string/block `#;` audit rows, all five wrong-output
+controls, and the same-source live-token mutation discriminator.
+
+Current-byte `make check`, session73887, passed cross-reference and Dialyzer,
+Common Test 287/287, and EUnit 738/738. The generated command session32682
+passed all8 Proper properties at100 tests each.
+
+The first cold-audit launch failed before audit with an illegal guard in the
+inline terminal success clause; dump `/private/tmp/arc07-s05-p2-cold-audit-1796051290.dump`.
+Corrected cold command session73316 used a fresh `-no_dot_erlang` VM, production
+plus dependency/test beams, and asserted immediately before `audit/0` that
+`lfe_io`, `lfe_parse`, `lfe_eval`, and `lfe_macro` were unloaded and
+`application:get_key(lfe,vsn)` undefined. It selected/read/prepared35 files,
+compiler forms830, UTF-8 forms830, comments2062, datum comments0, formatting35,
+verified35, failures0. The full sorted35-file list was printed and inspected.
+After audit those four modules were loaded and app metadata was
+`{ok,"2.2.2"}`. This explicitly corrects the earlier pass1 report sentence
+claiming they remained unloaded after session7033; that earlier command only
+asserted pre-audit state.
+
+The production-only corrected direct BEAM command exited0 with only
+`_build/test/lib/lfmt/ebin` on the code path. Before and after, the four LFE
+modules were `code:which/1 = non_existing`, unloaded, and app metadata
+undefined; the production formatter/CST module paths resolved to this worktree.
+Both public `lfmt:format/2` results were normalized from iolists before
+idempotence comparison. Five positive cases preserved each exact raw span and
+repeated byte-for-byte: terminal `#;old`, `(f #;x y)`, frozen09
+`#;#;one two three`, the non-executed discarded `#B` call child, and the empty
+`#B(#;x #;y)` constructor. Frozen09 pure CST value was `three`,
+`comments(Cst) = []`, and exact public output was
+`#;#;one two\nthree\n`. The exact errors for `#;`, `(#;)`, `#;(a]`,
+`#;(. x) three`, `#;#(a . b) three`, and `#;#.x three` all matched.
+
+Two production-only harness attempts remain separate from the successful gate.
+One shell command failed to parse before BEAM launch because the inline eval's
+quoted LFE fixture conflicted with shell quoting. A later command exercised all
+product assertions successfully but exited1 at its final summary formatter
+(eight `io:format` placeholders for six arguments); dump
+`/private/tmp/arc07-s05-p2-prod-only-rerun-1796051427.dump`. The corrected
+exit0 invocation supersedes it. The initial simple formatter invocation with
+positional files failed exit2 because Rebar treated the paths as separate tasks;
+the valid `rebar3 fmt --check -- src/lfmt_pe_lfe_cst.erl` selector exited1 on
+historical whole-file CST formatting drift. A scoped-format inline attempt
+failed shell quoting before launch. No broad file reflow was kept; the edited
+hunks and `git diff --check` were reviewed. A process-list attempt was denied
+(`ps: Operation not permitted`); tracked task commands were run serially and
+each tool session was waited to terminal completion, with no concurrent CDC
+native/build command.
+
+The first local commit attempt was blocked creating the worktree index lock by
+the sandbox's read-only `.git` boundary; the authorized escalated explicit-path
+commit then succeeded at the SHA above. No push, merge, CI trigger, default,
+provider, or UAT action occurred.
+
+### Current doer proposals; acceptance remains open
+
+| Row | Doer evidence/proposal for CDC disposition |
+| --- | --- |
+| S05-1 | The27+P01 raw spans, independently asserted exclusive ends, owners, list/proper dot distinctions, terminal/nested/prefix and exact malformed errors pass the doer checks. |
+| S05-2 | Ordinary `comment()` and `comments/1` contracts are separated; all seven trivia getters retain the datum3tuple. Frozen09/02 direct assertions pass. |
+| S05-3 | Public formatter preserved raw bytes for five production-only cases, normalized repeat bytes exactly, and kept discarded call-looking data inert. |
+| S05-4 | Same-source unfiltered scanner↔CST capture is required for both input/output lanes; the generated same-source mutated-live negative fails both reader properties while preserving raw/owner/repeat properties. |
+| S05-5 | Doer gates pass: make check, Proper8×100, cold35-file current audit, and production-only nested/terminal/live/error controls. |
+| S05-6 | CDC owns independent verification, all row statuses, retrospective, and arc/project closure. |
+
+These are doer proposals, not acceptance. No ledger status was changed by CC.
+
+### Bubble-up answers
+
+1. Keep `#;` an explicit syntax domain. The LFE2.2.2 readers/compiler still
+   reject original `#;` source; formatted-live audit projections do not change
+   that boundary.
+2. Keep discarded constructor syntax inert. This change captures and prints
+   raw CST spans; it does not execute discarded forms or implement the held
+   rich/computed `#B` evaluator.
+3. Leave Unicode-character/file policy in AF10/slice03 and actual style/UAT in
+   slice06. Fezzik remains the default; no provider/default change is proposed.
+
+Sourcepass2/refinement1 is complete at `be317ca526d53316c9709030f03ae4d0598ad6d9`.
+Source/index/build ownership is with CDC for independent review; no acceptance
+or next-slice work is claimed.
+
+## CDC final disposition and Bubble-up to the arc — 2026-11-30
+
+Independent Review2 ACCEPTbe317ca locally; all6 rows done, no deferrals/no-ops.
+The current six-row reproduced walk and actual commands are in cdc-verification
+Review2; the doer sourcepass1 return/rejection and pass2 proposals remain history.
+The enclosing planning close commit carries final statuses/retro/parent updates;
+its exact SHA is returned to root after commit. No extra receipt artifact.
+
+1. Assigned AF9 capability delivered: real opt-in public PE now preserves
+complete bounded #; raw syntax/ordinary inner comments/owners/terminal forms and
+formats live code. Canonical27+P01 and native/default/profile/cold/generator
+checks independently pass. Source is accepted LOCAL, root integration/new
+supported matrix still pending. Original LFE2.2.2 parser rejection remains.
+2. No new structural slice required. Pre-edit projection lexical fusion and
+Review1 type/census/grammar/resource repairs restore the specified design; record
+current proof/status in arcv1.19/projectv1.20. Neutral separator is test-only,
+never production raw normalization.
+3. No silent drops across6criteria. Boundaries stay explicit: supported extension
+grammar, other scanner forms visibly unsupported; Unicode-char/coupling03,
+computed #B evaluation07, actual style/personal UAT06 and arc08 selection-before-
+UAT remain with their existing owners. No default/provider/other-language work.
+
+Artifact inventory: no durable slice supporting artifacts (no artifacts subtree
+produced); checked actual paths. First-class original/iteration01/iteration02
+prompts, plan, ledger, doer return, verification and CDC retrospective are the
+canonical close set. Existing shared arc/artifacts/uat-preview.md was updated
+with actual SAME3 current-pin native/repeat/byte-equality evidence, no new inputs
+or agreed expectations. See [CDC retrospective](./cdc-retrospective.md).

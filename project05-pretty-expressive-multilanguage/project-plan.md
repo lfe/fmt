@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.19 — 2026-11-30**. Operator-approved refocus: deliver an
+> Plan of record **v1.20 — 2026-11-30**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -86,7 +86,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc6-javascript` | JavaScript lexer/parser, frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
-| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active;01/02 integrated/green46dc120; common literal04 accepted/integratedfa8; bounded OTP29 test-assertion compatibility correction active; full03/07 policies,05 and UAT pending | arc2 fidelity; arc3 integration |
+| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active;01/02/common04 integrated through greenecf; bounded05 independently ACCEPTbe317 locally6/6; root integration/newCI pending; full03/07 policies,06 preferences/UAT and fresh arc composition held | arc2 fidelity; arc3 integration |
 | `arc08-pe-default` | Provider engine selection for UAT, dependency adoption and accepted PE default migration, retaining Fezzik choice | Planned at project scale; stage selection before UAT sign-off and default change after it | arc3; arc2 safety; arc07 examples/sign-off; rebar3_lfe coordination |
 
 Arc07 is now opened under renewed whole-arc Autonomous authority2026-11-30.
@@ -96,6 +96,17 @@ can exercise the real provider without a premature default switch. Detailed
 arc plans must record that staged dependency before implementation.
 
 ## Current status and next work
+
+Current2026-11-30: arc07 source05 independently accepted at be317ca locally,
+6/6 rows/CDC retrospective and actual SAME3 preview revalidation. Root integration
+and new matrix pending; accepted root releaseecf is clean/pushed with all6 CI
+success. No further source slice is ready without Operator encoding03/evaluation07/
+style06 decisions; final personal/provider UAT and fresh arc composition remain
+open. Fezzik/default/provider unchanged. The following delivery recap preserves
+historical snapshots; its earlier local-only/owner-unchanged statements describe
+those historical moments, not the current integrated root release.
+
+### Historical delivery recap
 
 Source recovery commit54e2e04 and close-record commit49aa3c8 retain arc3's
 history; arc3 is independently closed. Arc2/slice3 is now independently accepted
@@ -136,7 +147,8 @@ authorized local credit-message correction; original rejected pins/ref retained.
 Root integrated/pushed exact46dc+planning1383190; actual supported CI46396270005
 passes all6 jobs. Root owns current user's accepted-increment integration/CI;
 CDC/CC remain local source work, with no external-action authority of their own.
-Standard literal/bitstring/constant-doc04 is the next source-grounded common
+Historical04 opening (superseded by its independent close/integratedecf):
+standard literal/bitstring/constant-doc04 was the next source-grounded common
 increment under both pending evaluation choices; full AF8 contract07 remains
 explicitly held, not adopted by assumption. Common04 issued after actual64-case
 native/public and22-file/two-mode compiler checks plus source-only advisory;
@@ -167,13 +179,16 @@ it does not retrospectively change completed arc3 slice criteria.
 
 ## Reader boundary carried from arc2/slice3
 
-Independent source review confirms that general `#;` datum comments are skipped
-rather than preserved as syntax, inner comments are dropped, and terminal datum
-comments error. The current corpus contains no #; forms. Arc07 owns this known
+Historical arc2 source review found that general `#;` datum comments were skipped
+rather than preserved as syntax, inner comments were dropped, and terminal datum
+comments errored. The native corpus contains no #; forms. Arc07 owns this known
 reader/fidelity limitation with explicit regressions before the arc08 PE default
-gate, alongside richer #B handling. Arc2's current captured line/block repair
-must not be described as universal valid-LFE comment support. No arc07 work is
-opened by this accounting update.
+gate, alongside richer #B handling. That historical accounting did not itself
+open arc07. Current bounded05 at be317 now preserves the specified #; syntax/
+ordinary inner comments through public PE, with both-mode live projections; the
+pinned native readers still reject originals. General unsupported scanner forms
+remain errors; no universal native-reader support is inferred. Arc2 history is
+unchanged, and full03/07/UAT/default gates remain open.
 
 A separate pre-existing encoding boundary is now explicit: pinned LFE2.2.2
 lfe_comp calls parse_file on Latin1-default file input, whereas the public API
@@ -342,3 +357,14 @@ discarded grammar/error bindings are unresolved. Consolidated iteration02 is
 sourcepass2/refinement1/cap5, original27+P01/fivepaths retained. No rejected
 source integration, default/provider or Operator gate waiver. Protected release
 ecf/actual all6 greenCI remain separate.
+
+### v1.20 — 2026-11-30, bounded AF9 independent close
+
+Arc07 slice05 independently closes6/6 at local accepted be317ca with exact
+canonical/durable data28, default production/noLFE/full native/gen/cold proof and
+CDC retrospective. Existing3 UAT previews actually revalidated, byte-identical
+to recordedfa8 candidates with both reader meanings/repeat; no personal verdict.
+Source remains local until root accepted-increment FF/push/new CI. No new scope:
+fullAF10 policy03, fullAF8 evaluation07 and actual style/UAT06 still require
+Operator inputs; arc08 selection must precede final provider UAT. Arc07 final
+fresh composition/close/retro not achieved; no default or next-arc action.

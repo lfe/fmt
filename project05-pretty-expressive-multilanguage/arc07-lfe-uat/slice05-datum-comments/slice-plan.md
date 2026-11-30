@@ -1,18 +1,13 @@
 # Slice05 — datum-comment syntax fidelity
 
-Plan v1.2,2026-11-30; Review1 REJECT5a7da31, iteration02 sourcepass2/refinement1/cap5. Current clean source5a7da31b2f377a42c2c735bb058aac766563e7c0 is REJECTED,
-not integrated; accepted baselineecf remains protected release. No cap reset.
-Source/index/build CDC-owned until explicit iteration02 handoff.
-Selected built-in Codex CDC gpt-6.1-sol/high, CC gpt-6-luna/high unchanged.
-CDC owns planning/index/design/independent acceptance; exclusive source/index/
-build transfers to selected CC only with the explicit issue message. No concurrent
-source/build owner. Whole-arc endpoint and all six ledger rows remain binding.
-All27 actual author results/source design were checked at fa8; ecf src subtree
-fa06726ea6a8cf249c6ef874d8f386b5a01a8e11 is identical. Root integrated/pushed
-ecf +planninga9deeb4, CI46429798948 was queued at issue; root subsequently verified exact ecf ALL6
-SUCCESS. This supported baseline result does not accept source05.
-Bounded04 compatibility is independently closed locally; no source05 acceptance
-is claimed at issue.
+Plan v1.3,2026-11-30; CLOSED locally, independent Review2 ACCEPT
+be317ca526d53316c9709030f03ae4d0598ad6d9; all6rowsdone. Clean source/index/
+build CDC-owned; root integration/new matrix pending. Same selected built-in
+Codex CDC6.1-sol/high, CC6-luna/high and whole-arc endpoint. Two executed
+sourcepasses/one refinement of cap5; initial/pre-edit01/corrective02 preserved.
+Historical5a7 Review1 rejection and prior native subproofs stay in records.
+Accepted baselineecf remains root release until host FF; source05 acceptance is
+local and does not infer Operator UAT, fullAF8/AF10 or default/provider approval.
 
 ## Outcome and boundary
 
@@ -415,3 +410,16 @@ binding; native lexical controls use audit_source. The current issued prompt
 spells exact source changes, required reading, red/green and repaired-byte gates.
 No frozen raw/owner/live expectations are relaxed. Root remoteplanning7c26 and
 releaseecf remain current host facts; no rejected source integration.
+
+## v1.3 independent close / ready-work assessment — 2026-11-30
+
+Review2 accepts repaired be317: same bounded outcome, all6rowsdone and CDC
+retrospective. Actual canonical28/native/default/full/gen/cold and exact durable
+fixture data reproduced, SAME3 preview outputs byte-match recordedfa8 and both
+reader interpretations/repeat. No scope expansion or omitted row. Artifact
+inventory none beyond first-class records and refreshed shared existing preview.
+There is no further READY source slice:03 requires encoding-policy answer,07
+requires constructor-evaluation contract answer,06 needs concrete preference/
+expected-output and personal verdict. Arc08 provider selection is still required
+before final real-provider UAT sign-off and not authorized here. No new06prompt,
+fresh final arc gate or arc close is invented while these gates remain open.
