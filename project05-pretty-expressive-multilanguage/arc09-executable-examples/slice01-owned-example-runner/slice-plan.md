@@ -106,8 +106,8 @@ The copied-suite full body and all20 module compile results were inspected;
 unchanged be317ca at dispatch. Source-grounded/design-complete/guideline-applied/
 executable/falsifiable/coherent readiness: PASS, subject to CC drift challenge.
 
-Current assignment: `cc-prompt.md`, initial pass1 of maximum5. Issue2026-11-30,
-predecessor none, reason implement approved slice01, disposition active. CC owns
+Initial assignment: `cc-prompt.md`, initial pass1 of maximum5. Issue2026-11-30,
+predecessor none, reason implement approved slice01, disposition returned and rejected at b5747eb after Review1. CC owns
 source/index/build after explicit dispatch; CDC may mutate planning only. CC may
 write this slice's intake artifact, ledger attestation and closing-report only;
 CDC owns other planning files/commits. Artifacts: intake record and useful failed
@@ -115,3 +115,57 @@ control evidence may use artifacts/; no routine command export requirement.
 
 - v1.1 —2026-11-30: open initial assignment after verified compiler/script/
   dependency baseline and explicit whole-arc execution authority.
+
+## Initial implementation observations — 2026-11-30
+
+CC context is `/root/arc09_cdc/arc09_cc`, explicitly selected gpt-6-luna/high.
+Initial real Make run reached all42 CT cases:36 passed,6 failed,zero skipped;
+failed logs at TMPDIR/fmt-examples-3/logs. Preserve this observation independently
+of later success. The runtime source root and22-file population were not reduced.
+
+The successful author dependency probe used default profile. Real test-profile
+compilation exposed otp_vsn2.11.0's config script hardcoded default library root;
+its supported REBAR_LIB_DEPS input names the additional test library root. Setting
+that input generated the missing internal header and compilation advanced. Make
+must export an absolute task-local value, with the same environment for direct
+rebar validation. This is a discovered profile interaction, not a pin/source fork.
+
+CDC's early cleanup advice for messenger-back was incorrect: final send `!`
+returns the sent `{CallingPid,Msg}`, not its hidden spawned server PID. The failed
+run killed the testcase when treating CallingPid as the server. CDC inspected
+the unchanged source, withdrew that advice explicitly, and required preservation
+of message assertions with bounded fresh-VM containment for this hidden server,
+as already used for joes-fav's hidden server. This is an author error, not evidence
+of a corpus logic defect or an unread CC requirement. No fabricated PID cleanup.
+Games' printed hyphenated return atom needs an exact child-side match and fixed
+success marker; loopback permissions and script node-name lifetimes remain real
+execution obligations. CC owns their current self-review; no acceptance claimed.
+
+## Usage-interruption recovery
+
+After tool-reported usage exhaustion interrupted CDC/CC, Duncan explicitly said
+“please continue!” Root retained original role selections and source authority.
+CDC revalidated clean protected releasebe317ca and task HEADbe317ca with the
+existing uncommitted implementation preserved. Elevated process inspection found
+only system epmd (PID16276), no active BEAM/rebar/escript/make/cargo command; no
+unknown command was overlapped or killed. Same selected CC context was resumed
+with exclusive task source/index/build ownership. Initial assignment/pass1 and
+all failed/successful evidence remain in force, not reset. Last completed real
+runner observation42/0/0 is attested; repeat/controls/floor/commit and independent
+acceptance still need completion. No source substitution or acceptance inferred
+from resumption; named endpoint remains whole Arc09, canonical edits pending Duncan.
+
+## Review1 and next assignment
+
+CDC independently reproduced22/22 import bytes/modes and normal42/0/0 at b5747eb,
+then reproduced wrong messenger output and extra script output falsely passing.
+Review1 rejects the candidate with R1–R4 in cdc-verification.md; inherited initial
+fish state and cross-sender reply ordering also need repair. No scope amendment.
+
+Current assignment: `cc-prompt-iteration01.md`, pass2/refinement1/cap5, issued
+2026-11-30, predecessor cc-prompt.md, disposition active. Only suite/helper source
+repairs plus existing CC close/intake/ledger updates are assigned. Initial prompt,
+candidate and failed/positive evidence remain preserved. CDC completed current
+source/domain readiness (including PC-14 ordering, TE-11 actual-output oracle,
+EH-11 incremental-resource cleanup); exact recipe and controls in the iteration.
+Source/index/build ownership transfers to the same CC at dispatch; no overlap.

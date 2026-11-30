@@ -70,3 +70,30 @@ it from this slice. No source execution is dispatched by this planning change.
 
 - v1.0 — 2026-11-30: plan real public formatter-output execution, native/CI
   wiring and the canonical-edit handoff; refine details after slice01 acceptance.
+
+## Preparation observations while slice01 is active — 2026-11-30
+
+No slice02 assignment issued and no dependent implementation started. CDC inspected
+public src/lfmt.erl at be317ca: new/1 accepts engine/language only; format/2 returns
+{ok,iolist()} or error. Call exactly lfmt:format(lfmt:new(#{engine=>Engine,
+language=>lfe}),Body), convert output with unicode:characters_to_binary rather than
+assuming flattened byte lists. No width option is supported. The existing lossless
+lfmt_fezzik_lexer exports tokens/kind/text and identifies line_comment/block_comment;
+these can check ordered raw comment occurrences independently of execution. The
+existing fidelity audit uses the public PE route, but does not cover this owned
+snapshot or the two script bodies: do not substitute that audit for Arc09 runs.
+
+Recommended script adapter preserves first three complete envelope lines byte for
+byte (shebang, mode, emulator flags), formats the entire remaining LFE body including
+copyright/provenance comments, and reassembles with unchanged mode. No source copy
+is overwritten. Functional execution is required on both reconstructed scripts.
+The initial22-file census is the denominator for each engine even if formatting
+fails. A format failure needs engine/file/stage/scratch diagnostics and retained
+failed specimen. Comment-text checks compare raw occurrences with multiplicity;
+no style-equivalence or canonical-output claim follows from them.
+
+Negative formatted-output proof can use a temporary uncommitted test-only runner
+intervention immediately after generation, then invoke the normal same consumer
+and restore exact launcher bytes. Prefer this bounded verification technique to
+adding a permanent mutation API or general hook solely for evidence. The actual
+accepted runner interface and final recipe will be inspected after slice01 closes.
