@@ -1,0 +1,21 @@
+# Arc07 ledger
+
+Opened2026-11-30, all rows open. Independent or Operator gates are not inherited.
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| AU-1 | Portable baseline test floor repaired and independently accepted | slice01 close plus root CI evidence | correctness | release CI46377566984 | open | |
+| AU-2 | AF-10 source encoding preservation delivered | slice02 public two-reader/lexeme/owner/repeat cases | serious | arc2 AF-10 | open | |
+| AU-3 | AF-8 richer constructor/evaluation contract resolved | slice03 actual standard bit/control cases and explicit approved evaluation boundary | serious | arc2 AF-8 | open | |
+| AU-4 | AF-9 #; syntax/comments preserved | slice04 structural/projection/ownership/terminal/repeat witnesses | serious | arc2 AF-9 | open | |
+| AU-5 | Concrete Operator examples retained and conventions implemented | actual supplied input/expected-output fixtures; slice05 independent review | correctness | Project05 P-5 | open | |
+| AU-6 | Duncan explicitly accepts agreed current formatting candidate | named Operator verdict/source/provider route; arc08 selection dependency explicit | serious | Project05 P-5 | open | |
+| AU-7 | Children compose through actual public PE with native/generated/Rust floor | different fresh CDC context; complete cold population/both modes/comments/repeat and new reader interactions | serious | arc plan | open | |
+| AU-8 | All findings, boundaries, retrospectives and project bubble-up complete | final all-row close and CDC retrospective; no hidden deferrals/default claim | correctness | methodology/Project05 | open | |
+
+## Intake/decisions
+
+Model/role/worktree/source facts are in arc-plan v1.0. AF8 evaluation boundary
+and exact #; oracle implications are explicitly unresolved; only dependent
+implementation is held. Operator examples/verdict are pending. Baseline source
+is clean47e6779; first source owner transfers only on issued slice01 dispatch.
