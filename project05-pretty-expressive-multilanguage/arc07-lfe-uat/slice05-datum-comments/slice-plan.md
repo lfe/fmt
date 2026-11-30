@@ -1,11 +1,16 @@
 # Slice05 — datum-comment syntax fidelity
 
-DRAFT v0.3, 2026-11-30; NOT ISSUED, no source assignment or pass consumed.
-Current production design/author controls revalidated at accepted04 fa8b7e3.
-All27 original/projection/native/public results were queried in the exclusive CDC
-source window; see accepted04 author revalidation below. Source issue waits for
-the bounded04 test-assertion compatibility correction and its exact accepted pin.
-No source05 implementation or acceptance is claimed by this draft.
+Plan v1.0, opened/issued2026-11-30. Initial source pass1/cap5 at accepted04
+source ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353, clean codex/lfmt-arc07-uat.
+Selected built-in Codex CDC gpt-6.1-sol/high, CC gpt-6-luna/high unchanged.
+CDC owns planning/index/design/independent acceptance; exclusive source/index/
+build transfers to selected CC only with the explicit issue message. No concurrent
+source/build owner. Whole-arc endpoint and all six ledger rows remain binding.
+All27 actual author results/source design were checked at fa8; ecf src subtree
+fa06726ea6a8cf249c6ef874d8f386b5a01a8e11 is identical. Root integrated/pushed
+ecf +planninga9deeb4, actual newCI46429798948 queued; no matrix-green inference.
+Bounded04 compatibility is independently closed locally; no source05 acceptance
+is claimed at issue.
 
 ## Outcome and boundary
 
@@ -26,15 +31,15 @@ source/provider selection and default remain arc08, with selection before UAT.
 
 ## Source and ownership
 
-Historical design baseline46dc1203d153d149475b78c7c90e5885e32e4331; current
-production author pin fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3. Final issue
-will name the accepted test-only04 successor and verify production equivalence. Reused source worktree .worktrees/arc2-fidelity on codex/lfmt-arc07-uat;
+Historical design baseline46dc1203d153d149475b78c7c90e5885e32e4331; actual
+production author pin fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3. Issued baseline
+ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353 has exact identical src subtree. Reused source worktree .worktrees/arc2-fidelity on codex/lfmt-arc07-uat;
 planning .worktrees/planning on planning. CDC6.1-sol/high retains planning/index,
 design/independent acceptance. Selected CC6-luna/high gets exclusive source/index/
 build only at actual issue. Five executed source passes maximum, initial1 plus
 four refinements. Preserve initial prompt and every numbered correction.
 
-Recommended exact source delta: src/lfmt_pe_lfe_cst.erl,
+Exact permitted source delta: src/lfmt_pe_lfe_cst.erl,
 src/lfmt_pe_lfe.erl, README.md, test/lfmt_pe_fidelity_tests.erl,
 new test/lfmt_pe_lfe_datum_tests.erl. Scanner, bits helper, registry, solver,
 configuration/deps/provider/instructions are read-only. No blanket reflow. No new
@@ -281,6 +286,22 @@ under installed erlang-guidelines/guides; exact manifest follows at actual issue
 | engineering-methods prompt authoring5 | Authored raw/owner/live oracles plus same-verifier loss/reownership injections distinguish old lossy parser from correct delivery |
 
 ## Author readiness and version history
+
+v1.0 issue: actual accepted source ecf/production-equivalent fa8, all27 finite
+queries/raw annotation meaning complete, existing shared verifier consumers and
+all relevant CST/frontend metadata/pending-break seams inspected. Paths in prompt
+manifest validated against actual source/installed guides. Primary scanner/parser/
+reader definitions establish that #; originals are rejected, while all27 authored
+live projections read in BOTH modes. The new syntax domain is explicit, not a
+native/compiler acceptance claim. Bounded root advisory found no source-design
+blocker; it did not execute or independently accept implementation. Final04
+compatibility is locally accepted/integrated; actual remote matrix pending.
+Initial cc-prompt.md is the only active source05 assignment; pass1/cap5, no earlier
+source05 edits or executed refinements. Intake/readback belongs in this ledger,
+CC dated return in closing-report.md, CDC statuses/verification/retro exclusively.
+Run rows21/26/27 and terminal/empty controls early, then all27 unchanged before
+broad gates. Frozen raw/live bytes and owner expectations may not be relaxed to
+match implementation; an actual contradiction returns to CDC before affected work.
 
 v0.3 draft: all27 raw/end controls and current production source inspected at
 accepted04 fa8; actual original readers reject27/27, authored live readers accept

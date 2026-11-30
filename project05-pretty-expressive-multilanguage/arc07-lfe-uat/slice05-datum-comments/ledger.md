@@ -1,8 +1,9 @@
 # Slice05 ledger — datum-comment syntax fidelity
 
-DRAFT, 2026-11-30; historical design46dc, current production author pin fa8.
-All27 author queries complete; final issue pin follows04 test-only compatibility.
-No source assignment/pass, all statuses CDC-owned/open.
+Opened/issued2026-11-30 at accepted source ecf7025, production-equivalent fa8.
+All27 author queries complete. Initial cc-prompt.md source pass1/cap5; selected
+CC gets exclusive source/index/build only at explicit handoff. CDC planning/index/
+independent acceptance; all six statuses remain open, no implementation verdict.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,10 +16,10 @@ No source assignment/pass, all statuses CDC-owned/open.
 
 ## Author readiness / Intake
 
-Draft only; no CC assignment. Accepted04 fa8 production interactions revalidated
+Author readiness complete; initial assignment issued with explicit handoff. Accepted04 fa8 production interactions revalidated
 and all27 source/live controls actually queried: original UTF8/file reject27each,
 authored live readers accept27each; current public18 lossy successes/9 errors.
 Exact failed IDs and full220-line inspected log are in sibling plan author
-revalidation. Frozen27/raw annotations unchanged. Final source05 issue waits only
-for the bounded04 test-only compatibility prerequisite and current accepted pin;
-no source05 pass consumed. Personal UAT/held03/07 remain separate.
+revalidation. Frozen27/raw annotations unchanged. Bounded04 compatibility locally accepted/integrated at ecf with identical
+production src; actual remoteCI46429798948 pending. Source05 starts pass1/cap5
+only on explicit handoff, no prior source05 pass consumed. Personal UAT/held03/07 remain separate.

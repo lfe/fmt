@@ -1,9 +1,12 @@
 # CC — arc07/slice05 datum-comment fidelity
 
-DRAFT / NOT ISSUED. Do not execute. Production source and all27 author controls
-revalidated at accepted04 fa8b7e3; final issue pin waits for bounded04 test-only
-OTP29 assertion compatibility. No source05 assignment/pass has begun.
-This file may be edited until actual issue; issued copies are then preserved.
+ISSUED2026-11-30; EXECUTE only after explicit source/index/build handoff.
+Active assignment arc07-lfe-uat/slice05-datum-comments/cc-prompt.md, initial
+source pass1/cap5. Accepted baseline ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353,
+clean codex/lfmt-arc07-uat. Production author fa8 and ecf src subtree are identical
+fa06726ea6a8cf249c6ef874d8f386b5a01a8e11; all27 author queries already complete.
+Root integrated/pushed ecf; actual newCI46429798948 queued, not assumed green.
+This issued prompt is immutable; corrections use numbered iterationNN files.
 Selected built-in Codex CC gpt-6-luna/high; CDC gpt-6.1-sol/high. Same explicit
 whole-arc Autonomous authority, five source passes max. First pass1 begins only
 on CDC's exact stable source/index/build handoff. CDC retains planning/index and
@@ -85,7 +88,8 @@ records suffice; no supporting artifact currently required.
 
 ## Required reading and intake
 
-Order/bounds apply at the FINAL ISSUED pin, still undispatched above. Both worktree AGENTS
+Order/bounds apply at exact issued source ecf7025 above and sibling planv1.0;
+these are the active contracts. Parent current scope governs inherited boundaries. Both worktree AGENTS
 required-full first. Required-full: THIS active prompt, sibling slice-plan.md
 INCLUDING both JSON datasets/annotations and all directives, sibling ledger.md;
 existing test/lfmt_pe_fidelity_tests.erl (all consumers/controls/owned scratch).
@@ -121,11 +125,14 @@ Required-data before edits: query exact27 source/live strings from plan JSON,
 actual original native UTF8/file responses and public baseline bytes/errors,
 projected authored Live actual native ASTs in both modes; record denominator27,
 all failures and no native/compiler claim for #; originals. Inspect ALL results.
-No need replay CDC baseline solely for receipt; execute current issued baseline
-as intake once. Read the separate authored raw/owner annotation meaning fully.
+CDC author results are historical reference evidence; CC executes this declared
+current baseline once as intake, then does not repeat it solely for receipts.
+Read the separate authored raw/owner annotation meaning fully.
 
 Record extents/source/readback and data query outputs in sibling ledger Intake
-only after notifying CDC (no planning index mutation/status edits). Explain
+only after notifying CDC (no planning index mutation/status edits). CC may append
+only that Intake and, after notifying CDC, its dated closing-report.md return;
+CDC retains every other planning path/status and index. Explain
 nonsemantic typed trivia, nested atmosphere, lexical end, two emitting routes,
 independent authored projector oracle and honest native counts before edits.
 Resolve actual contradiction with CDC before affected work; completed coherent
@@ -133,6 +140,8 @@ preflight permits implementation without another permission pause.
 
 ## Gates, commit and return
 
+Start with source21/26/27 plus terminal/empty controls to expose same-line owner,
+physical-LF and block-chain seams; then full27 unchanged before broad gates.
 All checks from sibling Verification and close apply to final post-format bytes:
 focused27+negative controls, frozen registry/default preservation, make check,
 explicit generated Proper100, cold native corpus with complete original counts,

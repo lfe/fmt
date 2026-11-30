@@ -1,8 +1,9 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.16, opened2026-11-30. Status active; slice01 and supported source-
+Plan v1.17, opened2026-11-30. Status active; slice01 and supported source-
 encoding02 and common literal04 independently closed. Current clean accepted
-sourceecf7025 fixes two test assertions only; actual new root matrix pending. Supported02 source46dc120 remains its accepted history. Project05 v1.17
+sourceecf7025 fixes two test assertions only; root integrated/pushed it and
+planninga9deeb4. Actual new rootCI46429798948 queued; source05 issued next. Supported02 source46dc120 remains its accepted history. Project05 v1.18
 records this complete arc in the same Autonomous Mode. Supported02 is now
 integrated/pushed by root; actual46dc CI46396270005 passes all6 jobs.
 
@@ -33,9 +34,9 @@ retains its historical name /Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity
 branch codex/lfmt-arc07-uat, clean intake47e6779863db15a477c690acdb764adc5ae30743.
 Planning worktree .worktrees/planning, branch planning, clean intake
 79cf3c9b50878a22178ed4a7ccbb48cad1feeb55. Original protected owner release47e
-was pushed at intake; current root-owned releasefa8 is clean/pushed; actual CI46427345983
-passes five jobs but fails OTP29 test compilation. Accepted local ecf correction
-awaits root integration/new matrix. Do not edit/build there. CDC owns both task worktrees until explicit CC
+was pushed at intake; current root-owned releaseecf is clean/pushed; priorCI46427345983
+passes five jobs but fails OTP29 test compilation. Corrective ecf integrated;
+actual newCI46429798948 queued, root monitoring. Do not edit/build there. CDC owns both task worktrees until explicit CC
 source handoff; only named Intake/dated close writes may coexist in planning.
 No concurrent builds/acceptance on mutable input. Every source/planning commit
 must carry both exact Co-authored-by trailers in current AGENTS.md.
@@ -54,7 +55,7 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | 02 source-encoding | Supported nonASCII binary/symbol/funref normalization preserves both readable modes; Unicode-character error explicit | Exact leaf spelling/physical spans/shared audit; AF-10 partial |
 | 03 encoding-boundaries | Approved source-region or encoding-mode policy handles Unicode-character lexical coupling | Explicit Operator decision; actual #\\éx differs in token population across reader modes; AF-10 remaining |
 | 04 binary-constructors | accepted-local ecf: standard literal bridge/tails/size-only docs plus portable test assertions | Review4/pass4 accepted; src identical fa8, new root matrix pending; full07 held |
-| 05 datum-comments | Preserve #; discarded syntax, nested comments, terminal placement and repeat bytes | AF-9 syntax-preservation/projection oracle; pinned2.2.2 reader rejects #; |
+| 05 datum-comments | ISSUED sourceecf, initial pass1/cap5: preserve #; discarded syntax/comments/terminal/repeat | frozen27 authored raw/owner/live controls, explicit syntax-domain shared verifier; pinned2.2.2 reader rejects originals |
 | 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
 | 07 constructor-evaluation | Resolve full AF8 evaluation/unsupported contract and compose with standard literal04 | Explicit Operator choice still held; standard common04 does not adopt a narrowed final contract |
 
@@ -108,7 +109,24 @@ Root owns the remote integration/matrix; the first slice has no remote authority
 No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
+## Current05 source assignment
+
+Opened slice05 planv1.0/ledger/cc-prompt.md at accepted ecf source. Effective
+selected CC gpt-6-luna/high, CDC gpt-6.1-sol/high unchanged; initial source pass1
+of5, no executed prior05 refinements. Source/index/build ownership transfers only
+by explicit dispatch; CDC retains planning/index/design/review. Exact five source
+paths and source-only exclusions are in the issued prompt. All27 author controls
+and source interaction readiness completed at identical fa8 production subtree;
+actual supported-CI corrective run remains root-owned/pending. Held03/07/06 do
+not block ready AF9 implementation or grant broader policy/UAT approval.
+
 ## Version history
+
+- v1.17,2026-11-30: open/issue05 from accepted/integratedecf, frozen27 source/
+  raw/owner/live oracles and real shared syntax verifier route. Native original
+  rejection distinguished from projected-reader equality; terminal/physical-LF/
+  block-chain/noecho controls early. Same models/endpoint, first05pass/cap5. Root
+  pushed ecf+planninga9deeb4, actualCI46429798948 queued; no matrix inference.
 
 - v1.16,2026-11-30: independent local Review4 ACCEPTecf7025; two test error
   assertions only, focused143/0 and exact src equivalence preserve fa8 production

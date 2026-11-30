@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.17 — 2026-11-30**. Operator-approved refocus: deliver an
+> Plan of record **v1.18 — 2026-11-30**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -318,3 +318,12 @@ locally7/7 reclosed; root accepted-increment integration/new matrix pending, pri
 actual29 compilation failure remains preserved. Source05 frozen27 author
 readiness is complete against unchanged production; no personal UAT, fullAF8/
 AF10 or provider/default approval is inferred.
+
+### v1.18 — 2026-11-30, ready AF9 datum syntax implementation
+
+Arc07 opens/issues slice05 at accepted/integrated ecf7025 with frozen27 authored
+source/live/raw/owner controls and explicit test-only syntax-domain verification
+through the existing real public audit route. Pinned LFE2.2.2 rejects originals;
+projected live meanings in both modes are separate evidence. Same selected models,
+source pass1/cap5 and whole-arc authority. Root actual correctedCI46429798948
+is queued; fullAF8/AF10/personal UAT/provider/default gates remain open.
