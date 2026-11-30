@@ -24,6 +24,7 @@ unsupported_unicode_character_literals_are_audited_and_public_test() ->
         <<"#\\", 16#C3, 16#A9, $x>>
     ],
     Rows = lfmt_pe_fidelity_tests:audit_source(Sources),
+    ?assertEqual(3, length(Rows)),
     lists:foreach(
         fun({Source, Row}) ->
             ?assertEqual(false, maps:get(ready, Row)),
@@ -46,9 +47,105 @@ unsupported_unicode_character_literals_are_audited_and_public_test() ->
 
 bare_emoji_is_a_separate_utf8_public_control_test() ->
     Source = <<16#F0, 16#9F, 16#98, 16#80>>,
-    {ok, Output} = public_format(Source),
-    ?assertEqual(<<Source/binary, $\n>>, Output),
-    ?assertMatch({error, _}, lfe_io:parse_file(write_temp(Source))).
+    [Row] = lfmt_pe_fidelity_tests:audit_source([Source]),
+    ?assertEqual(false, maps:get(ready, Row)),
+    ?assertEqual(false, maps:get(format_ok, Row)),
+    ?assertEqual(false, maps:get(verified, Row)),
+    ?assertEqual({ok, ['😀']}, maps:get(utf8_reader, Row)),
+    ?assertMatch(
+        {error, #{
+            stage := compiler_file_reader,
+            property := lfe_reader_error,
+            reason := {1, lfe_parse, {illegal, '\237'}}
+        }},
+        maps:get(compiler_reader, Row)
+    ),
+    Expected = {ok, <<Source/binary, $\n>>},
+    ?assertEqual(Expected, public_format(Source)),
+    ?assertEqual(Expected, public_format(Source)).
+
+decimal_ten_comment_ownership_uses_lexical_end_test() ->
+    assert_decimal_ten_comment(<<"(f 10 ; ten\n x)">>, <<" ten">>),
+    assert_decimal_ten_comment(<<"(f #d10 ; based-ten\n x)">>, <<" based-ten">>),
+    [Root9] = lfmt_pe_lfe_cst:read(<<"(f 9 ; nine\n x)">>),
+    [_, Nine, X9] = lfmt_pe_lfe_cst:children(Root9),
+    ?assertEqual([{line, <<" nine">>, {1, 6}}], lfmt_pe_lfe_cst:trail(Nine)),
+    ?assertEqual([], lfmt_pe_lfe_cst:lead(X9)),
+    ?assertEqual({ok, <<"(f 9 ; nine\n   x)\n">>}, public_format(<<"(f 9 ; nine\n x)">>)).
+
+assert_decimal_ten_comment(Source, Text) ->
+    [Root] = lfmt_pe_lfe_cst:read(Source),
+    [_, Ten, X] = lfmt_pe_lfe_cst:children(Root),
+    CommentPos =
+        case Text of
+            <<" ten">> -> {1, 7};
+            <<" based-ten">> -> {1, 9}
+        end,
+    ?assertEqual([{line, Text, CommentPos}], lfmt_pe_lfe_cst:trail(Ten)),
+    ?assertEqual([], lfmt_pe_lfe_cst:lead(X)),
+    Expected =
+        case Text of
+            <<" ten">> -> <<"(f 10 ; ten\n   x)\n">>;
+            <<" based-ten">> -> <<"(f 10 ; based-ten\n   x)\n">>
+        end,
+    ?assertEqual({ok, Expected}, public_format(Source)).
+
+retained_unicode_fixtures_use_shared_audit_test() ->
+    Sources = retained_unicode_sources(),
+    Rows = lfmt_pe_fidelity_tests:audit_source(Sources),
+    ?assertEqual(6, length(Rows)),
+    lists:foreach(
+        fun(Row) ->
+            ?assertEqual(true, maps:get(ready, Row)),
+            ?assertEqual(true, maps:get(format_ok, Row)),
+            ?assertEqual(true, maps:get(verified, Row)),
+            ?assertEqual([], maps:get(errors, Row)),
+            ?assert(is_binary(maps:get(output, Row)))
+        end,
+        Rows
+    ),
+    ?assertEqual(
+        [
+            <<"\"\"\"\n  ", 16#C3, 16#A9, "\n  \"\"\"\n">>,
+            <<"(f \"", 16#C3, 16#A9, "\\\"\\\\x\" ; tail\n   z)\n">>,
+            <<"(f \"", 16#C3, 16#A9, "\\\ny\" ; tail\n   z)\n">>,
+            <<"(f |", 16#C3, 16#A9, "\\\ny| ; tail\n   z)\n">>,
+            <<"'#'m", 16#C3, 16#B3, "d:fun/1 ; value\n\n(f x)\n">>,
+            <<"`(#\"", 16#C3, 16#A9, "\" ,(if 'true #\"", 16#C3, 16#A9, "\" #\"", 16#CE, 16#BB,
+                "\") ,@'(|", 16#F0, 16#9F, 16#98, 16#80, "|))\n">>
+        ],
+        [maps:get(output, Row) || Row <- Rows]
+    ).
+
+retained_unicode_sources() ->
+    [
+        <<"\"\"\"\n  ", 16#C3, 16#A9, "\n  \"\"\"">>,
+        <<"(f \"", 16#C3, 16#A9, "\\\"\\\\x\" ; tail\n z)">>,
+        <<"(f \"", 16#C3, 16#A9, "\\\ny\" ; tail\n z)">>,
+        <<"(f |", 16#C3, 16#A9, "\\\ny| ; tail\n z)">>,
+        <<"' #'m", 16#C3, 16#B3, "d:fun/1 ; value\n(f x)">>,
+        <<"`(#\"", 16#C3, 16#A9, "\" ,(if 'true #\"", 16#C3, 16#A9, "\" #\"", 16#CE, 16#BB,
+            "\") ,@'(|", 16#F0, 16#9F, 16#98, 16#80, "|))">>
+    ].
+
+non_ascii_escaped_leaf_text_is_exact_test() ->
+    [_Triple, StringSource, _EscapedString, SymbolSource | _] = retained_unicode_sources(),
+    [StringRoot] = lfmt_pe_lfe_cst:read(StringSource),
+    [_, StringLeaf, StringTail] = lfmt_pe_lfe_cst:children(StringRoot),
+    ?assertEqual(
+        <<$\", 16#C3, 16#A9, $\\, $\", $\\, $\\, $x, $\">>,
+        lfmt_pe_lfe_cst:source_text(StringLeaf)
+    ),
+    ?assertEqual([{line, <<" tail">>, {1, 14}}], lfmt_pe_lfe_cst:trail(StringLeaf)),
+    ?assertEqual([], lfmt_pe_lfe_cst:lead(StringTail)),
+    [SymbolRoot] = lfmt_pe_lfe_cst:read(SymbolSource),
+    [_, SymbolLeaf, SymbolTail] = lfmt_pe_lfe_cst:children(SymbolRoot),
+    ?assertEqual(
+        <<$|, 16#C3, 16#A9, $\\, $\n, $y, $|>>,
+        lfmt_pe_lfe_cst:source_text(SymbolLeaf)
+    ),
+    ?assertEqual([{line, <<" tail">>, {2, 4}}], lfmt_pe_lfe_cst:trail(SymbolLeaf)),
+    ?assertEqual([], lfmt_pe_lfe_cst:lead(SymbolTail)).
 
 source_text_is_leaf_only_and_output_is_not_source_echo_test() ->
     Source = <<"( f  #\"", 16#C3, 16#A9, "\"   x )">>,
@@ -128,16 +225,4 @@ public_format(Source) ->
     case lfmt:format(Handle, Source) of
         {ok, Iodata} when is_list(Iodata) -> {ok, iolist_to_binary(Iodata)};
         Other -> Other
-    end.
-
-write_temp(Source) ->
-    Path = filename:join(
-        os:getenv("TMPDIR", "/tmp"),
-        "fmt-arc07-encoding-" ++ integer_to_list(erlang:unique_integer([positive])) ++ ".lfe"
-    ),
-    try
-        ok = file:write_file(Path, Source, [binary, exclusive]),
-        lfe_io:parse_file(Path)
-    after
-        _ = file:delete(Path)
     end.

@@ -174,13 +174,16 @@ attach_trivia(Tokens) ->
 
 attach([], Lead, Acc) ->
     {lists:reverse(Acc), Lead};
-attach([{Tok, {EndLine, _EndCol}} | Rest0], Lead, Acc) ->
-    {Trail, Rest1} = take_trailing(Rest0, trailing_line(Tok, EndLine), []),
+attach([{Tok, End} | Rest0], Lead, Acc) ->
+    {Trail, Rest1} = take_trailing(Rest0, trailing_line(Tok, End), []),
     {NextLead, Rest2} = split_comments(Rest1, []),
     attach(Rest2, NextLead, [{Tok, Lead, Trail} | Acc]).
 
-trailing_line({number, $\n, _Pos}, EndLine) -> EndLine - 1;
-trailing_line(_Token, EndLine) -> EndLine.
+trailing_line({number, $\n, {StartLine, _StartCol}}, {EndLine, 1})
+        when EndLine > StartLine ->
+    EndLine - 1;
+trailing_line(_Token, {EndLine, _EndCol}) ->
+    EndLine.
 
 %% Leading comments: the run of comment tokens before the next value token.
 split_comments([{{comment, V, P}, _End} | Rest], Acc) ->
@@ -388,8 +391,9 @@ token_source_texts(Bin, Tokens) ->
         source_leaf_type(Type),
         StartOffset <- [source_offset(Pos, LineStarts)],
         EndOffset <- [source_offset(End, LineStarts)],
-        Raw <- [binary:copy(binary:part(Bin, StartOffset, EndOffset - StartOffset))],
-        contains_non_ascii(Raw)
+        RawView <- [binary:part(Bin, StartOffset, EndOffset - StartOffset)],
+        contains_non_ascii(RawView),
+        Raw <- [binary:copy(RawView)]
     ]).
 
 source_leaf_type(symbol) -> true;
