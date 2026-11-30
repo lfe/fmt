@@ -1,6 +1,6 @@
 # Arc09 — executable LFE examples
 
-Plan v1.2 — 2026-11-30. **Active under whole-arc Autonomous authority.**
+Plan v1.3 — 2026-11-30. **Active under whole-arc Autonomous authority.**
 
 ## Outcome and scope
 
@@ -251,3 +251,15 @@ ordinary source-grounded readiness, not a separate research scope or acceptance.
 - v1.2 —2026-11-30: slice01 closes with independent evidence/retrospective;
   record discovered profile and assertion/lifetime lessons, preserve two-slice
   scope and begin slice02 readiness. Actual matrix and fresh arc gate remain.
+
+## Slice02 readiness —2026-11-30
+
+Actual public44-format/two42-case-consumer preflight passes on accepted b455d5a.
+Reuse existing source/ownership/native-reader projections and current Fezzik
+module-declaration ordering normalization, retaining exact PE comparisons and
+same-engine repeat bytes. Narrow test-only exports support this floor; no new
+formatter policy, library fix or duplicate validator is needed. Slice02 source
+implementation is now issued; actual supported CI/fresh arc composition remain.
+
+- v1.3 —2026-11-30: slice02 opens after real consumer preflight; preserve existing
+  ordering/fidelity contracts and record bounded seven-path implementation recipe.

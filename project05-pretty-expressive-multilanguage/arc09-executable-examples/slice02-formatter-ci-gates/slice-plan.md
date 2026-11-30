@@ -1,6 +1,6 @@
 # Slice02 — formatter output and CI gates
 
-Plan v1.0 — 2026-11-30. **Planned; dependent on accepted slice01.**
+Plan v1.1 — 2026-11-30. **Open against independently accepted slice01 b455d5a.**
 Parent: [Arc09](../arc-plan.md), rows EX-3/EX-4/EX-5.
 
 ## Delivered capability
@@ -97,3 +97,55 @@ intervention immediately after generation, then invoke the normal same consumer
 and restore exact launcher bytes. Prefer this bounded verification technique to
 adding a permanent mutation API or general hook solely for evidence. The actual
 accepted runner interface and final recipe will be inspected after slice01 closes.
+
+## Author readiness, concrete preflight and assignment
+
+Input is clean accepted b455d5a72538f2d44d89fc776f79471a91b8b9b8 on the same
+codex/lfmt-arc09-examples task checkout. CDC owns source/index/build during
+readiness; same selected CC gpt-6-luna/high regains exclusive ownership at issue.
+Root retains only separately authorized remote CI/integration; CDC independently
+reviews CC and root supplies fresh selected CDC arc gate. Whole-Arc09 endpoint
+and no canonical/default/provider/source-library changes remain binding.
+
+CDC actually called public lfmt:format/2 for all22 owned bodies per engine,
+preserving each script's exact first3 envelope lines/mode. All44 formats retained
+raw comments, all44 retained existing CST ownership, and all44 repeated byte-for-
+byte within the same engine. Both actual generated trees then passed the accepted
+Make/42-case consumer in separate fresh VMs. Logs: /private/tmp/fmt-arc09-public-
+preflight.log and its fezzik/pe-consumer.log siblings; prototype scripts/outputs
+are task temporary readiness evidence, not source deliverables or acceptance of
+new Make/CI wiring.
+
+Independent UTF8/native-file reader checks also passed all44 after the already
+existing Fezzik export/import-order carve-out. Raw AST equality initially differed
+on6 Fezzik files only at module export/import lists; actual existing renderer and
+lfmt_fezzik_SUITE normalization confirm the intentional behavior. Limit that
+normalizer to top-level defmodule export/import declarations, preserve all body/
+quoted-data/form ordering, and keep PE comparisons exact. This is preserving an
+existing policy, not a new style decision. Reuse narrow test-only exports of
+existing source-projection and normalization logic rather than duplicate oracles.
+
+Source/proof recipe is in cc-prompt.md: existing launcher formatted mode, complete
+input census, real explicit-engine API, fidelity projections, separate output
+roots and fresh same-runner child consumers, native/actual CI steps. The planned
+allowlist is seven files; no src/ changes. CDC inspected relevant actual APIs,
+launcher/port ownership paths, projection/readers, comment-role helpers, Fezzik
+normalization and CI. Current Rust target is real task-local test/oracle/target
+(the existing differential driver hardcodes it); use task CARGO_HOME and offline
+mode. Relevant existing Fezzik suite formatting-check fails before this slice
+(log /private/tmp/fmt-arc09-fezzik-suite-format-baseline.log); add only its narrow
+export/spec and preserve unrelated formatting. This is not a new CI gate.
+
+Author readiness PASS: source-grounded, design-complete, guideline-applied,
+executable and falsifiable; a public-output consumer probe resolves critical
+assumptions. No unresolved choice blocks dispatch. Existing framework/domain
+reading remains applicable; precise required new reads are in the prompt.
+
+Current assignment: cc-prompt.md, initial pass1/cap5, issue2026-11-30, predecessor
+none, active. Artifacts: existing close/verification records plus artifacts/intake.md
+for required changed-contract intake; useful failed outputs/logs remain owned
+scratch with paths in those records. No routine archive/index/mutation product.
+
+- v1.1 —2026-11-30: open after slice01 independent close and actual44-format/two-
+  consumer/fidelity readiness. Preserve shipped Fezzik declaration ordering and
+  inherited quality floor while preparing native/actual-supported-CI delivery.
