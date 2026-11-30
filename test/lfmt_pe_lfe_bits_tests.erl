@@ -14,6 +14,7 @@ small_value_and_shape_agree_test_() ->
     lists:append([
         [
             ?_assertEqual(Bits, lfmt_pe_lfe_bits:build(Segs)),
+            ?_assertEqual(Bits, native_binary(Segs)),
             ?_assertEqual(Count, lfmt_pe_lfe_bits:size_bits(Segs)),
             ?_assertEqual(bit_size(Bits), lfmt_pe_lfe_bits:size_bits(Segs))
         ]
@@ -52,6 +53,13 @@ native_invalid_segments_are_not_helper_successes_test_() ->
         ?_assertMatch({'EXIT', _}, catch native_binary(Segments))
      || Segments <- Invalid
     ] ++
+        lists:append([
+            [
+                ?_assertError({invalid_bitseg, _}, lfmt_pe_lfe_bits:build(Segments)),
+                ?_assertError({invalid_bitseg, _}, lfmt_pe_lfe_bits:size_bits(Segments))
+            ]
+         || Segments <- Invalid
+        ]) ++
         [
             ?_assertError({invalid_bitseg, _}, lfmt_pe_lfe_bits:build([<<"A">>])),
             ?_assertError(
@@ -80,6 +88,7 @@ native_invalid_segments_are_not_helper_successes_test_() ->
 float_shape_rejects_unrepresentable_and_uses_unit_test() ->
     Big = 1 bsl 1024,
     ?assertMatch({'EXIT', _}, catch native_binary([[Big, float]])),
+    ?assertError({invalid_bitseg, _}, lfmt_pe_lfe_bits:build([[Big, float]])),
     ?assertError(
         {invalid_bitseg, _},
         lfmt_pe_lfe_bits:size_bits([[Big, float]])
@@ -127,6 +136,7 @@ literal_spec_matrix_matches_expected_bits_test_() ->
     lists:append([
         [
             ?_assertEqual(Expected, lfmt_pe_lfe_bits:build(Segments)),
+            ?_assertEqual(Expected, native_binary(Segments)),
             ?_assertEqual(bit_size(Expected), lfmt_pe_lfe_bits:size_bits(Segments))
         ]
      || {Segments, Expected} <- Cases

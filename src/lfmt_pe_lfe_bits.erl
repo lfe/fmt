@@ -16,65 +16,64 @@
 
 -spec build([term()]) -> bitstring().
 build(Segments) when is_list(Segments) ->
-    Expanded = expand_native(Segments),
+    Entries = normalize_native(Segments),
     lists:foldl(
-        fun({Expr, Origin}, Acc) ->
-            Part = build_segment(Expr, Origin),
+        fun(Entry, Acc) ->
+            Part = build_entry(Entry, maps:get(origin, Entry)),
             <<Acc/bitstring, Part/bitstring>>
         end,
         <<>>,
-        Expanded
+        Entries
     ).
 
 -spec size_bits([term()] | syntax()) -> non_neg_integer().
 size_bits({syntax, Segments}) when is_list(Segments) ->
-    Expanded = lists:append([expand_syntax_segment(S) || S <- Segments]),
-    sum_bits([syntax_entry_size(S) || S <- Expanded]);
+    Entries = normalize_syntax(Segments),
+    sum_bits([entry_size(Entry, maps:get(origin, Entry)) || Entry <- Entries]);
 size_bits(Segments) when is_list(Segments) ->
-    Expanded = expand_native(Segments),
-    sum_bits([segment_size(Expr, Origin) || {Expr, Origin} <- Expanded]).
+    Entries = normalize_native(Segments),
+    sum_bits([entry_size(Entry, maps:get(origin, Entry)) || Entry <- Entries]).
 
 sum_bits(Sizes) -> lists:sum(Sizes).
 
 build_syntax(Segments) ->
-    Expanded = lists:append([expand_syntax_segment(S) || S <- Segments]),
+    Entries = normalize_syntax(Segments),
     lists:foldl(
-        fun(Expr, Acc) ->
-            Part = syntax_entry_build(Expr),
+        fun(Entry, Acc) ->
+            Part = build_entry(Entry, maps:get(origin, Entry)),
             <<Acc/bitstring, Part/bitstring>>
         end,
         <<>>,
-        Expanded
+        Entries
     ).
 
-syntax_entry_size(#{origin := Origin} = Entry) -> entry_size(Entry, Origin);
-syntax_entry_size(Expr) -> segment_size(Expr, Expr).
+normalize_native(Segments) ->
+    lists:append([normalize_segment(native_expr(Segment), Segment) || Segment <- Segments]).
 
-syntax_entry_build(#{origin := Origin} = Entry) -> build_entry(Entry, Origin);
-syntax_entry_build(Expr) -> build_segment(Expr, Expr).
+normalize_syntax(Segments) ->
+    lists:append([normalize_segment(Segment, Segment) || Segment <- Segments]).
 
-expand_syntax_segment({list, [Value | Specs]} = Original) ->
-    case syntax_string(Original) of
-        {whole, Chars} -> [{literal, Char} || Char <- Chars];
-        no -> expand_syntax_value(Value, Specs, Original)
-    end;
-expand_syntax_segment({list, []} = Expr) ->
-    error({invalid_bitseg, Expr});
-expand_syntax_segment({literal, L} = Expr) when is_list(L) ->
-    case byte_list(L) of
-        true when L =/= [] -> [{literal, N} || N <- L];
-        _ -> [Expr]
-    end;
-expand_syntax_segment(Expr) ->
-    [Expr].
-
-syntax_string({list, Values}) ->
-    case literal_integer_list(Values) of
-        {ok, [_ | _] = Chars} -> {whole, Chars};
-        _ -> no
+normalize_segment(Expr, Origin) ->
+    case whole_string(Expr) of
+        {ok, [_ | _] = Chars} ->
+            [normalize_specs({literal, Char}, [], Origin) || Char <- Chars];
+        {ok, []} ->
+            error({invalid_bitseg, Origin});
+        error ->
+            normalize_value_segment(Expr, Origin)
     end.
 
-literal_integer_list(Values) ->
+whole_string({literal, Chars}) when is_list(Chars) ->
+    case byte_list(Chars) of
+        true -> {ok, Chars};
+        false -> error
+    end;
+whole_string({list, Values}) ->
+    literal_integer_list(Values);
+whole_string(_) ->
+    error.
+
+literal_integer_list(Values) when is_list(Values) ->
     case [N || {literal, N} <- Values] of
         Ns when length(Ns) =:= length(Values) ->
             case byte_list(Ns) of
@@ -83,59 +82,30 @@ literal_integer_list(Values) ->
             end;
         _ ->
             error
-    end.
-
-expand_syntax_value(Value, Specs, Original) ->
-    Entry = normalize_specs(Value, Specs, Original),
-    case syntax_characters(Value) of
-        {ok, Chars} ->
-            [Entry#{value := {literal, Char}} || Char <- Chars];
-        error ->
-            [Entry]
-    end.
-
-syntax_characters({literal, L}) when is_list(L) ->
-    case byte_list(L) of
-        true -> {ok, L};
-        false -> error
     end;
-syntax_characters({list, Values}) ->
-    case literal_integer_list(Values) of
-        {ok, Chars} -> {ok, Chars};
-        error -> error
-    end;
-syntax_characters(_) ->
+literal_integer_list(_) ->
     error.
 
-expand_native(Segments) ->
-    lists:append([expand_native_segment(S) || S <- Segments]).
-
-expand_native_segment([]) ->
-    error({invalid_bitseg, []});
-expand_native_segment(L) when is_list(L) ->
-    case byte_list(L) of
-        true ->
-            [{{literal, N}, L} || N <- L];
-        false ->
-            case L of
-                [Value | Specs] ->
-                    case byte_list(Value) of
-                        true ->
-                            SpecExprs = [native_expr(S) || S <- Specs],
-                            _ = normalize_specs({literal, 0}, SpecExprs, L),
-                            [
-                                {{list, [{literal, Char} | SpecExprs]}, L}
-                             || Char <- Value
-                            ];
-                        false ->
-                            [{{list, [native_expr(E) || E <- L]}, L}]
-                    end;
-                [] ->
-                    error({invalid_bitseg, []})
-            end
+normalize_value_segment({list, [Value | Specs]}, Origin) ->
+    Entry = normalize_specs(Value, Specs, Origin),
+    case string_value(Value) of
+        {ok, Chars} -> [Entry#{value := {literal, Char}} || Char <- Chars];
+        error -> [Entry]
     end;
-expand_native_segment(S) ->
-    [{native_expr(S), S}].
+normalize_value_segment({list, []}, Origin) ->
+    error({invalid_bitseg, Origin});
+normalize_value_segment(Expr, Origin) ->
+    [normalize_specs(Expr, [], Origin)].
+
+string_value({literal, Chars}) when is_list(Chars) ->
+    case byte_list(Chars) of
+        true -> {ok, Chars};
+        false -> error
+    end;
+string_value({list, Values}) ->
+    literal_integer_list(Values);
+string_value(_) ->
+    error.
 
 byte_list(L) when is_list(L) ->
     lists:all(fun(N) -> is_integer(N) andalso N >= 0 end, L);
@@ -148,34 +118,6 @@ native_expr(A) when is_atom(A) -> {symbol, atom_to_binary(A, utf8)};
 native_expr(L) when is_list(L) -> {list, [native_expr(E) || E <- L]};
 native_expr(T) when is_tuple(T) -> {literal, T};
 native_expr(Other) -> {opaque, Other}.
-
-build_segment({literal, N}, Origin) when is_integer(N) ->
-    checked_build(Origin, fun() -> <<N:8>> end);
-build_segment({literal, L}, Origin) when is_list(L) ->
-    case byte_list(L) of
-        true when L =/= [] -> byte_string_bits(L);
-        _ -> error({invalid_bitseg, Origin})
-    end;
-build_segment(Expr, Origin) ->
-    Entry = normalize_segment(Expr, Origin),
-    build_entry(Entry, Origin).
-
-segment_size({literal, N}, _Origin) when is_integer(N) -> 8;
-segment_size({literal, L}, Origin) when is_list(L) ->
-    case byte_list(L) of
-        true when L =/= [] -> 8 * length(L);
-        _ -> error({invalid_bitseg, Origin})
-    end;
-segment_size(Expr, Origin) ->
-    Entry = normalize_segment(Expr, Origin),
-    entry_size(Entry, Origin).
-
-normalize_segment({list, [Value | Specs]}, Origin) ->
-    normalize_specs(Value, Specs, Origin);
-normalize_segment({list, []}, Origin) ->
-    error({invalid_bitseg, Origin});
-normalize_segment(Expr, Origin) ->
-    normalize_specs(Expr, [], Origin).
 
 normalize_specs(Value, Specs, Origin) ->
     Fields0 = #{
@@ -347,7 +289,7 @@ encode_float(Value0, F, Origin) ->
 
 encode_binary(Value0, F, Origin, Entry) ->
     Value = resolve_build_value(Value0, Origin),
-    Bits = binary_source(Value, Origin),
+    Bits = binary_source(Value, Value0, Origin),
     SizeSpec = maps:get(size, F),
     Unit = maps:get(unit, F),
     CountBits =
@@ -387,9 +329,9 @@ bit_prefix(Bits, Count) ->
     <<Prefix:Count/bitstring, _/bitstring>> = Bits,
     Prefix.
 
-binary_source({binary, B}, _Origin) -> B;
-binary_source({nested_bits, Bits}, _Origin) -> Bits;
-binary_source(_, Origin) -> error({unsupported_bitseg, Origin}).
+binary_source({binary, B}, _Expr, _Origin) -> B;
+binary_source({nested_bits, Bits}, _Expr, _Origin) -> Bits;
+binary_source(_, Expr, Origin) -> bitseg_error(Expr, Origin).
 
 encode_utf(Value0, Encoding, Origin) ->
     Value = numeric_value(Value0, Origin),
@@ -472,9 +414,6 @@ bitseg_error_kind({list, _}) -> unsupported;
 bitseg_error_kind({literal, _}) -> invalid;
 bitseg_error_kind({constructor, _}) -> invalid;
 bitseg_error_kind(_) -> invalid.
-
-byte_string_bits(Bytes) ->
-    lists:foldl(fun(Byte, Acc) -> <<Acc/bitstring, Byte:8>> end, <<>>, Bytes).
 
 checked_build(Origin, Fun) ->
     try

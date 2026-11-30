@@ -44,6 +44,19 @@ shared_common55_public_fidelity_consumers_test() ->
         Rows
     ).
 
+computed_held_primary_controls_remain_separate_test() ->
+    Standalone = [
+        <<"#B(((+ 1 2) (size 8)))">>,
+        <<"#B((1 (size (+ 4 4))))">>
+    ],
+    lists:foreach(fun(Source) -> _ = assert_public_roundtrip(Source) end, Standalone),
+    ComputedDoc =
+        <<"(defun f () #B(((+ 1 2) (size 8))) (if (p) (a) (b)))">>,
+    ?assertMatch(
+        {error, {unsupported_bitseg, _}},
+        public_format_result(ComputedDoc)
+    ).
+
 compiler_wrapped_float_and_numeric_list_documents_roundtrip_test() ->
     Sources = [
         <<"#B((1.0 float (size 16) (unit 2)))">>,
@@ -1073,8 +1086,8 @@ common_bit_sources() ->
         <<"#B((4660 (unit 2) (size 8)))">>,
         <<"#B((256 (size 8)))">>,
         <<"#B((1 (size 0)))">>,
-        <<"#B(((+ 1 2) (size 8)))">>,
-        <<"#B((1 (size (+ 4 4))))">>,
+        <<"(defun f () #B((65 (size 8))) (if (p) (a) (b)))">>,
+        <<"(defun f () #B((1 (size 1))) (if (p) (a) (b)))">>,
         <<"#B(65 \"AB\" (3.5 float))">>,
         <<"#B((258 little-endian (size 16)))">>,
         <<"#B((233 utf-8))">>,
