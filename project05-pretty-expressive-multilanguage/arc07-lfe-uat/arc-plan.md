@@ -1,6 +1,6 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.0, opened2026-11-30. Status active; no child acceptance yet.
+Plan v1.1, opened2026-11-30. Status active; slice01 independently accepted.
 Project05 v1.10 authorizes this complete arc in the same Autonomous Mode.
 
 ## Outcome, ownership and endpoint
@@ -99,6 +99,12 @@ No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
+
+- v1.1 —2026-11-30: slice01 local independent ACCEPT730fbb2, all five rows/
+  close/retrospective. Root owns the bounded integration/new Linux matrix;
+  no reader edit mixed into that source commit. AF8/9/10/UAT held decisions
+  unchanged, ready source-encoding design continues read-only.
+
 
 - v1.0 —2026-11-30: open authorized arc with dedicated ledger and scoped
   implementation-first roadmap; prepend exact CI test-portability repair

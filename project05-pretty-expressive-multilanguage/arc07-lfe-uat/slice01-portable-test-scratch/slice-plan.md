@@ -1,6 +1,6 @@
 # Slice01 — portable test scratch defaults
 
-Plan v1.0,2026-11-30. Parent arc07 v1.0 / Project05 v1.10. Open, source pass1/cap5.
+Plan v1.0,2026-11-30. Parent arc07 v1.0 / Project05 v1.10. Independently ACCEPTED730fbb2, source pass1/cap5.
 This prerequisite delivers the existing public fidelity/convention/width tests
 on Ubuntu when TMPDIR is unset. It is a repair implementation, not a separate
 investigation or new test infrastructure. First reader delivery follows it.
@@ -61,3 +61,20 @@ retrospective. Root may then integrate this narrow fix before later source work.
 ## Version history
 
 - v1.0 —2026-11-30: first authorized prerequisite repair from actual Linux CI.
+
+
+## Assignment history and artifacts
+
+-2026-11-30: cc-prompt.md issued at planning2e75a3f against source47e6779;
+  initial source pass1/cap5, accepted730fbb2 after independent CDC review; sole source/
+  index/build handoff. Reason: restore existing Linux test floor before reader
+  implementation; root owns subsequent integration. No prior prompt superseded.
+
+No durable supporting artifact is expected. Existing product tests, Git history,
+canonical Intake/closing/verification and the named GitHub run own evidence;
+temporary focused logs and owned scratch roots need no new artifacts directory.
+
+
+Final disposition2026-11-30: all five rows done; actual cdc-verification and
+cdc-retrospective complete. Root owns narrow integration/new Linux CI before
+later source commits; no remote outcome is inferred from local acceptance.

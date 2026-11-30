@@ -4,7 +4,7 @@ Opened2026-11-30, all rows open. Independent or Operator gates are not inherited
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| AU-1 | Portable baseline test floor repaired and independently accepted | slice01 close plus root CI evidence | correctness | release CI46377566984 | open | |
+| AU-1 | Portable baseline test floor repaired and independently accepted | slice01 close plus root CI evidence | correctness | release CI46377566984 | open | slice01 independent local ACCEPT730fbb2; root integration/new Linux verdict pending |
 | AU-2 | AF-10 source encoding preservation delivered | slice02 public two-reader/lexeme/owner/repeat cases | serious | arc2 AF-10 | open | |
 | AU-3 | AF-8 richer constructor/evaluation contract resolved | slice03 actual standard bit/control cases and explicit approved evaluation boundary | serious | arc2 AF-8 | open | |
 | AU-4 | AF-9 #; syntax/comments preserved | slice04 structural/projection/ownership/terminal/repeat witnesses | serious | arc2 AF-9 | open | |
