@@ -8,6 +8,7 @@
     compile_example/1,
     run_game/1,
     run_http/1,
+    run_messenger/0,
     run_ring/0,
     run_script/1,
     prepare_mnesia/0,
@@ -81,18 +82,111 @@ run_game_child(Name, Module) ->
     require_output(Output, [<<"Well-guessed!!">>, <<"GAME_RETURN:game-over">>], {game, Name}),
     ok.
 
+-spec run_messenger() -> ok.
+run_messenger() ->
+    _ = compile_example("messenger.lfe"),
+    Parent = self(),
+    {Collector, CollectorRef} = spawn_monitor(fun() -> messenger_io_collector(Parent, none) end),
+    {Messenger, MessengerRef} = spawn_monitor(messenger, 'print-result', []),
+    try
+        true = group_leader(Collector, Messenger),
+        require_alive(Messenger, before_messages),
+        observe_messenger(Messenger, MessengerRef, Collector, CollectorRef, "Test message 1"),
+        observe_messenger(Messenger, MessengerRef, Collector, CollectorRef, "Test message 2"),
+        observe_messenger(Messenger, MessengerRef, Collector, CollectorRef, "Test message 3"),
+        require_alive(Messenger, after_messages),
+        ensure_no_unexpected_messenger_output(),
+        ok
+    after
+        stop_pid(Messenger),
+        _ = erlang:demonitor(MessengerRef, [flush]),
+        stop_pid(Collector),
+        _ = erlang:demonitor(CollectorRef, [flush]),
+        false = is_process_alive(Messenger),
+        false = is_process_alive(Collector)
+    end.
+
+observe_messenger(Messenger, MessengerRef, Collector, CollectorRef, Message) ->
+    Ref = make_ref(),
+    Deadline = erlang:monotonic_time(millisecond) + 3000,
+    Collector ! {arm, self(), Ref},
+    await_messenger_armed(Collector, CollectorRef, Ref, Deadline),
+    Messenger ! Message,
+    await_messenger_output(
+        Messenger, MessengerRef, Collector, CollectorRef, Ref, Message, Deadline
+    ).
+
+await_messenger_armed(Collector, CollectorRef, Ref, Deadline) ->
+    Remaining = max(0, Deadline - erlang:monotonic_time(millisecond)),
+    receive
+        {armed, Collector, Ref} ->
+            ok;
+        {arm_rejected, Collector, Ref, State} ->
+            ct:fail({messenger_collector_arm_rejected, Ref, State});
+        {'DOWN', CollectorRef, process, Collector, Reason} ->
+            ct:fail({messenger_collector_died_while_arming, Reason})
+    after Remaining -> ct:fail(messenger_collector_arm_timeout)
+    end.
+
+await_messenger_output(Messenger, MessengerRef, Collector, CollectorRef, Ref, Message, Deadline) ->
+    Remaining = max(0, Deadline - erlang:monotonic_time(millisecond)),
+    receive
+        {messenger_output, Collector, Ref, Output} ->
+            Expected = iolist_to_binary(["Received message: '", Message, "'\n"]),
+            require_exact_output(Output, Expected, {messenger, Message});
+        {unexpected_messenger_output, Collector, Output} ->
+            ct:fail({unexpected_messenger_output, Message, Output});
+        {'DOWN', MessengerRef, process, Messenger, Reason} ->
+            ct:fail({messenger_died_before_output, Message, Reason});
+        {'DOWN', CollectorRef, process, Collector, Reason} ->
+            ct:fail({messenger_collector_died_before_output, Message, Reason})
+    after Remaining -> ct:fail({messenger_output_timeout, Message})
+    end.
+
+messenger_io_collector(Parent, Armed) ->
+    receive
+        {arm, From, Ref} when Armed =:= none ->
+            From ! {armed, self(), Ref},
+            messenger_io_collector(Parent, {From, Ref});
+        {arm, From, Ref} ->
+            From ! {arm_rejected, self(), Ref, Armed},
+            messenger_io_collector(Parent, Armed);
+        {io_request, From, ReplyAs, Request} ->
+            {Reply, RequestChunks} = io_request(Request, []),
+            From ! {io_reply, ReplyAs, Reply},
+            Output = iolist_to_binary(lists:reverse(RequestChunks)),
+            case Armed of
+                {Owner, Ref} -> Owner ! {messenger_output, self(), Ref, Output};
+                none -> Parent ! {unexpected_messenger_output, self(), Output}
+            end,
+            messenger_io_collector(Parent, none)
+    end.
+
+require_alive(Pid, Context) ->
+    case is_process_alive(Pid) of
+        true -> ok;
+        false -> ct:fail({messenger_process_not_alive, Context})
+    end.
+
+ensure_no_unexpected_messenger_output() ->
+    receive
+        {unexpected_messenger_output, Collector, Output} ->
+            ct:fail({unexpected_messenger_output_after_messages, Collector, Output});
+        {arm_rejected, Collector, Ref, State} ->
+            ct:fail({messenger_collector_arm_rejected, Collector, Ref, State})
+    after 0 -> ok
+    end.
+
 -spec run_ring() -> ok.
 run_ring() ->
     _ = compile_example("ring.lfe"),
     {0, Output} = run_port(
         erl_executable(),
-        erl_args([
-            "-noshell", "-eval", "io:format(\"RING_RETURN:~~p~~n\", ['ring':main([3,5])]), halt()."
-        ]),
+        erl_args(["-noshell", "-eval", "'ring':main([3,5]), erlang:halt(0)."]),
         <<>>,
         ?TIMEOUT
     ),
-    require_exact_line(Output, <<"Result: 3">>, ring),
+    require_exact_output(Output, <<"Result: 3\n">>, ring),
     ok.
 
 -spec run_script(string()) -> ok.
@@ -103,7 +197,7 @@ run_script(Name) ->
         Other -> ct:fail({script_not_executable, Path, Other})
     end,
     Factorial5 = script_run(Path, ["5"]),
-    require_exact_line(Factorial5, <<"factorial 5 = 120">>, {script, Name, 5}),
+    require_exact_output(Factorial5, <<"factorial 5 = 120\n">>, {script, Name, 5}),
     FactorialN =
         case Name of
             "sample-lfe-shellscript" -> script_run(Path, ["7"]);
@@ -114,7 +208,7 @@ run_script(Name) ->
             "sample-lfe-shellscript" -> <<"factorial 7 = 5040">>;
             "sample-lfescript" -> <<"factorial 10 = 3628800">>
         end,
-    require_exact_line(FactorialN, Expected, {script, Name, factorial}),
+    require_exact_output(FactorialN, <<Expected/binary, "\n">>, {script, Name, factorial}),
     Usage = script_run(Path, []),
     require_output(Usage, [<<"usage:">>], {script, Name, usage}),
     ok.
@@ -490,10 +584,14 @@ descendants(Parent, Rows, Found) ->
     end.
 
 await_port_exit(Port, Timeout) ->
+    await_port_exit_until(Port, erlang:monotonic_time(millisecond) + Timeout).
+
+await_port_exit_until(Port, Deadline) ->
+    Remaining = max(0, Deadline - erlang:monotonic_time(millisecond)),
     receive
         {Port, {exit_status, _Status}} -> true;
-        {Port, {data, _Data}} -> await_port_exit(Port, Timeout)
-    after Timeout -> false
+        {Port, {data, _Data}} -> await_port_exit_until(Port, Deadline)
+    after Remaining -> false
     end.
 
 erl_args(Args) ->
@@ -522,11 +620,10 @@ require_output(Output, Needles, Context) ->
         Missing -> ct:fail({child_output_mismatch, Context, Missing, Output})
     end.
 
-require_exact_line(Output, Expected, Context) ->
-    Lines = binary:split(Output, <<"\n">>, [global]),
-    case lists:member(Expected, Lines) of
+require_exact_output(Output, Expected, Context) ->
+    case Output =:= Expected of
         true -> ok;
-        false -> ct:fail({child_exact_line_mismatch, Context, Expected, Output})
+        false -> ct:fail({child_exact_output_mismatch, Context, Expected, Output})
     end.
 
 examples_root() ->

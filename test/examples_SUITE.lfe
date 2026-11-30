@@ -407,17 +407,16 @@
 
 (defun messenger_back_functional (config)
   (compile-example "messenger-back.lfe")
-  (progn
-    (messenger-back:send-message (self) "Test message 1")
-    (messenger-back:send-message (self) "Test message 2")
-    (messenger-back:send-message (self) "Mostly harmless")
-    (receive ((tuple msg1) (line (=:= "Test message 1" msg1)))
-      (after 3000 (ct:fail 'messenger_back_timeout_1)))
-    (receive ((tuple msg2) (line (=:= "Test message 2" msg2)))
-      (after 3000 (ct:fail 'messenger_back_timeout_2)))
-    (receive ((tuple msg3) (line (=:= "Mostly harmless" msg3)))
-      (after 3000 (ct:fail 'messenger_back_timeout_3)))
-    'ok))
+  (messenger-back:send-message (self) "Test message 1")
+  (receive ((tuple msg1) (line (=:= "Test message 1" msg1)))
+    (after 3000 (ct:fail 'messenger_back_timeout_1)))
+  (messenger-back:send-message (self) "Test message 2")
+  (receive ((tuple msg2) (line (=:= "Test message 2" msg2)))
+    (after 3000 (ct:fail 'messenger_back_timeout_2)))
+  (messenger-back:send-message (self) "Mostly harmless")
+  (receive ((tuple msg3) (line (=:= "Mostly harmless" msg3)))
+    (after 3000 (ct:fail 'messenger_back_timeout_3)))
+  'ok)
 
 ;;; messenger.lfe tests
 (defun messenger_compile (config)
@@ -425,17 +424,7 @@
                   (compile-example "messenger.lfe"))))
 
 (defun messenger_functional (config)
-  (compile-example "messenger.lfe")
-  (let ((pid (spawn 'messenger 'print-result '())))
-    (try
-      (progn
-        (line (=:= 'true (is_process_alive pid)))
-        (! pid "Test message 1")
-        (! pid "Test message 2")
-        (! pid "Test message 3")
-        (line (=:= 'true (is_process_alive pid)))
-        'ok)
-      (after (lfmt_examples:stop_pid pid)))))
+  (line (=:= 'ok (lfmt_examples:run_messenger))))
 
 ;;; mnesia-demo.lfe tests
 (defun mnesia_demo_compile (config)
@@ -489,21 +478,24 @@
 
 (defun object_via_process_functional (config)
   (compile-example "object-via-process.lfe")
-  (let* ((fish (object-via-process:init-fish "Trout"))
-         (baby (object-via-process:send fish 'reproduce)))
+  (let ((fish (object-via-process:init-fish "Trout")))
     (try
       (progn
         (line (=:= "Trout" (object-via-process:send fish 'species)))
-        (line (=:= 1 (object-via-process:send fish 'children-count)))
+        (line (=:= 0 (object-via-process:send fish 'children-count)))
         (let ((id (object-via-process:send fish 'id)))
           (line (is_list id))
           (line (> (length id) 0)))
-        (line (=:= 0 (object-via-process:send baby 'children-count)))
-        (line (=:= "Trout" (object-via-process:send baby 'species)))
+        (let ((baby (object-via-process:send fish 'reproduce)))
+          (try
+            (progn
+              (line (=:= 1 (object-via-process:send fish 'children-count)))
+              (line (=:= 0 (object-via-process:send baby 'children-count)))
+              (line (=:= "Trout" (object-via-process:send baby 'species)))
+              'ok)
+            (after (lfmt_examples:stop_pid baby))))
         'ok)
-      (after
-        (lfmt_examples:stop_pid fish)
-        (lfmt_examples:stop_pid baby)))))
+      (after (lfmt_examples:stop_pid fish)))))
 
 ;;; ping_pong.lfe tests
 (defun ping_pong_compile (config)
