@@ -439,9 +439,8 @@ attach_child_source_text({binary_ctor, Children}, Sources) ->
     {binary_ctor, [attach_source_text(Child, Sources) || Child <- Children]};
 attach_child_source_text(Sexpr, _Sources) -> Sexpr.
 
-%% Construct a `#B(…)' binary by evaluating its segments as `(binary …)' does:
-%% a bare integer is an 8-bit byte, a string its bytes, and a `(Value float)'
-%% segment a 64-bit IEEE float. (The corpus uses only these; richer bit specs
-%% raise — slice-scoped, the AST differential would surface any miss.)
+%% Materialize the closed standard-literal `#B(…)' subset through the shared
+%% native/syntax normalizer. Invalid combinations keep the same tagged error;
+%% computed values and unsupported specs are never evaluated here.
 build_binary(Segs) ->
     lfmt_pe_lfe_bits:build(Segs).

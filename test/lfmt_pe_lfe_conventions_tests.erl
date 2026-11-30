@@ -28,6 +28,109 @@ registry_contains_convention_names_test() ->
     ],
     lists:foreach(fun({Name, Rule}) -> ?assertEqual(Rule, maps:get(Name, Rules)) end, Expected).
 
+shared_common55_public_fidelity_consumers_test() ->
+    Sources = common_bit_sources(),
+    ?assertEqual(55, length(Sources)),
+    Rows = lfmt_pe_fidelity_tests:audit_source(Sources),
+    ?assertEqual(55, length(Rows)),
+    lists:foreach(
+        fun(Row) ->
+            ?assertEqual(true, maps:get(ready, Row)),
+            ?assertEqual(true, maps:get(format_ok, Row)),
+            ?assertEqual(true, maps:get(verified, Row)),
+            ?assert(is_binary(maps:get(output, Row))),
+            ?assertEqual([], maps:get(errors, Row))
+        end,
+        Rows
+    ).
+
+compiler_wrapped_float_and_numeric_list_documents_roundtrip_test() ->
+    Sources = [
+        <<"#B((1.0 float (size 16) (unit 2)))">>,
+        <<"#B((65 66))">>,
+        <<"#B((1.0 float (size 8) (unit 8)))">>
+    ],
+    lists:foreach(
+        fun(Source) ->
+            Wrapped =
+                <<
+                    "(defmodule lfmt_bits_independent (export all))\n"
+                    "(defun f () ",
+                    Source/binary,
+                    " (if 'true 'yes 'no))"
+                >>,
+            Output = assert_public_roundtrip(Wrapped),
+            assert_compiles(Wrapped),
+            assert_compiles(Output)
+        end,
+        Sources
+    ),
+    ?assertEqual(
+        <<"AB">>,
+        lfmt_pe_lfe_cst:cst_to_sexpr(
+            hd(lfmt_pe_lfe_cst:read(<<"#B((65 66))">>))
+        )
+    ).
+
+review_invalid_binary_docs_use_typed_native_rejection_test() ->
+    Big = integer_to_binary(1 bsl 1024),
+    Segments = [
+        <<"#B(#\"A\")">>,
+        <<"#B((65 utf8 (unit 0)))">>,
+        <<"#B((65 (unit '1) (size 8)))">>,
+        <<"#B((65 (unit 0) (unit 1) (size 8)))">>,
+        <<"#B((1.0 (size 8)))">>,
+        <<"#B((\"\" (unit 1)))">>,
+        <<"#B((", Big/binary, " float))">>,
+        <<"#B((\"\" utf8 (unit 0)))">>,
+        <<"#B(('\"AB\" binary))">>,
+        <<"#B((#\"A\" binary all))">>
+    ],
+    lists:foreach(
+        fun(Segment) ->
+            Source =
+                <<"(defun f (x) ", Segment/binary, " (if 'true x x))">>,
+            ?assertMatch({error, {invalid_bitseg, _}}, public_format_result(Source))
+        end,
+        Segments
+    ).
+
+frozen_compiler22_original_and_public_outputs_compile_test() ->
+    Sources = compiler_common_sources(),
+    ?assertEqual(22, length(Sources)),
+    lists:foreach(
+        fun({Index, Source}) ->
+            Input = compiler_control_source(Index, Source),
+            Output = public_format(Input),
+            assert_compiles(Input),
+            assert_compiles(Output)
+        end,
+        lists:zip(lists:seq(1, length(Sources)), Sources)
+    ).
+
+value_only_nonbyte_tails_roundtrip_both_readers_test() ->
+    Cases = [
+        {<<1:1>>, <<"#B((1 (size 1)))">>},
+        {<<65:7>>, <<"#B((65 (size 7)))">>},
+        {<<65, 1:1>>, <<"#B(65 (1 (size 1)))">>},
+        {<<65, 66, 5:3>>, <<"#B(65 66 (5 (size 3)))">>}
+    ],
+    lists:foreach(
+        fun({Bits, ExpectedOutput}) ->
+            Form = lfmt_pe_lfe:from_sexpr(Bits),
+            Dag = lfmt_pe_lfe:to_doc(Form),
+            {Output, _, _} = lfmt_pe:format_doc_binary(Dag, #{width => 80}),
+            ?assertEqual(ExpectedOutput, Output),
+            ?assertEqual([Bits], read_utf8(Output)),
+            ?assertEqual([Bits], read_compiler_file(Output)),
+            PublicOutput = public_format(Output),
+            ?assertEqual([Bits], read_utf8(PublicOutput)),
+            ?assertEqual([Bits], read_compiler_file(PublicOutput)),
+            ?assertEqual(PublicOutput, public_format(PublicOutput))
+        end,
+        Cases
+    ).
+
 invalid_distinguished_params_rejected_test() ->
     with_scratch_dir(fun(Root) ->
         with_exclusive_file(
@@ -954,6 +1057,87 @@ nonbyte_value_only_constructor_preserves_tail_test() ->
         {binary_ctor, [{int, 65}, {list, [{int, 1}, {list, [{sym, <<"size">>}, {int, 1}]}]}]},
         Form
     ).
+
+common_bit_sources() ->
+    [
+        <<"#B((1 (size 1)))">>,
+        <<"#B((258 little (size 16)))">>,
+        <<"#B((-1 signed (size 8)))">>,
+        <<"#B((3.5 float (size 32) little))">>,
+        <<"#B((233 utf8))">>,
+        <<"#B((955 utf16 little))">>,
+        <<"#B((128512 utf32 big))">>,
+        <<"#B((#\"ab\" binary))">>,
+        <<"#B((#B((1 (size 1))) bitstring))">>,
+        <<"#B((\"AB\" (size 16)))">>,
+        <<"#B((4660 (unit 2) (size 8)))">>,
+        <<"#B((256 (size 8)))">>,
+        <<"#B((1 (size 0)))">>,
+        <<"#B(((+ 1 2) (size 8)))">>,
+        <<"#B((1 (size (+ 4 4))))">>,
+        <<"#B(65 \"AB\" (3.5 float))">>,
+        <<"#B((258 little-endian (size 16)))">>,
+        <<"#B((233 utf-8))">>,
+        <<"#B((955 utf-16 little-endian))">>,
+        <<"#B((128512 utf-32 big-endian))">>,
+        <<"#B((#\"ab\" bytes))">>,
+        <<"#B((#B((1 (size 1))) bits))">>,
+        <<"#B((1 unsigned native (size 16)))">>,
+        <<"#B((1 unsigned native-endian (size 16)))">>,
+        <<"#B((1 binary integer (size 8)))">>,
+        <<"#B((1 signed unsigned (size 8)))">>,
+        <<"#B((\"\" (size 8)))">>,
+        <<"#B((65 utf8 (size (+ 1 2))))">>,
+        <<"#B((65 utf8 (unit 2)))">>,
+        <<"#B((65 utf8 little signed (size -1)))">>,
+        <<"(defun f (x) #B((65 (size 8))) (if 'true x x))">>,
+        <<"(defmacro m (x) #B((65 (size 8))) (if 'true (list 'quote 'yes) (list 'quote 'no)))">>,
+        <<"(defun run (x) (flet ((f (x) #B((65 (size 8))) (if 'true x x))) (f x)))">>,
+        <<"(defun run (x) (fletrec ((f (x) #B((65 (size 8))) (if 'true x x))) (f x)))">>,
+        <<"(defun run () (macrolet ((m (x) #B((65 (size 8))) (if 'true (list 'quote 'yes) (list 'quote 'no)))) (m 'unused)))">>,
+        <<"(defun f (x) #B((1 (size 1))) (if 'true x x))">>,
+        <<"(defmacro m (x) #B((1 (size 1))) (if 'true (list 'quote 'yes) (list 'quote 'no)))">>,
+        <<"(defun run (x) (flet ((f (x) #B((1 (size 1))) (if 'true x x))) (f x)))">>,
+        <<"(defun run (x) (fletrec ((f (x) #B((1 (size 1))) (if 'true x x))) (f x)))">>,
+        <<"(defun run () (macrolet ((m (x) #B((1 (size 1))) (if 'true (list 'quote 'yes) (list 'quote 'no)))) (m 'unused)))">>,
+        <<"(defun f #B((65 (size 8))) ((x) (if 'true x x)))">>,
+        <<"(defmacro m #B((65 (size 8))) ((x) (if 'true (list 'quote 'yes) (list 'quote 'no))))">>,
+        <<"(defun run (x) (flet ((f #B((65 (size 8))) ((x) (if 'true x x)))) (f x)))">>,
+        <<"(defun run (x) (fletrec ((f #B((65 (size 8))) ((x) (if 'true x x)))) (f x)))">>,
+        <<"(defun run () (macrolet ((m #B((65 (size 8))) (args (if 'true (list 'quote 'yes) (list 'quote 'no))))) (m 'unused)))">>,
+        <<"(defun spec (x) x)\n(defun f (x) #B((1 (size 1))) (spec (if 'true x x)))">>,
+        <<"(defun spec (x) x)\n(defun run (x) (flet ((f (x) #B((1 (size 1))) (spec (if 'true x x)))) (f x)))">>,
+        <<"(defun f (x) #B((65 ; width\n (size 8))) ; doc\n (if 'true x x))">>,
+        <<"(defun spec (x) x)\n(defun f (x) #B((1 #| bit |# (size 1))) ; value\n ; next code\n (spec (if 'true x x)))">>,
+        <<"(defun f (x) (list '#B((1 ; nested\n (size 1))) x))">>,
+        unicode:characters_to_binary(
+            "(defmodule lfmt_bits_metadata_control (export all))\n(defun f () #B((\"é\" (size 4))) (if 'true 'yes 'no))\n"
+        ),
+        unicode:characters_to_binary(
+            "(defmodule lfmt_bits_metadata_control (export all))\n(defun f () #B((\"aé\" (size 4))) (if 'true 'yes 'no))\n"
+        ),
+        <<"#B(('1 (size '8)))">>,
+        <<"#B(((quote 258) little (size (quote 16))))">>,
+        <<"#B((65 utf8 (size (call 'erlang 'error 'not_evaluated))))">>
+    ].
+
+compiler_common_sources() -> lists:sublist(lists:nthtail(30, common_bit_sources()), 22).
+
+compiler_control_source(Index, Source) when Index =< 20 ->
+    <<"(defmodule lfmt_bits_metadata_control (export all))\n", Source/binary>>;
+compiler_control_source(_Index, Source) ->
+    Source.
+
+assert_compiles(Source) ->
+    with_scratch_dir(fun(Root) ->
+        with_exclusive_file(Root, "compiler-control", ".lfe", Source, fun(Path) ->
+            ?assertMatch({ok, [{ok, _, _}]}, lfe_comp:file(Path, [binary]))
+        end)
+    end).
+
+public_format_result(Source) ->
+    Handle = lfmt:new(#{engine => pe, language => lfe}),
+    lfmt:format(Handle, Source).
 
 quoted_nested_binary_document_keeps_body_roles_test() ->
     Source = <<"(defun f () #B(('#B((65 (size 8))) binary)) (if 'true 'yes 'no))">>,

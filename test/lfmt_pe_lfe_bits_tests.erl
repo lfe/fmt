@@ -6,7 +6,7 @@
 small_value_and_shape_agree_test_() ->
     Cases = [
         {[1], <<1>>, 8},
-        {[<<"AB">>], <<"AB">>, 16},
+        {[[<<"AB">>, binary]], <<"AB">>, 16},
         {[[1, [size, 9]]], <<0, 1:1>>, 9},
         {[[<<"AB">>, bitstring, [size, 9]]], <<"A", 0:1>>, 9},
         {[[[quote, 1], [size, [quote, 8]]]], <<1>>, 8}
@@ -19,6 +19,87 @@ small_value_and_shape_agree_test_() ->
         ]
      || {Segs, Bits, Count} <- Cases
     ]).
+
+native_terms_and_shared_shape_use_the_same_small_values_test_() ->
+    Cases = [
+        {[[1.0, float, [size, 16], [unit, 2]]], <<63, 128, 0, 0>>, 32},
+        {[[65, 66]], <<"AB">>, 16},
+        {[[1.0, float, [size, 8], [unit, 8]]], <<63, 240, 0, 0, 0, 0, 0, 0>>, 64},
+        {[[[], [size, [call, erlang, error, unused]]]], <<>>, 0}
+    ],
+    lists:append([
+        [
+            ?_assertEqual(Expected, native_binary(Segments)),
+            ?_assertEqual(Expected, lfmt_pe_lfe_bits:build(Segments)),
+            ?_assertEqual(Bits, lfmt_pe_lfe_bits:size_bits(Segments))
+        ]
+     || {Segments, Expected, Bits} <- Cases
+    ]).
+
+native_invalid_segments_are_not_helper_successes_test_() ->
+    Invalid = [
+        [<<"A">>],
+        [[65, utf8, [unit, 0]]],
+        [[65, [unit, [quote, 1]], [size, 8]]],
+        [[65, [unit, 0], [unit, 1], [size, 8]]],
+        [[1.0, [size, 8]]],
+        [[[], [unit, 1]]],
+        [[[], utf8, [unit, 0]]],
+        [[[quote, "AB"], binary]],
+        [[<<65>>, binary, all]]
+    ],
+    [
+        ?_assertMatch({'EXIT', _}, catch native_binary(Segments))
+     || Segments <- Invalid
+    ] ++
+        [
+            ?_assertError({invalid_bitseg, _}, lfmt_pe_lfe_bits:build([<<"A">>])),
+            ?_assertError(
+                {invalid_bitseg, _},
+                lfmt_pe_lfe_bits:size_bits([[65, utf8, [unit, 0]]])
+            ),
+            ?_assertError(
+                {invalid_bitseg, _},
+                lfmt_pe_lfe_bits:size_bits([[65, [unit, [quote, 1]], [size, 8]]])
+            ),
+            ?_assertError(
+                {invalid_bitseg, _},
+                lfmt_pe_lfe_bits:size_bits([[65, [unit, 0], [unit, 1], [size, 8]]])
+            ),
+            ?_assertError({invalid_bitseg, _}, lfmt_pe_lfe_bits:size_bits([[1.0, [size, 8]]])),
+            ?_assertError(
+                {invalid_bitseg, _},
+                lfmt_pe_lfe_bits:build([[[], [unit, 1]]])
+            ),
+            ?_assertError(
+                {invalid_bitseg, _},
+                lfmt_pe_lfe_bits:size_bits([[[], utf8, [unit, 0]]])
+            )
+        ].
+
+float_shape_rejects_unrepresentable_and_uses_unit_test() ->
+    Big = 1 bsl 1024,
+    ?assertMatch({'EXIT', _}, catch native_binary([[Big, float]])),
+    ?assertError(
+        {invalid_bitseg, _},
+        lfmt_pe_lfe_bits:size_bits([[Big, float]])
+    ),
+    ?assertEqual(64, lfmt_pe_lfe_bits:size_bits([[1.0, float, [size, 8], [unit, 8]]])).
+
+binary_shape_rejects_quoted_char_list_and_bare_all_test() ->
+    QuotedChars =
+        {list, [
+            {list, [{symbol, <<"quote">>}, {literal, "AB"}]},
+            {symbol, <<"binary">>}
+        ]},
+    BareAll =
+        {list, [
+            {literal, <<"A">>},
+            {symbol, <<"binary">>},
+            {symbol, <<"all">>}
+        ]},
+    ?assertError({invalid_bitseg, _}, lfmt_pe_lfe_bits:size_bits({syntax, [QuotedChars]})),
+    ?assertError({invalid_bitseg, _}, lfmt_pe_lfe_bits:size_bits({syntax, [BareAll]})).
 
 literal_spec_matrix_matches_expected_bits_test_() ->
     Cases = [
@@ -145,3 +226,6 @@ large_shape_counts_do_not_build_values_test() ->
     ?assertEqual(1000000001, lfmt_pe_lfe_bits:size_bits({syntax, [OneBillionAndOne]})),
     ?assertEqual(1000000000, lfmt_pe_lfe_bits:size_bits({syntax, [Nested]})),
     ?assertEqual(1000000000, lfmt_pe_lfe_bits:size_bits({syntax, [QuotedNested]})).
+
+native_binary(Segments) ->
+    lfe_eval:expr([binary | Segments]).

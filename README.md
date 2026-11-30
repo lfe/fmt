@@ -108,10 +108,12 @@ does not retain source spelling.
 
 The PE LFE source shaper also supports closed literal `#B(...)` segments using
 standard integer, float, binary, bitstring, and UTF segment types with literal
-size, unit, sign, and endianness fields. It preserves non-byte tails in the
-value-only form model and classifies byte-aligned constructor values for
-definition documentation without building declared-size values. Computed
-segment expressions are not evaluated; broader reader and evaluator behavior
+size, unit, sign, and endianness fields. Whole nonempty integer-list segments
+use the default byte-string behavior; typed value/spec combinations must be
+valid in LFE's bit syntax. It preserves non-byte tails in the value-only form
+model and classifies byte-aligned constructor values for definition
+documentation without building declared-size values. Computed segment and
+size expressions are not evaluated; broader reader and evaluator behavior
 remains outside this source candidate.
 
 ## License
