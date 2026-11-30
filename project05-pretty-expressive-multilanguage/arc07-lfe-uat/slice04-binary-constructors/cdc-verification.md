@@ -1,0 +1,115 @@
+# CDC independent verification — slice04
+
+Reviewer /root/arc2_cdc, selected built-in Codex gpt-6.1-sol/high.
+
+## Review1 — 2026-11-30 — REJECT dbecd40
+
+Candidate dbecd40d8453132a1dfc3d3181175a1df852ede0 is clean, exactly six
+allowed source paths, 778 insertions/22 deletions; both adjacent trailers are
+recognized by Git. No unrelated frontend reflow found (63-line frontend delta,
+21-line CST subset removal/delegation); existing CST whole-file formatter drift
+was not an acceptance gate. CC owns implementation; CDC made NO source repair.
+Source/index/build returned to CDC before every independent probe below.
+
+Reviewed complete495-line new helper,147-line new tests, full changed frontend/
+CST/README/conventions sections and their actual consumers; pinned LFE2.2.2
+get_bitseg/get_bitspecs/spec parse/defaults/encode paths. CC's full return and
+Intake were read. Doer gates are genuine attestation for dbecd40, not sufficient
+independent acceptance: make99527 exit0 CT287/EUnit652; Proper42497 eight×100;
+cold35 files/830 forms each/2062 comments; zero-dependency production VM. Earlier
+74315 exit/overlap remains unknown,90967 wrong-cache exit2 is distinct. No broad
+CDC gate was run after finding concrete source defects.
+
+## Exact independent witness dispositions
+
+All native source controls below were read with actual Unicode read_string and
+owned-file parse_file on pinned2.2.2 unless explicitly noted. All values are
+SMALL; no large declared bit-count control was materialized. UTF8/file agree
+on these ASCII sources. Bignum below is decimal2^1024, generated programmatically.
+
+| ID / source | Native result | Candidate materializer / shape / public result |
+| --- | --- | --- |
+| W01 #B((1.0 float (size 16) (unit 2))) | 32bits <<63,128,0,0>> | bridge16bits <<60,0>>, size16; incorrect unit multiplier |
+| W02 #B((65 66)) | <<"AB">> | bridge/native-size16 correct; tagged public doc errors invalid_bitseg |
+| W03 #B(#"A") | bad binary | bridge<<"A">>, size8; native default-integer type bypassed |
+| W04 #B((65 utf8 (unit 0))) | bad binary | bridge<<65>>, size8; invalid unit accepted |
+| W05 #B((65 (unit '1) (size 8))) | bad binary | bridge<<65>>, size8; unit expression wrongly evaluated |
+| W06 #B((65 (unit 0) (unit 1) (size 8))) | bad binary | bridge<<65>>, size8; later write hides invalid earlier spec |
+| W07 #B((1.0 (size 8))) | bad binary | bridge invalid, size8/public-doc success; integer shape permits float |
+| W08 #B((1.0 float (size 8) (unit 8))) | 64bits <<63,240,0,0,0,0,0,0>> | bridge/size/public-doc error despite valid final width |
+| W09 #B(("" (unit 1))) | bad binary | correct invalid rejection; preserve default-unit check BEFORE empty expansion |
+| W10 #B(("" (size (call 'erlang 'error 'unused)))) | <<>> | correct bridge<<>>/size0/public-doc success; preserve no unused-size evaluation |
+| W11 #B((decimal2^1024 float)) | bad binary | bridge invalid, size64/public-doc success; missing bounded float validation |
+| W12 #B(("" utf8 (unit 0))) | bad binary | bridge<<>>/size0; empty expansion still owes spec validation |
+| W13 #B(('"AB" binary)) | native Unicode read rejects bad binary | bridge rejects unsupported; tagged public-doc succeeds by list-to-byte coercion |
+| W14 #B((#"A" binary all)) | bad binary in both modes | bridge<<65>>, size8; bare all is not a valid spec |
+
+W01/W02/W08/W10 wrappers `(defmodule lfmt_bits_independent (export all))`
+then `(defun f () SOURCE (if 'true 'yes 'no))` actually compile from owned
+files: four successes, returned nested objects1176/1172/1180/1172 bytes. Thus
+W02/W08 public failures are valid declaration failures, not malformed-success
+fallback requests. Standalone formatting is still allowed to preserve malformed
+syntax; helper/type validation is the criterion, not a new whole-source validator.
+W03/W01/W04 additionally queried actual lfe_eval:expr([binary|Segments]): bare
+binary raises bad_binary_argument, float-unit32 returns32bits, UTF-unit0 raises
+undefined_bittype. This directly disproves the authored bare-binary positive test.
+
+Additional independent good behavior: from_sexpr value-only1/7/9/19-bit values
+render correct explicit tails, both readers recover exact bits, public→public
+repeat holds for all four. Outputs are #B((1(size1))), #B((65(size7))),
+#B(65(1(size1))), #B(65 66(5(size3))) with ordinary formatter spacing. Keep these
+behaviors and add durable consumed-path tests rather than replacing them.
+
+## Source causes / unresolved rows
+
+R1 (S04-1/2/4): entry_size/encode_float use raw size without unit. apply_spec
+unit stores arbitrary expression and final validation skips UTF or overwritten
+invalid values; all is wrongly accepted bare. Pinned parse_bitspec validates each
+unit as raw integer1..256 BEFORE later overwrite/default/evaluation.
+
+R2 (S04-1/2/4): native/syntax expansion diverge. Tagged whole numeric-list
+segment is not expanded as a default string, whereas native list is. Bare
+bitstring build/size shortcuts bypass default-integer type. Preserve lists
+through splitting, then one normalized entry representation for both modes.
+
+R3 (S04-1/4): shape is an approximation rather than equivalent validity:
+integer resolve_numeric accepts float, float never does bounded encoding
+validation, and quoted strings can become binary byte descriptors. Require
+integer-only, actual fixed-width float validation, bitstring-only binary value
+and deferred constructor lengths. No arbitrary code or declared-size allocation.
+
+R4 (S04-3/5/6): ephemeral55 shared verifier/22 compiler results are useful real
+acceptance evidence, but durable additions don't retain those repaired public
+metadata/body/comment/encoding routes. Existing tests assert most new helper
+cases against hardcoded expected values without native consumer grounding; one
+such expectation falsely blesses bare binary. Preserve frozen64 denominator,
+retain common55 through shared audit_source plus actual22 compiler controls and
+six-comment ownership; add all four value-only tail roundtrips. Existing frozen
+seed/default and native35 corpus remain separate populations.
+
+All seven ledger rows remain OPEN. No slice/arc/source acceptance or integration;
+source iteration02 will be executed pass2/refinement1 of cap5. Initial prompt
+and pre-edit iteration01 together produced only pass1; no historical cap reset.
+Full AF8/evaluation07, AF10/encoding03, datum05 and Operator UAT remain held.
+
+## Commands, useful failed diagnostics and provenance
+
+Each probe printed actual task cwd, exact assigned REBAR_CACHE_DIR and empty
+native-process snapshot before starting; no other source/native build overlapped.
+Python invoked erl with argv (no shell source interpolation), own unique temp
+roots/fresh absolute crash paths, only task product/LFE ebins; no module loaded
+from compiled objects and only own roots removed. Tool outputs aa31b3 (12-row
+read/file/bridge/shape/public),15af9b (corrected compiler projection/quoted-string/
+native eval),adb3ad (bare-all confirmed, later diagnostic failure),a9958c (four
+corrected tail checks) retain actual exits0/0/1/0.
+
+CDC diagnostic mistakes, not source defects: first compiler summary assumed
+flat module objects and byte_size on the wrong nested field raised badarg;
+correct recursive summary exposed four successful nested compiler returns.
+First tail repeat compared direct frontend format (no terminal LF) with public
+source format (adds LF), causing false after reader checks. Corrected test
+compares public→public; four exact semantic/repeat controls pass. The bare-all
+finding printed before that failed diagnostic remains valid. No source repair,
+false compiler rejection, source pass or product regression is inferred from
+those diagnostic mistakes. Unique root prefixes cdc-review1/review1b/review1c/
+cdc-tail are removed; failed review1c crash file is preserved under /private/tmp.

@@ -1,11 +1,11 @@
 # Slice04 — standard literal bit constructors
 
-Plan v1.1,2026-11-30; active replacement cc-prompt-iteration01.md ready/issued.
-Source46dc1203d153d149475b78c7c90e5885e32e4331, clean codex/lfmt-arc07-uat,
+Plan v1.2,2026-11-30; active correction cc-prompt-iteration02.md ready/issued.
+Source dbecd40d8453132a1dfc3d3181175a1df852ede0 REJECTED, clean codex/lfmt-arc07-uat,
 source/index/build and planning/index CDC-owned. Selected built-in Codex CDC
-6.1-sol/high; CC6-luna/high, same whole-arc Autonomous authorization. Initial
-source pass1/cap5 begins only at explicit replacement handoff. Initial prompt
-was issued but NOT executed: no source edits/builds. Parent arcv1.9 records
+6.1-sol/high; CC6-luna/high, same whole-arc Autonomous authorization. Source
+pass2/refinement1 of cap5 begins at the correction handoff. The initial prompt
+was issued but NOT executed; iteration01 produced pass1. Parent arcv1.12 records
 the common increment, resource correction and exact held owners.
 
 ## Delivered boundary and inherited obligations
@@ -376,6 +376,31 @@ CDC acceptance and retrospective, later fresh independent arc gate remain.
 
 ## Readiness / assignment history
 
+Current2026-11-30: independent Review1 REJECT dbecd40. Active iteration02 fixes
+R1 float units/spec parsing, R2 native/tagged normalization, R3 shape validity,
+and R4 durable shared/native/compiler/comment/tail regressions. Full exact14
+witnesses/results and CDC diagnostics in cdc-verification.md. Source remains
+unaccepted, all7 rows open. New packet gives one normalized typed-entry route;
+no scope/criterion/role/model/cap change, no additional runtime interpreter.
+
+| Assignment | Date | Predecessor / reason | Disposition |
+| --- | --- | --- | --- |
+| cc-prompt.md | 2026-11-30 | initial common literal capability | issued0cddba2, UNSTARTED; preserved |
+| cc-prompt-iteration01.md | 2026-11-30 | initial author resource correction | issued027915e; executed pass1, dbecd40 independently REJECTED |
+| cc-prompt-iteration02.md | 2026-11-30 | Review1 R1..4 | current executable pass2/refinement1; explicit handoff required |
+
+Corrective author readiness COMPLETE: full helper/tests/delta/consumer source
+and pinned parsing/default/encoding read,14 exact small/native/public controls
+observed, four original compiler wrappers confirmed. Native-term API directly
+queried for bare binary/float-unit/UTF-unit. Four small tail roundtrips pass
+independently. No huge declared bits evaluated, source mutated or extra broad
+gate on rejected bytes. Same six paths and frozen64; review14 separately labelled.
+Guides applied: DT-01/15/16/17 shared typed/native contracts, EH-06/07/12 exact
+boundary errors, TE-11/13 actual native/shared/compiler consumers without runtime
+hooks. Invalid new bare-binary golden diagnosed explicitly, no fitting expected
+output to implementation. Full AF8/AF10/UAT/05 remain their existing owners.
+
+
 Current override2026-11-30: initial v1.0 materializing classifier recipe was
 issued at0cddba2 but remained UNSTARTED. Root identified a concrete source
 amplification: declaring1e9 bits in a tiny doc-prefix definition would allocate
@@ -386,7 +411,7 @@ actual42 value queries (distinct from shaper39/42),22 file/two Unicode compiles
 remain applicable. Preserve cc-prompt.md; replacement iteration01 remains FIRST
 source pass1/cap5, zero executed refinements.
 
-Active iteration01 resolves a shared tagged size-analysis path for BOTH
+Historical iteration01 resolves a shared tagged size-analysis path for BOTH
 predicates/nested values and retains explicit materializing build callers.
 Traversal is linear to source shape; integer lengths are arithmetic; float
 validation16/32/64 is bounded8 bytes, UTF validation bounded4 bytes. Actual

@@ -146,3 +146,154 @@ this dispatch is first executed source pass1/cap5, zero executed refinements.
 CDC transfers exclusive source/index/build ownership to selected CC on dispatch;
 CDC retains planning/index and acceptance. All seven rows remain open and the
 held full AF8/AF10/Operator UAT boundaries are unchanged.
+
+## CC corrective Intake — 2026-11-30 — before source edits
+
+Replacement prompt, plan v1.1, complete current ledger, and source/planning
+AGENTS.md were read. Parent arc v1.9 and project v1.14 current04/full03/full07
+boundaries were checked. The inherited exact64 query remains unchanged; no
+source mutation or project build has occurred. The initial source prompt was
+unstarted, so this remains the first executed pass1/cap5.
+
+**Shape-analysis readback.** `build/1` is the explicit materializing value API;
+`size_bits/1` shares segment/string/spec normalization but computes logical
+length without calling build, cst_to_sexpr, an encoder, a native reader or any
+allocation proportional to a declared size. Its syntax root is explicitly
+`{syntax, Exprs}`, with fully tagged literal/symbol/list/deferred-constructor/
+opaque nodes. Ordinary literal tuples remain wrapped data and cannot collide
+with these tags. Keep lists intact until native segment splitting, then resolve
+quote only in value/size position; this preserves native rejection of `#B('1)`
+while accepting quoted value/size `#B(('1 (size '8)))`. Both CST and lowered
+metadata adapters defer nested constructors and use the same size path. Ignored
+fields remain inert; no source execution or eager nested conversion is allowed.
+The two predicates must preserve original source children/trivia and classify
+documentation only when the logical bit length is byte-aligned.
+
+Pinned LFE2.2.2 spec order/defaults and ignored-field rules remain authoritative.
+The official Erlang bit-syntax reference confirms float segment widths16/32/64,
+UTF scalar validity/encoding lengths (at most4 bytes), and binary segment
+alignment/available-length constraints:
+https://www.erlang.org/doc/system/expressions.html#bit-syntax-expressions .
+The implementation will use those bounded checks only; it adds no resource
+limit, policy, evaluator or benchmark. The initial common04 contract, exact six
+source paths and full AF8/AF10/UAT/default boundaries are unchanged.
+
+**Required supplemental data.** The quote-alone source `#B('1)` is rejected by
+both actual lfe_io Unicode `read_string/1` and owned-file `parse_file/1` with
+`{1,lfe_parse,"bad binary"}`. Three small complete module analogs were queried
+through both readers and actual owned-file `lfe_comp:file/2 [binary]`; all
+compiled. Their native values are byte-document `<<1>>`, nine-bit body
+`<<0,1:1>>`, and nested byte-document `<<1>>`. Public PE on clean46dc currently
+returns `unsupported_bitseg` for each. The large 1,000,000,000/1,000,000,001
+controls were not passed to any LFE reader/compiler, cst_to_sexpr, or
+audit_source. The plan's retained CDC baseline states all three large public
+controls errored before this fix; this correction does not repeat those inputs
+pre-edit. The new small-query command used owned root
+`/private/tmp/fmt-arc07-s04-shape-small/query.log`, explicit task REBAR cache,
+and fresh absolute crash paths. No durable harness was added.
+
+Proceed under the issued pass1/cap5 without routine pause. All seven ledger
+statuses remain open for CDC review.
+
+## CC final execution Intake — 2026-11-30 — pass1, source return dbecd40
+
+The active corrected iteration01 remained the first executed source pass (pass1
+of cap5, zero refinements). Source was committed from clean baseline
+46dc1203d153d149475b78c7c90e5885e32e4331 at
+`dbecd40d8453132a1dfc3d3181175a1df852ede0` on `codex/lfmt-arc07-uat`.
+The explicit changed paths were exactly README.md, src/lfmt_pe_lfe.erl,
+src/lfmt_pe_lfe_cst.erl, src/lfmt_pe_lfe_bits.erl,
+test/lfmt_pe_lfe_conventions_tests.erl and
+test/lfmt_pe_lfe_bits_tests.erl. The tree is clean. Git's parsed
+`%(trailers:key=Co-authored-by)` output contains both required adjacent values:
+Codex <noreply@openai.com> and Billo AI <ai-engineering@billo.systems>.
+CDC now owns source/index/build and all seven ledger statuses; this Intake
+records a doer proposal only.
+
+**Source and behavior.** Added a zero-runtime-dependency bit-segment helper
+with tagged literal/symbol/list/deferred-constructor/opaque syntax, separate
+materializing `build/1` and arithmetic `size_bits/1`, explicit standard types,
+aliases, field/default validation, quote handling, inert ignored fields, and
+byte-list expansion. CST constructor materialization now shares the value
+builder. Both source-CST and value-only metadata paths use shape descriptions
+and the same non-materializing bit-size predicate; nested constructors remain
+deferred while classifying. The `from_sexpr` bitstring route preserves a
+non-byte tail as an explicit `size` segment without padding. README documents
+only this closed literal subset and its boundary. Large declared sizes were
+sent only through source-only public formatting and shape arithmetic, never to
+LFE readers/compiler, CST value materialization or `audit_source`.
+
+**Post-edit corpus/readback evidence.** The exact64 frozen controls were queried
+with the shared public verifier and the separately required CST value bridge.
+The public row query selected64: both native readers accepted58, public format
+succeeded63, and the only remaining formatter error was computed-held
+primary18-18. The CST value projection succeeded33/42 and rejected the nine
+intended computed/native-invalid rows (primary14-18, details20-13..17 and
+precision4-01). Its earlier baseline remains distinct: the initial source
+shaper was39/42 and the baseline `cst_to_sexpr/1` bridge was2/42. All55
+classified common-positive inputs subsequently passed the actual shared
+`lfmt_pe_fidelity_tests:audit_source/1`: 55 selected, 55 formatted, 55 verified,
+zero failures. Counts are input-first and separate from the positive/held/invalid
+classification. The cold dependency population is LFE2.2.2 under this task
+worktree: 35 selected/read, 830 forms in each native mode, 2062 comments,
+format35/35, verify35/35, no unknown quantities or failures. The all64 native,
+compiler, public, and CST projection logs remain in the pre-existing owned
+`/private/tmp/fmt-arc07-s04-pref01` scratch root; no new durable harness or
+source fixture was added.
+
+**Final gate commands and outcomes.** Every task build ran serially in
+`/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity` with the assigned
+`REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache`, unless the
+wrong-cache attempt below is explicitly named. Each VM command used a fresh
+absolute `/private/tmp` crash-dump path. Focused bits+conventions EUnit passed
+133/133; the current full suite passed652/652. Correct-cache `make check`
+(session99527, exit0) passed compile/xref/Dialyzer, Common Test287/287 and
+EUnit652/652. Explicit generated command `rebar3 as test proper --numtests
+100` (session42497, exit0) passed all8 properties at100 cases each. A fresh
+cold `erl` process called `lfmt_pe_fidelity_tests:audit/0` as its first eval;
+LFE2.2.2 reported the 35-file counts above and zero failures. A fresh
+production-only VM had only `_build/test/lib/lfmt/ebin` on its project code
+path; before and after the calls, `lfe_io`, `lfe_lib`, `lfe_macro`, and
+`lfe_parse` were each `non_existing` and unloaded. That VM exercised helper
+build/size for nine bits, CST read/value/shape/render for a nine-bit constructor,
+public defmacro binary-doc metadata formatting with repeat equality, and the
+value-only non-byte `from_sexpr`/format route. It exited0. `git diff --check`
+passed. File-only formatting was used for new/edited eligible files; pristine
+CST formatter drift was verified against saved baseline, and unrelated file
+reflow was not applied. Rust600 is a fresh arc-level gate, not a local claim in
+this slice return.
+
+**Failed or non-gate command chronology.** An earlier `make check` session
+74315 lost its live handle before terminal output could be recovered. Its final
+exit and whether it overlapped another command remain unknown; do not count it
+as a pass. A separate fresh `make check` session90967 mistakenly used
+`REBAR_CACHE_DIR=/private/tmp/fmt-arc07-s04-rebar-cache`; compile, xref and
+Dialyzer ran, then Proper failed because `lfe ~> 2.2` was unavailable in that
+empty cache (exit2). This was not a source failure; it was not reused, cleaned,
+or silently relabeled. The subsequent correct-cache session99527 above is the
+actual aggregate pass. A separate `make proper` (correct cache, exit0) reported
+“no regression tests to run”; it is not counted as generated100. Process checks
+showed no active slice build before the correct rerun; the only unrelated Cargo
+process was rooted in `/Users/oubiwann/lab/oxur/odm` and was left untouched.
+The mistaken cache path was not the assigned cache and no shared
+`~/.cache/rebar3` input was changed.
+
+**Commit and ownership.** The six-path local commit contains adjacent parsed
+attribution trailers, is clean, and is tested at the pin above. CDC explicitly
+received exclusive source/index/build ownership after commit and before these
+planning-only updates. No push, merge, default/provider change, publication,
+source integration or next-arc work occurred.
+
+## CDC Review1 — 2026-11-30 — REJECT dbecd40
+
+See sibling cdc-verification.md for independently observed14 witness dispositions,
+source causes R1..4, useful passing controls and both CDC diagnostic mistakes.
+All seven statuses remain OPEN. New current assignment cc-prompt-iteration02.md
+is source pass2/refinement1 of cap5; initial unstarted prompt plus iteration01
+produced onlypass1, no reset. Native valid/compiler-confirmed public failures,
+false helper success and shape/build mismatch are unresolved; no integration.
+Current source/index/build CDC until explicit correction dispatch, planning/index
+CDC throughout. CC may append only named Intake/dated pass2 report after notice.
+Durable shared55/actual22 compiler/six-comment/four-tail/native-oracle consumers
+are owed regression coverage, not a newly widened criterion. Frozen64 unchanged;
+review supplement14 separately labelled, fullAF8/AF10/05/UAT still pending.
