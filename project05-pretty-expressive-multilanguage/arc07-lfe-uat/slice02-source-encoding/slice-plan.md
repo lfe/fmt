@@ -1,7 +1,10 @@
 # Slice02 — source encoding preservation
 
-Plan v1.1,2026-11-30; initial assignment ready for issue. Parent arc07 v1.4; source730fbb2e9bd8b8c2d6c85ed791b1bc7d5b985ba3,
-clean codex/lfmt-arc07-uat. Root integrated exact slice01 and actual Linux CI
+Plan v1.2,2026-11-30; current assignment cc-prompt-iteration01.md, source pass2/
+refinement1 of cap5. Clean candidate5fc6760fca658df0efc1c627e197e0d810cd521c
+is independently rejected in cdc-verification.md Review1. Initial baseline was
+730fbb2e9bd8b8c2d6c85ed791b1bc7d5b985ba3, clean codex/lfmt-arc07-uat.
+Parent arc07 v1.4. Root integrated exact slice01 and actual Linux CI
 46379966588 passes all6 jobs. This is the first reader increment, repairing the supported leaf-normalization
 part of AF-10
 through the production public path; AF8 evaluation and #; decisions are separate.
@@ -231,6 +234,30 @@ left to CC. This does not close AF-10 or select the pending slice03 policy.
   author/advisory readiness; source pass1/cap5, active at explicit tool handoff.
   Tool dispatch names exact committed planning pin. No earlier draft was issued
   or implemented; review-driven narrowing preserved full arc continuation.
+-2026-11-30: pass1 returned clean5fc6760; CDC Review1 CHANGES REQUIRED for
+  decoded10 comment-owner regression, bare-emoji wrong-error/unowned-cleanup
+  helper, missing retained Unicode matrix and copy-before-filter mismatch.
+  Native independent CT287/EUnit576 passes; six additional real-public Unicode
+  witnesses pass but were absent from retained tests. No golden/contract change.
+  Initial prompt/failed return remain preserved. Current cc-prompt-iteration01.md
+  is the first corrective assignment, source pass2/refinement1; its explicit
+  tool handoff transfers source/index/build to selected CC. CDC retains planning
+  index/status ownership; named Intake/dated return may be CC-authored.
+
+## Corrective author readiness / dated change
+
+2026-11-30 v1.2: CDC inspected actual stable seven-file5fc delta, real CST
+attach/trailing helper, scanner token spans, shared auditor and complete new
+encoding tests. Personally reproduced decimal/radix10 versus9/physical-LF
+ownership, traced consumed parse_file wrong-argument failure, and executed all
+six additional exact both-mode fixtures plus exact bare-emoji shared row.
+Review1 and iteration01 contain the complete bounded recipe/oracles. Relevant
+Erlang AP-06/07/10/16/19 and TE-02/04/09 support lexical-span derivation, owned
+cleanup, copied retained spans and consumed negative evidence. Required paths
+and helpers exist on5fc; no unresolved consequential choice remains for this
+correction. All six original ledger criteria and five-pass cap remain; AF10
+policy/slice03 and other Operator gates do not change. This is ready to issue,
+not independent acceptance or an extension of scope.
 
 No durable supporting artifact expected. Product tests and canonical plan/
 ledger/detailed return/verification/retrospective own replay/evidence; no extra

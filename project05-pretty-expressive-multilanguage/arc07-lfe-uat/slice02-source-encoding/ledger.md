@@ -1,7 +1,8 @@
 # Slice02 ledger — source encoding
 
-Opened2026-11-30, source730fbb2. CDC owns statuses. Initial source pass1/cap5
-begins only at explicit selected-CC ownership handoff.
+Opened2026-11-30, source730fbb2. CDC owns statuses. Pass1 returned5fc6760;
+independent Review1 CHANGES REQUIRED. Current corrective iteration01 is source
+pass2/refinement1 of cap5, beginning only at explicit selected-CC handoff.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,3 +18,229 @@ begins only at explicit selected-CC ownership handoff.
 Initial cc-prompt.md issued after author readiness and read-only advisory
 dispositions in slice-plan v1.1. Await actual CC loaded extents, required-data
 results and source-cited readback before any edit; preserve all failed inputs.
+
+### CC Intake — 2026-11-30, before source edits
+
+**Identity and ownership.** Selected built-in Codex gpt-6-luna/high; no
+substitution. Planning HEAD was
+286750cf4440e2cfcaa14f96e87e423b20e9bcc6 on `planning`. Source checkout was
+`/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity`, branch
+`codex/lfmt-arc07-uat`, clean at
+`730fbb2e9bd8b8c2d6c85ed791b1bc7d5b985ba3` before this Intake and source work.
+CDC explicitly transferred exclusive source/index/build ownership. CDC retains
+planning/index and all final row statuses. The source allowlist is exactly
+`src/lfmt_pe_lfe_scan.erl`, `src/lfmt_pe_lfe_cst.erl`,
+`src/lfmt_pe_lfe.erl`, `README.md`, `test/lfmt_pe_lfe_scan_tests.erl`,
+`test/lfmt_pe_fidelity_tests.erl`, and new
+`test/lfmt_pe_lfe_encoding_tests.erl`. The required-read
+`test/lfmt_pe_lfe_cst_tests.erl` is not an allowed mutation path.
+
+**Loaded required extents.** Read current `AGENTS.md` in both worktrees,
+`cc-prompt.md`, full `slice-plan.md`, and full `ledger.md`. Read parent arc-plan
+outcome/ownership, AF-10 and held AF-8/#;/UAT decisions, plus Project05 current
+status and reader/UAT/default boundaries. Read complete scanner and CST source;
+frontend required sections for CST/trivia bridge (1–222), lower/literal and
+annotated dispatch (1435–1540), owner/compose helpers (1590–1660), head symbol
+(1740–1765), unwrap form (2035–2060), and symbol/string/binary rendering
+(2480–2575), loading needed definitions where extents shifted. Read fidelity
+API/audit (1–75), preparation (145–240), public/verifier (250–460), false-pass
+control (510–565), Unicode control (615–635), and scratch helper (650–end).
+Read width tests (1–225), complete scanner/CST test modules, README (1–105),
+Makefile and relevant `rebar.config` gates. Read pinned task LFE 2.2.2 source
+sections: `lfe_scan.erl` char/funref (390–453), symbol/quoted rules (570–622),
+string decoding (640–715); `lfe_io.erl` actual file mode (76–142); and
+`lfe_comp.erl` compiler route (104–124). `application:get_key(lfe,vsn)` was
+`{ok,"2.2.2"}` and `code:lib_dir(lfe)` was `_build/test/lib/lfe`.
+
+Required skills loaded: complete Erlang anti-pattern chapter first; DT-10..13,
+TE-02/04/09; prompt-authoring Required-reading and CC-intake; project-management
+Autonomous/Expedited and canonical planning/iteration preservation;
+work-verification ledger discipline and evidence strength; testing Proportionate
+Proof; agent-coordination ownership/Autonomous role boundaries. Retained full
+unchanged skill contents from this active assignment, not summaries. Repository
+formatting drift is present in scanner/CST and erlfmt is not a native CI gate;
+avoid unrelated whole-file reflow.
+
+**Source-cited readback.** Scanner must classify full UTF-8 scalars while
+retaining byte columns/end positions and unchanged APIs/token tuples; nonASCII
+after `#\\` is an explicit tagged unsupported error; `#\\` then physical LF
+must advance physical line. Escaped backslash plus actual LF advances cursor in
+normal strings/quoted symbols; two-byte `\\n` does not. CST gets exact source
+text only for recognized nonASCII leaves, using the live spanned token stream
+and physical byte offsets; compounds and full-source fallback stay absent.
+Frontend stores one optional source-text metadata value and consumes it before
+call lowering with existing `literal_doc`/`compose_annotations`, preserving
+core and comments. Funref byte-list field must decode UTF-8 before existing
+name splitting/value construction. Existing `from_sexpr` remains canonical.
+`audit_source/1` must use the real preparation/audit-row/shared-verifier path;
+Unicode-char scanner errors remain visible and actual public errors are checked
+separately. No runtime LFE imports, broad normalization, reader fallback,
+whole-form echo, new option, AF-8/AF-9 change, or #; support.
+
+**Pre-edit query chronology and results.** Three serial BEAM diagnostic
+invocations were attempted, each with a fresh absolute `ERL_CRASH_DUMP` and
+task `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache`. The first
+failed before product query because `erl -eval` quoting produced
+`erl_scan:{illegal,string}` (dump
+`/private/tmp/fmt-arc07-slice02-preflight-20261130-01.dump`). The second loaded
+LFE 2.2.2 but failed in the diagnostic harness with `badarith` from a dynamic
+binary segment in `erl -eval` (dump ending `-02.dump`). Neither wrote source or
+dependency data. The corrected static-byte query exited 0, dump ending
+`-03.dump`, using actual `lfe_io:read_string`, `lfe_io:parse_file` on owned
+temporary files, actual `scan_with_ends`, and public PE `lfmt:new(#{engine =>
+pe, language => lfe})`/`lfmt:format`. Its uniquely owned temporary root was
+`/tmp/fmt-arc07-slice02-preflight.KtlADu`; it held 15 witness inputs and
+successful formatter outputs only. Root is task-owned for later cleanup after
+the audit. No dependency or source bytes were written. After comparing and
+recording the corrected query, the task-owned root was removed; no other
+temporary content was present.
+
+The 13 original plan cases plus the separate 14th physical-LF witness and the
+separately named `#\\éx` adjacency witness were all inspected (15 named
+witnesses). For `#"é"` source bytes `<<35,34,195,169,34>>`, scanner and Unicode
+reader value was `<<195,169>>`; actual compiler/file reader value was
+`<<195,131,194,169>>`. Current public output was `#B(195 169)\n`: Unicode
+output AST preserved the UTF-8 bytes, but file-mode output AST changed to
+`<<195,169>>`. `#"😀"` similarly changed the four original bytes into numeric
+`#B` values. Triple binary has the same byte-loss boundary. These retain the
+existing false-pass wrong-output control.
+
+Quoted `|😀|` was valid UTF-8 but compiler/file output rejects its current bare
+emoji token with `{illegal,'\237'}`; UTF-8 `|é|` and bare `é` retain UTF-8-reader
+ASTs while compiler/file interpretation is the distinct mojibake symbol
+`'Ã©'`. Bare emoji is rejected by the file reader (`{1,lfe_parse,{illegal,'\237'}}`)
+but accepted by Unicode read; public UTF-8-only formatting returned
+`{error,badarg}`. It remains a separate public control, not omitted from the
+denominator. For `#\\é` and `#\\λ`, current scanner/public returned badarg;
+Unicode reader accepted the character, while file parsing split each into two
+forms (`{195,1},{'©',1}` and `{206,1},{'»',1}`). For `#\\éx`, scanner/public
+also returned badarg although Unicode reader accepted `[233,x]` and actual
+file reader tokenized `[{195,1},{'©x',1}]`; this exact adjacency case requires
+the plan's tagged unsupported error before rendering, pending slice03 policy.
+
+The first retained input named `nine-in.lfe` was a failed near-match:
+`#'mó:fun/1` (bytes `23276dc3b33a66756e2f31`) omitted the final `d` from the
+plan's `#'mód:fun/1` (bytes `23276dc3b3643a66756e2f31`). Exact byte comparison
+found this one mismatch among 13 JSON cases plus the physical-LF and
+`#\\éx` controls; the other 14 matched. This was discovered after scanner
+source edits began but before any build or dependent CST/frontend/funref edit.
+The earlier statement that all 15 inputs were exact was consequently premature.
+The corrected `nine-correct-in.lfe` was queried against the still-unmodified
+baseline BEAMs. `scan/1` returned field byte-list `"mÃ³d:fun/1"`;
+`read_string(unicode:characters_to_list(B, utf8))` returned
+`[function,mód,'fun',1]`; actual `parse_file/1` returned
+`[function,'mÃ³d','fun',1]`. Public baseline output was
+`(function mÃ³d fun 1)\n`, whose Unicode-reader AST was
+`[function,'mÃ³d','fun',1]`, while actual compiler/file parsing rejected it
+with `{error,{1,lfe_parse,{illegal,'\203'}}}`. `\203` is Erlang's octal
+escape for codepoint 131, not decimal 203. This confirms both the source field
+UTF-8 byte-list decoding requirement and output source-spelling preservation.
+
+The corrected ninth-input query had two harness failures before its successful
+run: first the public handle was incorrectly pattern-matched as `{ok,Handle}`
+(actual `lfmt:new/1` returns a handle directly; dump `-04.dump`); then the
+returned output iolist was incorrectly passed to `binary_to_list/1` (dump
+`-05.dump`). Both failed after recording scanner/reader input data and before
+misreporting formatter success. Corrected invocation converted output with
+`iolist_to_binary`, decoded UTF-8 for `read_string`, and exited 0 (dump
+`-07.dump`). An intermediate successful-exit run at `-06.dump` used
+`binary_to_list` as the Unicode reader argument and is not treated as the
+Unicode-mode observation; the corrected -07 invocation supersedes it. All
+corrected commands continued to use the task-owned dependency cache and fresh
+absolute crash paths. No source or dependency files were written by these
+queries; only the task-owned `/tmp` witness inputs/outputs were written.
+
+Exact physical-LF witness bytes:
+`<<40,102,32,35,92,10,32,35,34,195,169,34,10,32,35,34,206,187,34,41>>`.
+Both readers accepted it; UTF-8 AST was `[f,10,<<195,169>>,<<206,187>>]`,
+file AST `[f,10,<<195,131,194,169>>,<<195,142,194,187>>]`. Old scanner placed
+character `10` at `{1,4}`–`{1,7}` rather than end `{2,1}`, `é` at `{1,8}`–
+`{1,13}` rather than `{2,2}`–`{2,7}`, and `λ` at `{2,2}`–`{2,7}` rather
+than `{3,2}`–`{3,7}`. Old public output used numeric `#B` values. A nested
+commented binary likewise lost source bytes while preserving its comment; a
+quoted emoji and nested binary preserved comment occurrence but file mode
+rejected the output. These are format-through-public-pipeline witnesses, not
+source echo permission.
+
+For all UTF-8/file mode distinctions above, file mode was the actual pinned
+`lfe_io:parse_file` route; `read_string(binary_to_list(...))` is not claimed as
+a substitute for compiler semantics. No source edits occurred before the
+initial -03 query; scanner edits began before the later corrected ninth-input
+identity query. Full AF-10/AU-2 remain open; Unicode-character policy remains
+owned by slice03. The initial parent roadmap notes slice01 is accepted and
+integrated; Linux CI46379966588 passed six jobs, without authorizing feature
+merge/push by this CC.
+
+### Post-edit self-check and stable return — 2026-11-30
+
+The corrected identity comparison checked every plan JSON source and both
+explicit byte controls: all 15 matched after using `nine-correct-in.lfe`; the
+original `nine-in.lfe` remains recorded as the failed near-match. The corrected
+ninth witness was queried with the existing pre-edit production BEAMs (not a
+candidate build). At that point scanner source edits had begun but were not
+compiled; no dependent CST/frontend/funref edit or build had occurred. The
+corrected result and -04 through -07 harness chronology are recorded above.
+
+Initial production compile attempts surfaced unused `C` in the scanner helper,
+then unused `Core` in `lower_annotated`; both bindings were corrected, and
+`rebar3 as test compile` then passed. The new focused suite's first run reported
+four assertion/harness issues: two scanner calls passed binaries to a
+list-only helper, and two public-output assertions omitted the final newline
+for bare emoji and funref. The lexical outputs confirmed source preservation.
+After correcting test
+helpers/expected iodata newlines, 28 tests passed. A wrong EUnit module selector
+(`lfmt_pe_comment_tests`) exited1 before tests because the repository module is
+`lfmt_pe_lfe_comment_tests`; the correct selector passed. A later attempt to
+rename a still-used punctuation byte binding caused compile-time unbound `C`;
+it was restored before successful final gates. These are preserved as
+diagnostic/test chronology, not successful criteria.
+
+The only formatter write was explicitly scoped to new
+`test/lfmt_pe_lfe_encoding_tests.erl` using `rebar3 fmt -w` with that exact
+file argument. No existing scanner/CST/frontend module was whole-file
+reformatted; no unrelated formatting drift changed. The formatter selector
+was inspected first. `git diff --check` passed.
+
+Final evidence on the exact tested bytes before commit:
+
+- Focused command `rebar3 as test eunit --module=lfmt_pe_lfe_scan_tests,lfmt_pe_lfe_cst_tests,lfmt_pe_fidelity_tests,lfmt_pe_width_tests,lfmt_pe_lfe_comment_tests,lfmt_pe_lfe_encoding_tests,lfmt_pe_lfe_registry_tests` exited0 with247 tests and0 failures. This includes historical Seed80/default79+one registry coverage.
+- Cold public fidelity audit exited0 on actual LFE2.2.2 dependency root
+  `_build/test/lib/lfe`: 35 regular inputs, 830 compiler/file forms, 830 UTF-8
+  reader forms, 2,062 comments; 35 read/prepared, 35 format successes, 35
+  verified, no failures. The audit emitted the exact selected basenames and
+  rows; dependency input files were not overwritten.
+- Fresh production-only VM (`-pa _build/test/lib/lfmt/ebin`, with no LFE/test
+  ebin paths) formatted `#\"é\"`, `|😀|`, and `#'mód:fun/1` with their exact
+  UTF-8 lexemes and rejected `#\\é` with
+  `{error,{unsupported_source_encoding,{unicode_character_literal,{1,1}}}}`.
+  `lfe_io`, `lfe_lib`, `lfe_macro`, and `lfe_parse` were not loaded and resolved
+  to `non_existing`.
+- Final `make check` exited0 (xref and Dialyzer passed, CT287/287, EUnit576/576)
+  and session84357 was awaited through completion. Earlier same-candidate
+  `make check` session80292 also exited0. Final
+  `rebar3 as test proper --numtests 100` exited0: 8/8 properties, 100 each.
+- All relevant rebar/make/BEAM commands used
+  `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache` with a fresh
+  absolute `ERL_CRASH_DUMP` path. Make sessions80292 and84357 were awaited
+  serially. Other recorded commands completed inline without a session ID.
+
+Stable source commit is
+`5fc6760fca658df0efc1c627e197e0d810cd521c`, exactly the seven allowed-path
+subset (330 insertions, 16 deletions), both required trailers present; the
+source worktree is clean. After verifying it, CC returned exclusive
+source/index/build ownership to CDC. CDC owns all final ledger statuses and
+independent acceptance. No source writes/builds followed handoff.
+
+### CDC Review1 and corrective dispatch — 2026-11-30
+
+Candidate5fc6760 is CHANGES REQUIRED, not accepted. See cdc-verification.md for
+R1 decoded-number10 ownership regression, R2 wrong-error/unsafe temporary
+cleanup control, R3 absent retained Unicode fixtures, and R4 copy-before-filter.
+Independent make check passes CT287/EUnit576; actual failing public/owner
+witness and consumed reader trace take precedence over a green generic floor.
+All six ledger rows stay open. Six exact additional Unicode fixtures already
+pass shared real-public/both-reader verification and must be retained unchanged.
+Current assignment cc-prompt-iteration01.md is source pass2/refinement1, cap5
+unchanged. CDC authored full bounded repair/readiness in planv1.2; no Operator
+policy/default/scope choice inferred. CC may append correction Intake and dated
+return; original5fc proposals/chronology remain, final statuses belong to CDC.
