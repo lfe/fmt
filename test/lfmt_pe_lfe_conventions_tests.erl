@@ -900,10 +900,76 @@ malformed_field_fallback_comment_is_owned_once_test() ->
         Sources
     ).
 
+large_literal_constructor_doc_shapes_are_source_only_test() ->
+    Sources = [
+        <<"(defun f () #B((1 (size 1000000000))) (if 'true 'yes 'no))">>,
+        <<"(defun spec (x) x)\n(defun f () #B((1 (size 1000000001))) (spec (if 'true 'yes 'no)))">>,
+        <<"(defun f () #B((#B((1 (size 1000000000))) binary)) (if 'true 'yes 'no))">>
+    ],
+    lists:foreach(
+        fun(Source) ->
+            SourceCsts = lfmt_pe_lfe_cst:read(Source),
+            Output = public_format(Source),
+            OutputCsts = lfmt_pe_lfe_cst:read(Output),
+            ?assertEqual(Output, public_format(Output)),
+            ?assertEqual(comment_pairs(Source), comment_pairs(Output)),
+            ?assertEqual(
+                length(lfmt_pe_lfe_cst:positions(SourceCsts)),
+                length(lfmt_pe_lfe_cst:positions(OutputCsts))
+            ),
+            ?assertEqual(cst_forms(Source), cst_forms(Output)),
+            ?assert(byte_size(Output) < 256)
+        end,
+        Sources
+    ),
+    [_, OddOutput, _] = [public_format(Source) || Source <- Sources],
+    ?assertNotEqual(nomatch, binary:match(OddOutput, <<"spec">>)),
+    ?assertNotEqual(nomatch, binary:match(OddOutput, <<"(if 'true 'yes 'no)">>)),
+    EvenForm = first_form(hd(Sources)),
+    ?assertMatch(
+        {call, [
+            {sym, <<"defun">>},
+            {sym, <<"f">>},
+            {list, []},
+            {binary_ctor, _},
+            {call, [{sym, <<"if">>} | _]}
+        ]},
+        EvenForm
+    ),
+    [_, OddFunction] = cst_forms(lists:nth(2, Sources)),
+    ?assertMatch(
+        {call, [
+            {sym, <<"defun">>},
+            {sym, <<"f">>},
+            {list, []},
+            {binary_ctor, _},
+            {call, [{sym, <<"spec">>}, {call, [{sym, <<"if">>} | _]}]}
+        ]},
+        OddFunction
+    ).
+
+nonbyte_value_only_constructor_preserves_tail_test() ->
+    Form = lfmt_pe_lfe:from_sexpr(<<16#41, 1:1>>),
+    ?assertEqual(
+        {binary_ctor, [{int, 65}, {list, [{int, 1}, {list, [{sym, <<"size">>}, {int, 1}]}]}]},
+        Form
+    ).
+
+quoted_nested_binary_document_keeps_body_roles_test() ->
+    Source = <<"(defun f () #B(('#B((65 (size 8))) binary)) (if 'true 'yes 'no))">>,
+    Output = public_format(Source),
+    ?assertEqual(Output, public_format(Output)),
+    ?assertEqual(cst_forms(Source), cst_forms(Output)),
+    ?assertEqual(2, length(binary:matches(Output, <<"#B(">>))),
+    ?assertNotEqual(nomatch, binary:match(Output, <<"(if 'true 'yes 'no)">>)).
+
 width(Source, Width) ->
     Dag = lfmt_pe_lfe:to_doc(first_form(Source)),
     {Bin, _, _} = lfmt_pe:format_doc_binary(Dag, #{width => Width}),
     Bin.
+
+cst_forms(Source) ->
+    [lfmt_pe_lfe:from_cst(Cst) || Cst <- lfmt_pe_lfe_cst:read(Source)].
 
 sexpr_width(Source, Width) ->
     {ok, [Term]} = lfe_io:read_string(unicode:characters_to_list(Source)),

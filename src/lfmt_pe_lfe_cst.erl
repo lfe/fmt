@@ -444,23 +444,4 @@ attach_child_source_text(Sexpr, _Sources) -> Sexpr.
 %% segment a 64-bit IEEE float. (The corpus uses only these; richer bit specs
 %% raise — slice-scoped, the AST differential would surface any miss.)
 build_binary(Segs) ->
-    iolist_to_binary([seg_bits(S) || S <- Segs]).
-
-seg_bits(N) when is_integer(N) -> <<N:8>>;
-seg_bits(L) when is_list(L) -> seg_string(L);
-seg_bits([Value, float]) -> <<Value:64/float>>;
-seg_bits([Value, integer]) -> <<Value:8>>;
-seg_bits(Other) -> error({unsupported_bitseg, Other}).
-
-%% A string segment is its bytes; a `(Value Spec…)' list is matched above. A list
-%% of all-integers reaching here is a string; anything else is a spec list and
-%% was matched by an earlier clause (or is unsupported).
-seg_string(L) ->
-    case lists:all(fun(C) -> is_integer(C) andalso C >= 0 andalso C =< 255 end, L) of
-        true -> list_to_binary(L);
-        false -> seg_bits_spec(L)
-    end.
-
-seg_bits_spec([Value, float]) -> <<Value:64/float>>;
-seg_bits_spec([Value, integer]) -> <<Value:8>>;
-seg_bits_spec(Other) -> error({unsupported_bitseg, Other}).
+    lfmt_pe_lfe_bits:build(Segs).

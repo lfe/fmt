@@ -658,10 +658,34 @@ cst_doc_form(Form) ->
                 false -> false
             end;
         binary_ctor ->
-            is_doc_value(lfmt_pe_lfe_cst:cst_to_sexpr(Form));
+            cst_binary_doc(Form);
         _ ->
             false
     end.
+
+cst_binary_doc(Form) ->
+    Bits = lfmt_pe_lfe_bits:size_bits(
+        {syntax, [cst_bit_expr(Child) || Child <- lfmt_pe_lfe_cst:children(Form)]}
+    ),
+    Bits rem 8 =:= 0.
+
+cst_bit_expr(Form) ->
+    Kind = lfmt_pe_lfe_cst:kind(Form),
+    Value = lfmt_pe_lfe_cst:value(Form),
+    Children = lfmt_pe_lfe_cst:children(Form),
+    case Kind of
+        number -> {literal, Value};
+        string -> {literal, binary_to_list(unicode:characters_to_binary(Value, utf8))};
+        binary -> {literal, Value};
+        atom -> {symbol, bit_symbol_name(Value)};
+        list -> {list, [cst_bit_expr(C) || C <- Children]};
+        quote -> {list, [{symbol, <<"quote">>}, cst_bit_expr(hd(Children))]};
+        binary_ctor -> {constructor, [cst_bit_expr(C) || C <- Children]};
+        _ -> {opaque, Kind}
+    end.
+
+bit_symbol_name(A) when is_atom(A) -> atom_to_binary(A, utf8);
+bit_symbol_name(Name) when is_list(Name) -> unicode:characters_to_binary(Name, utf8).
 
 cst_integer_leaf(Form) ->
     lfmt_pe_lfe_cst:kind(Form) =:= number andalso
@@ -897,6 +921,16 @@ from_sexpr(F, _Ctx) when is_float(F) ->
 from_sexpr(B, _Ctx) when is_binary(B) ->
     %% `#"…"' and `#B(…)' both read as a binary; the literal node carries it.
     {binary, B};
+from_sexpr(Bits, _Ctx) when is_bitstring(Bits) ->
+    %% Preserve a non-byte tail in the existing constructor model. The byte
+    %% prefix remains ordinary integer segments and the last child states its
+    %% exact width; no padding is introduced.
+    {Prefix, Tail} = split_bitstring(Bits),
+    TailBits = bit_size(Tail),
+    <<TailValue:TailBits>> = Tail,
+    {binary_ctor,
+        [{int, Byte} || Byte <- binary:bin_to_list(Prefix)] ++
+            [{list, [{int, TailValue}, {list, [{sym, <<"size">>}, {int, TailBits}]}]}]};
 from_sexpr(M, _Ctx) when is_map(M) ->
     %% `#M(…)' — a literal map; keys and values are data. `maps:to_list/1' is
     %% deterministic per map value, so both reads of a round-trip agree on order.
@@ -921,6 +955,12 @@ from_sexpr(Other, _Ctx) ->
     %% a clear error. The corpus round-trip proves the modeled set is complete
     %% for real LFE source.
     error({unmodeled_construct, Other}).
+
+split_bitstring(Bits) ->
+    ByteSize = bit_size(Bits) div 8,
+    PrefixBits = ByteSize * 8,
+    <<Prefix:PrefixBits/bitstring, Tail:(bit_size(Bits) - PrefixBits)/bitstring>> = Bits,
+    {Prefix, Tail}.
 
 %% A code list is a call (with shape adaptation for clause-bearing heads); a
 %% data list (under quote/backquote) is a literal list. Improper lists become
@@ -1959,7 +1999,7 @@ lowered_doc_form(Form) ->
         {binary, Value} ->
             is_doc_value(Value);
         {binary_ctor, _} ->
-            true;
+            lowered_binary_doc(Form);
         {list, Values} ->
             case lists:all(fun lowered_integer/1, Values) of
                 true -> is_doc_value([N || {int, N} <- [unwrap_form(V) || V <- Values]]);
@@ -1967,6 +2007,25 @@ lowered_doc_form(Form) ->
             end;
         _ ->
             false
+    end.
+
+lowered_binary_doc(Form) ->
+    {binary_ctor, Values} = unwrap_form(Form),
+    Bits = lfmt_pe_lfe_bits:size_bits({syntax, [lowered_bit_expr(V) || V <- Values]}),
+    Bits rem 8 =:= 0.
+
+lowered_bit_expr(Form) ->
+    case unwrap_form(Form) of
+        {int, N} -> {literal, N};
+        {float, F} -> {literal, F};
+        {binary, B} -> {literal, B};
+        {str, Bytes} -> {literal, binary_to_list(Bytes)};
+        {sym, Name} -> {symbol, Name};
+        {list, Values} -> {list, [lowered_bit_expr(V) || V <- Values]};
+        {call, Values} -> {list, [lowered_bit_expr(V) || V <- Values]};
+        {quote, Datum} -> {list, [{symbol, <<"quote">>}, lowered_bit_expr(Datum)]};
+        {binary_ctor, Values} -> {constructor, [lowered_bit_expr(V) || V <- Values]};
+        Other -> {opaque, Other}
     end.
 
 lowered_integer(Form) ->
