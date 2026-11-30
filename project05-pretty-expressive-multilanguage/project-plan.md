@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.12 — 2026-11-30**. Operator-approved refocus: deliver an
+> Plan of record **v1.13 — 2026-11-30**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -86,7 +86,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc6-javascript` | JavaScript lexer/parser, frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
-| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active; portable-test prerequisite integrated/green; supported encoding02 independently closed locally46dc120, boundary policy03/UAT inputs pending | arc2 fidelity; arc3 integration |
+| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active;01/02 integrated/green46dc120; common literal04 draft, full03/07 policies and UAT inputs pending | arc2 fidelity; arc3 integration |
 | `arc08-pe-default` | Provider engine selection for UAT, dependency adoption and accepted PE default migration, retaining Fezzik choice | Planned at project scale; stage selection before UAT sign-off and default change after it | arc3; arc2 safety; arc07 examples/sign-off; rebar3_lfe coordination |
 
 Arc07 is now opened under renewed whole-arc Autonomous authority2026-11-30.
@@ -129,10 +129,16 @@ fixture scope. The completed arc2 run stopped at its authorized endpoint.
 On2026-11-30 the Operator renewed the same selected CDC/CC settings for the
 whole arc07. Its first scoped repair730fbb2 is independently accepted and
 integrated; actual Linux CI46379966588 passes all six jobs. Source encoding02
-is independently closed at local46dc120 (6/6, CDC retrospective), delivering
+is independently closed at46dc120 (6/6, CDC retrospective), delivering
 supported binary/symbol/funref normalization with native579/generated/cold35
 and no-LFE production proof. Its final895 tested tree is unchanged after
 authorized local credit-message correction; original rejected pins/ref retained.
+Root integrated/pushed exact46dc+planning1383190; actual supported CI46396270005
+passes all6 jobs. Root owns current user's accepted-increment integration/CI;
+CDC/CC remain local source work, with no external-action authority of their own.
+Standard literal/bitstring/constant-doc04 is the next source-grounded common
+increment under both pending evaluation choices; full AF8 contract07 remains
+explicitly held, not adopted by assumption. Draft04 is unissued until readiness.
 Unicode-char lexical
 coupling has an explicit later03 owner and pending Operator region/input-mode
 policy. Full AF-10 remains open. Explicit style examples/verdict and AF-8
@@ -175,6 +181,12 @@ both interpretations independently. Arc07 owns the file-encoding/normalization
 contract before default; no required current failure is waived.
 
 ## Version History
+
+- **v1.13 —2026-11-30** (arc07 integration/common04 decomposition). Root pushed
+  accepted46dc and planning1383190; actual supported CI46396270005 all6 success.
+  Source-grounded common literal04 proceeds before pending03/07 choices, with
+  full constructor-evaluation07 preserving AF8 closure obligation. No chosen
+  narrowed final contract, extra language/default/provider or CDC remote action.
 
 - **v1.12 —2026-11-30** (arc07 supported encoding02 close). Record independent
   ACCEPT46dc120, all6 rows/CDC retrospective, native579/generated/cold35 and

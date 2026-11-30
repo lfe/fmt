@@ -1,9 +1,10 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.6, opened2026-11-30. Status active; slice01 and supported source-
+Plan v1.7, opened2026-11-30. Status active; slice01 and supported source-
 encoding02 independently closed. Current clean source46dc120, same895 tested
-tree after authorized local metadata-only credit repair. Project05 v1.12
-records this complete arc in the same Autonomous Mode.
+tree after authorized local metadata-only credit repair. Project05 v1.13
+records this complete arc in the same Autonomous Mode. Supported02 is now
+integrated/pushed by root; actual46dc CI46396270005 passes all6 jobs.
 
 ## Outcome, ownership and endpoint
 
@@ -15,13 +16,14 @@ fresh independent selected-CDC composition gate. Tests do not supply Duncan's
 personal style verdict. Stop at this arc endpoint; unresolved Operator inputs
 hold only their dependent work. No arc08 implementation/default/provider
 mutation, merge/push/publication or other languages are authorized by this arc.
-Root separately owns CI and any expressly authorized baseline integration.
+Root separately owns CI and the user's current accepted-increment integration;
+CDC/CC authority remains local work, never an independent push/merge permission.
 
 | Role/context | Selected built-in Codex settings | Authority |
 | --- | --- | --- |
 | CDC /root/arc2_cdc | gpt-6.1-sol/high | source-grounded design, planning/index, independent CC acceptance, assembly |
 | CC /root/arc2_cdc/arc2_cc | gpt-6-luna/high | issued implementation/self-check; exclusive source/index/build while assigned |
-| Read-only packet advisory /root/arc2_cdc/width_packet_review | gpt-6.1-sol/high | routine draft02 review for byte-span/semantic-value/lexical phase risk; no builds, writes or design authority |
+| Read-only packet advisory /root/arc2_cdc/width_packet_review | gpt-6.1-sol/high | routine draft02 byte-span review; now draft04 constant-CST/lowered-role/nonbyte/encoding interaction risk review; no builds, writes or design authority, never the fresh final arc gate |
 | Fresh composition reviewer, assigned at closure | gpt-6.1-sol/high | different fresh context; independent composition, no self-signoff |
 
 Operator renewed the same explicit settings and whole-arc authority2026-11-30;
@@ -30,8 +32,9 @@ binding; preserve all issued cc-prompt-iterationNN.md. Source task directory
 retains its historical name /Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity,
 branch codex/lfmt-arc07-uat, clean intake47e6779863db15a477c690acdb764adc5ae30743.
 Planning worktree .worktrees/planning, branch planning, clean intake
-79cf3c9b50878a22178ed4a7ccbb48cad1feeb55. Protected owner release47e6779 is
-pushed and must not be edited/built here. CDC owns both until explicit CC
+79cf3c9b50878a22178ed4a7ccbb48cad1feeb55. Original protected owner release47e
+was pushed at intake; current root-owned release46dc is clean/pushed with green
+CI46396270005. Do not edit/build there. CDC owns both task worktrees until explicit CC
 source handoff; only named Intake/dated close writes may coexist in planning.
 No concurrent builds/acceptance on mutable input. Every source/planning commit
 must carry both exact Co-authored-by trailers in current AGENTS.md.
@@ -49,9 +52,10 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | 01 portable-test-scratch | Three existing test helpers run with TMPDIR unset on supported Unix CI; no production change | Newly observed release CI prerequisite; exact change and native independent acceptance before root's bounded integration |
 | 02 source-encoding | Supported nonASCII binary/symbol/funref normalization preserves both readable modes; Unicode-character error explicit | Exact leaf spelling/physical spans/shared audit; AF-10 partial |
 | 03 encoding-boundaries | Approved source-region or encoding-mode policy handles Unicode-character lexical coupling | Explicit Operator decision; actual #\\éx differs in token population across reader modes; AF-10 remaining |
-| 04 binary-constructors | Rich bit-segment formatting/value-bridge contract is usable and explicitly dependency-free | AF-8 full-reader evaluation boundary decision; current public source already preserves ordinary rich constructors |
+| 04 binary-constructors | Standard literal bit-spec bridge, bitstring serialization and constant-doc/body public repairs | Common capability under BOTH pending full-evaluation options; author-ready before issue, no full AF8 closure |
 | 05 datum-comments | Preserve #; discarded syntax, nested comments, terminal placement and repeat bytes | AF-9 syntax-preservation/projection oracle; pinned2.2.2 reader rejects #; |
 | 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
+| 07 constructor-evaluation | Resolve full AF8 evaluation/unsupported contract and compose with standard literal04 | Explicit Operator choice still held; standard common04 does not adopt a narrowed final contract |
 
 Slice01 is accepted/integrated with green Linux CI; slice02 is independently
 accepted locally at46dc120, all6 rows/retrospective. Later names/sizing may be refined from
@@ -104,6 +108,16 @@ No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
+
+- v1.7 —2026-11-30: root integrated/pushed accepted46dc and planning1383190;
+  actual CI https://github.com/lfe/fmt/actions/runs/46396270005 all6 jobs pass.
+  Root carries current user accepted-increment integration authority; CDC/CC
+  still local only. Author source queries show common literal/bitstring/docs04
+  is independently useful under both full AF8 options, root explicitly directs
+  its ready execution. Open draft04; preserve full evaluation07 as held before
+  AU3 closure rather than silently narrowing final contract.03 policy and UAT
+  input/verdict unchanged. Read-only selected-CDC advisory reviews named
+  constant/lowered/nonbyte/encoding seam before issue; no extra source staff.
 
 - v1.6 —2026-11-30: close supported encoding02 at46dc120,6/6 and CDC
   retrospective, three passes/two refinements. Final native/generated/cold/

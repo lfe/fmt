@@ -264,3 +264,8 @@ full AF10/AU2 open; richer#B/#;/Operator conventions/composition still due.
 No default/provider/other-language/remote change or personal style approval.
 Three passes/two refinements of cap5, metadata correction consumes no pass.
 
+Root follow-through after local acceptance: exact46dc integrated/pushed with
+planning1383190; actual CI46396270005 all6 supported jobs success, linked in
+closing-report. Root-verified remote evidence, not a relabelled local matrix.
+Full AF10/AU2 stays open; no test/behavior/source change after this acceptance.
+

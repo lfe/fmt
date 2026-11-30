@@ -10,6 +10,14 @@ CDC retrospective: cdc-retrospective.md. Supported leaf normalization delivered
 locally; full AF10/AU2/03 policy, richer#B/#;, UAT and fresh arc gate remain open.
 No provider/default/remote integration or personal style verdict is implied.
 
+Root integration follow-through2026-11-30, after local close: accepted46dc120
+and planning1383190 were atomically pushed under the user's current integration
+instruction. Protected release clean46dc, no owner build. Actual supported
+matrix https://github.com/lfe/fmt/actions/runs/46396270005 succeeds all6 jobs
+(OTP27/28/29,28 Dialyzer,Rust,differential). Root verified remote evidence;
+CDC did not run Linux. This supersedes only the earlier local-only delivery
+state, not its historical evidence. Full AF10/AU2/03 and Operator UAT remain open.
+
 ## Assignment, source pin and ownership
 
 Initial source pass1/cap5, selected built-in Codex gpt-6-luna/high; no model
