@@ -11,11 +11,13 @@
     run_messenger/0,
     run_ring/0,
     run_script/1,
+    run_formatted/3,
     prepare_mnesia/0,
     stop_pid/1
 ]).
 
 -define(TIMEOUT, 10000).
+-define(FORMATTED_CHILD_TIMEOUT, 300000).
 
 -spec assert(term(), term()) -> term().
 assert(false, Expression) -> ct:fail({false_assertion, Expression});
@@ -217,6 +219,338 @@ script_run(Path, Args) ->
     {0, Output} = run_port(Path, Args, <<>>, 15000),
     Output.
 
+-spec run_formatted(string(), [string()], string()) -> ok.
+run_formatted(ExamplesRoot0, Files, Scratch0) ->
+    ExamplesRoot = filename:absname(ExamplesRoot0),
+    Scratch = filename:absname(Scratch0),
+    ok = validate_formatted_population(ExamplesRoot, Files),
+    Inputs = snapshot_examples(ExamplesRoot, Files),
+    lists:foreach(
+        fun(Engine) -> run_formatted_engine(Engine, ExamplesRoot, Files, Inputs, Scratch) end,
+        [fezzik, pe]
+    ),
+    ok = verify_input_snapshot(ExamplesRoot, Inputs),
+    ok.
+
+validate_formatted_population(ExamplesRoot, Files) ->
+    ok = validate_examples_population(ExamplesRoot, Files),
+    ExpectedModules = lists:sort([Name || Name <- Files, filename:extension(Name) =:= ".lfe"]),
+    ActualModules = lists:sort([
+        filename:basename(Path)
+     || Path <- filelib:wildcard(filename:join(ExamplesRoot, "*.lfe")), filelib:is_file(Path)
+    ]),
+    case {length(Files), length(ExpectedModules), length(Files) - length(ExpectedModules)} of
+        {22, 20, 2} -> ok;
+        Counts -> erlang:error({formatted_population_counts_mismatch, Counts})
+    end,
+    case ActualModules =:= ExpectedModules of
+        true -> ok;
+        false -> erlang:error({uncovered_lfe_modules, ExpectedModules, ActualModules})
+    end.
+
+validate_examples_population(ExamplesRoot, Files) ->
+    case filelib:is_dir(ExamplesRoot) of
+        true -> ok;
+        false -> erlang:error({missing_examples_root, ExamplesRoot})
+    end,
+    Missing = [Name || Name <- Files, not filelib:is_file(filename:join(ExamplesRoot, Name))],
+    case {Files, Missing} of
+        {[], _} -> erlang:error(empty_examples_selection);
+        {_, []} -> ok;
+        _ -> erlang:error({missing_examples, Missing})
+    end.
+
+snapshot_examples(ExamplesRoot, Files) ->
+    [snapshot_example(ExamplesRoot, Name) || Name <- Files].
+
+snapshot_example(ExamplesRoot, Name) ->
+    Path = filename:join(ExamplesRoot, Name),
+    {ok, #file_info{mode = FullMode}} = file:read_file_info(Path),
+    {ok, Bytes} = file:read_file(Path),
+    case Bytes of
+        <<>> -> erlang:error({empty_example_input, Name, Path});
+        _ -> ok
+    end,
+    Mode = FullMode band 8#7777,
+    case is_script(Name) andalso (Mode band 8#111) =:= 0 of
+        true -> erlang:error({script_not_executable, Name, Path, Mode});
+        false -> #{name => Name, path => Path, bytes => Bytes, mode => Mode}
+    end.
+
+run_formatted_engine(Engine, ExamplesRoot, Files, Inputs, Scratch) ->
+    Tree = filename:join(Scratch, atom_to_list(Engine)),
+    ok = file:make_dir(Tree),
+    io:format("Formatting selected population with ~p into ~s (~B files).~n", [
+        Engine, Tree, length(Files)
+    ]),
+    lists:foreach(
+        fun(Input) -> format_selected_example(Engine, Input, Tree, Scratch) end,
+        Inputs
+    ),
+    io:format("~p output tree is complete: ~s (~B/~B files).~n", [
+        Engine, Tree, length(Inputs), length(Files)
+    ]),
+    ok = verify_input_snapshot(ExamplesRoot, Inputs),
+    run_selected_tree(Engine, Tree),
+    ok.
+
+format_selected_example(Engine, Input, Tree, Scratch) ->
+    Name = maps:get(name, Input),
+    SourceBytes = maps:get(bytes, Input),
+    Mode = maps:get(mode, Input),
+    SourcePath = maps:get(path, Input),
+    {Envelope, Body} = example_body(Name, SourceBytes, Engine, SourcePath),
+    {InputProjectionPath, OutputProjectionPath} = projection_paths(
+        Engine, Name, SourcePath, Tree, Scratch
+    ),
+    case is_script(Name) of
+        true ->
+            ok = write_stage_file(InputProjectionPath, Body, Mode, Engine, Name, script_body_input);
+        false ->
+            ok
+    end,
+    OutputBody = formatted_body(Engine, Name, Body, format),
+    OutputPath = filename:join(Tree, Name),
+    OutputBytes = <<Envelope/binary, OutputBody/binary>>,
+    ok = write_stage_file(OutputPath, OutputBytes, Mode, Engine, Name, write_output),
+    case is_script(Name) of
+        true ->
+            ok = write_stage_file(
+                OutputProjectionPath, OutputBody, Mode, Engine, Name, script_body_output
+            );
+        false ->
+            ok
+    end,
+    compare_source_projection(
+        Engine, Name, InputProjectionPath, OutputProjectionPath
+    ),
+    Repeated = formatted_body(Engine, Name, OutputBody, repeat_format),
+    case Repeated =:= OutputBody of
+        true -> ok;
+        false -> fail_stage(Engine, Name, repeat_format, non_idempotent_output, OutputPath)
+    end.
+
+example_body(Name, Bytes, Engine, Path) ->
+    case is_script(Name) of
+        false ->
+            {<<>>, Bytes};
+        true ->
+            case take_script_envelope(Bytes, 3, []) of
+                {ok, Envelope, Body} when Body =/= <<>> ->
+                    case valid_script_envelope(Envelope) of
+                        true -> {Envelope, Body};
+                        false -> fail_stage(Engine, Name, script_envelope, malformed_envelope, Path)
+                    end;
+                {ok, Envelope, <<>>} ->
+                    fail_stage(Engine, Name, script_envelope, empty_body, Path),
+                    {Envelope, <<>>};
+                {error, Reason} ->
+                    fail_stage(Engine, Name, script_envelope, Reason, Path)
+            end
+    end.
+
+take_script_envelope(Bytes, 0, Acc) ->
+    {ok, iolist_to_binary(lists:reverse(Acc)), Bytes};
+take_script_envelope(Bytes, Remaining, Acc) ->
+    case binary:match(Bytes, <<"\n">>) of
+        {Position, 1} ->
+            LineSize = Position + 1,
+            Line = binary:part(Bytes, 0, LineSize),
+            Rest = binary:part(Bytes, LineSize, byte_size(Bytes) - LineSize),
+            take_script_envelope(Rest, Remaining - 1, [Line | Acc]);
+        nomatch ->
+            {error, {incomplete_envelope_lines, Remaining}}
+    end.
+
+valid_script_envelope(Envelope) ->
+    case binary:split(Envelope, <<"\n">>, [global]) of
+        [Shebang, EditorMode, EmulatorFlags, <<>>] ->
+            has_prefix(Shebang, <<"#!">>) andalso
+                has_prefix(EditorMode, <<";; -*- mode:">>) andalso
+                has_prefix(EmulatorFlags, <<";;!">>);
+        _ ->
+            false
+    end.
+
+has_prefix(Bytes, Prefix) when byte_size(Bytes) >= byte_size(Prefix) ->
+    binary:part(Bytes, 0, byte_size(Prefix)) =:= Prefix;
+has_prefix(_Bytes, _Prefix) ->
+    false.
+
+projection_paths(Engine, Name, SourcePath, Tree, Scratch) ->
+    case is_script(Name) of
+        false ->
+            {SourcePath, filename:join(Tree, Name)};
+        true ->
+            VerifyRoot = filename:join([Scratch, "verify", atom_to_list(Engine)]),
+            InputPath = filename:join([VerifyRoot, "input", Name ++ ".body"]),
+            OutputPath = filename:join([VerifyRoot, "output", Name ++ ".body"]),
+            ok = ensure_parent(InputPath),
+            ok = ensure_parent(OutputPath),
+            {InputPath, OutputPath}
+    end.
+
+compare_source_projection(Engine, Name, InputPath, OutputPath) ->
+    Input = lfmt_pe_fidelity_tests:source_projection(InputPath),
+    Output = lfmt_pe_fidelity_tests:source_projection(OutputPath),
+    require_projection_ready(Engine, Name, input, InputPath, Input),
+    require_projection_ready(Engine, Name, output, OutputPath, Output),
+    require_same_projection(Engine, Name, comments, Input, Output, InputPath, OutputPath),
+    require_same_projection(Engine, Name, comment_count, Input, Output, InputPath, OutputPath),
+    require_same_projection(Engine, Name, cst_roles, Input, Output, InputPath, OutputPath),
+    lists:foreach(
+        fun(Field) ->
+            compare_reader_forms(Engine, Name, Field, Input, Output, InputPath, OutputPath)
+        end,
+        [utf8_reader, compiler_reader, byte_proxy_reader]
+    ),
+    ok.
+
+require_projection_ready(Engine, Name, Which, Path, Projection) ->
+    case {maps:get(ready, Projection, false), maps:get(errors, Projection, missing)} of
+        {true, []} -> ok;
+        Other -> fail_stage(Engine, Name, projection, {Which, Path, Other}, Path)
+    end.
+
+require_same_projection(Engine, Name, Field, Input, Output, InputPath, OutputPath) ->
+    InputValue = maps:get(Field, Input),
+    OutputValue = maps:get(Field, Output),
+    case InputValue =:= OutputValue of
+        true ->
+            ok;
+        false ->
+            fail_stage(
+                Engine,
+                Name,
+                projection,
+                {field_mismatch, Field, InputValue, OutputValue},
+                {InputPath, OutputPath}
+            )
+    end.
+
+compare_reader_forms(Engine, Name, Field, Input, Output, InputPath, OutputPath) ->
+    {ok, InputForms} = maps:get(Field, Input),
+    {ok, OutputForms} = maps:get(Field, Output),
+    NormalInput = normalize_reader_forms(Engine, InputForms),
+    NormalOutput = normalize_reader_forms(Engine, OutputForms),
+    case NormalInput =:= NormalOutput of
+        true ->
+            ok;
+        false ->
+            fail_stage(
+                Engine,
+                Name,
+                projection,
+                {reader_mismatch, Field},
+                {InputPath, OutputPath}
+            )
+    end.
+
+normalize_reader_forms(pe, Forms) ->
+    Forms;
+normalize_reader_forms(fezzik, Forms) ->
+    [normalize_top_level_form(Form) || Form <- Forms].
+
+normalize_top_level_form([defmodule, Name | Decls]) ->
+    [defmodule, Name | [normalize_module_declaration(Decl) || Decl <- Decls]];
+normalize_top_level_form(Form) ->
+    Form.
+
+normalize_module_declaration([export | _] = Decl) ->
+    lfmt_fezzik_SUITE:normalize_module_decls(Decl);
+normalize_module_declaration([import | _] = Decl) ->
+    lfmt_fezzik_SUITE:normalize_module_decls(Decl);
+normalize_module_declaration(Decl) ->
+    Decl.
+
+formatted_body(Engine, Name, Body, Stage) ->
+    try lfmt:format(lfmt:new(#{engine => Engine, language => lfe}), Body) of
+        {ok, Chardata} ->
+            try unicode:characters_to_binary(Chardata) of
+                Binary when is_binary(Binary) -> Binary;
+                Other -> fail_stage(Engine, Name, Stage, {invalid_chardata, Other}, undefined)
+            catch
+                Class:Reason ->
+                    fail_stage(Engine, Name, Stage, {encoding_failure, Class, Reason}, undefined)
+            end;
+        {error, Reason} ->
+            fail_stage(Engine, Name, Stage, {formatter_error, Reason}, undefined);
+        Other ->
+            fail_stage(Engine, Name, Stage, {invalid_formatter_response, Other}, undefined)
+    catch
+        Class:Reason:Stack ->
+            erlang:error({formatted_example_failure, Engine, Name, Stage, {Class, Reason, Stack}})
+    end.
+
+write_stage_file(Path, Bytes, Mode, Engine, Name, Stage) ->
+    case file:write_file(Path, Bytes) of
+        ok ->
+            case file:change_mode(Path, Mode) of
+                ok -> ok;
+                Error -> fail_stage(Engine, Name, Stage, {change_mode, Error}, Path)
+            end;
+        Error ->
+            fail_stage(Engine, Name, Stage, {write_file, Error}, Path)
+    end.
+
+ensure_parent(Path) ->
+    filelib:ensure_dir(Path).
+
+verify_input_snapshot(ExamplesRoot, Inputs) ->
+    lists:foreach(
+        fun(Input) ->
+            Name = maps:get(name, Input),
+            Path = filename:join(ExamplesRoot, Name),
+            {ok, CurrentBytes} = file:read_file(Path),
+            {ok, #file_info{mode = CurrentMode}} = file:read_file_info(Path),
+            ExpectedBytes = maps:get(bytes, Input),
+            ExpectedMode = maps:get(mode, Input),
+            case {CurrentBytes =:= ExpectedBytes, CurrentMode band 8#7777 =:= ExpectedMode} of
+                {true, true} -> ok;
+                Other -> erlang:error({source_examples_changed, Name, Path, Other})
+            end
+        end,
+        Inputs
+    ),
+    ok.
+
+run_selected_tree(Engine, Tree) ->
+    Es =
+        case os:find_executable("escript") of
+            false -> erlang:error(escript_executable_not_found);
+            Path -> filename:absname(Path)
+        end,
+    Launcher = filename:join(project_root(), "test/run_examples.escript"),
+    TreePath = filename:absname(Tree),
+    io:format("Running ~p formatted tree through a fresh accepted-suite VM: ~s~n", [
+        Engine, TreePath
+    ]),
+    {Status, Output} = run_port(
+        Es, [Launcher], <<>>, ?FORMATTED_CHILD_TIMEOUT, [{"EXAMPLES_ROOT", TreePath}]
+    ),
+    io:format("Fresh ~p consumer output for ~s:~n~s~n", [Engine, TreePath, Output]),
+    case Status of
+        0 ->
+            require_output(
+                Output,
+                [
+                    <<"Complete selected case list before outcomes (42):">>,
+                    <<"Common Test result: {42,0,{0,0}}">>,
+                    <<"Loaded selected suite from">>
+                ],
+                {formatted_tree, Engine, TreePath}
+            );
+        _ ->
+            erlang:error({formatted_tree_consumer_failed, Engine, TreePath, Status, Output})
+    end.
+
+fail_stage(Engine, Name, Stage, Reason, Path) ->
+    erlang:error({formatted_example_failure, Engine, Name, Stage, Path, Reason}).
+
+is_script("sample-lfe-shellscript") -> true;
+is_script("sample-lfescript") -> true;
+is_script(_Name) -> false.
+
 -spec run_http(string()) -> ok.
 run_http(Name) when Name =:= "http-sync"; Name =:= "http-async" ->
     Module = module_for(Name ++ ".lfe"),
@@ -406,6 +740,9 @@ stop_pid(Pid) when is_pid(Pid) ->
     end.
 
 run_port(Executable, Args, Input, Timeout) ->
+    run_port(Executable, Args, Input, Timeout, []).
+
+run_port(Executable, Args, Input, Timeout, ExtraEnv) ->
     Port = open_port({spawn_executable, Executable}, [
         binary,
         exit_status,
@@ -414,7 +751,7 @@ run_port(Executable, Args, Input, Timeout) ->
         use_stdio,
         {args, Args},
         {cd, scratch_root()},
-        {env, child_env()}
+        {env, child_env(ExtraEnv)}
     ]),
     try
         case Input of
@@ -598,18 +935,22 @@ erl_args(Args) ->
     Paths = [P || P <- code:get_path(), filename:pathtype(P) =:= absolute],
     ["-pa" | Paths] ++ Args.
 
-child_env() ->
+child_env(ExtraEnv) ->
     Bin = filename:join(lfe_root(), "bin"),
     Libs = [filename:join(P, "ebin") || P <- dependency_roots()],
     ERLLibs = string:join([lfe_root() | dependency_roots()], ":"),
     ErlBin = filename:dirname(erl_executable()),
-    [
+    BaseEnv = [
         {"ERL_LIBS", ERLLibs},
-        {"ERL_FLAGS", "-setcookie lfmt_owned_examples"},
+        %% The copied script retains -sname metadata; keep its distribution listener local.
+        {"ERL_FLAGS",
+            "-setcookie lfmt_owned_examples -kernel inet_dist_use_interface '{127,0,0,1}'"},
         {"REBAR_PROFILE", "test"},
         {"PATH", string:join([Bin, ErlBin, "/usr/bin", "/bin"], ":")},
         {"LFMT_TEST_EBINS", string:join(Libs, ":")}
-    ].
+    ],
+    ExtraKeys = [Name || {Name, _Value} <- ExtraEnv],
+    [{Name, Value} || {Name, Value} <- BaseEnv, not lists:member(Name, ExtraKeys)] ++ ExtraEnv.
 
 dependency_roots() ->
     filelib:wildcard(filename:join([project_root(), "_build", "test", "lib", "*"])).

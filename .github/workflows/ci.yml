@@ -41,6 +41,14 @@ jobs:
       run: DEBUG=1 rebar3 --version
     - name: Compile
       run: make compile
+    - name: Run owned LFE examples
+      env:
+        TMPDIR: ${{ runner.temp }}
+      run: make examples
+    - name: Run formatted LFE examples
+      env:
+        TMPDIR: ${{ runner.temp }}
+      run: make examples-formatted
     - name: Xref Checks
       run: make xref
     - name: Proper Tests
@@ -49,6 +57,14 @@ jobs:
       run: make ct
     - name: Run Unit Tests
       run: make eunit
+    - name: Upload example diagnostics
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: fmt-examples-otp-${{ matrix.otp_version }}-diagnostics
+        path: ${{ runner.temp }}/fmt-examples-*
+        if-no-files-found: ignore
+        retention-days: 7
     # Coverage gate is an explicit arc deferral (running-recommendations A1-R005);
     # wire `--min_coverage` once the coverage slice lands.
     # - name: Test Coverage

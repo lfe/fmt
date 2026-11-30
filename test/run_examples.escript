@@ -12,23 +12,7 @@ main([]) ->
         Files = selected_files(),
         ok = validate_population(ExamplesRoot, Files),
         Cases = expected_cases(),
-        io:format("Selected examples root: ~s~n", [ExamplesRoot]),
-        io:format("Selected corpus before outcomes (~B files):~n  ~s~n", [
-            length(Files), string:join(Files, "\n  ")
-        ]),
-        io:format("Corpus counts: 20 LFE modules, 2 executable scripts.~n"),
-        Added = [guessing_game_functional, guessing_game2_functional,
-            http_async_functional, http_sync_functional],
-        Inherited = [Case || Case <- Cases, not lists:member(Case, Added)],
-        io:format("Inherited upstream cases before outcomes (~B):~n  ~s~n", [
-            length(Inherited), string:join([atom_to_list(C) || C <- Inherited], "\n  ")
-        ]),
-        io:format("Added runtime cases before outcomes (~B):~n  ~s~n", [
-            length(Added), string:join([atom_to_list(C) || C <- Added], "\n  ")
-        ]),
-        io:format("Complete selected case list before outcomes (~B):~n  ~s~n", [
-            length(Cases), string:join([atom_to_list(C) || C <- Cases], "\n  ")
-        ]),
+        report_population(ExamplesRoot, Files, Cases),
         Scratch = make_scratch(),
         true = os:putenv("EXAMPLES_ROOT", ExamplesRoot),
         true = os:putenv("LFMT_EXAMPLES_SCRATCH", Scratch),
@@ -50,9 +34,60 @@ main([]) ->
                 [OuterClass, OuterReason, OuterStack]),
             halt(1)
     end;
+main(["formatted"]) ->
+    try
+        Root = project_root(),
+        ok = file:set_cwd(Root),
+        add_test_profile_paths(Root),
+        ExamplesRoot = selected_examples_root(Root),
+        Files = selected_files(),
+        Cases = expected_cases(),
+        report_population(ExamplesRoot, Files, Cases),
+        Scratch = make_scratch(),
+        true = os:putenv("EXAMPLES_ROOT", ExamplesRoot),
+        true = os:putenv("LFMT_EXAMPLES_SCRATCH", Scratch),
+        try lfmt_examples:run_formatted(ExamplesRoot, Files, Scratch) of
+            ok ->
+                ok = file:del_dir_r(Scratch),
+                io:format("Both formatted example trees passed; owned output removed.~n"),
+                halt(0)
+        catch
+            Class:Reason:Stack ->
+                io:format(standard_error,
+                    "Formatted examples failed (~p:~p). Scratch and child diagnostics retained at ~s~n~p~n",
+                    [Class, Reason, Scratch, Stack]),
+                halt(1)
+        end
+    catch
+        OuterClass:OuterReason:OuterStack ->
+            io:format(standard_error,
+                "Formatted examples preflight failed (~p:~p).~n~p~n",
+                [OuterClass, OuterReason, OuterStack]),
+            halt(1)
+    end;
 main(_Args) ->
-    io:format(standard_error, "usage: make examples [EXAMPLES_ROOT=/absolute/path]~n", []),
+    io:format(standard_error,
+        "usage: make examples [EXAMPLES_ROOT=/absolute/path] | make examples-formatted~n", []),
     halt(2).
+
+report_population(ExamplesRoot, Files, Cases) ->
+    io:format("Selected examples root: ~s~n", [ExamplesRoot]),
+    io:format("Selected corpus before outcomes (~B files):~n  ~s~n", [
+        length(Files), string:join(Files, "\n  ")
+    ]),
+    io:format("Corpus counts: 20 LFE modules, 2 executable scripts.~n"),
+    Added = [guessing_game_functional, guessing_game2_functional,
+        http_async_functional, http_sync_functional],
+    Inherited = [Case || Case <- Cases, not lists:member(Case, Added)],
+    io:format("Inherited upstream cases before outcomes (~B):~n  ~s~n", [
+        length(Inherited), string:join([atom_to_list(C) || C <- Inherited], "\n  ")
+    ]),
+    io:format("Added runtime cases before outcomes (~B):~n  ~s~n", [
+        length(Added), string:join([atom_to_list(C) || C <- Added], "\n  ")
+    ]),
+    io:format("Complete selected case list before outcomes (~B):~n  ~s~n", [
+        length(Cases), string:join([atom_to_list(C) || C <- Cases], "\n  ")
+    ]).
 
 project_root() ->
     Script = filename:absname(escript:script_name()),

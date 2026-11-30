@@ -1,4 +1,4 @@
-.PHONY: all compile clean test eunit ct proper xref dialyzer examples \
+.PHONY: all compile clean test eunit ct proper xref dialyzer examples examples-formatted \
         format format-check \
         oracle oracle-fmt oracle-clippy oracle-build oracle-test diff-oracle \
         check ci console help
@@ -34,6 +34,10 @@ examples:
 	@$(REBAR) as test compile
 	@EXAMPLES_ROOT="$(EXAMPLES_ROOT)" escript test/run_examples.escript
 
+examples-formatted:
+	@$(REBAR) as test compile
+	@EXAMPLES_ROOT="$(EXAMPLES_ROOT)" escript test/run_examples.escript formatted
+
 eunit:
 	@$(REBAR) as test eunit
 
@@ -44,7 +48,7 @@ proper:
 	@$(REBAR) as test do compile, proper --regressions
 
 # All Erlang tests, in CI order (compile happens first).
-test: compile proper ct eunit
+test: compile examples examples-formatted proper ct eunit
 	@echo "Erlang tests passed."
 
 ## === Erlang formatting (NOT a CI gate — see note in `check`) ===
@@ -107,8 +111,9 @@ help:
 	@echo "$(APP_NAME) v$(APP_VERSION) - Available targets:"
 	@echo "  make compile       - Compile the project"
 	@echo "  make clean         - Clean build artifacts"
-	@echo "  make test          - Run all Erlang tests (proper, ct, eunit)"
+	@echo "  make test          - Run Erlang tests plus original and formatted example gates"
 	@echo "  make examples      - Compile and run the owned LFE examples (EXAMPLES_ROOT selects another tree)"
+	@echo "  make examples-formatted - Format all examples with Fezzik and PE, then compile and run both output trees"
 	@echo "  make xref          - Run xref analysis"
 	@echo "  make dialyzer      - Run Dialyzer"
 	@echo "  make format        - Format Erlang source (erlfmt, in place)"

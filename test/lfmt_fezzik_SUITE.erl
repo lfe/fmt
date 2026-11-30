@@ -3,6 +3,8 @@
 -include_lib("common_test/include/ct.hrl").
 -include_lib("stdlib/include/assert.hrl").
 
+-export([normalize_module_decls/1]).
+
 %% CT callbacks
 -export([all/0, groups/0, init_per_suite/1, end_per_suite/1]).
 
@@ -755,6 +757,7 @@ assert_ast_equiv(Input) ->
 %% normalize_module_decls: sort export entries to a canonical order so the
 %% AST oracle is order-insensitive for (export …) entries only (A7·S5b).
 %% Uses norm_list/1 to handle improper lists (dotted pairs in LFE AST).
+-spec normalize_module_decls(term()) -> term().
 normalize_module_decls([export | Entries]) ->
     [export | normalize_export_entries(Entries)];
 normalize_module_decls([import | Clauses]) ->
