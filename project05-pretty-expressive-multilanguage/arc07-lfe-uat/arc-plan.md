@@ -1,10 +1,11 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.19, opened2026-11-30. ACTIVE, not closed.01/02/common04 and bounded
+Plan v1.20, opened2026-11-30. ACTIVE, not closed.01/02/common04 and bounded
 datum05 independently closed locally; accepted task sourcebe317ca clean,
 planning/source ownership CDC, no new native work. Protected root releasebe317
 is integrated/pushed, actual all6 greenCI46451026015.
-Project05 v1.20 retains this whole arc in the same Autonomous configuration.
+Project05 v1.21 retains this arc's recorded Autonomous configuration and adds
+Arc09's executable corpus as the next infrastructure work before conventions.
 Full03/07 policy decisions and06 personal preferences/UAT remain unanswered;
 fresh independent arc composition and final close/retro remain OPEN.
 
@@ -57,7 +58,7 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | 03 encoding-boundaries | Approved source-region or encoding-mode policy handles Unicode-character lexical coupling | Explicit Operator decision; actual #\\éx differs in token population across reader modes; AF-10 remaining |
 | 04 binary-constructors | accepted-local ecf: standard literal bridge/tails/size-only docs plus portable test assertions | Review4/pass4 accepted; src identical fa8, root46429798948 all6 success; full07 held |
 | 05 datum-comments | CLOSED LOCAL ACCEPTbe317ca,6/6rows; actual public #; raw/ordinary/owners/terminal/live/repeat | independent canonical27+P01/default/native/full/gen/cold; root integrated be317/CI46451026015 all6 success; original native rejection explicit |
-| 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
+| 06 operator-conventions | Duncan's canonical owned examples become expected-output fixtures; public replay, convention repairs and Operator verdict | Arc09 functional infrastructure then Duncan's canonical edits; Arc08 provider selection before final real-provider UAT |
 | 07 constructor-evaluation | Resolve full AF8 evaluation/unsupported contract and compose with standard literal04 | Explicit Operator choice still held; standard common04 does not adopt a narrowed final contract |
 
 Slice01 is accepted/integrated with green Linux CI; slice02 is independently
@@ -423,3 +424,25 @@ https://github.com/lfe/fmt/actions/runs/46451026015 . Source05 needs no further
 source/native work. No remaining READY slice without missing03/07 policy and06
 preference/verdict inputs. Arc AU7/8 and final fresh composition/retrospective
 remain open; this update changes no scope/model/default/provider authority.
+
+## v1.20 — executable corpus handoff, 2026-11-30
+
+The Operator now wants to establish canonical form by editing an owned copy of
+LFE's examples, after copied/adapted compile/run tests work locally and in CI.
+[Arc09](../arc09-executable-examples/arc-plan.md) plans that infrastructure in
+two slices, including actual public Fezzik/PE output execution. It is the next
+infrastructure work; the earlier ready-endpoint statements above describe the
+pre-Arc09 state, not a requirement to settle style before building the corpus.
+
+Slice06 remains the conventions/UAT owner. After Arc09, use Duncan's edits as
+expected outputs, add meaningful differently formatted inputs and exact-byte/
+repeat regressions, and repair conventions against those expectations. Never
+derive desired layout from the formatter's own output or infer a personal
+verdict from compilation. Keep backend-specific acceptance explicit; functional
+checks for both engines do not require identical styles. The previous three
+preview candidates remain valid historical evidence, not canonical approval.
+
+Arc09 infrastructure can close before those edits. Formatter defects it exposes
+must retain exact failures and return here for separately scoped repair; do not
+hide them with corpus exclusions. AU5/AU6 remain open. Encoding03/evaluation07,
+the fresh final arc gate, and Arc08 provider/default sequencing remain unchanged.

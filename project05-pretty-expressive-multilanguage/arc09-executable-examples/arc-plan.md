@@ -1,0 +1,186 @@
+# Arc09 — executable LFE examples
+
+Plan v1.0 — 2026-11-30. **Planned; implementation not dispatched.**
+
+## Outcome and scope
+
+Give lfmt its own editable copy of LFE's examples, backed by compile/run tests
+locally and in CI. Duncan can then establish canonical formatting in real,
+working code, with a gate that catches changes which break its behaviour.
+
+The examples are an owned snapshot, not a mirror. Record initial provenance and
+retain copyright/licensing, but require no upstream synchronisation. Copy the
+upstream examples runner and adapt it into a trustworthy lfmt test suite rather
+than replacing its examples and checks with an unrelated synthetic corpus.
+
+In addition to testing the checked-in examples, test temporary copies produced
+through the public formatter API with explicit `fezzik` and `pe` selection.
+Otherwise a formatter regression could pass while only untouched input files
+were compiled. Functional success does not establish preferred formatting.
+
+## Place in Project05
+
+This arc is the next infrastructure work, before Arc07's canonical conventions
+and final UAT. Arc08 already names provider/default migration; preserve its ID.
+Numbering is stable identity, not execution order:
+
+`Arc09 corpus/gates → Duncan's canonical edits → Arc07 conventions/UAT`
+
+Arc08 provider selection still precedes final real-provider UAT; its default
+switch follows the accepted reader, conventions and integration gates. Arc09
+does not settle Arc07's encoding03 or constructor-evaluation07 policy questions.
+Its infrastructure preparation does not depend on those Operator answers.
+
+## Source-grounded intake
+
+Read-only inspection on 2026-11-30 established:
+
+- Local upstream source: `/Users/oubiwann/lab/lfe/lfe`, clean branch `develop`,
+  commit `0aa820e93bb592a821fe0a50b1db7e8926e56b30`. Its `examples/`
+  contains **22 files: 20 `.lfe` modules and two executable scripts**.
+- The runner is **`test/examples_SUITE.lfe`**, not the separate singular
+  `test/example_SUITE.lfe`. Its `all/0` selects **38 cases**: 20 compilation,
+  16 functional and two script cases. It includes `test/test_server.lfe`.
+- `test_server.lfe` defines `(defmacro line (expr) expr)`. Many upstream checks
+  merely evaluate equality, predicates or timeout comparisons. Returning false
+  does not fail Common Test. `test-pat` does enforce a pattern, but does not
+  repair the other checks. Import alone would therefore give false assurance.
+- `guessing-game`, `guessing-game2`, `http-sync` and `http-async` have only
+  compilation cases. The games read interactive input. HTTP needs bounded local
+  service fixtures; `http-async:get-pages/1` also calls external `plists:map/2`.
+  Cover these runtime gaps explicitly rather than calling them tested by compile.
+- Upstream `example-path` assumes a particular four-parent CT log directory.
+  Compilation does not explicitly load the just-built module. Script tests use
+  ambient `lfe`/`lfescript` and `os:cmd`, without checking child exit status.
+  Mnesia and process examples need isolated state and deterministic cleanup.
+- Source baseline is `be317ca526d53316c9709030f03ae4d0598ad6d9` on
+  `release/0.5.x`. lfmt has zero runtime dependencies and a test-only LFE
+  dependency (`~> 2.2`, previously resolved as 2.2.2). The local LFE develop
+  snapshot and the test compiler are distinct identities: compatibility is to
+  be demonstrated, not assumed or repaired by an implicit dependency upgrade.
+- `make test` currently runs compile, saved PropEr regressions, CT and EUnit;
+  `make check` adds xref/Dialyzer; `make ci` adds the Rust/differential gates.
+  CI's `core-builds` job instead calls individual Make targets on OTP27/28/29.
+  Updating only the `ci` Make target would leave that workflow ungated.
+- The public route is `lfmt:format(lfmt:new(#{engine => Engine,
+  language => lfe}), Source)`. Public handles currently accept engine/language,
+  not an invented width option. PC remains reserved.
+
+These are inspection findings, not executed test results. Revalidate the source
+pin, dependency resolution, worktree state and CI matrix before implementation.
+
+## Usable increments
+
+| Slice | Capability | Dependency / acceptance |
+| --- | --- | --- |
+| [01 owned-example-runner](slice01-owned-example-runner/slice-plan.md) | Owned snapshot plus adapted upstream suite; `make examples` compiles modules, runs behaviour assertions and executes scripts with reliable failure status | Fresh source intake; preserve all 22 inputs and account for all 38 inherited cases; close runtime gaps |
+| [02 formatter-ci-gates](slice02-formatter-ci-gates/slice-plan.md) | Public Fezzik/PE output is compiled and exercised too; native aggregates and supported-OTP CI enforce the gate; Duncan receives a safe canonical-edit workflow | Independently accepted slice01; no silent formatter failures, missing cases or compile-only substitutions |
+
+Both slices have plans and ledgers. Slice01 is the next opening; slice02 is a
+dependent plan to refine against the accepted runner. No CC prompt is issued by
+this planning change. Do not manufacture closing reports or acceptance evidence.
+
+## Intended source layout and commands
+
+Source deliverables belong in a source checkout, outside this planning branch:
+
+- `examples/`: copied example files with original executable modes; later the
+  Operator's canonical source. `examples/README.md` records the one-time source
+  SHA, licensing, how to run/edit the corpus and the module/script population.
+- `test/examples_SUITE.lfe` and its required adapted test support: preserve
+  upstream ancestry and explain substantive harness changes. Compile the suite
+  using the test-profile LFE compiler; keep generated BEAMs out of tracked test
+  directories and production build outputs.
+- A narrowly scoped test launcher under `test/` if needed to compile/load the
+  LFE CT suite, propagate CT/child status and select an explicit source root.
+  Choose its exact filename during slice01 source-grounded prompt preparation.
+- `Makefile`, `.github/workflows/ci.yml` and test-profile dependency/config
+  changes only where required. Production `{deps, []}` remains unchanged.
+
+`make examples` will compile/run checked-in examples. `make examples-formatted`
+will format to separate scratch trees for both implemented engines, then run
+the same suite against each. `make test` will require both; `make check` and
+`make ci` inherit them. CI will explicitly invoke both in `core-builds` for
+each supported OTP. Keep command/help documentation in step with the targets.
+
+Use explicit absolute corpus/output paths, task-owned scratch directories and
+fresh isolated VMs for original/engine runs. Load the BEAMs compiled from the
+selected tree, with macro providers available in dependency order. No execution
+may accidentally use the original tree or stale modules from another run.
+Keep scripts' executable modes, shebang and emulator metadata intact. If a
+public formatter cannot consume the script envelope, a documented test-only
+adapter may preserve that exact envelope and format the full LFE body; do not
+claim native whole-script API support or skip script bodies. Verify that the
+reassembled scripts actually execute with the pinned test toolchain.
+
+Games use bounded supplied input; HTTP uses a controlled loopback fixture,
+asserting observed request/result behaviour. Resolve `plists` availability as
+an explicit pinned test-only prerequisite during slice01 preparation; do not
+substitute `lists:map`, change example logic or quietly skip the async route.
+Any dependency/toolchain change must be recorded and reproduced on the supported
+matrix. No global LFE install, external HTTP service or user interaction may be
+required. Child processes, registered names, ETS, Mnesia storage and local
+listeners must have bounded lifetimes and cleanup on both success and failure.
+
+The runner must report the complete selected population before outcomes and
+fail on missing files, empty selections, compiler errors, unloaded/stale code,
+wrong results, crashes, unexpected skips or timeouts. Targeted negative controls
+must show syntax failure, a false functional assertion and a failed script
+propagating nonzero through the real Make caller. Slice02 adds a deliberately
+broken formatted output through its actual consumer. Reuse the normal runner;
+do not build an unrelated validation framework.
+
+## Canonical-formatting handoff and exclusions
+
+Arc09 is complete when its functional gates are accepted and Duncan can edit
+the corpus. Do not automatically format the imported source or declare upstream
+layout canonical. Do not require current Fezzik and PE output to equal each
+other or equal the editable corpus as an Arc09 acceptance condition.
+
+After Duncan supplies canonical edits, Arc07/slice06 owns expected-output
+fixtures, meaningful formatting variants, exact-byte comparisons, repeat-format
+checks, convention repairs and the personal style verdict. The canonical tree
+is expected output; blindly copying it as the only formatter input would not
+prove normalization. Never bless generated output as the expectation. Preserve
+which backend/candidate and scope the Operator actually accepts; functional
+coverage for both engines is not a demand for identical backend styles.
+
+Formatter defects exposed here remain visible failures, assigned to Arc07 with
+the exact specimen and owning row. A necessary repair may be separately scoped
+and accepted there before slice02 proceeds. Do not weaken this gate, silently
+exclude examples or expand this infrastructure arc into unbounded style work.
+Baseline corpus/runner faults belong here; a substantial incompatibility or
+example logic change needs an explicit plan amendment and Operator discussion.
+
+Provider edits, default switches, other languages, PC, package publication and
+upstream synchronization are outside this arc.
+
+## Ownership, verification and closure
+
+The Operator requested the plan and confirmed the two-slice approach on
+2026-11-30. This is planning authority; no source implementation is dispatched.
+At execution, record the source checkout, branch/HEAD, clean status, actual
+test dependencies/cache roots and exclusive source/index/build owner before
+handoff. Reuse a suitable task worktree; preserve the protected owner checkout
+and keep planning history separate from release history.
+
+Prior Autonomous settings were CDC `gpt-6.1-sol/high`, CC `gpt-6-luna/high`.
+If this arc is put into Autonomous execution, retain those choices unless the
+Operator changes them and record this arc as the named endpoint. Preserve the
+five-pass slice limit and distinct numbered implementation prompts. Every
+assistant-authored commit needs both trailers in planning `AGENTS.md`.
+
+Each slice needs independent verification against its ledger. At arc closure,
+assemble a fresh composition demonstration on one exact integrated candidate:
+original + Fezzik + PE populations, local entrypoints and actual supported-OTP
+CI evidence. A fresh independent context or the Operator gates that composition;
+the assembler cannot sign its own independent gate. Disposition all findings,
+ask the three bubble-up questions and write the required CDC retrospectives
+when executing in Autonomous Mode. No green gate substitutes for Duncan's
+later canonical-formatting or provider/default verdict.
+
+## Version history
+
+- v1.0 — 2026-11-30: Operator-requested owned examples/runner and local/CI arc;
+  inspect the local LFE snapshot, account for upstream false-assertion/runtime
+  gaps, plan two usable increments and link the canonical handoff to Arc07.

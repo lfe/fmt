@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.20 — 2026-11-30**. Operator-approved refocus: deliver an
+> Plan of record **v1.21 — 2026-11-30**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -62,6 +62,9 @@ when exposed; low-level width/registry support alone is not a provider option.
   normalization, are resolved before the PE default gate.
 - Duncan's agreed formatting expectations pass reproducible fixtures, followed
   by explicit operator UAT acceptance.
+- Owned LFE examples and an adapted upstream runner compile/run locally and on
+  supported-OTP CI, including public Fezzik/PE formatted copies. Duncan's later
+  canonical edits feed the conventions regressions; upstream sync is not required.
 - The provider supports explicit backend selection for comparative UAT. A
   tested, accepted integration adopts PE and changes the intended library and
   provider defaults together, with Fezzik still explicitly selectable.
@@ -88,6 +91,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | `arc6-javascript` | JavaScript lexer/parser, frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active;01/02/common04 integrated through greenecf; bounded05 independently ACCEPTbe3176/6 integrated/pushed/all6greenCI46451026015; full03/07 policies,06 preferences/UAT and fresh arc composition held | arc2 fidelity; arc3 integration |
 | `arc08-pe-default` | Provider engine selection for UAT, dependency adoption and accepted PE default migration, retaining Fezzik choice | Planned at project scale; stage selection before UAT sign-off and default change after it | arc3; arc2 safety; arc07 examples/sign-off; rebar3_lfe coordination |
+| [arc09-executable-examples](arc09-executable-examples/arc-plan.md) | Owned LFE example snapshot and trustworthy copied runner; compile/run gates for original and Fezzik/PE output through Make and CI | Planned, two slices; next infrastructure work before canonical edits; no implementation dispatched | Current source baseline; test-only LFE/toolchain compatibility |
 
 Arc07 is now opened under renewed whole-arc Autonomous authority2026-11-30.
 Arc08 remains roadmap-only; no source/provider implementation is authorized.
@@ -95,13 +99,25 @@ Arc08's selection work may precede the final arc07 UAT gate, so the operator
 can exercise the real provider without a premature default switch. Detailed
 arc plans must record that staged dependency before implementation.
 
+Arc09 is inserted before Arc07's canonical conventions/UAT work, retaining the
+already reserved Arc08 identity. Sequence: owned corpus and functional gates →
+Duncan establishes canonical form → Arc07 convention fixtures/repairs and UAT.
+Provider selection still precedes final provider UAT; the default change follows
+acceptance. Arc09 does not wait for or decide the separate encoding/evaluation
+policies. Its functional gate does not constitute a personal style verdict.
+
 ## Current status and next work
 
-Current2026-11-30: arc07 source05 independently accepted at be317ca locally,
-6/6 rows/CDC retrospective and actual SAME3 preview revalidation. Root release
-be317 is integrated/pushed with actual all6 greenCI46451026015. No further source slice is ready without Operator encoding03/evaluation07/
-style06 decisions; final personal/provider UAT and fresh arc composition remain
-open. Fezzik/default/provider unchanged. The following delivery recap preserves
+Current 2026-11-30: Arc07 slice05 is independently accepted at be317ca, integrated
+and pushed with all six CI jobs green (46451026015). Its remaining encoding03,
+evaluation07 and personal/provider UAT decisions remain open. The Operator now
+requests Arc09's owned examples/runner and local/CI plan, confirmed as two slices:
+snapshot plus trustworthy local runner, then public formatter-output and CI gates.
+This infrastructure is the next work; implementation is not dispatched by the
+planning request. Once available, Duncan will edit canonical source for Arc07's
+conventions work. The three previous preview candidates remain historical
+candidates, not approved expectations. Fezzik remains default.
+The following delivery recap preserves
 historical snapshots; its earlier local-only/owner-unchanged statements describe
 those historical moments, not the current integrated root release.
 
@@ -170,11 +186,12 @@ it does not retrospectively change completed arc3 slice criteria.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P-1 | Active arcs1/2/3/07/08 closed and composed; arcs4–6 explicitly deferred | Child close reports and independent/operator gates | correctness | project-plan v1.2 | open | arc2 and arc3 closed; arc2 source764bbae/fresh gate | Historical arc1 gate and arc07/08 remain pending |
+| P-1 | Active arcs1/2/3/07/08/09 closed and composed; arcs4–6 explicitly deferred | Child close reports and independent/operator gates | correctness | project-plan v1.2; v1.21 examples amendment | open | arc2 and arc3 closed; arc2 source764bbae/fresh gate | Historical arc1 gate and arc07/08/09 remain pending |
 | P-2 | PE LFE fidelity and conventions hold at project scale: semantic round-trip, idempotence, comments, width policy, expected formatting fixtures, zero runtime deps, current module names and engineering/CI floor | Whole-file/project demonstrations through public API and provider; independent composition review | serious | operator scope amendment, 2026-11-29 | open | arc2 public composition ACCEPT at764bbae; project/provider/UAT/CI proof remains | Replaces former four-language demo requirement |
 | P-3 | Findings and carried recommendations dispositioned, including general `#B` handling and historical acceptance loose ends | Plan changes, owning acceptance records and running recommendations | correctness | bubble-up | open | arc2 AF1–10 dispositioned; A1-R008/R015/R020 scoped resolved | `#B`, `#;` and encoding normalization → arc07, gate before default switch |
 | P-4 | Provider supports explicit PE/Fezzik selection; accepted dependency and intended defaults use PE while explicit Fezzik remains available | Cross-repository integration tests, default/selection checks and adoption evidence | serious | operator scope amendment, 2026-11-29 | open | | arc08; no switch authorised before safety/UAT gates |
-| P-5 | Duncan accepts LFE formatting on agreed real code, backed by retained expected-output regressions | Operator UAT verdict linked to exact source/provider candidate and fixtures | serious | operator scope amendment, 2026-11-29 | open | | arc07; testing alone cannot supply operator acceptance |
+| P-5 | Duncan accepts LFE formatting on agreed real code, backed by retained expected-output regressions | Operator canonical example edits, exact-byte convention fixtures and UAT verdict linked to source/provider candidate | serious | operator scope amendments, 2026-11-29/30 | open | | arc09 infrastructure → Duncan's canonical edits → arc07 conventions/UAT; testing alone cannot supply acceptance |
+| P-6 | Owned example corpus and adapted upstream runner gate original and public Fezzik/PE output compilation/behaviour locally and in supported-OTP CI | Arc09 independent slice and fresh composition evidence; actual Make/CI results and failure controls | serious | Operator examples request, 2026-11-30 | open | | No upstream sync requirement; no unasserted booleans, missing examples or compile-only runtime claims |
 
 ## Reader boundary carried from arc2/slice3
 
@@ -373,3 +390,17 @@ be317 with closefedc580; actual CI46451026015 at be317 ALL6 SUCCESS
 (OTP27/28/29, Dialyzer28, Rust/differential):
 https://github.com/lfe/fmt/actions/runs/46451026015 . No ready source work
 remains absent Operator03/07/06 inputs; arc07 final gates remain open.
+
+### v1.21 — 2026-11-30, executable example corpus before canonical formatting
+
+Add Arc09 and two planned slices at the Operator's request, confirmed in chat.
+Copy the local LFE example snapshot and its plural examples_SUITE runner during
+implementation, with one-time provenance and no sync obligation. Inspection
+found 22 example files, 38 inherited cases, an identity `line` macro which does
+not assert false predicates, and four compile-only runtime gaps. Plan trustworthy
+assertions, isolated execution, explicit test-only prerequisites, original and
+public Fezzik/PE output runs, Make aggregates and actual supported-OTP CI gates.
+Add P-6 and update P-1/P-5 and Arc07's handoff. No files are imported or source
+tests run by this planning change. Canonical layout, convention fixtures and
+personal/provider UAT remain future Operator/Arc07 work; existing reader policy
+questions and Arc08's staged selection/default gates are unchanged.
