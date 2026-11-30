@@ -81,3 +81,49 @@ there is no authorized deferral. Supporting artifact placement is otherwise
 appropriate, but CC's inventory incorrectly counts closing-report.md as a
 supporting artifact, and intake still repeats the withdrawn messenger PID claim;
 correct those in the existing records, preserving dated author-error history.
+
+## Review2 — 2026-11-30 — ACCEPT b455d5a
+
+Current candidate `b455d5a72538f2d44d89fc776f79471a91b8b9b8`, preserved
+cc-prompt-iteration01.md/pass2. CC relinquished source/index/build ownership;
+CDC independently reviewed the exact two-file delta, then ran all checks serially
+on stable clean inputs. R1–R4 are resolved: pairwise exchanges, initial fish0
+before reproduce with nested cleanup, actual monitored messenger IO, full script/
+ring output equality. The additional periodic-output cleanup receive now uses one
+monotonic deadline. No shipped implementation was edited by CDC.
+
+Fresh reproduced evidence on this candidate:
+
+- Original real `make examples`:22 inputs,42/0/0, log
+  `/private/tmp/fmt-arc09-cdc-final-positive.log`.
+- Real Make temporary-copy controls all rejected for the intended reason:
+  syntax40/2; false assertion41/1; plausible-output exit7 script41/1; missing/
+  empty roots preflight rejection; wrong messenger output41/1; extra script
+  output41/1; ordinary and TERM-resistant periodic-output hangs41/1. Make exit2
+  for each. Logs `/private/tmp/fmt-arc09-cdc-final-{syntax,false,script,missing,empty,messenger,script-output,hang,periodic}.log`.
+  The two hang controls printed their owned PIDs; independent kill0 checks after
+  the Make failures confirmed those PIDs no longer existed. Temporary controls
+  lived under `/private/tmp/fmt-arc09-cdc-final-controls` (plus the two retained
+  Review1 mutation roots). Tracked corpus never changed.
+- `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache make check`:exit0,
+  compile/xref/Dialyzer/saved regressions, CT287 and EUnit738/0; log
+  `/private/tmp/fmt-arc09-cdc-final-check.log`.
+- Explicit same-cache `REBAR_LIB_DEPS=<task>/_build/test/lib rebar3 as test proper
+  --numtests 100`:8/8 properties ×100, exit0; final-generated.log under same prefix.
+- Edited helper `rebar3 fmt --check test/lfmt_examples.erl`:exit0; final-format.log.
+  Source remained clean at exact candidate throughout. Commit trailers parsed;
+  runtime deps[] and production src unchanged.
+
+ER-1 retains Review1's reproduced22/22 byte/mode comparison: correction is exactly
+two test paths, with corpus/provenance/dependency inputs unchanged. ER-2/3/4/5 are
+now reproduced by source review and fresh real checks above. ER-6 is satisfied
+by this independent gate, complete row walk, close addendum and CDC retrospective.
+All6 rows are done; no deferred/no-op row or silent drop. Review1's failed/false
+passes remain historical evidence, not erased by this acceptance.
+
+Bubble-up check: slice01 delivers its assigned original-corpus runner. Baseline
+harness and test-profile prerequisite corrections need no new slice or scope
+change; record them in the parent version history before opening slice02.
+Functional formatter-output/Make aggregate/actual supported-OTP CI acceptance is
+still slice02 work. Source remains a local accepted candidate until root's
+separately authorized integration. No style/UAT/default/provider verdict follows.

@@ -1,6 +1,6 @@
 # Arc09 — executable LFE examples
 
-Plan v1.1 — 2026-11-30. **Active under whole-arc Autonomous authority.**
+Plan v1.2 — 2026-11-30. **Active under whole-arc Autonomous authority.**
 
 ## Outcome and scope
 
@@ -76,9 +76,10 @@ pin, dependency resolution, worktree state and CI matrix before implementation.
 | [01 owned-example-runner](slice01-owned-example-runner/slice-plan.md) | Owned snapshot plus adapted upstream suite; `make examples` compiles modules, runs behaviour assertions and executes scripts with reliable failure status | Fresh source intake; preserve all 22 inputs and account for all 38 inherited cases; close runtime gaps |
 | [02 formatter-ci-gates](slice02-formatter-ci-gates/slice-plan.md) | Public Fezzik/PE output is compiled and exercised too; native aggregates and supported-OTP CI enforce the gate; Duncan receives a safe canonical-edit workflow | Independently accepted slice01; no silent formatter failures, missing cases or compile-only substitutions |
 
-Both slices have plans and ledgers. Slice01 is the next opening; slice02 is a
-dependent plan to refine against the accepted runner. No CC prompt is issued by
-this planning change. Do not manufacture closing reports or acceptance evidence.
+Both slices retain their plans/ledgers. Slice01 now closes at b455d5a after
+independent Review2; slice02 is the next opening, refined against that accepted
+runner and real consumer preflight. Initial v1.0 planning did not dispatch code;
+the Execution authority and current slice records below supersede that state.
 
 ## Intended source layout and commands
 
@@ -157,8 +158,9 @@ upstream synchronization are outside this arc.
 
 ## Ownership, verification and closure
 
-The Operator requested the plan and confirmed the two-slice approach on
-2026-11-30. This is planning authority; no source implementation is dispatched.
+Historical v1.0 planning authority (superseded by Execution authority below):
+the Operator requested/confirmed the two-slice approach on2026-11-30. That
+initial planning change did not dispatch source implementation.
 At execution, record the source checkout, branch/HEAD, clean status, actual
 test dependencies/cache roots and exclusive source/index/build owner before
 handoff. Reuse a suitable task worktree; preserve the protected owner checkout
@@ -235,3 +237,17 @@ actual matrix; runtime deps remain[]. LFE constraint remains~>2.2 unchanged.
 - v1.1 — 2026-11-30: execution opened by explicit whole-Arc09 authority;
   record selected roles, ownership, real dependency/script/compiler prerequisites
   and source-derived ring/joes harness corrections before initial dispatch.
+
+## Slice01 bubble-up —2026-11-30
+
+Slice01 independently closes at b455d5a,6/6 rows, after two source passes.
+Original22-byte/mode imports and42-case real runner/negative/native/generated
+checks are reproduced. Baseline harness defects (including false output passes)
+and otp_vsn's test-profile header generator were repaired within assigned scope;
+no new slice is needed. Slice02 now prepares against the accepted runner.
+Root requested actual public-format consumer preflight before dispatch; that is
+ordinary source-grounded readiness, not a separate research scope or acceptance.
+
+- v1.2 —2026-11-30: slice01 closes with independent evidence/retrospective;
+  record discovered profile and assertion/lifetime lessons, preserve two-slice
+  scope and begin slice02 readiness. Actual matrix and fresh arc gate remain.

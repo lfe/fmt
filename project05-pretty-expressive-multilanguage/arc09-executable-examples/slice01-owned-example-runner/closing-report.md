@@ -65,3 +65,43 @@ The initial positive runner attempts also exposed harness issues before resoluti
 Slice-produced durable artifacts are `artifacts/intake.md` (required source-cited intake, with corrected visible read extents) and this `closing-report.md`; no additional reusable mutation product was created. Failure CT logs and mutation specimens are temporary evidence under the task temp roots listed above. Earlier failed runs remain useful history, not final status.
 
 CC attests the candidate and proposed-done evidence only. CDC independent verification and its retrospective are pending. No pending source mutation remains; the source worktree is clean. Exclusive source/index/build ownership is relinquished to CDC for review. No active Make, rebar, escript or example child remains from this work.
+
+## Correction iteration01 / pass2 — 2026-11-30
+
+This section supersedes the initial pass1 disposition for ER-2 through ER-5. The pass1 candidate `b5747eb4527936295d6487082154006881c75e74` remains preserved as rejected by CDC Review1. The corrected source candidate is `b455d5a72538f2d44d89fc776f79471a91b8b9b8` on the same branch. Only `test/examples_SUITE.lfe` and `test/lfmt_examples.erl` changed in this iteration; both required trailers were parsed from the commit.
+
+The correction repairs the four consolidated Review1 findings: messenger-back sends now pair each send with its own receive assertion; the fish's initial species, child count, and ID state are asserted before reproduction, with nested cleanup scopes; messenger output is observed from the actual `messenger:print-result/0` execution and matched exactly while checking process lifecycle; factorial and ring child output is exact, including the final newline. A source review also found that repeating `{data,...}` events could restart the port-exit timeout. The corrected wait uses one monotonic deadline and terminates/verifies the tracked owned process tree.
+
+Pass2 controls on the corrected candidate:
+
+- `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache make examples` passed the complete selected population: 22 inputs and CT `{42,0,{0,0}}`; successful scratch was removed.
+- The supplied messenger mutation changed the printed message while retaining the real caller. The real Make target failed in `messenger_functional` with CT `{41,1,{0,0}}` on the actual-output assertion.
+- The supplied script mutation retained the expected factorial line and added extra output. The real Make target failed `sample-lfescript` with CT `{41,1,{0,0}}` on exact output equality.
+- A periodic-output script control emitted heartbeats while hanging. It failed at the bounded 15-second timeout, CT `{41,1,{0,0}}`; a targeted process query found no matching fixture or sleep process afterward.
+- `rebar3 fmt --check test/lfmt_examples.erl` and `git diff --check` passed for the corrected source.
+
+The readback order did not follow the prompt-authoring guide: editing began before the complete pass2 changed-contract readback was recorded. Work stopped before further validation; the missing required reading and readback were then completed and documented in `artifacts/intake.md` as an addendum, with the actual sequence stated plainly. No retroactive receipts were added. The scope remained the already authorized two files. The intake also retains the correction that the earlier messenger-back PID-cleanup advice was wrong: the final `!` result is the sent `{CallingPid,Msg}` tuple, not the hidden spawned server PID. The implementation relies on fresh runner-VM containment rather than targeting a guessed PID.
+
+### Correction ledger walk
+
+- **ER-1 — done, retained from CDC reproduction.** The correction did not change the imported corpus or provenance evidence.
+- **ER-2 — open for CDC.** Proposed evidence is the full 42-case positive run, exact messenger output assertion, restored pre-reproduction fish assertions, and the messenger mutation failure.
+- **ER-3 — open for CDC.** Proposed evidence is the 22-input/42-case positive run and exact script/ring output checks; independent reproduction remains required.
+- **ER-4 — open for CDC.** Proposed evidence includes both supplied mutation failures, the periodic-output bounded-timeout control, and its targeted post-run process query.
+- **ER-5 — open for CDC.** This correction records only edited Erlang formatting and whitespace checks. The earlier pass1 `make check` and generated-property observations remain CC-attested history, not final-candidate verification; CDC owns the independent native/generated floor.
+- **ER-6 — open.** CDC must perform its independent review, close rows, and complete the retrospective and slice disposition.
+
+### Correction bubble-up
+
+1. **Assigned capability:** corrected candidate is proposed for the owned runner capability, but slice02 must wait for CDC acceptance.
+2. **Plan feedback:** no sequencing or scope amendment is proposed. The correction exposed that process cleanup needs one deadline even when a child continues to emit output; this behavior is now covered by the targeted control.
+3. **Scope-as-delivered:** the correction changed only the two assigned source files and addressed all consolidated findings. Independent native/generated verification, CDC disposition, and dependent slice authorization remain open.
+
+For this pass, `artifacts/intake.md` is the supporting artifact and `closing-report.md` is the first-class closing report; the earlier artifact inventory above is superseded on this point. The source commit is clean and ownership is now relinquished to CDC. No active Make, rebar, escript, or example child remains.
+
+## Independent disposition
+
+CDC Review2 ACCEPTS b455d5a, all6 rows done with reproduced evidence. See
+[cdc-verification.md](cdc-verification.md) and
+[cdc-retrospective.md](cdc-retrospective.md). Initial author claims/rejection and
+pass2 attestation above remain preserved; this section states the current gate.

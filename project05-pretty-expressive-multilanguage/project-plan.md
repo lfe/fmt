@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.22 — 2026-11-30**. Operator-approved refocus: deliver an
+> Plan of record **v1.23 — 2026-11-30**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -91,7 +91,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | `arc6-javascript` | JavaScript lexer/parser, frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active;01/02/common04 integrated through greenecf; bounded05 independently ACCEPTbe3176/6 integrated/pushed/all6greenCI46451026015; full03/07 policies,06 preferences/UAT and fresh arc composition held | arc2 fidelity; arc3 integration |
 | `arc08-pe-default` | Provider engine selection for UAT, dependency adoption and accepted PE default migration, retaining Fezzik choice | Planned at project scale; stage selection before UAT sign-off and default change after it | arc3; arc2 safety; arc07 examples/sign-off; rebar3_lfe coordination |
-| [arc09-executable-examples](arc09-executable-examples/arc-plan.md) | Owned LFE example snapshot and trustworthy copied runner; compile/run gates for original and Fezzik/PE output through Make and CI | Planned, two slices; next infrastructure work before canonical edits; no implementation dispatched | Current source baseline; test-only LFE/toolchain compatibility |
+| [arc09-executable-examples](arc09-executable-examples/arc-plan.md) | Owned LFE example snapshot and trustworthy copied runner; compile/run gates for original and Fezzik/PE output through Make and CI | Active; slice01 ACCEPTb455d5a, slice02 output/CI gates next; canonical edits remain Duncan's | Current source baseline; test-only LFE/toolchain compatibility |
 
 Arc07 is now opened under renewed whole-arc Autonomous authority2026-11-30.
 Arc08 remains roadmap-only; no source/provider implementation is authorized.
@@ -108,15 +108,16 @@ policies. Its functional gate does not constitute a personal style verdict.
 
 ## Current status and next work
 
-Current 2026-11-30: Arc07 slice05 is independently accepted at be317ca, integrated
-and pushed with all six CI jobs green (46451026015). Its remaining encoding03,
-evaluation07 and personal/provider UAT decisions remain open. The Operator now
-requests Arc09's owned examples/runner and local/CI plan, confirmed as two slices:
-snapshot plus trustworthy local runner, then public formatter-output and CI gates.
-This infrastructure is the next work; implementation is not dispatched by the
-planning request. Once available, Duncan will edit canonical source for Arc07's
-conventions work. The three previous preview candidates remain historical
-candidates, not approved expectations. Fezzik remains default.
+Current2026-11-30: Arc07 slice05 remains accepted/integrated be317ca with actual
+six-job green CI46451026015. Whole-Arc09 Autonomous execution is now active:
+slice01 independently accepts local b455d5a with22 owned inputs,42 runtime/compile/
+script cases and required failure/native/generated proof. Slice02 now owns public
+Fezzik/PE output, Make aggregates and actual supported-OTP CI; source-grounded
+consumer preflight precedes its dispatch. The protected release still be317ca and
+root-owned external integration remain distinct from this clean local candidate.
+Duncan's canonical source edits, Arc07 encoding03/evaluation07/preferences/UAT and
+Arc08 selection/adoption/default gates remain open. Previous preview candidates
+remain historical, not approved expectations; Fezzik remains default.
 The following delivery recap preserves
 historical snapshots; its earlier local-only/owner-unchanged statements describe
 those historical moments, not the current integrated root release.
@@ -412,3 +413,11 @@ CDC gpt-6.1-sol/high and CC gpt-6-luna/high. See Arc09 execution authority for
 source branch, exclusive ownership, prerequisites and named endpoint. Arc09 is
 active; canonical edits, Arc07 policy/UAT, Arc08 and project acceptance remain
 separate. Root owns specifically authorized task-branch push/nonpublishing CI.
+
+### v1.23 —2026-11-30, Arc09 original runner accepted
+
+Arc09 slice01 independently ACCEPTb455d5a,6/6 rows and CDC retrospective,
+22 owned inputs/42 cases plus real failure controls and native/generated proof.
+Slice02 prepares actual Fezzik/PE output, native aggregates and supported CI;
+Arc09 fresh composition, canonical edits and project/Arc07/08 gates remain open.
+Source is a clean local task candidate; root integration/remote CI remain distinct.

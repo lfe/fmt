@@ -1,6 +1,6 @@
 # Slice01 — owned examples and a trustworthy local runner
 
-Plan v1.1 — 2026-11-30. **Open; initial CC assignment ready.**
+Plan v1.2 — 2026-11-30. **Closed; independently ACCEPT b455d5a.**
 Parent: [Arc09](../arc-plan.md), rows EX-1/EX-2 and the baseline part of EX-5.
 
 ## Delivered capability
@@ -169,3 +169,15 @@ candidate and failed/positive evidence remain preserved. CDC completed current
 source/domain readiness (including PC-14 ordering, TE-11 actual-output oracle,
 EH-11 incremental-resource cleanup); exact recipe and controls in the iteration.
 Source/index/build ownership transfers to the same CC at dispatch; no overlap.
+
+## Slice close —2026-11-30
+
+Current assignment iteration01/pass2 is accepted at b455d5a after Review2; initial
+pass1/b5747eb remains rejected history. Six ledger rows independently done, no
+silent drop/deferral; cdc-verification.md and cdc-retrospective.md contain the
+actual evidence/analysis. No source repair by CDC. Source remains clean local
+candidate; CDC owns build/index during slice02 readiness, then transfers to CC.
+
+- v1.2 —2026-11-30: close after reproduced42-case/negative/native/generated gates
+  and all Review1 corrections. Bubble profile-generation/harness findings up;
+  retain canonical/UAT/default and slice02 Make/CI boundaries.
