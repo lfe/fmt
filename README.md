@@ -92,13 +92,15 @@ provider dependency, package publication or operator UAT outcome changed.
 
 ## Current Project05 position —2026-11-30
 
-Project05 v1.10 records arc2 closed at764bbae after fresh independent acceptance,
+Project05 v1.11 records arc2 closed at764bbae after fresh independent acceptance,
 planning1d0ffb8; arc3 is closed. The Operator renewed the same selected CDC/CC
 Autonomous configuration for whole arc07-lfe-uat. Source branch is now
 codex/lfmt-arc07-uat in the reused arc2-fidelity task directory at instruction-
 overlay47e6779, with both AGENTS.md and relative CLAUDE.md compatibility link.
-The first opened slice repairs test scratch portability found in actual Linux
-CI before independent reader/UAT increments. Root owns release integration/CI.
+The first slice repaired test scratch portability;730fbb2 is integrated and
+actual Linux CI46379966588 is green. Source-encoding02 is opened while the
+remaining character-boundary policy and UAT inputs remain explicit. Root owns
+release integration/CI; new reader work remains local candidate work.
 Explicit Operator UAT and arc08 selection/adoption/default gates remain; no
 provider/default/publication change is inferred. Historical status above stays
 as its dated record; current project/arc plans and ledgers govern new work.

@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.10 — 2026-11-30**. Operator-approved refocus: deliver an
+> Plan of record **v1.11 — 2026-11-30**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -86,7 +86,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc6-javascript` | JavaScript lexer/parser, frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
-| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active; first portable-test baseline repair opened before reader/UAT increments | arc2 fidelity; arc3 integration |
+| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active; portable-test prerequisite integrated/green; encoding02 opened, boundary policy03/UAT inputs pending | arc2 fidelity; arc3 integration |
 | `arc08-pe-default` | Provider engine selection for UAT, dependency adoption and accepted PE default migration, retaining Fezzik choice | Planned at project scale; stage selection before UAT sign-off and default change after it | arc3; arc2 safety; arc07 examples/sign-off; rebar3_lfe coordination |
 
 Arc07 is now opened under renewed whole-arc Autonomous authority2026-11-30.
@@ -127,8 +127,11 @@ proof, plus27 production-only controls. Arc2 is closed with AF1–7 done and
 AF8/9/10 explicitly deferred. A1-R015 is resolved at its original parser-derived
 fixture scope. The completed arc2 run stopped at its authorized endpoint.
 On2026-11-30 the Operator renewed the same selected CDC/CC settings for the
-whole arc07. Its first scoped repair addresses actual Linux scratch defaults
-before source reader increments. Explicit style examples/verdict and AF-8
+whole arc07. Its first scoped repair730fbb2 is independently accepted and
+integrated; actual Linux CI46379966588 passes all six jobs. Source encoding02
+now addresses safe binary/symbol/funref normalization; Unicode-char lexical
+coupling has an explicit later03 owner and pending Operator region/input-mode
+policy. Full AF-10 remains open. Explicit style examples/verdict and AF-8
 evaluation boundary are pending; unrelated ready work continues.
 No operator UAT/default migration is claimed. Arc07 owns richer
 #B, #; and the pre-existing non-corpus compiler/UTF-8 binary normalization
@@ -168,6 +171,14 @@ both interpretations independently. Arc07 owns the file-encoding/normalization
 contract before default; no required current failure is waived.
 
 ## Version History
+
+- **v1.11 —2026-11-30** (arc07 first reader issue). Record integrated730fbb2
+  green Linux matrix and open source-encoding02's bounded safe normalization.
+  Actual #\éx counterexample requires a separate03 encoding-boundary decision;
+  later unopened roadmap entries become04–06, preserving AF8/9 and Operator
+  UAT/arc08 staging. AU-2/AF-10 cannot close on02 alone. No next-arc/remote/
+  provider/default authority or unsupported character success is inferred.
+
 
 - **v1.10 —2026-11-30** (arc07 opening). Renew the same whole-arc Autonomous
   roles/settings, dedicated codex/lfmt-arc07-uat source branch and new per-scale

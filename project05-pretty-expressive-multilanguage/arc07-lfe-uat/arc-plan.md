@@ -1,6 +1,6 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.1, opened2026-11-30. Status active; slice01 independently accepted.
+Plan v1.4, opened2026-11-30. Status active; slice01 independently accepted.
 Project05 v1.10 authorizes this complete arc in the same Autonomous Mode.
 
 ## Outcome, ownership and endpoint
@@ -19,6 +19,7 @@ Root separately owns CI and any expressly authorized baseline integration.
 | --- | --- | --- |
 | CDC /root/arc2_cdc | gpt-6.1-sol/high | source-grounded design, planning/index, independent CC acceptance, assembly |
 | CC /root/arc2_cdc/arc2_cc | gpt-6-luna/high | issued implementation/self-check; exclusive source/index/build while assigned |
+| Read-only packet advisory /root/arc2_cdc/width_packet_review | gpt-6.1-sol/high | routine draft02 review for byte-span/semantic-value/lexical phase risk; no builds, writes or design authority |
 | Fresh composition reviewer, assigned at closure | gpt-6.1-sol/high | different fresh context; independent composition, no self-signoff |
 
 Operator renewed the same explicit settings and whole-arc authority2026-11-30;
@@ -44,12 +45,13 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | Slice | Delivered increment / home | Dependencies / gate |
 | --- | --- | --- |
 | 01 portable-test-scratch | Three existing test helpers run with TMPDIR unset on supported Unix CI; no production change | Newly observed release CI prerequisite; exact change and native independent acceptance before root's bounded integration |
-| 02 source-encoding | Public PE preserves each pinned file and UTF8 interpretation for concrete Unicode source/literal controls | Source-grounded lexeme/value inventory and exact physical-span design; AF-10 |
-| 03 binary-constructors | Rich bit-segment formatting/value-bridge contract is usable and explicitly dependency-free | AF-8 full-reader evaluation boundary decision; current public source already preserves ordinary rich constructors |
-| 04 datum-comments | Preserve #; discarded syntax, nested comments, terminal placement and repeat bytes | AF-9 syntax-preservation/projection oracle; pinned2.2.2 reader rejects #; |
-| 05 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
+| 02 source-encoding | Supported nonASCII binary/symbol/funref normalization preserves both readable modes; Unicode-character error explicit | Exact leaf spelling/physical spans/shared audit; AF-10 partial |
+| 03 encoding-boundaries | Approved source-region or encoding-mode policy handles Unicode-character lexical coupling | Explicit Operator decision; actual #\\éx differs in token population across reader modes; AF-10 remaining |
+| 04 binary-constructors | Rich bit-segment formatting/value-bridge contract is usable and explicitly dependency-free | AF-8 full-reader evaluation boundary decision; current public source already preserves ordinary rich constructors |
+| 05 datum-comments | Preserve #; discarded syntax, nested comments, terminal placement and repeat bytes | AF-9 syntax-preservation/projection oracle; pinned2.2.2 reader rejects #; |
+| 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
 
-Only first slice is opened deeply now. Later names/sizing may be refined from
+Slice01 is accepted/integrated with green Linux CI; slice02 is now opened deeply. Later names/sizing may be refined from
 actual source and decisions without dropping obligations. Reader fixes are
 usable public increments with their own quality checks, not investigation-only
 slices. Ordinary primary-source inspection is design work; a separate inquiry
@@ -99,6 +101,26 @@ No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
+
+- v1.4 —2026-11-30: issue source-encoding02 after actual14-input/physical
+  witnesses and read-only advisory. Deliver safe binary/symbol/funref leaf
+  normalization, correct physical cursor, shared verifier and explicit pending
+  Unicode-char error; AU-2 stays open for03 policy. No genericization/whole-source
+  echo or implicit Operator choice; source changes remain local candidates.
+
+
+- v1.3 —2026-11-30: unissued encoding draft review exposed actual #\\éx
+  cross-reader token coupling. Split usable safe normalization02 from explicit
+  encoding-boundary policy03; later unopened roadmap entries become04–06.
+  AU-2 remains full AF-10 and cannot close on02 alone. No criterion/cap reset
+  or issued prompt rewrite; source remains730fbb2. Operator decision pending.
+
+
+- v1.2 —2026-11-30: root integrated/pushed exact730fbb2; actual Linux CI
+  https://github.com/lfe/fmt/actions/runs/46379966588 at that source succeeds
+  on all six jobs (OTP27/28/29 builds,28 Dialyzer, Rust/differential). AU-1 done;
+  failed46377566984 remains distinct. Reader source work may proceed locally.
+
 
 - v1.1 —2026-11-30: slice01 local independent ACCEPT730fbb2, all five rows/
   close/retrospective. Root owns the bounded integration/new Linux matrix;

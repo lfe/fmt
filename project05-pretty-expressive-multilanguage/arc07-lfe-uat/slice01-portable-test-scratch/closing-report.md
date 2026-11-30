@@ -125,3 +125,14 @@ No source/provider/default/reader/UAT contract or assertion was altered.
 Final artifact inventory: three existing product test modules at source commit;
 canonical slice-plan, ledger, issued cc-prompt, this dated report, actual
 cdc-verification and cdc-retrospective. No durable supporting payload/harness.
+
+
+### Root integration follow-through —2026-11-30
+
+Root confirmed protected release fast-forwarded/pushed exact730fbb2, no owner
+builds, and actual new Linux CI46379966588 succeeded on all six jobs including
+OTP27/28/29, Dialyzer and both oracle jobs. Durable run:
+https://github.com/lfe/fmt/actions/runs/46379966588 . This is root-verified remote
+evidence, not a CDC local Linux execution; failed46377566984 stays unchanged.
+AU-1 is now done. Reader source work may proceed locally; no further arc feature
+merge/push authority is inferred.

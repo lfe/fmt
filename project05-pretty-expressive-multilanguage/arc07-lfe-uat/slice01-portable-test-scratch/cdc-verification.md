@@ -71,3 +71,9 @@ CDC retrospective and exact host integration handoff. No cap reset: pass1 only.
    Source/build stays CDC-owned for handoff; root alone owns protected release
    integration and CI. Subsequent reader implementation waits for that narrow
    integration confirmation, while source-guided design may continue.
+
+
+Root follow-through2026-11-30: exact730fbb2 integrated/pushed, actual Linux run
+https://github.com/lfe/fmt/actions/runs/46379966588 succeeds on all6 jobs,
+including OTP27/28/29. This is root-verified remote evidence; original failed
+46377566984 is retained. AU-1 is done; no new feature remote authority follows.

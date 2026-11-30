@@ -41,3 +41,9 @@ Owner CDC follows this at the next reader close; root owns real matrix follow-
 through. No new methodology/skill rule, capture infrastructure or model claim
 is adopted from this small repair. Remaining AF8/9/10/Operator UAT decisions
 are unaffected; routine ready work continues after root integration handoff.
+
+
+Root follow-through2026-11-30: exact730fbb2 integrated/pushed, actual Linux run
+https://github.com/lfe/fmt/actions/runs/46379966588 succeeds on all6 jobs,
+including OTP27/28/29. This is root-verified remote evidence; original failed
+46377566984 is retained. AU-1 is done; no new feature remote authority follows.
