@@ -113,3 +113,56 @@ finding printed before that failed diagnostic remains valid. No source repair,
 false compiler rejection, source pass or product regression is inferred from
 those diagnostic mistakes. Unique root prefixes cdc-review1/review1b/review1c/
 cdc-tail are removed; failed review1c crash file is preserved under /private/tmp.
+
+## Review2 — 2026-11-30 — REJECT 0eb2b93
+
+Stable0eb2b9321c064eef55c72a10370b2bd30ac97f05, clean; both trailers parse.
+Five-path refinement within same six-path cumulative delta; no unrelated reflow.
+CDC reviewed entire current helper, actual test/README/CST diffs and unchanged
+public adapters/callgraph. No source repair by CDC. CC pass2 attests focused168,
+make77938 CT287/EUnit687, cold17501 native35/830each/2062, production-only and
+FRESH Proper25408 eight×100; historical42497 is pass1 and was correctly not
+reused. No broad CDC gates run while the gaps below remain unresolved.
+
+Existing14 exact witnesses rerun independently in one serial VM (tool703dd7,
+exit0, own root cdc-review2 cleaned, exact assigned cache/cwd and empty process
+snapshot). Four native positives W01/W02/W08/W10 now build correct bits and
+logical sizes and format actual declarations. All ten invalid inputs reject
+in both pinned native modes and public document positions. W13 remains a
+materializer error-contract gap: build returns unsupported_bitseg for closed
+quoted char-list-as-binary, while size/public return invalid_bitseg. This is
+closed incompatible data, not unsupported source code. No other source-valid
+behavior failure is alleged from this exact witness replay. Static shape path
+never builds declared-width/nested values; float validation is capped16/32/64.
+
+R2 remains: expand_native_segment first normalizes specs, then rebuilds an
+expression containing all specs for EACH character; build_segment/segment_size
+parse them again per character. Work for N chars and M flags is O(N×M) rather
+than source shape N+M; syntax path already shares one parsed entry. Native and
+syntax still have separate pre-expansion dispatch. Bind native adapter to tagged
+conversion+original origin ONLY, then one common normalization/parsed-entry
+expansion routine, retaining zero-entry spec/default checks and unused size
+inertness. This is a callgraph/source proof, not a new timing/benchmark gate.
+
+R4 exact data mismatch (toolfc93f8): durable common_bit_sources has55 entries,
+but substitutes computed-held primary14/15 for required common primary16/17:
+missing `(defun f () #B((65 (size 8))) (if (p) (a) (b)))` and corresponding
+1-bit body; unexpected standalone computed value/size. Compiler22 subpopulation
+IS exact. Original five small/helper20 success tables still assert only against
+hardcoded bits and helper size/build; new native_four table does not discharge
+the explicit original25 native constructor consumer. All those existing loops
+must call actual lfe_eval:expr([binary|OriginalSegments]). No extra examples.
+
+Historical population distinction checked, not retroactively guessed: retained
+/private/tmp/fmt-arc07-s04-pref01/preflight.erl positive filter excludes exact
+primary14/15/18 and invalid detail/precision IDs; its64 manifest source files
+all byte-match frozen JSON (tool13da52). post-edit2.log records actual55 selected/
+formatted/verified, no failures. Therefore earlier ephemeral55 mask is correct;
+the durable transcription introduced the two replacements. Retained runner/files
+are mutable scratch evidence, not a new Git-pinned receipt or proof of every
+unrecorded historic action. No old accepted historical record is rewritten.
+
+Current verdict REJECT, all seven rows OPEN, no integration. Iterate03 is source
+pass3/refinement2 of cap5 when edits begin. Retain repaired W01..12/14 behavior,
+exact22 compiler/six comments/four tails/resource boundaries. Same six paths,
+fullAF8/07 and AF10/03 plus datum05/UAT remain their existing owners.

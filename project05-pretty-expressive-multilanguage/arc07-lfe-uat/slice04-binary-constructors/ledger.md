@@ -297,3 +297,54 @@ CDC throughout. CC may append only named Intake/dated pass2 report after notice.
 Durable shared55/actual22 compiler/six-comment/four-tail/native-oracle consumers
 are owed regression coverage, not a newly widened criterion. Frozen64 unchanged;
 review supplement14 separately labelled, fullAF8/AF10/05/UAT still pending.
+
+## CC iteration02 Intake addendum — native-term oracle correction (before edits)
+
+An initial auxiliary check called `lfe_eval:expr/1` on W01's already parsed
+binary. That is only literal identity, not the requested native-constructor
+oracle; it is retained as a failed query interpretation and is not counted as
+construction evidence. The corrected native-term route calls
+`lfe_eval:expr([binary | Segments])` directly. On this route W01 returns the
+expected32-bit `<<63,128,0,0>>`; W02's numeric-list segment returns `<<"AB">>`;
+W03's bare binary raises `bad_binary_argument`; W04/W05/W06/W12/W13/W14 reject
+with native bit-type errors; W07 rejects the float in the default integer
+segment; W08 returns the expected64-bit float; W09 rejects the invalid default
+unit; W10 returns `<<>>`; and W11 rejects the bignum as a float. This is the
+small native-term oracle required for durable helper tests, distinct from the
+source reader query below.
+
+The first all14 `lfe_io:read_string/1` command accidentally used2^100 for the
+W11 near-match rather than the exact decimal2^1024; the source file result for
+that different spelling was `bad binary` and is not relabelled as exact W11.
+The corrected W11 source was generated from `1 bsl 1024` in Erlang and rendered
+as decimal digits, then independently passed to `lfe_io:read_string/1` and the
+native-term route. Both reject it as required. The prior identity-only eval
+and near-match are recorded chronologically; they do not replace the corrected
+results. All other W01–W14 source spellings in the reader pass were exact.
+No source mutation/build occurred through this correction. The assigned task
+cache remained `/private/tmp/fmt-arc2-slice3-rebar-cache`; diagnostic BEAMs used
+fresh absolute `/private/tmp` crash paths.
+
+## CC pass2 final Intake/check record — 2026-11-30
+
+Source pass2/refinement1 is pinned at `0eb2b9321c064eef55c72a10370b2bd30ac97f05`; the earlier pass1 return `dbecd40d8453132a1dfc3d3181175a1df852ede0` and rejection remain intact above. The five modified allowlisted paths are `README.md`, `src/lfmt_pe_lfe_bits.erl`, `src/lfmt_pe_lfe_cst.erl`, `test/lfmt_pe_lfe_bits_tests.erl`, and `test/lfmt_pe_lfe_conventions_tests.erl`. The sixth allowed path, `src/lfmt_pe_lfe.erl`, is unchanged. The README and CST literal-constructor comment correction were present before the final checks. No production frontend, grammar, runtime dependency, or broader evaluator change was made.
+
+The final focused run (session61849) exited0: 168 tests, 0 failures. `make check` (session77938, assigned cache `/private/tmp/fmt-arc2-slice3-rebar-cache`) exited0 with 687 tests, 0 failures, and `Erlang checks passed`. `make proper` (session49937) exited0 but said `no regression tests to run`; it is not the generated-property gate. The required repaired-candidate command `rebar3 as test proper --numtests 100` (session25408) exited0 with8/8 properties passing100 tests each.
+
+A fresh BEAM cold audit (session17501) exited0 on LFE2.2.2: selected/read/prepared/formatted/verified35/35; compiler-mode forms830, UTF-8 forms830, comments2062, unknowns0 and failures[]. The separately invoked production-only fresh BEAM used only `_build/test/lib/lfmt/ebin`; native integer/build and shape branches, CST `#B((65 66))` conversion, public documentation/bitstring formatting, and the9-bit value-only tail succeeded. `lfe_io`, `lfe_lib`, `lfe_macro`, and `lfe_parse` were absent/unloaded before and after. `git diff --check` exited0 after formatting and before commit.
+
+The initial aggregate session74315 remains of unknown terminal result/overlap; it is not counted. Wrong-cache session90967 remains exit2 and separate from assigned-cache session99527 in the prior pass report. The prior wrong-cache tree and diagnostics were preserved. Current pass2 gates used the exact assigned task cache; each VM had a fresh absolute crash-dump path. The file-only formatter results and its earlier invocation errors remain documented in the dated return below; no unrelated CST whole-file reflow was applied.
+
+No ledger row status or verification field is changed by this Intake. CDC retains independent review, final row statuses, and retrospective ownership.
+
+## CDC Review2 — 2026-11-30 — REJECT0eb2b93
+
+All7 statuses remain OPEN. Existing14 independently reproduced; valid behavior
+repairs retained, W13 build tag still unsupported rather than closed-invalid.
+Native path still reparses specs per char; original5+20 unit tables not natively
+consumed. Durable55 contains two wrong IDs while compiler22 exact; earlier
+/tmp ephemeral mask and64 actual byte inputs are correct. See verification
+Review2 for exact evidence/limits. Current iteration03 executes pass3/refinement2
+of cap5 on handoff, no reset or new semantic dataset. CDC source/index/build
+until explicit dispatch; planning/index/statuses CDC, CC only notified named
+Intake/dated return. No acceptance/integration/default/fullAF8/fullAF10 waiver.

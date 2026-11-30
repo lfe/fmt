@@ -1,11 +1,11 @@
 # Slice04 — standard literal bit constructors
 
-Plan v1.2,2026-11-30; active correction cc-prompt-iteration02.md ready/issued.
-Source dbecd40d8453132a1dfc3d3181175a1df852ede0 REJECTED, clean codex/lfmt-arc07-uat,
+Plan v1.3,2026-11-30; active correction cc-prompt-iteration03.md ready/issued.
+Source0eb2b9321c064eef55c72a10370b2bd30ac97f05 REJECTED, clean codex/lfmt-arc07-uat,
 source/index/build and planning/index CDC-owned. Selected built-in Codex CDC
 6.1-sol/high; CC6-luna/high, same whole-arc Autonomous authorization. Source
-pass2/refinement1 of cap5 begins at the correction handoff. The initial prompt
-was issued but NOT executed; iteration01 produced pass1. Parent arcv1.12 records
+pass3/refinement2 of cap5 begins at the correction handoff. The initial prompt
+was issued but NOT executed; iteration01 produced pass1. Parent arcv1.13 records
 the common increment, resource correction and exact held owners.
 
 ## Delivered boundary and inherited obligations
@@ -376,7 +376,18 @@ CDC acceptance and retrospective, later fresh independent arc gate remain.
 
 ## Readiness / assignment history
 
-Current2026-11-30: independent Review1 REJECT dbecd40. Active iteration02 fixes
+Current2026-11-30: Review2 REJECT0eb2b93. Active iteration03/pass3/refinement2
+completes one native/tagged normalization and one spec parse per originalsegment,
+W13 invalid-tag parity, exact common55 population and native constructors in
+ORIGINAL5+20 tables. Same six paths/14 witnesses/frozen64 and cap5. Earlier
+material/native/shape/public defects fixed remain preserved, no scope change.
+Author readiness COMPLETE: entire current helper/tests/delta/actual consumers
+read, exact14 rerun, deterministic fixture identity mismatch verified, earlier
+retained64 inputs byte-match frozen JSON and historical positive filter correct.
+Source-callgraph source-shape bound is concrete; no new timing/data inquiry.
+
+
+Historical Review1,2026-11-30: REJECT dbecd40. Iteration02 addressed
 R1 float units/spec parsing, R2 native/tagged normalization, R3 shape validity,
 and R4 durable shared/native/compiler/comment/tail regressions. Full exact14
 witnesses/results and CDC diagnostics in cdc-verification.md. Source remains
@@ -387,7 +398,8 @@ no scope/criterion/role/model/cap change, no additional runtime interpreter.
 | --- | --- | --- | --- |
 | cc-prompt.md | 2026-11-30 | initial common literal capability | issued0cddba2, UNSTARTED; preserved |
 | cc-prompt-iteration01.md | 2026-11-30 | initial author resource correction | issued027915e; executed pass1, dbecd40 independently REJECTED |
-| cc-prompt-iteration02.md | 2026-11-30 | Review1 R1..4 | current executable pass2/refinement1; explicit handoff required |
+| cc-prompt-iteration02.md | 2026-11-30 | Review1 R1..4 | executed pass2;0eb2b93 independently REJECTED |
+| cc-prompt-iteration03.md | 2026-11-30 | Review2 existing contract gaps | current executable pass3/refinement2; explicit handoff required |
 
 Corrective author readiness COMPLETE: full helper/tests/delta/consumer source
 and pinned parsing/default/encoding read,14 exact small/native/public controls
@@ -401,7 +413,7 @@ hooks. Invalid new bare-binary golden diagnosed explicitly, no fitting expected
 output to implementation. Full AF8/AF10/UAT/05 remain their existing owners.
 
 
-Current override2026-11-30: initial v1.0 materializing classifier recipe was
+Historical pre-edit override2026-11-30: initial v1.0 materializing classifier recipe was
 issued at0cddba2 but remained UNSTARTED. Root identified a concrete source
 amplification: declaring1e9 bits in a tiny doc-prefix definition would allocate
 125MB solely for is_binary, twice across splitters. CDC owns this author-design

@@ -215,3 +215,54 @@ fixture was added. Existing owned query outputs/scratch under
 crash dumps and the task `_build` tree were not cleaned as part of this return.
 The wrong-cache directory is also preserved. No owner checkout/cache, remote,
 push, merge, default/provider, publication or next-arc action occurred.
+
+# CC pass2/refinement1 return — 2026-11-30
+
+This dated addendum supersedes the pass1 doer proposal above for current-candidate evidence; it does not erase the pass1 return or CDC's rejection of `dbecd40d8453132a1dfc3d3181175a1df852ede0`. This was source pass2/refinement1 under the unchanged cap5. CDC explicitly transferred source/index/build ownership to CC at clean `dbecd40d8453132a1dfc3d3181175a1df852ede0`, and received the stable final handoff at `0eb2b9321c064eef55c72a10370b2bd30ac97f05`. CDC owns planning/index and final statuses. This report and the ledger Intake are the only planning writes by CC for this pass.
+
+## Current source and behavior
+
+The final source diff modifies five of the six allowed paths: `README.md`, `src/lfmt_pe_lfe_bits.erl`, `src/lfmt_pe_lfe_cst.erl`, `test/lfmt_pe_lfe_bits_tests.erl`, and `test/lfmt_pe_lfe_conventions_tests.erl`. `src/lfmt_pe_lfe.erl` is unchanged. The shared helper now separates whole literal integer-list byte strings from typed bit syntax, validates recognized spec values before expansion, preserves inert size expressions until needed, validates float representability at the effective bit width, and supports shape-only accounting for nested/quoted constructor descriptors without materializing declared-size values. The CST bridge uses the same bounded value normalizer and now documents that only the closed standard-literal subset is built; computed values are not evaluated. README states the whole-string and valid typed-spec behavior. No runtime LFE dependency or general evaluator was introduced.
+
+Pass1's rejected bare-binary positive was corrected: a bare `<<"AB">>` is not a valid LFE binary segment, while `<<"AB", binary>>` is the explicit byte-aligned segment form. Durable tests now query the native evaluator with the actual constructor term `[binary | Segments]`, including W03's `bad_binary_argument` counterexample, rather than applying `expr/1` to an already parsed binary. W02 also crosses the actual tagged CST conversion bridge for `#B((65 66))`, yielding `<<"AB">>`, and its public documentation route remains covered. The exact Review1 W01–W14 native/source reader distinctions remain preserved; including W11's exact decimal `2^1024` spelling rather than the previously recorded `2^100` near-match.
+
+Two expected-bit fixture corrections are retained as test-authoring corrections, not product behavior changes: `<<65,1:7>>` was15 bits, so the intended9-bit value is `<<65:7>>`; `<<65,66,1:1>>` was17 bits, so the intended9-bit tail case is `<<65,1:1>>`. The final expectations use actual `bit_size` and exact output bytes. The README and corrected CST comment are included in all final checked source bytes. The CST source file's historical whole-file erlfmt drift remains; no unrelated reflow was applied.
+
+## Checks on the pinned candidate
+
+- Focused post-format EUnit session61849: exit0,168 tests,0 failures.
+- `make check`, session77938, with `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache`: exit0,687 tests,0 failures; Erlang checks passed.
+- The separate `make proper` session49937 exited0 with “no regression tests to run”; it is not presented as generated-property evidence.
+- Required generated gate, exact command `rebar3 as test proper --numtests 100`, session25408: exit0,8/8 properties passed100 tests each.
+- Fresh-BEAM cold public audit, session17501: exit0, LFE2.2.2,35/35 selected/read/prepared/formatted/verified,830 compiler-mode forms,830 UTF-8 forms,2062 comments, zero unknowns and no failures.
+- Fresh-BEAM production-only probe: exit0, using only `_build/test/lib/lfmt/ebin`; native helper, CST numeric-list conversion, public documentation and bitstring format paths, and the9-bit value-only tail succeeded. `lfe_io`, `lfe_lib`, `lfe_macro`, and `lfe_parse` were absent/unloaded before and after.
+- `git diff --check`: exit0. Explicit five-path commit `0eb2b9321c064eef55c72a10370b2bd30ac97f05`; `git status --short` was empty. `git log` trailer parsing returned both adjacent lines: `Co-authored-by: Codex <noreply@openai.com>` and `Co-authored-by: Billo AI <ai-engineering@billo.systems>`.
+
+The first local commit attempt was denied because the sandbox disallows writes to
+the shared worktree index (`.git/worktrees/arc2-fidelity/index.lock`). The
+already-authorized local commit succeeded after a scoped escalation; no push or
+merge was requested or performed.
+
+The first final-floor `make check` tool session74315 was not recoverable to terminal output; its exit and historical overlap remain unknown and it is not counted. The separate wrong-cache session90967 used `/private/tmp/fmt-arc07-s04-rebar-cache`, exited2 because LFE dependencies were missing, and is distinct from the assigned cache. Neither was reconstructed or cleaned. Session99527 is prior-pass evidence and is not substituted for the current session77938. Current pass2 checks used the assigned task cache and fresh absolute crash paths. The earlier file-formatter path/range invocation failures and successful file-only formatting chronology remain in the prior report; no source changes followed these final gates.
+
+## Updated seven-row doer proposal
+
+| Row | Pass2 proposal | Evidence and boundary |
+| --- | --- | --- |
+| S04-1 | Proposed done | Native literal segment construction, specs/default ordering, aliases, empty values, invalid error tags and inert computed sizes have positive/negative controls; no runtime LFE dependency. |
+| S04-2 | Proposed done within the closed supported literal subset | Actual `cst_to_sexpr/1` bridge, 55-row shared public verifier, 22 compiler-file controls and invalid-W reader/public distinctions are retained. No claim for computed/evaluated bit syntax or universal cross-mode semantics. |
+| S04-3 | Proposed done | Value-only1/7/9/19-bit patterns preserve exact bits as byte prefixes plus a sized tail, without padding. |
+| S04-4 | Proposed done within classification scope | Both metadata splitters use non-materializing shape analysis; compiler-valid wrappers, code/data roles, comments and large/nested public-only controls pass. |
+| S04-5 | Proposed done for the classified common-positive scope | Shared55 audit and cold35-file corpus pass. The public exact64 fixture retains its one known computed-held `primary18-18` formatter error; six native-invalid controls stay invalid. |
+| S04-6 | Proposed done for this local source candidate | Focused, aggregate native, generated100, cold and production-only gates pass on the pin. Fresh Rust600 and OTP27/29 remain arc-level checks. |
+| S04-7 | CDC/arc-owned | CDC review, row status changes and retrospective remain outstanding; no integration, UAT verdict, merge or publication is claimed. |
+
+## Bubble-up to Arc07
+
+1. **Assigned capability:** The candidate demonstrates common closed literal binary constructors, shared native/CST value construction, and shape-only byte documentation classification. It does not claim all of AF8, AF10, or the source-mode/UAT boundary is resolved.
+2. **Plan discovery:** Value building and documentation predicates need one shared tagged normalization model, but the shape-only path must not materialize declared-size values. The implementation stays in a local helper and adds no runtime LFE dependency; later reader and encoding ownership remains separate.
+3. **Silent-drop review:** The exact current change list is the five paths named above, not all six allowed paths. The narrow native/value bridge, nonbyte-tail, metadata/body, comment/owner and repeat obligations were exercised. Computed expression evaluation, broader reader behavior, operator UAT, Rust600, OTP27/29 and integration remain explicit boundaries.
+
+## Stable handoff
+
+CDC acknowledged the immutable tested source pin and owns source/index/build now. The only post-handoff work by CC is this dated report and the ledger Intake append; no source edit, build or status change follows. The worktree was clean at the pin. Existing owned temporary diagnostics, task build outputs and crash dumps were not cleaned. No owner checkout/cache, remote, push, merge, default/provider, publication or next-arc action occurred.
