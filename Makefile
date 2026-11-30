@@ -1,4 +1,4 @@
-.PHONY: all compile clean test eunit ct proper xref dialyzer \
+.PHONY: all compile clean test eunit ct proper xref dialyzer examples \
         format format-check \
         oracle oracle-fmt oracle-clippy oracle-build oracle-test diff-oracle \
         check ci console help
@@ -8,6 +8,10 @@ CARGO := cargo
 APP_NAME := lfmt
 APP_VERSION := $(shell grep vsn src/$(APP_NAME).app.src | cut -d'"' -f2)
 ORACLE_DIR := test/oracle
+EXAMPLES_ROOT ?= $(CURDIR)/examples
+# otp_vsn's generator otherwise hardcodes _build/default/lib; make test-profile
+# includes resolve these generated headers from the test dependency tree.
+export REBAR_LIB_DEPS := $(CURDIR)/_build/test/lib
 
 all: compile
 
@@ -25,6 +29,10 @@ xref:
 
 dialyzer:
 	@$(REBAR) dialyzer
+
+examples:
+	@$(REBAR) as test compile
+	@EXAMPLES_ROOT="$(EXAMPLES_ROOT)" escript test/run_examples.escript
 
 eunit:
 	@$(REBAR) as test eunit
@@ -100,6 +108,7 @@ help:
 	@echo "  make compile       - Compile the project"
 	@echo "  make clean         - Clean build artifacts"
 	@echo "  make test          - Run all Erlang tests (proper, ct, eunit)"
+	@echo "  make examples      - Compile and run the owned LFE examples (EXAMPLES_ROOT selects another tree)"
 	@echo "  make xref          - Run xref analysis"
 	@echo "  make dialyzer      - Run Dialyzer"
 	@echo "  make format        - Format Erlang source (erlfmt, in place)"
