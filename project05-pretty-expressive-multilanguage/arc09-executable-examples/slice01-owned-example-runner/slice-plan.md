@@ -1,6 +1,6 @@
 # Slice01 — owned examples and a trustworthy local runner
 
-Plan v1.0 — 2026-11-30. **Planned; next slice, no implementation prompt issued.**
+Plan v1.1 — 2026-11-30. **Open; initial CC assignment ready.**
 Parent: [Arc09](../arc-plan.md), rows EX-1/EX-2 and the baseline part of EX-5.
 
 ## Delivered capability
@@ -92,3 +92,26 @@ closing/verification records, with `artifacts/` only for concrete unmet needs.
 
 - v1.0 — 2026-11-30: plan the owned snapshot, honest runtime coverage and local
   executable gate from inspected upstream sources.
+
+## Author readiness and assignment history
+
+CDC completed full project/arc/slice/ledger and repository reads, framework3.1,
+PM wayfinder/01–05, work-verification01–05, prompt-authoring07, testing discipline
+and validation, Erlang anti-patterns and applicable testing/error/process/tooling
+sections. Truncated outputs were recovered by bounded sections. Domain decisions
+and exact implementation recipe are in initial cc-prompt.md. Real prerequisites
+are recorded in parent Execution authority; no unresolved choice blocks dispatch.
+The copied-suite full body and all20 module compile results were inspected;
+22-input Git census and script tools were independently derived. Source stays
+unchanged be317ca at dispatch. Source-grounded/design-complete/guideline-applied/
+executable/falsifiable/coherent readiness: PASS, subject to CC drift challenge.
+
+Current assignment: `cc-prompt.md`, initial pass1 of maximum5. Issue2026-11-30,
+predecessor none, reason implement approved slice01, disposition active. CC owns
+source/index/build after explicit dispatch; CDC may mutate planning only. CC may
+write this slice's intake artifact, ledger attestation and closing-report only;
+CDC owns other planning files/commits. Artifacts: intake record and useful failed
+control evidence may use artifacts/; no routine command export requirement.
+
+- v1.1 —2026-11-30: open initial assignment after verified compiler/script/
+  dependency baseline and explicit whole-arc execution authority.

@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.21 — 2026-11-30**. Operator-approved refocus: deliver an
+> Plan of record **v1.22 — 2026-11-30**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -404,3 +404,11 @@ Add P-6 and update P-1/P-5 and Arc07's handoff. No files are imported or source
 tests run by this planning change. Canonical layout, convention fixtures and
 personal/provider UAT remain future Operator/Arc07 work; existing reader policy
 questions and Arc08's staged selection/default gates are unchanged.
+
+### v1.22 — 2026-11-30, Arc09 Autonomous execution
+
+Duncan authorizes all Arc09, no pauses between ready slices, using selected
+CDC gpt-6.1-sol/high and CC gpt-6-luna/high. See Arc09 execution authority for
+source branch, exclusive ownership, prerequisites and named endpoint. Arc09 is
+active; canonical edits, Arc07 policy/UAT, Arc08 and project acceptance remain
+separate. Root owns specifically authorized task-branch push/nonpublishing CI.

@@ -1,6 +1,6 @@
 # Arc09 — executable LFE examples
 
-Plan v1.0 — 2026-11-30. **Planned; implementation not dispatched.**
+Plan v1.1 — 2026-11-30. **Active under whole-arc Autonomous authority.**
 
 ## Outcome and scope
 
@@ -184,3 +184,54 @@ later canonical-formatting or provider/default verdict.
 - v1.0 — 2026-11-30: Operator-requested owned examples/runner and local/CI arc;
   inspect the local LFE snapshot, account for upstream false-assertion/runtime
   gaps, plan two usable increments and link the canonical handoff to Arc07.
+
+## Execution authority and preflight — 2026-11-30
+
+Supersedes the planning-only execution state above. Duncan explicitly said:
+“Let's do all of arc09 in Autonomous Mode, with CDC on 6.1 Sol High and CC on
+6 Luna High, as before. No need to pause between slices; let's get it ready
+for my canonical-formatting edits!” The named endpoint is Arc09 accepted
+composition and handoff for canonical edits; no next arc/default/provider action.
+
+| Role | Actual context / explicitly selected configuration | Ownership |
+| --- | --- | --- |
+| CDC | arc09_cdc; OpenAI gpt-6.1-sol/high | Design, planning, independent CC slice review, closure/retrospectives |
+| CC | To be assigned once initial prompt is durable; OpenAI gpt-6-luna/high | Exclusive task source/index/build ownership during implementation |
+| Fresh arc gate | Root supplies a different OpenAI gpt-6.1-sol/high context | Independent assembled composition gate |
+| Root Sofie | Existing transport context | User communication and specifically authorized external integration/CI; no task source overlap |
+
+Source: clean be317ca526d53316c9709030f03ae4d0598ad6d9 in reused
+`.worktrees/arc2-fidelity`, dedicated branch `codex/lfmt-arc09-examples` created
+before implementation. Protected owner release/0.5.x remains be317ca. Planning:
+`.worktrees/planning`, branch planning, initial1fe23a8, exclusively CDC except
+CC's assigned slice close/intake/attestation files. CDC owns source while preparing
+and transfers it explicitly before dispatch; no parallel installs/builds/scans.
+Task-owned prior cache validated by actual dependencies: REBAR_CACHE_DIR=
+`/private/tmp/fmt-arc2-slice3-rebar-cache`; installed LFE2.2.2. Local OTP28.
+Rust when required: CARGO_HOME=`/private/tmp/fmt-arc2-cargo-j52t713n`, task target,
+CARGO_NET_OFFLINE=true. No upstream writes/builds; no owner builds.
+Root may push the exact accepted candidate task branch and dispatch the existing
+nonpublishing ci.yml workflow for actual OTP27/28/29 proof. CDC/CC do not push,
+merge, release, publish or send external comments. Five passes per slice remain.
+
+Author reconnaissance proved all20 upstream modules compile to binary and load
+unchanged under LFE2.2.2. Both dependency-bin scripts execute factorial5 correctly.
+Ring's inherited test can halt the CT VM: retain its ID, run real ring in a child,
+assert Result:3 for main([3,5]), and reliable child status. Joes-fav:run-it sends50,
+so its inherited expected10! must become50!; preserve source and document harness
+correction. These are baseline runner defects, not example logic changes.
+
+Published plists1.1.1 requires otp_vsn. Exact otp_vsn2.11.0 only enumerates releases
+through23; on28 it wrongly selects removed get_stacktrace branches. Unmodified
+compilation failed. A test-profile plists-only erl_opts override defining
+OTP_VSN_21_AND_ABOVE selects its existing modern stacktrace branches, justified
+by supported OTP27+. With that override, exact plists1.1.1 + otp_vsn2.11.0 compile
+and map([1,2,3]) =>[2,4,6], with real failure propagation also exercised. Keep
+warnings_as_errors and debug_info; do not alter dependency source. The historical
+oubiwann/plists65e4f3 cannot compile its obsolete spec syntax; not selected.
+Pinned test-only dependencies and compatibility override must be reproduced in
+actual matrix; runtime deps remain[]. LFE constraint remains~>2.2 unchanged.
+
+- v1.1 — 2026-11-30: execution opened by explicit whole-Arc09 authority;
+  record selected roles, ownership, real dependency/script/compiler prerequisites
+  and source-derived ring/joes harness corrections before initial dispatch.
