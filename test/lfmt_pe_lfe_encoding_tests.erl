@@ -60,9 +60,13 @@ bare_emoji_is_a_separate_utf8_public_control_test() ->
         }},
         maps:get(compiler_reader, Row)
     ),
-    Expected = {ok, <<Source/binary, $\n>>},
-    ?assertEqual(Expected, public_format(Source)),
-    ?assertEqual(Expected, public_format(Source)).
+    {ok, Output} = public_format(Source),
+    ?assertEqual(<<Source/binary, $\n>>, Output),
+    ?assertEqual(
+        {ok, ['😀']},
+        lfe_io:read_string(unicode:characters_to_list(Output, utf8))
+    ),
+    ?assertEqual({ok, Output}, public_format(Output)).
 
 decimal_ten_comment_ownership_uses_lexical_end_test() ->
     assert_decimal_ten_comment(<<"(f 10 ; ten\n x)">>, <<" ten">>),
