@@ -1,7 +1,7 @@
 # Slice05 ledger — datum-comment syntax fidelity
 
 Opened/issued2026-11-30 at accepted source ecf7025, production-equivalent fa8.
-All27 author queries complete. Initial cc-prompt.md source pass1/cap5; selected
+All27 author queries complete. Initial cc-prompt.md preserved; pre-edit iteration01 active, still source pass1/cap5; selected
 CC gets exclusive source/index/build only at explicit handoff. CDC planning/index/
 independent acceptance; all six statuses remain open, no implementation verdict.
 
@@ -23,3 +23,14 @@ Exact failed IDs and full220-line inspected log are in sibling plan author
 revalidation. Frozen27/raw annotations unchanged. Bounded04 compatibility locally accepted/integrated at ecf with identical
 production src; actual remoteCI46429798948 pending. Source05 starts pass1/cap5
 only on explicit handoff, no prior source05 pass consumed. Personal UAT/held03/07 remain separate.
+
+### Pre-edit correction chronology — 2026-11-30
+
+Source clean ecf/no edits/builds per sole-ownerCC. Declared original27 query
+complete: actual native original rejection27each/live acceptance27each/public
+18success/9errors, complete results inspected. One separately labelled P01
+confirms naive raw erasure fuses comma/@ into comma-at in both native modes;
+CDC author recipe corrected via preserved numbered iteration01 to replace each
+validated raw span with one test-only ASCIIspace. Production exact raw/owners
+unchanged. First sourcepass1/cap5, zero executed source refinements; no reset.
+CC completes remaining manifest/readback and proceeds, no new permission gate.

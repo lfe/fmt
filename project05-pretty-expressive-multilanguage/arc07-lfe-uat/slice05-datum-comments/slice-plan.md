@@ -1,6 +1,6 @@
 # Slice05 — datum-comment syntax fidelity
 
-Plan v1.0, opened/issued2026-11-30. Initial source pass1/cap5 at accepted04
+Plan v1.1, opened/issued2026-11-30; pre-edit iteration01 corrects test projection. Initial source pass1/cap5 at accepted04
 source ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353, clean codex/lfmt-arc07-uat.
 Selected built-in Codex CDC gpt-6.1-sol/high, CC gpt-6-luna/high unchanged.
 CDC owns planning/index/design/independent acceptance; exclusive source/index/
@@ -129,8 +129,8 @@ results even if preparation/format/output checks fail.
 
 Private TEST projection collects datum spans from public CST getters, computes
 byte offsets independently from source positions and one line-start index,
-checks each Raw equals its source part, bounds/disjoint order, and removes just
-those raw ranges. ExpectedLive in authored JSON below is a SEPARATE oracle:
+checks each Raw equals its source part, bounds/disjoint order, and replaces EACH
+raw range by ONE ASCII SPACE, preserving all other bytes and live token boundaries. ExpectedLive in authored JSON below is a SEPARATE oracle:
 actual projection's UTF8 and owned-file reader ASTs must equal ExpectedLive in
 both modes. Checking a production projector against itself is insufficient.
 Output repeats the same independent checks and native projection comparison.
@@ -296,7 +296,8 @@ live projections read in BOTH modes. The new syntax domain is explicit, not a
 native/compiler acceptance claim. Bounded root advisory found no source-design
 blocker; it did not execute or independently accept implementation. Final04
 compatibility is locally accepted/integrated; actual remote matrix pending.
-Initial cc-prompt.md is the only active source05 assignment; pass1/cap5, no earlier
+Initial cc-prompt.md is preserved; current pre-edit iteration01 supersedes only
+the projector-erasure recipe, still sourcepass1/cap5, no earlier
 source05 edits or executed refinements. Intake/readback belongs in this ledger,
 CC dated return in closing-report.md, CDC statuses/verification/retro exclusively.
 Run rows21/26/27 and terminal/empty controls early, then all27 unchanged before
@@ -338,3 +339,34 @@ under an exclusive task temp root were removed, no durable harness. Actual UAT
 preview3 also passed both native modes/repeat in that stable window. Source05
 still NOT ISSUED: current04 test-only29 CI compatibility prerequisite first;
 final issue will name accepted current pin and complete manifest/readiness.
+
+## Pre-edit author correction v1.1 — lexical projection boundary, 2026-11-30
+
+Initial raw-byte erasure can fuse adjacent live tokens. Root read immutable
+scanner95–99/207–214, CDC independently read those branches, and sole VM-owner
+CC confirmed P01 against actual source/CST/public and both native modes.
+Source still clean ecf, no edits/builds: iteration01 is pre-edit correction,
+FIRST executed sourcepass1/cap5 remains, zero executed source refinements.
+CDC owns the original oracle design omission; retain it for closing retrospective.
+
+```json
+{"id":"P01","source":"`(,#;#\\x@b)","expected_live":"`(, @b)","naive_erased":"`(,@b)","regions":[{"raw":"#;#\\x","start":[1,4],"exclusive_end":[1,9],"path":[1,1,1],"role":"prefix_trail"}]}
+```
+
+Frozen27 remains unchanged. P01 is separately counted1 supplement. Original
+scanner/CST comma→atom@b is distinct from naive erased comma-at→b. Actual native
+ExpectedLive value in BOTH modes is [backquote,[[comma,'@b']]], naive erased
+value [backquote,[['comma-at',b]]]. Current rejected public emits naive spelling
+plus LF. Private TEST projection replaces EACH validated disjoint raw range by
+ONE ASCII SPACE; preserve every other byte. P01 projection must equal the exact
+ExpectedLive spelling and its actual output projection must preserve that meaning
+through the SAME real datum verifier. Production preserves raw and owner exactly,
+not the test separator. All original27/four counterfactuals/gates/five paths and
+held owners stay unchanged. No extra dataset or native-original claim.
+
+Actual CC declared-data27 query independently matches author outcomes: originals
+reject27each mode, authored Live accept27each, public18success/9same errors.
+Full27+P01 output /private/tmp/fmt-arc07-s05-preflight.xT180F/query3.out was
+inspected completely by CC and CDC (lines1–5 and6–29 delivered without truncation).
+Both queries are complete and need no receipt-only replay; actual commands/failed
+diagnostic attempts belong to notified ledger Intake/dated return.

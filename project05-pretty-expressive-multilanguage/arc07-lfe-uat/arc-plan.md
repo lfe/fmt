@@ -362,3 +362,11 @@ followed clean accepted/integrated ecf; current CC source/index/build ownership
 unchanged. Earlier queued/pending entries identify their historical moment;
 failedfa8 run46427345983 remains failed. This evidence update changes no05
 contract, cap, fullAF8/AF10 or personal UAT/default boundary.
+
+## Source05 pre-edit author correction — 2026-11-30
+
+Preserved initial43bac prompt; current numbered iteration01 fixes test-only
+projection raw erasure→ASCIIspace after actual P01 comma/@ fusion. Original27
+query complete, separate1 supplement confirms actual same live CST/native
+boundary. No source edits/builds before correction; still FIRST sourcepass1/5,
+zero executed refinements. Same five paths/models/ownership/gates/held policies.
