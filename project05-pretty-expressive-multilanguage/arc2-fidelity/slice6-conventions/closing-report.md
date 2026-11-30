@@ -151,3 +151,88 @@ The first standalone manual audit invocation missed the EUnit code path and fail
 3. Only the frontend and convention test files changed. Registry rows/tests, examples, historical fixtures, dependencies, parser/scanner, solver, defaults/providers and deferred AF-8/9/10 routes were not altered. Source pass remains4/refinement3 under cap5; no reset or next arc is claimed.
 
 **Artifact inventory and handoff.** The only committed source artifacts are `src/lfmt_pe_lfe.erl` and `test/lfmt_pe_lfe_conventions_tests.erl` at `4b4f6f7aa1c24d22c3f153bd8190cb81cbbd70d5`. No durable source harness or unrelated fixture/sample change was added. Task-owned temporary test scratch and diagnostic crash files remain under `/private/tmp`; no cleanup of prior artifacts or shared cache was attempted. The source checkout is clean. CDC has exclusive source/index/build ownership for independent review; this remains a doer proposal, not acceptance.
+
+### Doer correction return — final iteration04 (2026-11-29)
+
+**Assignment, source pin and ownership.** This is the final source pass5/refinement4 under cap5, selected built-in Codex gpt-6-luna/high, governed by planning `a6dac6d82bd2f2e8da9647bf36bd780479894578`. Work began from clean rejected Review3 source `4b4f6f7aa1c24d22c3f153bd8190cb81cbbd70d5` on `codex/lfmt-arc2-fidelity`. Final tested source commit is `764bbae6e83ef75177711963ec6ca6e64eeccd6a`, clean. Only `src/lfmt_pe_lfe.erl` and `test/lfmt_pe_lfe_conventions_tests.erl` changed; the rules and registry test paths, samples, and historical fixture did not. CDC explicitly owns source/index/build now for independent review and all eight final ledger statuses. This report is a doer proposal, not acceptance. No Rust600, next-arc work, push, merge, publication, default/provider change, or operator UAT is claimed.
+
+**R6 semantic definition/document handling.** Added a local OTP `is_binary/1 or io_lib:char_list/1` value check. CST candidates are inspected through typed kind/value/children accessors; flat lists qualify only when their direct children are integer number leaves. A supported `#B` candidate is inspected with the existing `cst_to_sexpr/1` literal converter only after a later body/clause is known to exist; the original CST form and child trivia are emitted. Final binary and character-list forms remain bodies. The final richer `#B((1 (size 1)))` stays on the public CST route as a non-consumption control; it is never sent through `from_sexpr` or the literal converter. No LFE runtime imports or AF-8 evaluator changes were added.
+
+The same leading-prefix split now handles specs and semantic docs in CST, S-expression, and lowered forms. Specs are consumed only while the prefix remains active. Documentation is consumed only when at least one later form exists. Empty lexical string/`{str,<<>>}` is recognized as the empty Args alias only in the first Args position; its source spelling and comment remain available to rendering. Function Args use the proper all-symbol predicate; macros also accept an atom whole-args binder. Surface defun/defmacro and local flet/fletrec/macrolet share prefix/tail classification while retaining their own clause roles. Matching definitions lower metadata separately from clauses, so metadata never passes through `lower_clause`. The R5 field fallback now calls `from_cst_core(Field,data)` under its existing outer annotation owner, preserving fallback behavior while attaching trivia once.
+
+**Discriminating cases and reader boundaries.** The22 exact Review3 sequences are distributed across tests. The table-backed public-roundtrip test contains20: all17 base controls plus `function_matching_empty_args`, `flet_matching_empty_args`, and `final_rich_constructor`. The separate comment-bearing test contains the other two canonical cases, `commented_numeric_doc` and `commented_constructor_doc`. Each canonical case traverses public PE formatting with compiler/file and UTF-8 reader comparisons, raw comment stream, all seven typed comment-owner fields, and repeat-byte idempotence. The table-backed test also has two extra public controls outside the canonical22: empty traditional function Args and fletrec empty Args. Final binary/numeric literals are explicitly asserted as bodies. The global empty-string matching-clause alias has the exact authored width16 source bytes:
+
+```lisp
+(defun f
+  (""
+    (if 'true
+      'yes
+      'no)))
+```
+
+The S-expression route runs all17 base controls through `from_sexpr` and `to_doc`, then renders them, and directly checks both empty matching aliases. The value-only reader turns numeric docs into `{str,<<"doc">>}`; the tests assert their semantic position and following live clause/body rather than forcing lexical-node equality with CST. Its matching empty-list pattern renders as `(() ...)`, because the value-only reader maps `""` to `[]`. No existing authored narrow or wide golden changed; this pass added the specified width16 matching-empty source golden and the value-only equivalent-role assertion.
+
+The four malformed-success R5 examples are exactly `(defrecord rec\n ; field lead\n ())`, `(defstruct\n ; field lead\n ())`, `(define-record rec (\n ; field lead\n ()))`, and `(define-struct (\n ; field lead\n ()))`. Each places one comment before one empty field node, with the core variants using an explicit fields container and three closing parentheses after the empty field's opening parenthesis. Public PE now emits one copy, preserves its owner path and is idempotent. These are malformed-success fallback specimens, not compiler-valid declaration claims. The17 R6 controls remain the separate pinned-compiler-positive matrix.
+
+**Rejected observations and correction chronology.** All Review3 failures remain in prior sections. Before edits, the public query reproduced 13/17 `{error,function_clause}`, two successful empty-Args cases with wrong CST body roles, and two passing final-literal controls. A first R5 query accidentally called `lfmt:format/1` (default legacy engine); the corrected public PE query used `lfmt_pe:format/1`. Early core fallback probes put the comment before the fields container and did not reproduce the defect. The subsequent attempted core spellings were written as `(define-record rec (\n ; field lead\n ())` and `(define-struct (\n ; field lead\n ())`; these ended after the empty field with only two closes, missing the outer definition close, and returned `{error,function_clause}`. CDC supplied the balanced spellings above, ending `...\n ()))`; the corrected read-only public query reproduced the same 1→2→4 comment multiplication as the two surface forms before source edits. The shorter literals copied into the Intake's first correction paragraph also omitted one close by transcription error; the paragraph immediately below now identifies the full balanced inputs. Failed probes are retained as diagnostic input errors, not passing product evidence.
+
+The first compile exposed three now-unused classifiers after the shared definition dispatch; they were removed. A subsequent Dialyzer run showed that the value-only keyword is `<<"defmacro">>`, not atom `defmacro`; the predicate was corrected and final Dialyzer passed. Early focused expectations were corrected to actual typed shapes: a macrolet's empty Args case contains a separate body list, a numeric doc comment annotates its first integer child, and a comment inside the binary constructor stays on that child instead of wrapping the constructor. An initially expected value-only golden `(defun f\n  ()...)` was rejected: the reader represents the matching clause as `[]`, so the actual and source-grounded value-only rendering starts `(()`. The numeric-doc value-only discriminator likewise returned `{str,<<"doc">>}`, as permitted by the packet. These corrections did not alter existing golden expectations or production scope.
+
+The first multi-file formatter CLI invocation was rejected; file-only `rebar3 fmt -w` and `-c` were then run separately on each authorized Erlang path. One focused width-module query used the wrong module name and was rejected; the actual `lfmt_pe_width_tests` module passed. A first test-only direct form inspection passed a list to the CST scanner (which requires binary); a second diagnostic tried to call `lfe_io` without test beams on the path. Neither was treated as product evidence. An initial `io_lib:char_list` batch output was truncated; exact behavior is grounded in the pinned `lfe_lib` primary source and the compiled controls, not the truncated output.
+
+A first `make check` tool invocation yielded at30 seconds during EUnit and its session identifier was not retained, so whether that attempt overlapped a later invocation is unknown. Two later fully captured complete runs returned exit0 with identical CT287/EUnit564 results; the final captured run completed and no build process remains. This uncertainty is retained, not converted into an assertion about the first run.
+
+**Final post-format checks.** The final source bytes were formatted before these checks. Explicit file-only formatting and checking passed for `src/lfmt_pe_lfe.erl` and `test/lfmt_pe_lfe_conventions_tests.erl`; `git diff --check` passed.
+
+- Focused EUnit after formatting: conventions60/60, registry166/166, comments27/27, width5/5, formal fidelity7/7.
+- Cold input-first public audit on task-local LFE2.2.2 v2.2.2 at `/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity/_build/test/lib/lfe`: selected/read/prepared35; compiler/file forms830; UTF-8 forms830; comments2062; datum comments0; unknown rows0; public format success35; verified35; failures[]. Exact sorted selected paths were `examples/church.lfe`, `examples/core-macros.lfe`, `examples/ets-demo.lfe`, `examples/fizzbuzz.lfe`, `examples/gps1.lfe`, `examples/guessing-game.lfe`, `examples/guessing-game2.lfe`, `examples/http-async.lfe`, `examples/http-sync.lfe`, `examples/internal-state.lfe`, `examples/joes-fav.lfe`, `examples/lfe-eval.lfe`, `examples/messenger-back.lfe`, `examples/messenger.lfe`, `examples/mnesia-demo.lfe`, `examples/object-via-closure.lfe`, `examples/object-via-process.lfe`, `examples/ping-pong.lfe`, `examples/ring.lfe`, `examples/simple-erl-exercises.lfe`, `src/cl.lfe`, `src/clj.lfe`, `test/andor_SUITE.lfe`, `test/clj-tests.lfe`, `test/eval_SUITE.lfe`, `test/example_SUITE.lfe`, `test/examples_SUITE.lfe`, `test/guard_SUITE.lfe`, `test/lfe_init_SUITE.lfe`, `test/ltest-macros.lfe`, `test/maps-tests.lfe`, `test/maybe_SUITE.lfe`, `test/ms_transform_SUITE.lfe`, `test/test_server.lfe`, and `test/tqstring_SUITE.lfe`.
+- Production-only VM with just `_build/default/lib/lfmt/ebin`: all ten bounded declaration controls plus four documentation/global/local routes returned `{ok,_}`; `code:which(lfe_io)`, `code:which(lfe_lib)`, and `code:which(lfe_macro)` were all `non_existing`.
+- `make check`: final captured run exit0; compile, xref and Dialyzer clean; CT287/287 and EUnit564/564. `rebar3 as test proper --numtests 100`: all8 properties passed100 each.
+
+The build used the existing task worktree `_build/default` and `_build/test`. No recorded final-pass command explicitly assigned `REBAR_CACHE_DIR`; the per-command inherited environment was not snapshotted, so an inherited value cannot be ruled out. Provenance of any rebar/plugin cache access outside this worktree was not independently audited. Cold audit scratch used `/private/tmp/arc2-s6-it04-cold-run`; task-specific diagnostic crash dumps remain in `/private/tmp`. No dependency input, shared owner cache or unrelated artifact was intentionally cleaned or mutated.
+
+**Doer proposal for all eight rows; CDC decides final status.**
+
+| ID | Proposal | Evidence |
+| --- | --- | --- |
+| A2S6-1 | Proposed done | Exact19 registry mappings remain covered; no rules or registry changes. |
+| A2S6-2 | Proposed done | Six named palettes, narrow/wide goldens and public80 cases remain green. |
+| A2S6-3 | Proposed done | Surface/local definition metadata and empty-Args role cases pass both frontends. |
+| A2S6-4 | Proposed done | Both readers, seven-field comment owners, source stream and idempotence pass. |
+| A2S6-5 | Proposed done | Historical80 seed and default79+one authored row remain unchanged; cold35 audit verified. |
+| A2S6-6 | Proposed done | Existing rule validation, malformed/unknown and overlay cases remain green. |
+| A2S6-7 | Proposed done | Native/generated gates pass; only the authorized frontend/convention paths changed. |
+| A2S6-8 | Proposed doer close | This report and Intake preserve chronology/evidence; CDC owns final status and retrospective. |
+
+**Bubble-up (three answers).**
+
+1. This pass repairs semantic documentation values, global/local definition tails, empty Args aliases and metadata/clause lowering, and removes duplicate trivia ownership in the malformed field fallback. It preserves the19 selected conventions, six palettes, public PE route, and existing formatter defaults. The result is ready for CDC independent review, not arc acceptance or operator UAT.
+2. The material findings were the R6 13/17 public errors and two wrong body roles, plus the R5 comment multiplication reproduced across all four spellings. All are covered by the current tests and final gates. Diagnostic mistakes, rejected expectations and the first yielded `make check` overlap uncertainty are recorded above. No known required criterion remains open in the doer evidence; CDC review may still identify one.
+3. The implementation changed only `src/lfmt_pe_lfe.erl` and `test/lfmt_pe_lfe_conventions_tests.erl` of the four permitted paths. No registry, fixture, sample, dependency, default/provider, parser/CST grammar, solver, AF-8 evaluator, publication or next-arc scope changed. Rust600 remains a fresh arc gate, not a doer check claimed here. Source/index/build ownership returned to CDC at clean `764bbae6e83ef75177711963ec6ca6e64eeccd6a`.
+
+**Artifact inventory and handoff.** The only committed source artifacts are `src/lfmt_pe_lfe.erl` and `test/lfmt_pe_lfe_conventions_tests.erl` in `764bbae6e83ef75177711963ec6ca6e64eeccd6a`. No durable harness or other source artifact was added. Task build outputs remain in the existing source worktree `_build`; crash dumps and the cold-audit scratch root remain under `/private/tmp`. The source worktree was clean at handoff. CDC has exclusive source/index/build ownership for independent review; this remains a doer proposal only.
+
+
+### CDC final close — Review4 ACCEPT, 2026-11-29
+
+Independent source764bbae6e83ef75177711963ec6ca6e64eeccd6a accepted after explicit
+stable handoff; all A2S6-1..8 done in ledger. CDC reproduced native CT287/EUnit564,
+generated8x100, focused265, cold35/830permode/2062 and16 production-only new-
+branch controls with no LFE runtime modules. Actual whole church/ping-pong
+outputs were inspected. Review4 owns detailed row evidence and R1–R6 final
+resolution; this append does not replace the failed chronology above.
+
+Original eight narrow goldens and historical80 fixture stayed unchanged;
+Seed80/default79+one and all19/six palettes pass. Five source passes/four
+refinements consumed cap5; no sixth repair, criterion waiver or CDC source
+mutation. All three bubble-up answers in Review4 are adopted: assigned scoped
+capability delivered; AF-8/9/10 arc07/before-default retained; no silent dropped
+criterion or UAT/default/provider/publication/next-arc claim. A1-R020 resolved.
+
+Artifact inventory: the cumulative four source paths authorized in slice-plan,
+unchanged historical fixtures/samples; slice-plan, ledger, all five issued CC
+prompts, this dated report, cdc-verification and cdc-retrospective in the canonical
+slice directory. Temporary diagnostics remain named evidence, not durable
+harness additions. Parent project/arc v1.8 records child close; AF-7 remains
+pending the different genuinely fresh selected-CDC context. Source/build stays
+with CDC until that explicit gate handoff; planning/index stays with CDC.

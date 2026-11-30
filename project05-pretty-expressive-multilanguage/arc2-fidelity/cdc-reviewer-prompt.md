@@ -1,9 +1,9 @@
 # Independent CDC arc gate — arc2 fidelity
 
-DRAFT, NOT DISPATCHED. Requires independent slice6 ACCEPT, final clean source,
-updated assembly report and exact committed source/planning pins in the issued
-handoff. Source6 is currently with CC; do not inspect mutable implementation
-for acceptance or run overlapping builds. This packet supplies no verdict.
+ISSUED after independent slice6 Review4 ACCEPT. Final source is clean
+764bbae6e83ef75177711963ec6ca6e64eeccd6a; all six children accepted. AF-7 is
+open and this packet supplies no arc verdict. Tool dispatch names the exact
+committed planning assembly pin; review immutable inputs only.
 
 ## Role, pins and ownership at eventual dispatch
 
@@ -14,7 +14,8 @@ nor earlier packet advisory contexts may substitute for this gate. Parent
 assembly cannot provide AF-7 acceptance. The earlier read-only width/convention
 advisory context is deliberately not this final reviewer.
 
-Final source SHA and planning assembly SHA: **PENDING** until slice6 closes.
+Final source SHA:764bbae6e83ef75177711963ec6ca6e64eeccd6a. Planning assembly
+SHA is the exact committed pin in the issued tool handoff.
 The issued tool handoff must name both exact commits and this project-relative
 prompt path. Record them in your actual cdc-verification.md, not a fictional
 document self-hash. Source checkout is
@@ -27,8 +28,9 @@ At explicit handoff you own stable source/build for read-only review/checks;
 no source/index mutation, repairs, commits, branch/default changes or outside
 worktrees/caches. CDC owns planning/index; your sole named planning write after
 notification is arc2-fidelity/cdc-verification.md. No competing assembly edits
-or builds during your review. Return ownership and findings; implementer/CDC
-handles source repairs under the existing owning-slice cap. Do not silently
+or builds during your review. Return ownership and findings. Slice6 has consumed all five passes; any
+required remaining source criterion must stop dependent work for Operator
+decision, not trigger a sixth assignment. Do not silently
 relax a gate or extend a consumed cap to finish.
 
 ## Required reading
@@ -64,7 +66,7 @@ Inspect current native/generated/Rust recipes and comparator domain/limits.
   static/CC-floor/739/33/1826 scope. Preserve attestation strength and no new
   historical closes/retrospectives. Present-day composition is a separate run.
 - AF-3/4/5/6: confirm each child has actual accepted final criteria/ownership,
-  scoped return and retrospective. Final6 must exist before dispatch. Inspect
+  scoped return and retrospective. Final6 Review4 ACCEPT and all8 rows now exist. Inspect
   claimed integration boundaries and absence of hidden outstanding criteria.
 - AF-7: personally reproduce the assembled public capability and engineering
   floor below; never inherit a child result as the fresh composition gate.
@@ -119,6 +121,21 @@ This is arc acceptance, not project/operator UAT/default/publication approval.
    executable record/surface-struct defaults versus literal core-struct defaults,
    and transparent prefix/closed-container pending-break rules. From_sexpr
    coverage does not substitute for public production from_cst output.
+   The ten declaration surfaces are deftype/defopaque/defspec,
+   define-type/define-opaque-type/define-function-spec, defrecord/defstruct and
+   define-record/define-struct. Type/spec signatures/payloads and field
+   containers/names/types are data. Record and surface-struct defaults execute;
+   core-struct defaults are literal data. Reuse their product regressions and
+   inspect both live expression and literal cases, not registry counts.
+   Documentation must follow binary/char_list semantic values and Args-slot
+   precedence, including empty-string aliases in traditional and matching
+   function positions. For supported constructor docs, value-only conversion
+   may classify but must emit the original constructor/children/trivia; a
+   final richer constructor body must avoid that limited conversion entirely.
+   The latter is a public-CST non-consumption control, not a request to expand
+   AF-8 or the legacy value-only/Unicode bridge. Inspect the successful malformed
+   field fallback separately from compiler-valid declarations: annotations
+   must emit once, without comment multiplication or idempotence failure.
 4. Reproduce frozen14-key all80 historical rows through
    to_doc(Form,#{registry=>Seed}),
    which actually consumes the seed, and new defaults79+exact authored
@@ -139,6 +156,13 @@ This is arc acceptance, not project/operator UAT/default/publication approval.
    Current module declarations/qualified calls/paths must stay lfmt_pe_*; use
    real module boundaries, not a Git ERE word-boundary false-empty result or
    legitimate CT-function-name matches.
+   Require code:which(lfe_io), code:which(lfe_lib) and code:which(lfe_macro) to
+   be non_existing in that production-only VM. Reach repaired binary/numeric
+   doc prefixes, global defun/defmacro with a newly registered name in a
+   pattern/variable position, and the ten declaration fragments. Keep the
+   original constructor/comment and real-code-versus-literal distinctions.
+   Product test/lfmt_pe_lfe_conventions_tests.erl and the final slice6 review
+   own the exact witnesses; no additional durable probe script/receipt is needed.
 
 Use task REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache, fresh absolute
 ERL_CRASH_DUMP per outer BEAM command and task-local _build. For Rust use

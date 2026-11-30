@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.7 — 2026-11-29**. Operator-approved refocus: deliver an
+> Plan of record **v1.8 — 2026-11-29**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -81,7 +81,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | Arc | Capability | Status | Depends on |
 | --- | --- | --- | --- |
 | `arc1-poc` | PE solver viability, reference oracles and data-driven rules | Delivered; historical independent arc composition gate still pending | — |
-| `arc2-fidelity` | Faithful LFE reading, comment rendering, corpus acceptance, width model and conventions | Active; slices1–5 accepted; conventions6 opened and fresh composition remain | arc1 capability; arc3 final names/API |
+| `arc2-fidelity` | Faithful LFE reading, comment rendering, corpus acceptance, width model and conventions | Active; all six children accepted; fresh independent composition pending | arc1 capability; arc3 final names/API |
 | `arc3-integrate-and-rename` | Rename `pe_*` to `lfmt_pe_*`; wire PE, the language dimension and LFE registration into the API | **Closed 2026-11-29**; both children accepted and fresh-context composition gate ACCEPT | arc2 reader; Project04 API |
 | `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
@@ -116,8 +116,11 @@ hard newlines/reset without value corruption. Fresh CT287/EUnit424, generated
 8x100, bounded Rust600 cost equality and current35-file two-mode fidelity pass.
 A1-R008's width policy is specified/tested/documented, not terminal-cell width.
 
-Next: conventions6 is opened with the19 named forms and source-grounded
-structural/grammar adapters, followed by fresh independent arc2 composition.
+Conventions6 is independently accepted at764bbae:19 mappings/six palette
+shapes and required source/metadata roles, frozen80/default79+one, fresh
+CT287/EUnit564/generated8x100/current35-file fidelity. All8 child rows and CDC
+retrospective close under five passes/four refinements. Next is the different
+genuinely fresh independent arc2 composition gate.
 No operator UAT/default migration is claimed. Arc07 owns richer
 #B, #; and the pre-existing non-corpus compiler/UTF-8 binary normalization
 boundary before arc08 default. Arc1's older independent composition gate remains
@@ -156,6 +159,13 @@ both interpretations independently. Arc07 owns the file-encoding/normalization
 contract before default; no required current failure is waived.
 
 ## Version History
+
+- **v1.8 — 2026-11-29** (arc2/conventions6 close). Record764bbae independent
+  acceptance/all8/retrospective and A1-R020 resolution. All six arc2 children
+  accepted, fresh composition still pending. Required current inputs pass both
+  reader modes; AF-8/9/10 remain arc07 before default. No project/UAT/default/
+  provider/publication or additional-language completion is claimed.
+
 
 - **v1.7 — 2026-11-29** (arc2/width5 close). Record independent scalar/LF
   acceptance at5efc853, fresh native/generated/Rust/current-corpus evidence and

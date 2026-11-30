@@ -1,5 +1,8 @@
 # CDC verification — slice6 conventions
 
+Final verdict: **ACCEPT**, Review4 below, source764bbae6e83ef75177711963ec6ca6e64eeccd6a.
+Earlier rejected candidates/findings remain unchanged historical evidence.
+
 ## Review1 — CHANGES REQUIRED, 2026-11-29
 
 Independent CDC /root/arc2_cdc, selected built-in Codex gpt-6.1-sol/high.
@@ -409,3 +412,116 @@ inspection covered the entire added CST adapter region; no other duplicate
 wrapper was found. Final packet/plan/ledger are ready for committed issue;
 source remains clean and CDC-owned until dispatch. This is pass5/refinement4,
 not an extra advisory implementation or cap extension.
+
+### Exact malformed-success field witnesses (iteration04 intake clarification)
+
+CDC's four original production-only inputs, in Erlang binary notation:
+
+```erlang
+<<"(defrecord rec\n ; field lead\n ())">>.
+<<"(defstruct\n ; field lead\n ())">>.
+<<"(define-record rec (\n ; field lead\n ()))">>.
+<<"(define-struct (\n ; field lead\n ()))">>.
+```
+
+Core forms have an explicit fields container containing one empty field node;
+the comment leads that inner node. A comment before the container or a
+comment-only empty container is a different probe and need not duplicate. CC's
+first core probes differed, so those results remain mismatched-input evidence
+rather than claimed reproduction. Exact spellings were supplied before source
+edits in the same assignment; no new criterion or source pass is introduced.
+The parent/source-container distinction should have been written in the initial
+packet rather than requiring an extra intake clarification; this is a CDC
+authoring observation, not inferred model blame.
+
+
+## Review4 — ACCEPT, 2026-11-29
+
+Independent CDC /root/arc2_cdc, built-in Codex gpt-6.1-sol/high, reviewed clean
+764bbae6e83ef75177711963ec6ca6e64eeccd6a after CC explicitly returned exclusive
+source/index/build ownership. Final pass5/refinement4 changed only frontend
+and convention tests from rejected4b4f6f7; cumulative slice6 still has precisely
+its four authorized paths. CDC made no source repair/index mutation. Read the
+complete final diff, owning definition/doc/binding/field helpers, added tests
+and their consumed public verifier, final issued packet/return, and pinned
+LFE2.2.2 exp_defun/exp_meta/exp_defmacro predicate source. Earlier full source
+and primary declaration/default-mode inventories remain retained.
+
+R1–R4 remain repaired: first try expression is code, only later sections are
+section containers; cond tests execute except explicit pattern slots; macrolet
+metadata is a leading prefix and later spec patterns keep bodies; exact short,
+wide/public80 and full typed-owner controls are retained. R5 retains all ten
+declaration adapters and code defaults versus core-struct literal defaults.
+The malformed successful fallback now calls from_cst_core under its one owning
+wrapper, preventing duplicate attachment without changing fallback behavior.
+R6 uses binary or OTP char_list semantic values, contextual Args priority,
+empty-string aliases in traditional and matching gates, ordered metadata/body
+splits and separate metadata/clauses lowering for global and local definitions.
+Rest is checked before constructor value conversion; original constructor and
+children/trivia are emitted, not the inspected value. Final rich constructors
+remain unconverted. No runtime LFE call or general bit evaluator was added.
+
+The exact authored eight original narrow goldens and historical fixture were
+not changed. The new matching-empty width16 golden follows the established
+clause/body nest2; value-only empty-list rendering is separately equivalent.
+Numeric docs may become strings in the value-only frontend while CST preserves
+source lists. These representation differences do not waive specific live
+code/pattern/doc roles or either reader-mode public equality. The22 canonical
+controls are covered across the documentation table and two comment-bearing
+cases;17 base value-only specimens also convert and render. Four malformed
+field cases retain one comment/owner and repeat bytes; these are explicitly
+not compiler-positive grammar claims.
+
+### Personally reproduced final-source checks
+
+All commands ran serially after handoff on the clean final source with task
+REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache for rebar/make and unique
+absolute /private/tmp/fmt-arc2-s6-cdc-final-*.crash paths for outer BEAM calls.
+
+- make check: exit0, compile/xref/Dialyzer clean, CT287 and EUnit564.
+- rebar3 as test proper --numtests 100: exit0,8/8 properties,100 each.
+- Direct focused EUnit:265 total, conventions60/registry166/comments27/width5/
+  formal7; all pass. This includes exact19/33 mappings, six actual palette
+  families, consumed Seed80 rows and default79 plus the authored cond/40 row.
+- Genuinely cold audit/0, application metadata absent before invocation:
+  actual LFE2.2.2 task test root, selected/read/prepared/formatted/verified35;
+ 830 forms per independent compiler/file and UTF-8 mode;2062 raw comments;
+  datum0, all unknown counts0, failures[]. Actual outputs retained in the report.
+  Personally read complete church and ping-pong outputs, including copyright/
+  tutorial blocks, trailing module comment, literal LF docs and live code.
+- Fresh production-only VM with only default lfmt BEAMs:16 concrete controls
+  format idempotently, covering all ten declarations, binary/numeric docs,
+  global matching function/macro, empty local Args, final rich constructor and
+  comment-bearing constructor doc. code:which(lfe_io/lfe_lib/lfe_macro) all
+  non_existing. Actual constructor comments survive original source emission.
+- Source worktree clean after all checks; no fixture/sample/default/dependency/
+  provider/width/solver/scanner/CST grammar change in this pass.
+
+Temporary logs are /private/tmp/fmt-arc2-s6-cdc-final-{check,proper,focused,cold,
+production}-01.log; the cold report with all outputs is
+/private/tmp/fmt-arc2-s6-cdc-final-cold.term. One orchestration expression used
+unavailable JavaScript TextEncoder before any tool/VM ran; ASCII charCodeAt
+transport corrected it. No product failure or gate result came from that error.
+CC's first lost make-check session overlap remains unknown; later clean
+serial independent results do not reconstruct it. Cache effects outside task
+outputs are not inferred from source cleanliness. Local OTP28.5/ERTS16.4 and
+rebar3 3.27.0 are not OTP27/29 CI. Fresh Rust600 belongs to the separate arc gate.
+
+### All-row walk and bubble-up
+
+A2S6-1 through -7 are done by actual mapping/palette/role/comment/matrix/
+validation/native/generated evidence above; A2S6-8 is done by this final walk,
+dated closing append, CDC retrospective and parent accounting. Five source
+passes/four refinements and three independent rejections are retained; no cap
+extension or source repair by the reviewer supplied acceptance.
+
+1. Delivered the assigned19 conventions/six palette shapes and required
+   structural/metadata adaptations through the real public pipeline. This is
+   independently accepted slice evidence, not AF-7 composition or operator UAT.
+2. R1–R6 and authoring/fixture/proof defects are resolved with retained useful
+   failures and unchanged acceptance. AF-8/9/10 remain explicit arc07 before-
+   default work; no new general reader deferral hides an unresolved criterion.
+3. Historical80 and accepted3–5 remain preserved. No silent drop, global/provider
+   default change, runtime dependency, publication or next-arc implementation.
+   A1-R020 is resolved within the scoped convention contract. Source/build
+   remains CDC-owned until the different fresh arc reviewer receives it.

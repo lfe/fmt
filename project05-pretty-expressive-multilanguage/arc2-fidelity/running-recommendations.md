@@ -127,7 +127,7 @@
 
 ### A1-R020: Deferred LFE forms are a future conventions slice
 
-- **Status:** open — assigned to arc2/slice6 after width5 acceptance
+- **Status:** resolved by arc2/slice6, independently accepted at764bbae
 - **Source:** Slice9 provenance cross-reference against `lfe-indent.el`.
 - **Concern:** slice9 covers the slice3 dispatch set (+`catch` demonstrator),
   but the Emacs `define-lfe-indent` table names many forms LFE has conventions
@@ -135,7 +135,9 @@
   (`lc`/`bc`/`list-comp`/`binary-comp`), the `let-function`/`letrec-function`/
   `let-macro`/`macrolet` binders, `prog1`/`prog2`, `define-module`/
   `extend-module`, and old-style `begin`/`let-syntax`/`syntax-rules`/`macro`.
-  These fall to the generic fallback today.
+  These fell to the generic fallback before slice6. The accepted implementation
+  supplies19 mappings/six actual palette shapes and grammar-aware source roles,
+  with retained original goldens, Seed80 and exactly one default conditional row.
 - **Recommendation:** A future **conventions** slice adds these. The ones that
   fit an existing palette style (`let-function`→`flet-binds`, `begin`→`block`,
   etc.) are data-only rows; the genuinely new shapes (`if`, `try`, `do`,

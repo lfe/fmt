@@ -1,10 +1,10 @@
 # CDC retrospective — slice6 conventions
 
-DRAFT, pending final source/independent acceptance. CDC /root/arc2_cdc, built-in
-Codex gpt-6.1-sol/high; CC remains gpt-6-luna/high. Current issued assignment is
-final source pass5/refinement4 under cap5. Review1 rejected bb0d6bd, Review2
-rejected d1bc6ac and Review3 rejected4b4f6f7; final acceptance is pending. This file supplies observations,
-not acceptance or a controlled comparison of models/workflows.
+Final independent Review4 ACCEPT at764bbae6e83ef75177711963ec6ca6e64eeccd6a,
+2026-11-29. CDC /root/arc2_cdc, built-in Codex gpt-6.1-sol/high; CC remains
+gpt-6-luna/high. Five source passes/four refinements under cap5; Review1
+rejected bb0d6bd, Review2 d1bc6ac and Review3 4b4f6f7. This retrospective is
+observational, not a controlled comparison of models/workflows.
 
 The work made a source-language distinction concrete: identical list syntax
 can denote executable code, a type constructor, a matching pattern, metadata,
@@ -53,8 +53,8 @@ typed projection. Wide and public80 reader/comment/repeat checks were missing
 from the initial retained matrix despite individually plausible narrow tests.
 Later new fixtures still lacked a required ?= value expression, omitted a real
 macro clause, and used any-of rather than all-of for expected prefix owners.
-Primary-backed complete controls and exact original short witnesses are being
-retained by the current assignment. A test title or a rich specimen is not
+Primary-backed complete controls and exact original short witnesses were
+retained by the final assignment. A test title or a rich specimen is not
 proof that every asserted boundary is discriminating.
 
 The computation-width bound needed explicit accounting: Long70 cannot choose
@@ -70,8 +70,9 @@ while source ownership has returned. Large/truncated patch output must be
 recovered from actual bounded file extents. Findings stay in canonical records
 and product regressions; no receipt or standalone corpus infrastructure is
 needed. These observations do not establish model limitations or a workflow's
-causal superiority. Final closure must add actual acceptance/pins/counts and
-handoff to the different genuinely fresh arc reviewer. No cap reset, operator
+causal superiority. Final acceptance reproduces CT287/EUnit564, generated8x100, focused265,
+cold35/830permode/2062 and production-only16 with no LFE runtime modules.
+The different genuinely fresh arc reviewer still owns composition. No cap reset, operator
 UAT/default claim, next-arc implementation or reader deferral supplies a missing
 required criterion.
 
@@ -88,3 +89,21 @@ changing the oracle. This advisory is not implementation acceptance and remains
 separate from the required genuinely fresh final arc context. The field fallback
 also demonstrated the metadata-once invariant with actual counts1->2->4; its
 malformed-success evidence is kept distinct from compiler-positive programs.
+
+
+The final recipe repaired semantic doc values and empty-Args aliases while
+retaining literal source nodes. This confirms the practical value of separating
+inspection for classification from original-node emission: comments inside a
+constructor remain available even when a temporary value proves it is a doc.
+The minimal malformed-field repair reinforces one ownership rule rather than
+special-casing comment text. All22 canonical controls now pass across their
+retained tests;17 value-only controls remain a distinct route/domain.
+
+One final doer make-check session was yielded without its identifier, leaving
+possible historical overlap unknown. Independent serial gates on a stable pin
+provide present acceptance, not a reconstruction of that lost chronology.
+Record wording/table scope/cache qualifiers required factual reconciliation;
+these are documentation corrections, not source passes or model-quality claims.
+A next similar source-adapter packet should complete the finite declaration and
+semantic-value inventory before dispatch, then test live roles as well as ASTs.
+No methodology change is adopted on the strength of this single run.
