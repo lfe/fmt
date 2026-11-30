@@ -1,8 +1,8 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.15, opened2026-11-30. Status active; slice01 and supported source-
+Plan v1.16, opened2026-11-30. Status active; slice01 and supported source-
 encoding02 and common literal04 independently closed. Current clean accepted
-sourcefa8b7e3; integrated root CI29 test compile failure is being corrected. Supported02 source46dc120 remains its accepted history. Project05 v1.16
+sourceecf7025 fixes two test assertions only; actual new root matrix pending. Supported02 source46dc120 remains its accepted history. Project05 v1.17
 records this complete arc in the same Autonomous Mode. Supported02 is now
 integrated/pushed by root; actual46dc CI46396270005 passes all6 jobs.
 
@@ -33,8 +33,9 @@ retains its historical name /Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity
 branch codex/lfmt-arc07-uat, clean intake47e6779863db15a477c690acdb764adc5ae30743.
 Planning worktree .worktrees/planning, branch planning, clean intake
 79cf3c9b50878a22178ed4a7ccbb48cad1feeb55. Original protected owner release47e
-was pushed at intake; current root-owned release46dc is clean/pushed with green
-CI46396270005. Do not edit/build there. CDC owns both task worktrees until explicit CC
+was pushed at intake; current root-owned releasefa8 is clean/pushed; actual CI46427345983
+passes five jobs but fails OTP29 test compilation. Accepted local ecf correction
+awaits root integration/new matrix. Do not edit/build there. CDC owns both task worktrees until explicit CC
 source handoff; only named Intake/dated close writes may coexist in planning.
 No concurrent builds/acceptance on mutable input. Every source/planning commit
 must carry both exact Co-authored-by trailers in current AGENTS.md.
@@ -52,7 +53,7 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | 01 portable-test-scratch | Three existing test helpers run with TMPDIR unset on supported Unix CI; no production change | Newly observed release CI prerequisite; exact change and native independent acceptance before root's bounded integration |
 | 02 source-encoding | Supported nonASCII binary/symbol/funref normalization preserves both readable modes; Unicode-character error explicit | Exact leaf spelling/physical spans/shared audit; AF-10 partial |
 | 03 encoding-boundaries | Approved source-region or encoding-mode policy handles Unicode-character lexical coupling | Explicit Operator decision; actual #\\éx differs in token population across reader modes; AF-10 remaining |
-| 04 binary-constructors | accepted-local/integratedfa8: standard literal bridge/tails/size-only docs; test-only compatibility OPEN | actual29 compiler catch deprecation; iteration04/pass4, production evidence retained, full07 held |
+| 04 binary-constructors | accepted-local ecf: standard literal bridge/tails/size-only docs plus portable test assertions | Review4/pass4 accepted; src identical fa8, new root matrix pending; full07 held |
 | 05 datum-comments | Preserve #; discarded syntax, nested comments, terminal placement and repeat bytes | AF-9 syntax-preservation/projection oracle; pinned2.2.2 reader rejects #; |
 | 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
 | 07 constructor-evaluation | Resolve full AF8 evaluation/unsupported contract and compose with standard literal04 | Explicit Operator choice still held; standard common04 does not adopt a narrowed final contract |
@@ -108,6 +109,12 @@ No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
+
+- v1.16,2026-11-30: independent local Review4 ACCEPTecf7025; two test error
+  assertions only, focused143/0 and exact src equivalence preserve fa8 production
+  evidence. S04 locally7/7 reclosed; actual root integration/new matrix pending,
+  prior29 compilation failure retained.05 all27 author queries/current source
+  revalidated; frozen draft next, no new source pass or Operator gate waiver.
 
 - v1.15,2026-11-30: root integrated/pushed fa8/planning69ee7d8. ActualCI
   46427345983 has OTP29 deprecated-catch TEST compilation failure (other5jobs

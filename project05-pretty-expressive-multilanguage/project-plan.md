@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.16 — 2026-11-30**. Operator-approved refocus: deliver an
+> Plan of record **v1.17 — 2026-11-30**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -309,3 +309,12 @@ contract before default; no required current failure is waived.
   code). Introduces the **engine × language** architecture (new `language` opts
   field; multi-language `pe` front-end). Carries the deferred `pe_* → lfmt_pe_*`
   rename from v0.3.0/v0.4.0. `pc` stays reserved for v0.6.0.
+
+### v1.17 — 2026-11-30, bounded04 compatibility local close
+
+Arc07 Review4 independently accepts ecf7025: one test path/two portable native
+error assertions, focused143/0, production src identical acceptedfa8. Common04
+locally7/7 reclosed; root accepted-increment integration/new matrix pending, prior
+actual29 compilation failure remains preserved. Source05 frozen27 author
+readiness is complete against unchanged production; no personal UAT, fullAF8/
+AF10 or provider/default approval is inferred.

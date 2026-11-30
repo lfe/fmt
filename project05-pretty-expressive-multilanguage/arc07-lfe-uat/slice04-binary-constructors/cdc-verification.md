@@ -261,3 +261,35 @@ refinement3/cap5 changes one test file/two assertions to EUnit assertError,
 retaining actual native error-class rejection and no warning suppression.
 Only S04-6/7 reopen pending diff/focused independent review and root actual
 matrix. No full production gate repeats for this syntax-only change.
+
+## Review4 — test-only compatibility, 2026-11-30
+
+Independent ACCEPT ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353, source pass4/
+refinement3 of cap5. Clean stable source/index/build returned before review.
+Exact fa8→ecf diff is ONLY test/lfmt_pe_lfe_bits_tests.erl, two bare catch
+assertions replaced by EUnit assertError macros. Actual native calls/fixtures
+are unchanged; error-class expectations match the already observed native
+exceptions and avoid the ambiguous returned EXIT tuple. EH-06/07 and TE-02
+apply. No flags, suppression, production, dependencies or unrelated formatting.
+Both exact adjacent credits parse with Git.
+
+CDC independently compiled the test profile and ran the module using exact
+REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache and fresh crash path
+/private/tmp/fmt-arc07-s04-cdc-compat-ecf7025.dump. Session46580 terminal exit0:
+143 tests,0 failures; full output inspected in
+/private/tmp/fmt-arc07-s04-cdc-compat.log. Cwd/cache readback preceded invocation.
+An initial broad process listing was truncated; a subsequent bounded read-only
+PID/cwd inventory confirmed no active task-native process and no unresolved
+cwd before the test. No process was killed, cache reconstructed or source fixed
+by CDC. Diff --check passes.
+
+The src subtree is IDENTICAL at fa8 and ecf:
+fa06726ea6a8cf249c6ef874d8f386b5a01a8e11. Full fa8 production/native/generated/
+cold/no-LFE evidence is retained, not falsely relabelled as a full ecf rerun.
+This test-only local compatibility acceptance restores local S04-6/7 close;
+actual new supported matrix is ROOT-PENDING, not green. Earlier run46427345983
+remains an OTP29 compilation failure before any properties, while its other
+five jobs passed. Root alone integrates exact accepted ecf and monitors a fresh
+matrix. Source05 author27/UAT3 production evidence at fa8 applies by exact src
+equivalence; no receipt-only rerun. FullAF8/AF10, personal UAT and fresh final
+arc composition stay open with their named owners.

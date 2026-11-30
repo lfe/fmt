@@ -1,11 +1,12 @@
 # Slice04 — standard literal bit constructors
 
-Plan v1.5,2026-11-30; local iteration03 accepted; iteration04 compatibility OPEN.
-Source fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3 accepted-local/integrated, clean codex/lfmt-arc07-uat,
+Plan v1.6,2026-11-30; local iteration04 compatibility ACCEPTED at ecf7025; root matrix pending.
+Source ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353 accepted-local, clean codex/lfmt-arc07-uat;
+root integrated fa8 predecessor, new integration/matrix pending.
 source/index/build and planning/index CDC-owned. Selected built-in Codex CDC
 6.1-sol/high; CC6-luna/high, same whole-arc Autonomous authorization. Source
-pass4/refinement3 of cap5 pending exact compatibility handoff; no reset. The initial prompt
-was issued but NOT executed; iteration01 produced pass1. Parent arcv1.15 records
+pass4/refinement3 of cap5 independently accepted locally; no reset. The initial prompt
+was issued but NOT executed; iteration01 produced pass1. Parent arcv1.16 records
 the common increment, resource correction and exact held owners.
 
 ## Delivered boundary and inherited obligations
@@ -376,9 +377,9 @@ CDC acceptance and retrospective, later fresh independent arc gate remain.
 
 ## Readiness / assignment history
 
-Current compatibility2026-11-30: actual root CI46427345983 OTP29 compilation
-fails deprecated bare catch in two new tests before Proper executes. Current
-iteration04/pass4 is TEST-ONLY bits_tests, two error assertions; rows6/7 reopened,
+Historical compatibility issue2026-11-30: actual root CI46427345983 OTP29 compilation
+fails deprecated bare catch in two new tests before Proper executes. Issued
+iteration04/pass4 was TEST-ONLY bits_tests, two error assertions; rows6/7 reopened,
 production1..5/local fa8 evidence retained. Focused test-profile compilation and
 independent exact diff/reproduction plus root actual new matrix suffice; no
 production repeats for syntax. Author readiness complete from actual CI/source/
@@ -415,7 +416,7 @@ no scope/criterion/role/model/cap change, no additional runtime interpreter.
 | cc-prompt-iteration01.md | 2026-11-30 | initial author resource correction | issued027915e; executed pass1, dbecd40 independently REJECTED |
 | cc-prompt-iteration02.md | 2026-11-30 | Review1 R1..4 | executed pass2;0eb2b93 independently REJECTED |
 | cc-prompt-iteration03.md | 2026-11-30 | Review2 existing contract gaps | executed pass3; fa8b7e3 independently ACCEPTED locally; supported29 compile issue later |
-| cc-prompt-iteration04.md | 2026-11-30 | actual OTP29 deprecated catch diagnostics | current test-only pass4/refinement3; explicit handoff required |
+| cc-prompt-iteration04.md | 2026-11-30 | actual OTP29 deprecated catch diagnostics | executed test-only pass4/refinement3; independently ACCEPTecf7025 locally, new matrix pending |
 
 Corrective author readiness COMPLETE: full helper/tests/delta/consumer source
 and pinned parsing/default/encoding read,14 exact small/native/public controls
@@ -507,3 +508,11 @@ draft was issued/implemented. Exact committed planning pin and explicit tool
 handoff name the active assignment/source/index/build owner. CDC retains
 planning/index/design and all final statuses; CC only named Intake/dated return.
 
+
+### v1.6 compatibility local close, 2026-11-30
+
+Review4 independently accepts ecf7025: exact two native error assertions only,
+CDC focused143/0, src subtree identical fa8. Seven rows locally done, no new
+production rerun or full matrix inference. Root owns accepted-increment FF/push
+and a fresh actual OTP27/28/29 verdict; prior29 compile failure remains distinct.
+All common/full-evaluation/encoding/UAT boundaries and pass count retained.

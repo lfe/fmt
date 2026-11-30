@@ -1,11 +1,11 @@
 # Slice05 — datum-comment syntax fidelity
 
-DRAFT v0.2, 2026-11-30; NOT ISSUED, no source assignment or pass consumed.
-Prepared read-only against immutable46dc120 while selected CC owns04 source.
-Revalidate all relevant helpers against independently accepted04 before issue;
-remaining fifteen source/projection controls below require actual finite native/
-public queries at exclusive handoff. First twelve have recorded46dc observations
-in parent AF9 preparation. No readiness/acceptance claim is made by this draft.
+DRAFT v0.3, 2026-11-30; NOT ISSUED, no source assignment or pass consumed.
+Current production design/author controls revalidated at accepted04 fa8b7e3.
+All27 original/projection/native/public results were queried in the exclusive CDC
+source window; see accepted04 author revalidation below. Source issue waits for
+the bounded04 test-assertion compatibility correction and its exact accepted pin.
+No source05 implementation or acceptance is claimed by this draft.
 
 ## Outcome and boundary
 
@@ -26,8 +26,9 @@ source/provider selection and default remain arc08, with selection before UAT.
 
 ## Source and ownership
 
-Current design baseline46dc1203d153d149475b78c7c90e5885e32e4331; accepted04
-pin PENDING. Reused source worktree .worktrees/arc2-fidelity on codex/lfmt-arc07-uat;
+Historical design baseline46dc1203d153d149475b78c7c90e5885e32e4331; current
+production author pin fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3. Final issue
+will name the accepted test-only04 successor and verify production equivalence. Reused source worktree .worktrees/arc2-fidelity on codex/lfmt-arc07-uat;
 planning .worktrees/planning on planning. CDC6.1-sol/high retains planning/index,
 design/independent acceptance. Selected CC6-luna/high gets exclusive source/index/
 build only at actual issue. Five executed source passes maximum, initial1 plus
@@ -143,8 +144,8 @@ outputs verifier-only. Native-input/default-output #; rejection controls survive
 ## Finite positive source/live projection data
 
 JSON is exact UTF8 source; author IDs are 01..27 in array order. These are syntax
-controls, not original native/compiler successes. First12 were actually queried
-at46dc; later15 are draft and must be checked before author-ready dispatch.
+controls, not original native/compiler successes. All27 were actually queried
+at accepted04 fa8; first12 also have historical46dc observations.
 
 ```json
 [
@@ -280,6 +281,12 @@ under installed erlang-guidelines/guides; exact manifest follows at actual issue
 | engineering-methods prompt authoring5 | Authored raw/owner/live oracles plus same-verifier loss/reownership injections distinguish old lossy parser from correct delivery |
 
 ## Author readiness and version history
+
+v0.3 draft: all27 raw/end controls and current production source inspected at
+accepted04 fa8; actual original readers reject27/27, authored live readers accept
+27/27 in each mode, public18 lossy successes/9 errors. No dataset expansion.
+Current issue prerequisite is bounded04 test-only OTP29 assertion compatibility;
+production equivalence preserves these author results without a receipt replay.
 
 v0.2 draft: freeze27 source/live/raw/owner controls, including one combined
 discarded-prefix/trailing-block-chain cutoff witness; add concrete row25 opener

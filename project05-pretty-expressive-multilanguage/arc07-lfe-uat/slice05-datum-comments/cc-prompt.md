@@ -1,7 +1,8 @@
 # CC — arc07/slice05 datum-comment fidelity
 
-DRAFT / NOT ISSUED. Do not execute. Accepted04 source pin and author finite
-readiness queries PENDING; current design reference immutable46dc120 only.
+DRAFT / NOT ISSUED. Do not execute. Production source and all27 author controls
+revalidated at accepted04 fa8b7e3; final issue pin waits for bounded04 test-only
+OTP29 assertion compatibility. No source05 assignment/pass has begun.
 This file may be edited until actual issue; issued copies are then preserved.
 Selected built-in Codex CC gpt-6-luna/high; CDC gpt-6.1-sol/high. Same explicit
 whole-arc Autonomous authority, five source passes max. First pass1 begins only
@@ -84,7 +85,7 @@ records suffice; no supporting artifact currently required.
 
 ## Required reading and intake
 
-Order/bounds apply at the FINAL ISSUED pin, pending above. Both worktree AGENTS
+Order/bounds apply at the FINAL ISSUED pin, still undispatched above. Both worktree AGENTS
 required-full first. Required-full: THIS active prompt, sibling slice-plan.md
 INCLUDING both JSON datasets/annotations and all directives, sibling ledger.md;
 existing test/lfmt_pe_fidelity_tests.erl (all consumers/controls/owned scratch).
@@ -98,19 +99,22 @@ line-offset helpers; frontend form/trivia/from_cst/structural annotation routes,
 lower_annotated/literal_doc/compose_annotations/comments_doc/comment_separator,
 prefix/dot/bracket/pending-break consumers and metadata helpers impacted by
 accepted04; public lfmt_pe format_lfe/render_forms/render_form. README current
-reader boundaries, Makefile/rebar.config actual gates. Pinned LFE2.2.2 scanner
-hash/#; branch, complete parser table entries/default and lfe_io parse_file/
-read_string encoding paths ground honest native boundary. All in task checkout,
-_build/test/lib/lfe/src for pinned test-only oracle; never runtime imports.
+reader boundaries, Makefile/rebar.config actual gates. Pinned LFE2.2.2 test-only sources: _build/test/lib/lfe/src/lfe_scan.erl
+scan_hash/scan_hash_digits/scan_hash1/scan_hash2 (including #; branch);
+_build/test/lib/lfe/src/lfe_parse.erl complete parser table entries/default;
+_build/test/lib/lfe/src/lfe_io.erl parse_file/read_string and their file/string
+input paths ground the honest native boundary. All paths are under the task
+checkout; these are test-only oracle source reads, never runtime imports.
 
 Required-section installed skills root /Users/oubiwann/Library/Application
 Support/ChatGPT-Profiles/personal/codex-home/skills: erlang-guidelines SKILL.md
 plus full guides/11-anti-patterns.md before edits; 04-data-and-types DT-01..05,
 DT-10/11/16/17; 03-error-handling EH-11/12; 15-testing TE-02/04/11/13; testing
 SKILL and guides/03-validation-gates.md; work-verification SKILL independent/
-ledger contracts; engineering-methods guides/07-implementation-prompt-authoring.md
-Required reading and CC intake; project-management guides/README.md and iteration
-contracts. Retain reliably available unchanged extents, reload missing material;
+ledger contracts; engineering-methods guides/07-implementation-prompt-authoring.md section6
+Required reading and CC intake; project-management guides/README.md,
+guides/02-canonical-planning-worktree.md iteration artifacts and
+guides/03-planning-top-down.md slice iteration/Autonomous contracts. Retain reliably available unchanged extents, reload missing material;
 no hashes/summaries as semantic reading. Recover truncation in bounded chunks.
 
 Required-data before edits: query exact27 source/live strings from plan JSON,

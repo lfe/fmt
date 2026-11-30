@@ -345,3 +345,82 @@ provider action follows from this local acceptance. FullAF8→07, AF10→03,
 datum05, Operator examples/verdict06 and arc08 selection-before-UAT plus fresh
 arc composition/Rust gate remain explicit. Continue ready05 without routine
 permission pause after author readiness; source/index/build currently CDC-owned.
+
+# CC pass4/refinement3 compatibility return — 2026-11-30
+
+This is an append-only test-compatibility correction to the previously accepted
+local candidate. It does not revise source behavior, S04-1..5 evidence, or the
+separate CI/arc acceptance boundary. Source pass4/refinement3 of cap5 began from
+clean accepted pin `fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3`; CDC transferred
+exclusive source/index/build ownership to CC. The only changed path is
+`test/lfmt_pe_lfe_bits_tests.erl`, with precisely two assertion changes. The
+stable commit is `ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353`; the worktree is
+clean and Git's parsed trailer output contains both adjacent required lines:
+`Co-authored-by: Codex <noreply@openai.com>` and
+`Co-authored-by: Billo AI <ai-engineering@billo.systems>`. CDC owns source/index/
+build now and all ledger status fields.
+
+## Failure and repair
+
+The actual root CI run46427345983 failed the OTP29 Proper Tests step while
+compiling the test module, before any property execution. Its raw excerpt is
+`/private/tmp/lfmt-ci-46427345983-failed.log`, lines164–180: OTP29 treats the
+new bare `catch` expressions at test lines53 and90 as deprecated-catch compile
+errors, and the step exits2. This is test-source portability, not a native
+constructor/property failure. The replacement assertions use
+`?_assertError(_, native_binary(Segments))` and
+`?assertError(_, native_binary([[Big, float]]))`. EUnit's error-class assertion
+preserves the native rejection oracle; no native calls, fixture bytes, expected
+values, warning flags or product code changed.
+
+## Local check and provenance
+
+Focused command `rebar3 as test eunit --module=lfmt_pe_lfe_bits_tests`, with the
+assigned cache `/private/tmp/fmt-arc2-slice3-rebar-cache`, fresh absolute crash
+dump and prelaunch cwd/cache/empty-process readback, completed as session4456:
+exit0,143 tests,0 failures. `git diff --check` exited0; the exact commit stat
+was one file,2 insertions and2 deletions. No formatter was needed for these two
+assertion-only replacements. One earlier tool attempt did not create a process
+(`CreateProcess ... No such file or directory`); no check ran in that attempt,
+and the successful retry session is the evidence above.
+
+The root CI failure remains a separate external matrix result. This local OTP28
+focused run does not claim OTP29 green, and root owns the subsequent CI rerun.
+No make-check, generated, cold, production, Rust, or full native gate was
+repeated; the accepted fa8 production evidence remains intact. No push, merge,
+default/provider or publication action was performed by CC. The only planning
+writes are the notified ledger Intake and this dated report; no ledger status
+changed.
+
+## Compatibility pass proposal and boundaries
+
+S04-1..5 remain accepted-local production evidence from fa8. S04-6/7 alone are
+reopened for test compilation portability and the root/CDC compatibility close.
+The two changed assertions preserve the native-error behavior while compiling
+without deprecated syntax. The next actual OTP29 matrix result is required
+before claiming integrated compatibility; no matrix status is inferred here.
+
+Bubble-up remains unchanged: the assigned common literal capability is the
+accepted local increment; its shared normalization and non-materializing shape
+boundary remain as recorded in pass3; exact changed scope is one test module
+with two assertion replacements. Broader AF8/AF10, UAT, Rust600, OTP27/29 and
+integration remain with their named owners. CDC independently reviews this
+single-path commit and controls final ledger statuses/retrospective.
+
+Stable handoff occurred at `ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353` before
+this planning-only append. No source/build action follows; no temporary/cache
+cleanup was done.
+
+## CDC compatibility close — 2026-11-30
+
+Independent Review4 ACCEPTecf7025 locally, all7 rows done. CDC reproduced
+focused143/0 on committed bytes and reviewed exact one-file/two-assertion diff,
+parsed both credits and confirmed src subtree identity with acceptedfa8. See
+cdc-verification Review4 for command/session evidence. Actual new root matrix
+remains pending; no integrated compatibility or OTP29-green claim is made.
+
+Bubble-up: the assigned common capability still delivers its scoped production
+outcome; this later integration correction changes only portable native error
+assertions. No design/default/dependency change follows. Root integrates/tests
+the accepted exact pin; fullAF8 evaluation07, AF10 policy03, datum05 and personal
+Operator/provider UAT remain explicitly open. No hidden omission/cap reset.

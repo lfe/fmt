@@ -82,3 +82,11 @@ record that omission without treating local test success as supported-matrix
 proof. The compiler failed before properties, so no property counterexample is
 alleged. Reopened bounded test-only assertion correction retains production
 acceptance and requires actual new matrix. No new model/framework conclusion.
+
+Follow-through: exact assertion-only pass4 and independent143/0 repaired the
+local compatibility candidate without replaying unchanged production gates.
+CDC verified src tree identity rather than transferring changed-byte proof by
+assumption. Initial broad OS listing was unnecessarily noisy/truncated; bounded
+task-process/cwd output then established the required current quiescence. Prefer
+that bounded inventory directly. Actual new matrix remains pending, so this
+local improvement is not yet supported-OTP proof. No causal/model conclusion.

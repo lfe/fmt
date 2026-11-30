@@ -1,9 +1,9 @@
 # Slice04 ledger — standard literal bit constructors
 
-Opened2026-11-30, source46dc120; local close2026-11-30 at fa8b7e3 retained; current iteration04 compatibility OPEN after actual29 compile failure. Rows1..5done,6/7open; pass4/refinement3/cap5.
+Opened2026-11-30, source46dc120; local close2026-11-30 at fa8b7e3 retained; iteration04 independently ACCEPTED locally at ecf7025. All7 rows locally done; actual new root matrix PENDING. Pass4/refinement3/cap5, no reset.
 Initial cc-prompt.md issued but UNSTARTED; author-origin classifier correction
 is cc-prompt-iteration01.md. Historical initial source pass1/cap5 began at replacement
-handoff; final total3passes/two refinements, no reset. All prior64 Intake evidence is retained.
+handoff; historical production close used3passes/two refinements; current total4passes/three refinements, no reset. All prior64 Intake evidence is retained.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -12,8 +12,8 @@ handoff; final total3passes/two refinements, no reset. All prior64 Intake eviden
 | S04-3 | Value-only nonbyte serialization preserves full bits | 1/7/9/19-bit prefix/tail roundtrip, byte binary preservation | correctness | bitstring gap | done | Review3 exact1/7/9/19 both readers + public repeat |
 | S04-4 | Both splitters distinguish byte docs/nonbyte bodies without materializing declared bits | compiler-valid metadata15/stop2, live spec+if/comments; bounded shared size analysis and huge/nested source-only controls | serious | public constant-doc/body failures; author resource correction | done | Review3 both size-only adapters; metadata15/stop2/comments3/compiler22/huge controls |
 | S04-5 | Actual public source preserves semantics/comments/owners/repeat; boundaries honest | real shared public verifier, complete corpus, native-invalid and computed-held rows separate | serious | AF8/arc2 fidelity | done | Review3 exact55 shared/six-comment + cold35 population/repeat |
-| S04-6 | Defaults/deps/namespace/registry/native floor preserved | focused/native/generated/cold/production-only no-LFE | correctness | accepted prior work | open | CDC make84717 CT287/EUnit731; fresh8x100/cold/prod; defaults/deps unchanged |
-| S04-7 | Independent acceptance/close/retro/full AF8 owner explicit | exact source/trailers/ownership,7row close, parent bubble-up | correctness | Autonomous/arc AU3 | open | Review3 seven-row closure + cdc-retrospective; full07/03/05/UAT owners |
+| S04-6 | Defaults/deps/namespace/registry/native floor preserved | focused/native/generated/cold/production-only no-LFE | correctness | accepted prior work | done | Review4 focused143/0; identical src subtree retains Review3 CT287/EUnit731/generated/cold/prod; actual new root matrix pending, failed29 compile retained |
+| S04-7 | Independent acceptance/close/retro/full AF8 owner explicit | exact source/trailers/ownership,7row close, parent bubble-up | correctness | Autonomous/arc AU3 | done | Review4 local ACCEPTecf7025, exact single-path scope/trailers/ownership; closing report + retro; root matrix/full07/03/05/UAT owners explicit |
 
 ## Historical author readiness / Intake
 
@@ -414,3 +414,41 @@ OTP29 TEST compilation at two deprecated catch expressions, no properties ran;
 other five jobs pass. Bounded test-only iteration04 reopens6/7; source semantics
 and local independent1..5 evidence retained. Root owns next accepted FF/push/
 actualmatrix; no default/provider/evaluation scope change. No historical erase.
+
+## CC iteration04 Intake — 2026-11-30 — pass4/refinement3, before edits
+
+Read the complete issued `cc-prompt-iteration04.md`, current compatibility
+sections of plan/ledger, inherited source/plan ownership history, raw CI log
+`/private/tmp/lfmt-ci-46427345983-failed.log` lines164–180, and the two native
+exception assertions with neighboring EUnit `?assertError` usage. The source is
+clean and accepted at `fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3`; this is
+source pass4/refinement3 of the unchanged cap5. CDC transferred exclusive
+source/index/build ownership to CC; only
+`test/lfmt_pe_lfe_bits_tests.erl` is allowed to change.
+
+Readback: supported OTP29 CI failed test-module compilation at the two bare
+`catch native_binary(...)` assertions, with deprecated-catch warnings treated
+as compile errors (step exit2). It did not run PropEr properties; this is a
+portable test-syntax compatibility defect, not a native helper or product
+failure. Replace only those two assertions with EUnit `?assertError(_, ...)`;
+all native calls, fixtures, expected bits, and production code remain as accepted.
+No source edit/build occurred before this Intake. CDC/root own the external
+matrix and subsequent integration decision; this local pass cannot claim OTP29
+green.
+
+## CC iteration04 final Intake/check record — 2026-11-30
+
+The only source diff was the two authorized assertions in
+`test/lfmt_pe_lfe_bits_tests.erl`: both deprecated `catch native_binary(...)`
+checks now use EUnit `?assertError(_, ...)`. The native constructor calls,
+fixtures, expected values and production code are unchanged. The focused
+`rebar3 as test eunit --module=lfmt_pe_lfe_bits_tests` test-profile compile/run
+(session4456) exited0 with143 tests and0 failures; `git diff --check` exited0.
+
+One tool process-creation attempt failed before starting a command with
+`CreateProcess ... No such file or directory`; the retry started session4456 and
+its terminal result is the one above. The clean one-path commit is
+`ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353`; both adjacent attribution trailers
+are recognized by Git. The worktree is clean and source/index/build ownership
+has returned to CDC. This local run does not establish OTP29 matrix success;
+root owns that new CI execution. No ledger status changed.
