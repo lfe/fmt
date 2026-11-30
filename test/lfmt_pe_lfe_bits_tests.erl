@@ -50,7 +50,7 @@ native_invalid_segments_are_not_helper_successes_test_() ->
         [[<<65>>, binary, all]]
     ],
     [
-        ?_assertMatch({'EXIT', _}, catch native_binary(Segments))
+        ?_assertError(_, native_binary(Segments))
      || Segments <- Invalid
     ] ++
         lists:append([
@@ -87,7 +87,7 @@ native_invalid_segments_are_not_helper_successes_test_() ->
 
 float_shape_rejects_unrepresentable_and_uses_unit_test() ->
     Big = 1 bsl 1024,
-    ?assertMatch({'EXIT', _}, catch native_binary([[Big, float]])),
+    ?assertError(_, native_binary([[Big, float]])),
     ?assertError({invalid_bitseg, _}, lfmt_pe_lfe_bits:build([[Big, float]])),
     ?assertError(
         {invalid_bitseg, _},
