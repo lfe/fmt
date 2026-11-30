@@ -166,3 +166,84 @@ Current verdict REJECT, all seven rows OPEN, no integration. Iterate03 is source
 pass3/refinement2 of cap5 when edits begin. Retain repaired W01..12/14 behavior,
 exact22 compiler/six comments/four tails/resource boundaries. Same six paths,
 fullAF8/07 and AF10/03 plus datum05/UAT remain their existing owners.
+
+## Review3 — 2026-11-30 — independent ACCEPT fa8b7e3
+
+Current accepted source fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3, clean after
+checks. Executed pass3/refinement2 of cap5, no source repair by CDC. Full helper
+source, final three-path diff and cumulative six-path scope inspected; both
+parsed coauthors verified. Native adapter now only tags/origins; one normalizer
+serves native/syntax, typed Value-string flags parse once and entries share fields.
+Whole default strings have no nonempty flag traversal; per-char default entry
+creation remains linear. Prior N×M path gone. Source size path calls only
+arithmetic/deferred length and bounded16/32/64 float validation, never build/
+cst_to_sexpr/declared-width/nested materialization. Both metadata adapters are
+unchanged and preserve source/trivia. No runtime LFE call/import/dependency or
+provider/default/registry/solver/language change.
+
+Independent deterministic data identity check plus exact14 native probes
+(tool30de4b, exit0): actual ordered common55 and compiler22 match frozen JSON;
+original5+20 loops visibly call real [binary|Segments] native constructor;
+W01/W02/W08/W10 actual native/file/value/size/public/repeat agree. All10 invalid
+review inputs reject in both native modes AND build/size/public with exact
+invalid_bitseg category, including W13; no closed-data unsupported mismatch.
+No added input population, benchmark or source mutation. Four value-only tails
+are retained in real native/file/public-repeat tests and passed full suite.
+
+CDC reproduced current final gates serially with exact assigned task cache,
+fresh absolute crash paths and explicit empty process snapshot before each:
+
+| Actual CDC check | Result / coverage |
+| --- | --- |
+| make check, session84717, terminal0 | compile/xref/Dialyzer; CT287/287; EUnit731/731; aggregate Erlang checks passed |
+| rebar3 as test proper --numtests100, terminal0 | all8 properties100 each; actual command used separate --numtests 100 argv |
+| fresh cold audit, session3909, terminal0 | -no_dot_erlang; lfe_io unloaded and application metadata undefined FIRST; actual LFE2.2.2/task root;35 selected/read/prepared/formatted/verified,830forms each mode,2062comments,0datum,0unknown/failures; all outputs present |
+| fresh production-only, terminal0 | ONLY task lfmt ebin; four LFE modules non_existing/unloaded before/after; actual float-unit build/shape32, W13 exact closed-invalid methods, CST numeric-list materializationAB, public defmacro byte-doc/repeat,9-bit value-only native-free roundtrip |
+
+Logs /private/tmp/fmt-arc07-s04-cdc-final-check.log, -proper.log, -cold.log are
+concrete command output, not new durable harness/artifact deliverables. ANSI
+progress dots were filtered for summary; no test outputs replaced. Production
+result toolbb3f3e prints real macro/tail bytes, exit0. No lost CDC session,
+overlap, cache reconstruction or caller preload. Doer historical74315 uncertainty
+is NOT reconstructed or retroactively cleared by these fresh checks.
+
+Actual native/public task works, beyond validator counts: valid float-unit and
+numeric-list declarations format and repeat through lfmt:new PE/LFE; correct
+literal bits are built; nonbyte values retain exact tails; standard source docs
+no longer fail because the old bridge lacked specs. Common55 current shared
+consumer checks BOTH native interpretations, raw comments/owners and repeat;
+compiler22 originals and actual outputs compile; old frozen/default/encoding/
+width/comment tests pass. Huge source-only tests in731 never invoke native
+value APIs, and source callgraph discharges the nonallocation criterion.
+
+Current per-row disposition (same7 at open and close):
+
+| Row | Final | Independent evidence / boundary |
+| --- | --- | --- |
+| S04-1 | done | complete source/native25/14 review; exact standard spec/string/unit/float/UTF/error behavior, shared normalization/no runtime oracle |
+| S04-2 | done | CST bridge/native/file controls and public shapes; numeric/ASCII supported scope, legacy Unicode string value boundary unchanged |
+| S04-3 | done | exact1/7/9/19 output/native UTF8+file/public-repeat tests; byte binary path preserved |
+| S04-4 | done | both adapter callgraphs size-only; metadata15/stop2/comment3/compiler22 plus huge/nested/quoted controls and code roles |
+| S04-5 | done | exact ordered55 real shared verifier, six comments/owners/repeat, separate held/native-invalid controls, cold35 full input-first population |
+| S04-6 | done | actual731/287/native/generated/cold/prod; default/namespace/deps/seed registry/width/encoding retained; local OTP28 only |
+| S04-7 | done | stable source/origins/credits,7row close and CDC retrospective, three bubble-ups and later owners explicit |
+
+Bubble-up verified: (1) common04 assigned usable local capability delivered,
+independently accepted at fa8; ROOT integration/CI pending until actual FF/push.
+(2) Resource-safe classification, per-original-segment normalization and exact
+native/population consumers required repairs, now resolved within approved
+increment. No new arc slice/reordering or contract relaxation is needed.
+(3) No silent drop: standard literal scope only; full evaluated AF8→07,
+encoding/Unicode-character/cross-mode role policy→03, datum#;→05, actual desired
+examples/verdict→06, provider selection→08 before UAT signoff, fresh arc
+composition/Rust600 and final Operator gates remain. No package publication.
+
+Artifact/scope review: exactly6 cumulative source paths from46dc; no supporting
+artifact directory needed. Initial prompt and all01/02/03 iterations preserved;
+CC close, ledger, this verification and required retrospective are first-class
+canonical records. Temporary diagnostic roots removed only when CDC-owned;
+CC scratch/wrong-cache/dumps left untouched. Historical report wording is
+qualified here: correct earlier ephemeral55 and wrong pass2 durable55 are distinct;
+7/9-bit fixture labels were near-matches, final exact source widths/outputs are
+correct; prefix is ONE byte valued65, not65 bytes. No old accepted arc records
+or issued instructions altered.

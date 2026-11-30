@@ -1,11 +1,11 @@
 # Slice04 — standard literal bit constructors
 
-Plan v1.3,2026-11-30; active correction cc-prompt-iteration03.md ready/issued.
-Source0eb2b9321c064eef55c72a10370b2bd30ac97f05 REJECTED, clean codex/lfmt-arc07-uat,
+Plan v1.4,2026-11-30; CLOSED, iteration03 independently ACCEPTED.
+Source fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3 ACCEPTED, clean codex/lfmt-arc07-uat,
 source/index/build and planning/index CDC-owned. Selected built-in Codex CDC
 6.1-sol/high; CC6-luna/high, same whole-arc Autonomous authorization. Source
-pass3/refinement2 of cap5 begins at the correction handoff. The initial prompt
-was issued but NOT executed; iteration01 produced pass1. Parent arcv1.13 records
+completed3passes/two refinements of cap5, no reset. The initial prompt
+was issued but NOT executed; iteration01 produced pass1. Parent arcv1.14 records
 the common increment, resource correction and exact held owners.
 
 ## Delivered boundary and inherited obligations
@@ -376,7 +376,13 @@ CDC acceptance and retrospective, later fresh independent arc gate remain.
 
 ## Readiness / assignment history
 
-Current2026-11-30: Review2 REJECT0eb2b93. Active iteration03/pass3/refinement2
+Current close2026-11-30: independent Review3 ACCEPTfa8b7e3;7/7rowsdone,
+CDC retrospective and verified bubble-up complete. No source repair by CDC.
+Prior source/prompt/review history remains below. Local accepted common standard-
+literal capability, root integration/CI pending; full07/03/05/UAT/08 unchanged.
+
+
+Historical Review2,2026-11-30: REJECT0eb2b93. Iteration03/pass3/refinement2
 completes one native/tagged normalization and one spec parse per originalsegment,
 W13 invalid-tag parity, exact common55 population and native constructors in
 ORIGINAL5+20 tables. Same six paths/14 witnesses/frozen64 and cap5. Earlier
@@ -399,7 +405,7 @@ no scope/criterion/role/model/cap change, no additional runtime interpreter.
 | cc-prompt.md | 2026-11-30 | initial common literal capability | issued0cddba2, UNSTARTED; preserved |
 | cc-prompt-iteration01.md | 2026-11-30 | initial author resource correction | issued027915e; executed pass1, dbecd40 independently REJECTED |
 | cc-prompt-iteration02.md | 2026-11-30 | Review1 R1..4 | executed pass2;0eb2b93 independently REJECTED |
-| cc-prompt-iteration03.md | 2026-11-30 | Review2 existing contract gaps | current executable pass3/refinement2; explicit handoff required |
+| cc-prompt-iteration03.md | 2026-11-30 | Review2 existing contract gaps | executed pass3; fa8b7e3 independently ACCEPTED |
 
 Corrective author readiness COMPLETE: full helper/tests/delta/consumer source
 and pinned parsing/default/encoding read,14 exact small/native/public controls

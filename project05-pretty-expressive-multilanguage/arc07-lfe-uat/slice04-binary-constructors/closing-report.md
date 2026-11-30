@@ -266,3 +266,82 @@ The first final-floor `make check` tool session74315 was not recoverable to term
 ## Stable handoff
 
 CDC acknowledged the immutable tested source pin and owns source/index/build now. The only post-handoff work by CC is this dated report and the ledger Intake append; no source edit, build or status change follows. The worktree was clean at the pin. Existing owned temporary diagnostics, task build outputs and crash dumps were not cleaned. No owner checkout/cache, remote, push, merge, default/provider, publication or next-arc action occurred.
+
+# CC pass3/refinement2 return — 2026-11-30
+
+This is a dated correction to the pass1/pass2 doer returns above; it preserves both and the independent Review1/Review2 rejections. Source pass3/refinement2 of cap5 began from clean `0eb2b9321c064eef55c72a10370b2bd30ac97f05`, after explicit CDC source/index/build handoff. The final pin is `fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3` on `codex/lfmt-arc07-uat`, clean, with both adjacent `Co-authored-by` trailers returned by Git's trailer parser. The exact three changed source paths are `src/lfmt_pe_lfe_bits.erl`, `test/lfmt_pe_lfe_bits_tests.erl`, and `test/lfmt_pe_lfe_conventions_tests.erl`. No other production path, docs, grammar, public API, dependency, evaluator or default changed. CDC now owns source/index/build and final ledger statuses. This report and the named ledger Intake are the only CC planning writes.
+
+## Implemented corrections
+
+`normalize_native/1` now only maps native terms to tagged forms and retains each original segment as its error origin. Both native and syntax entries pass through `normalize_segment/2`, producing one normalized typed-entry representation consumed by build and shape paths. An unquoted nonempty whole string is recognized first and expanded with default integer fields. For a typed `[Value | Specs]`, the specs/default state are parsed once before value-string expansion; each entry copy changes only its value. Invalid units/defaults therefore fail even when the value expands to zero characters, while an unused size expression remains inert. Quoting blocks both string-recognition routes. The prior O(N×M) native per-character reconstruction/reparse path is gone; source traversal is linear in input-plus-produced shape, with no benchmark or instrumentation added.
+
+For W13, `encode_binary` now supplies both the resolved value and original tagged value/origin to `binary_source`. A closed quoted list that cannot be a binary is classified through the existing `bitseg_error/2` policy as `{invalid_bitseg, OriginalSegment}`; unresolved code/symbol remains `{unsupported_bitseg, OriginalSegment}`. The existing review-invalid helper table asserts both build and size tags for all nine invalid helper cases; exact decimal `2^1024` also asserts both. No evaluator was added.
+
+## Frozen source identity and durable native consumers
+
+Before editing, a small temporary Python comparison decoded the JSON block embedded in the frozen slice plan and compared it to the exact ordered `common_bit_sources/0` strings. It found both lists had55 rows but the durable source mismatched at index14: it included computed-held primary14/15 rather than primary16/17. After the edit and after file-only formatting, the same comparison found55/55 exact matches, in this order: primary1–13,16–17; details1–12,18–20; metadata15; stop2; comments3; encoding2; precision2–4. The independent Review2 had already verified that the historical ephemeral `/private/tmp` 55-row selection and all64 source files were correct; only the durable list transcription was wrong. This corrects the pass1/pass2 broad “exact common55” wording: their runtime55 audit output is a real result for that older list, but those outputs do not prove the frozen common55 population and are not relabelled. The current test source preserves computed primary14/15 standalone public/repeat behavior separately and labels primary18 computed-document failure as a held `unsupported_bitseg` boundary; none is in the common55.
+
+The native constructor oracle now runs inside both original tables, not just the later added controls. Every original small five-case and original20 literal case compares exact `lfe_eval:expr([binary | Segments])` bits, helper `build/1`, and `size_bits/1`. The bare-binary case remains corrected to the explicit `binary` spec and its rejected earlier expectation stays in prior records. The exact ordered identity check and focused/shared audit make the compiler22, comments, ownership, tails and frozen registry consumers visible without adding a new fixture framework or corpus.
+
+## Failed pass3 probes and corrections
+
+- Focused compile session99621 exited1 because removal of the old builder path left `byte_string_bits/1` unused. That obsolete helper was removed.
+- Focused session26164 compiled and ran212 tests with1 failure: `documentation_definition_controls_are_preserved_test/0` showed a tagged literal char list was being sent to the tagged-node string parser. `whole_string({literal, Chars})` now uses the raw byte-list predicate. Focused session52304 then passed212/212.
+- The frozen55 programmatic comparison initially showed count55 but first mismatch at index14. The two durable entries were replaced with the exact primary16/17 wrappers; computed14/15 moved to the separate held test. The post-format comparison is exact.
+- The first production-only diagnostic command failed at shell parsing (apostrophes in a shell-single-quoted Erlang eval); it launched no BEAM. A second command did reach the intended W13 helper and confirmed its correct error, but the assertion compared string `"EXIT"` instead of the caught-exit atom and terminated during that assertion. Its crash dump `/private/tmp/fmt-arc07-s04-pass3-production-only-r2-34658.dump` is preserved. The corrected typed `try/catch` probe exited0. These are diagnostic-command failures, not source or acceptance passes.
+
+## Post-format checks on the final source bytes
+
+- Focused/frozen EUnit for bits, scanner, CST, encoding, comment, width, fidelity, conventions, and registry session96568: exit0,462 tests,0 failures.
+- `make check` session46870 with assigned cache `/private/tmp/fmt-arc2-slice3-rebar-cache`: exit0; Common Test287 passed, EUnit731 passed with0 failures, compile/xref/Dialyzer completed, `Erlang checks passed`.
+- Fresh `rebar3 as test proper --numtests 100` session48807: exit0,8/8 properties passed100 tests each. The earlier `make proper` no-regression message is not counted as this gate.
+- Fresh cold audit session60359, LFE2.2.2: exit0;35/35 selected/read/prepared/formatted/verified;830 compiler-mode forms,830 UTF-8 forms,2062 comments, unknowns0, failures[].
+- Fresh production-only VM: exit0 with only `_build/test/lib/lfmt/ebin`; numeric-list helper build/size, CST `#B((65 66))` bridge, public byte-doc and nonbyte-body formatting, W13 invalid tags from both helper methods, and the9-bit value-only tail route passed. `lfe_io`, `lfe_lib`, `lfe_macro`, `lfe_parse` were absent/unloaded before and after.
+- File-only formatting was applied to the helper and two changed test files before the focused/final gates. `git diff --check` exited0. Explicit three-path commit is `fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3`; status was clean and Git parsed both required adjacent attribution trailers.
+
+Each final Erlang/rebar command used the actual source worktree, assigned `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache`, fresh absolute `/private/tmp` crash paths, and a preceding task process-state readback. No new/shared/owner cache was copied or rebuilt. Pass2's focused168, make-check687, generated8×100 and cold35 run remain historical and are not substituted for the current pass3 runs above. No push, merge, integration, default/provider, publication or next-arc action occurred.
+
+## Updated seven-row doer proposal
+
+| Row | Pass3 proposal | Evidence and boundary |
+| --- | --- | --- |
+| S04-1 | Proposed done | Shared native/syntax normalization, spec-once character expansion, exact native5+20 tables, W13 tags and invalid-size/build controls pass. |
+| S04-2 | Proposed done within the closed literal subset | Exact corrected common55 public list and actual `cst_to_sexpr/1` cases pass; computed primary14/15/18 stay separately held. No universal encoding claim. |
+| S04-3 | Proposed done | Existing exact1/7/9/19-bit value-only tail route passed the final production/focused suites. |
+| S04-4 | Proposed done within classification scope | Both adapters retain non-materializing typed shape behavior; byte docs/nonbyte bodies remain covered. No declared-width materialization. |
+| S04-5 | Proposed done for the classified common-positive scope | Current frozen55 audit and cold35 corpus pass; native-invalid and computed-held rows remain separate. |
+| S04-6 | Proposed done for this local source candidate | Current aggregate, generated100, cold and production-only gates pass. Fresh Rust600 and OTP27/29 remain arc-level gates. |
+| S04-7 | CDC/arc-owned | Independent CDC review, statuses and retrospective remain outstanding; no integration/UAT/merge/publication claim. |
+
+## Bubble-up to Arc07
+
+1. **Assigned capability:** The tested local candidate now uses one native/tagged normalization path for common literal bit constructors, preserves error origin and tags W13 consistently, and retains source-only shape analysis. It does not claim AF8 computed evaluation, AF10/source-mode or UAT closure.
+2. **Plan discovery:** Parsing spec flags once before character expansion is both a correctness and source-complexity requirement; shape and materializing build can share typed entries while keeping nested declared sizes unevaluated in shape mode. This stays in the existing local helper and adds no runtime dependency.
+3. **Silent-drop review:** The exact three changed paths, exact frozen55 identities, original25 native consumers, held computed controls, W13 invalid tags, compiler/comment/tail paths, and final native gates are retained. Rust600, OTP27/29, broader AF8/AF10, datum05, Operator UAT and integration remain their named owners.
+
+## Stable handoff
+
+CDC acknowledged stable source/index/build ownership at `fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3` before these planning-only updates. No source or build operation follows. No ledger status or verification field was changed; CDC owns those and its retrospective. Existing owned build outputs and crash dumps remain; no unrelated cache or temporary artifact was cleaned.
+
+# CDC final disposition — 2026-11-30 — CLOSED / ACCEPTfa8b7e3
+
+Independent source review/native-data reproduction and all current final gates
+PASS. Source fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3;7opened rows,
+7done,0deferred/no-op within this common increment. Authoritative per-row
+walk/evidence and three verified bubble-ups are cdc-verification.md Review3;
+ledger.md now carries those final statuses. Required cdc-retrospective.md is
+complete and complements acceptance. No source repair by CDC.
+
+Historical scope corrections: earlier ephemeral55 filter/64 byte inputs were
+correct; pass2 durable transcription alone substituted IDs14/15 for16/17.
+Current durable55 is exact. Four tails have actual bit sizes1/7/9/19; old prose
+calling7-bit `<<65:7>>` an intended9-bit value was itself a label typo. One
+prefix byte valued65 is not65 prefix bytes. Old returns/prompts/pins remain.
+
+The cumulative source delta is exactly six allowed paths; no supporting durable
+artifacts required, first-class documents/preserved iterations stay here.
+Root owns integration/CI at exact accepted pin; no source/publication/default/
+provider action follows from this local acceptance. FullAF8→07, AF10→03,
+datum05, Operator examples/verdict06 and arc08 selection-before-UAT plus fresh
+arc composition/Rust gate remain explicit. Continue ready05 without routine
+permission pause after author readiness; source/index/build currently CDC-owned.

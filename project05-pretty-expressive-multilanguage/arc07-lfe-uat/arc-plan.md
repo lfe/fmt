@@ -1,8 +1,8 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.13, opened2026-11-30. Status active; slice01 and supported source-
-encoding02 independently closed. Current clean source46dc120, same895 tested
-tree after authorized local metadata-only credit repair. Project05 v1.14
+Plan v1.14, opened2026-11-30. Status active; slice01 and supported source-
+encoding02 and common literal04 independently closed. Current clean accepted
+sourcefa8b7e3; supported02 source46dc120 remains its accepted/published history. Project05 v1.15
 records this complete arc in the same Autonomous Mode. Supported02 is now
 integrated/pushed by root; actual46dc CI46396270005 passes all6 jobs.
 
@@ -52,7 +52,7 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | 01 portable-test-scratch | Three existing test helpers run with TMPDIR unset on supported Unix CI; no production change | Newly observed release CI prerequisite; exact change and native independent acceptance before root's bounded integration |
 | 02 source-encoding | Supported nonASCII binary/symbol/funref normalization preserves both readable modes; Unicode-character error explicit | Exact leaf spelling/physical spans/shared audit; AF-10 partial |
 | 03 encoding-boundaries | Approved source-region or encoding-mode policy handles Unicode-character lexical coupling | Explicit Operator decision; actual #\\éx differs in token population across reader modes; AF-10 remaining |
-| 04 binary-constructors | Standard literal bit-spec bridge, bitstring serialization and constant-doc/body public repairs | Common capability under BOTH pending full-evaluation options; author-ready before issue, no full AF8 closure |
+| 04 binary-constructors | CLOSED independent ACCEPTfa8b7e3: standard literal bit-spec bridge, exact tails and allocation-free docs |7/7done/CDC retro; root integration pending, full evaluation07 still held |
 | 05 datum-comments | Preserve #; discarded syntax, nested comments, terminal placement and repeat bytes | AF-9 syntax-preservation/projection oracle; pinned2.2.2 reader rejects #; |
 | 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
 | 07 constructor-evaluation | Resolve full AF8 evaluation/unsupported contract and compose with standard literal04 | Explicit Operator choice still held; standard common04 does not adopt a narrowed final contract |
@@ -108,6 +108,13 @@ No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
+
+- v1.14,2026-11-30: close04 independent ACCEPTfa8b7e3,7/7rows/CDC retro,
+  current native731/CT287/generated/cold35/prod proof. Three source passes,
+  earlier rejections preserved. Common capability is delivered, full07/03/UAT
+  decisions remain open;05 frozen draft next after accepted-source readiness.
+  Root published planning1e26596; protected source/origin still46dc until its
+  accepted-increment integration/actual CI. No structural new slice/default.
 
 - v1.13,2026-11-30: Review2 REJECT common04 source0eb2b93; bounded iteration03
   pass3/refinement2 completes shared normalization/error parity/exact common55/

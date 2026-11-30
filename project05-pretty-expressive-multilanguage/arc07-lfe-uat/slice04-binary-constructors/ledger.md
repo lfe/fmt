@@ -1,25 +1,25 @@
 # Slice04 ledger — standard literal bit constructors
 
-Opened2026-11-30, source46dc120. Seven rows; CDC owns statuses.
+Opened2026-11-30, source46dc120; CLOSED2026-11-30 at fa8b7e3. Seven rows,7done; CDC independent ACCEPT. Current assignment03 accepted after3source passes/two refinements.
 Initial cc-prompt.md issued but UNSTARTED; author-origin classifier correction
-is cc-prompt-iteration01.md. First source pass1/cap5 starts at explicit replacement
-handoff, zero executed refinements. All prior64 Intake evidence is retained.
+is cc-prompt-iteration01.md. Historical initial source pass1/cap5 began at replacement
+handoff; final total3passes/two refinements, no reset. All prior64 Intake evidence is retained.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| S04-1 | Standard literal spec/default/order/string/bit encoding is pure and exact | pinned native/Erlang values, bit sizes, alias/ignored-field/invalid controls | serious | AF8 common capability | open | |
-| S04-2 | CST value bridge handles the supported standard literal domain | numeric/ASCII source→CST→value vs independent native readers; legacy Unicode-string boundary explicit | correctness | demonstrated13+detail failures | open | |
-| S04-3 | Value-only nonbyte serialization preserves full bits | 1/7/9/19-bit prefix/tail roundtrip, byte binary preservation | correctness | bitstring gap | open | |
-| S04-4 | Both splitters distinguish byte docs/nonbyte bodies without materializing declared bits | compiler-valid metadata15/stop2, live spec+if/comments; bounded shared size analysis and huge/nested source-only controls | serious | public constant-doc/body failures; author resource correction | open | |
-| S04-5 | Actual public source preserves semantics/comments/owners/repeat; boundaries honest | real shared public verifier, complete corpus, native-invalid and computed-held rows separate | serious | AF8/arc2 fidelity | open | |
-| S04-6 | Defaults/deps/namespace/registry/native floor preserved | focused/native/generated/cold/production-only no-LFE | correctness | accepted prior work | open | |
-| S04-7 | Independent acceptance/close/retro/full AF8 owner explicit | exact source/trailers/ownership,7row close, parent bubble-up | correctness | Autonomous/arc AU3 | open | |
+| S04-1 | Standard literal spec/default/order/string/bit encoding is pure and exact | pinned native/Erlang values, bit sizes, alias/ignored-field/invalid controls | serious | AF8 common capability | done | ACCEPTfa8; Review3 native25/14 + shared typed normalization |
+| S04-2 | CST value bridge handles the supported standard literal domain | numeric/ASCII source→CST→value vs independent native readers; legacy Unicode-string boundary explicit | correctness | demonstrated13+detail failures | done | Review3 supported CST/native/file bridge; legacy encoding boundary retained |
+| S04-3 | Value-only nonbyte serialization preserves full bits | 1/7/9/19-bit prefix/tail roundtrip, byte binary preservation | correctness | bitstring gap | done | Review3 exact1/7/9/19 both readers + public repeat |
+| S04-4 | Both splitters distinguish byte docs/nonbyte bodies without materializing declared bits | compiler-valid metadata15/stop2, live spec+if/comments; bounded shared size analysis and huge/nested source-only controls | serious | public constant-doc/body failures; author resource correction | done | Review3 both size-only adapters; metadata15/stop2/comments3/compiler22/huge controls |
+| S04-5 | Actual public source preserves semantics/comments/owners/repeat; boundaries honest | real shared public verifier, complete corpus, native-invalid and computed-held rows separate | serious | AF8/arc2 fidelity | done | Review3 exact55 shared/six-comment + cold35 population/repeat |
+| S04-6 | Defaults/deps/namespace/registry/native floor preserved | focused/native/generated/cold/production-only no-LFE | correctness | accepted prior work | done | CDC make84717 CT287/EUnit731; fresh8x100/cold/prod; defaults/deps unchanged |
+| S04-7 | Independent acceptance/close/retro/full AF8 owner explicit | exact source/trailers/ownership,7row close, parent bubble-up | correctness | Autonomous/arc AU3 | done | Review3 seven-row closure + cdc-retrospective; full07/03/05/UAT owners |
 
-## Author readiness / Intake
+## Historical author readiness / Intake
 
 Draft source-grounded query facts and frozen64-row source data are in slice-plan.
 Author readiness complete in planv1.0; selected-CDC advisory found no blocker.
-Await actual CC pre-edit Intake/readback after explicit handoff; statuses stay open.
+At initial issue, actual CC pre-edit Intake/readback and independent acceptance were pending; current final statuses are above.
 
 CDC completed64-source final one-pass actual native/public/bridge/compiler
 projection against clean46dc, all22 file compiler controls and two Unicode
@@ -348,3 +348,61 @@ Review2 for exact evidence/limits. Current iteration03 executes pass3/refinement
 of cap5 on handoff, no reset or new semantic dataset. CDC source/index/build
 until explicit dispatch; planning/index/statuses CDC, CC only notified named
 Intake/dated return. No acceptance/integration/default/fullAF8/fullAF10 waiver.
+
+## CC iteration03 Intake — 2026-11-30 — pass3/refinement2, before edits
+
+Read the complete issued `cc-prompt-iteration03.md`, Review2 in
+`cdc-verification.md`, current slice-plan v1.3 and this full ledger. Retained
+prior complete reading of AGENTS, pinned LFE bit syntax implementation, source
+and testing guides. Re-read the complete current bit helper and full bits test
+module, plus the convention-test shared/common/compiler/fixture helpers, both
+CST and lowered metadata adapters and unchanged value-only tail route. Source
+starts clean at `0eb2b9321c064eef55c72a10370b2bd30ac97f05`; exclusive
+source/index/build ownership is explicitly returned to CC. This is pass3,
+refinement2 of cap5; earlier prompts/returns and Review2 rejection stay intact.
+No baseline replay, source edit or build preceded this Intake.
+
+Contract readback: native conversion preserves each original segment and its
+error origin, and does no string expansion/spec parsing. Both source modes must
+feed one typed-entry normalizer: recognize an unquoted whole integer-list
+string first; otherwise parse a value/spec list exactly once before expanding
+its value characters, so invalid defaults fail even on an empty string while
+unused size remains inert. Character expansion copies the parsed entry while
+changing only its value. Quoted strings never become expansion input. Build and
+shape consume the same entry representation. Closed quoted/list/numeric data
+incompatible with binary gets `invalid_bitseg`; genuinely unresolved code or a
+symbol remains `unsupported_bitseg`.
+
+Review2's exact source inspection and independent reproductions are the pre-edit
+controls; no new baseline probes were needed. The current durable common55
+fixture has55 entries but its first15 contain computed-held primary14/15 in
+place of frozen primary16/17. The correct ordered groups are primary1–13,16,17;
+details1–12,18–20; metadata15; stop2; comments3; encoding2; precision2–4.
+The earlier ephemeral /tmp positive55 selection and all64 source-file bytes
+were independently checked correct; the defect is only durable test-fixture
+transcription. Keep computed primary14/15 and computed-doc18 separately labelled
+as held controls. In each ORIGINAL small five-case table and literal20 table,
+add actual `lfe_eval:expr([binary | Segments])` equality beside exact build and
+shape assertions, without adding cases. The next implementation begins with
+those four concrete corrections; frozen64/review14 and all held-owner boundaries
+remain unchanged.
+
+## CC iteration03 final Intake/check record — 2026-11-30
+
+Source pass3/refinement2 is pinned at `fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3`; pass1/2 pins and CDC rejections remain unchanged above. Only the helper and its two assigned test modules changed this pass. CDC received the explicit stable source/index/build handoff; this pass leaves all seven row statuses open for CDC.
+
+The native adapter now only translates the native segment and preserves the original segment as origin. Native and tagged syntax inputs both enter `normalize_segment/2`; one typed entry is produced from the same `normalize_specs/3` path. Whole nonempty literal integer-list strings expand as default integer entries. Otherwise a typed string value's flags/default state are validated once before expansion; copies change only `value`. Empty typed strings therefore validate flags first and emit no entries without resolving their unused size. Quoted strings do not enter either unquoted-string recognition path. Build and `size_bits/1` consume the same typed entries. The W13 binary materializer now calls `bitseg_error/2` with the original value and segment origin: closed quoted-list incompatibility is `invalid_bitseg`, while symbol/code errors retain `unsupported_bitseg`.
+
+The frozen ordered55 identity comparison is exact after correction: primary1–13,16–17; details1–12,18–20; metadata15; stop2; comments3; encoding2; precision2–4. It was programmatically compared against the JSON block in `slice-plan.md` before and after editing. Pre-edit count55 was not enough: the durable fixture's first mismatch was index14, where computed primary14 appeared in place of primary16; computed primary15 likewise replaced primary17. The old `/private/tmp` selection mask and its source-file bytes were correct; only durable source transcription was wrong. The retained old public-audit count55 therefore describes that earlier fixture population and is not relabelled as an exact frozen55 proof. Computed primary14/15 standalone controls and primary18 computed-doc failure are now separate, explicitly named held controls and do not enter the common55.
+
+The actual native-constructor consumer was added to both original case tables: each of the original five small cases and original20 literal cases asserts exact `lfe_eval:expr([binary | Segments])` output beside helper build/size. The nine current review-invalid helper cases now assert both build and size tags; the exact decimal2^1024 float case does likewise. Existing W01–W14 source/native controls,22 compiler files,55 audit files, comments/owners, four value-only tails, frozen64 population and large-shape constraints were not replayed or widened just to revise this record.
+
+Final post-format focused/frozen suite session96568 exited0 with462 tests and0 failures. `make check` session46870 exited0: Common Test287 passed; EUnit731 passed with0 failures; compile/xref/Dialyzer and `Erlang checks passed`. Fresh generated `rebar3 as test proper --numtests 100` session48807 exited0 with8/8 properties passing100 each. Fresh cold audit session60359 exited0 on LFE2.2.2:35/35 selected/read/prepared/formatted/verified,830 compiler-mode forms,830 UTF-8 forms,2062 comments, zero unknowns/failures. Fresh production-only probe exited0 using only `_build/test/lib/lfmt/ebin`; helper, CST, public byte-doc/nonbyte-body and value-only-tail paths passed, and all four LFE reader/compiler modules were absent/unloaded before and after. `git diff --check` exited0. The earlier pass3 focused attempts and the two failed production-only diagnostic commands are preserved in the dated closing report; they do not replace the current successful terminal results.
+
+## CDC final closure — 2026-11-30
+
+Independent Review3 ACCEPTfa8b7e3,7/7done. Full evidence/table/bubble-up and
+artifact inventory in cdc-verification Review3, final disposition appended to
+closing-report, required cdc-retrospective complete. Local accepted capability;
+root integration/CI still distinct, broaderAF8/07 andAF10/03/05/UAT/08/fresh arc
+composition stay open. No source repair by CDC or owner/default/remote mutation.

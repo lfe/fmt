@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.14 — 2026-11-30**. Operator-approved refocus: deliver an
+> Plan of record **v1.15 — 2026-11-30**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -86,7 +86,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc6-javascript` | JavaScript lexer/parser, frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
-| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active;01/02 integrated/green46dc120; common literal04 issued, full03/07 policies and UAT inputs pending | arc2 fidelity; arc3 integration |
+| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active;01/02 integrated/green46dc120; common literal04 independently ACCEPTfa8b7e3 (root integration pending); full03/07 policies,05 and UAT pending | arc2 fidelity; arc3 integration |
 | `arc08-pe-default` | Provider engine selection for UAT, dependency adoption and accepted PE default migration, retaining Fezzik choice | Planned at project scale; stage selection before UAT sign-off and default change after it | arc3; arc2 safety; arc07 examples/sign-off; rebar3_lfe coordination |
 
 Arc07 is now opened under renewed whole-arc Autonomous authority2026-11-30.
@@ -184,6 +184,13 @@ both interpretations independently. Arc07 owns the file-encoding/normalization
 contract before default; no required current failure is waived.
 
 ## Version History
+
+- **v1.15 —2026-11-30** (arc07 common04 close). Independent ACCEPTfa8b7e3,
+  all7rows/CDC retrospective; real native731/CT287/generated/cold35/prod and
+  standard literal#B/bitstring/size-only metadata increment delivered locally.
+  Root integration/CI remains separate. Full evaluatedAF8→07, encodingAF10→03,
+  datum05, actual Operator/UAT and arc08 selection/default/fresh arc gate remain.
+  Preserve rejected attempts and unchanged runtime deps/Fezzik/language bounds.
 
 - **v1.14 —2026-11-30** (common04 issue). Complete author readiness and issue
   initial six-path standard literal/bitstring/constant-doc increment with real
