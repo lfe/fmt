@@ -1,10 +1,8 @@
 # Running Recommendations — carried forward (arc2 staging)
 
-> Scratch staging file. `workbench/` is gitignored; this holds the still-live
-> recommendations and the optimisation ideas carried out of `arc1-poc` so they
-> are not lost between arcs. **Move this into the arc2 planning directory when it
-> is created.** Item IDs keep their arc1 labels for traceability; renumber on
-> adoption into the arc2 register.
+> Canonical arc2 carried-recommendation register. Original arc1 IDs are retained
+> for traceability; resolved items remain visible with scoped acceptance evidence.
+> Arc2 closed2026-11-29; unresolved/watch items retain their existing re-entry routes.
 >
 > Provenance: carried from
 > `docs/planning/v0.5.0/arc1-poc/running-recommendations.md` (the still-open /
@@ -16,6 +14,7 @@
 
 - **open** — still needs investigation or implementation.
 - **watch** — not a current blocker, but should be kept visible.
+- **resolved** — satisfied within the stated scope, with owning acceptance evidence.
 
 ## Carried recommendations (still live)
 
@@ -81,7 +80,7 @@
 
 ### A1-R015: Move from hand-built `form()` terms toward parser-derived samples
 
-- **Status:** open
+- **Status:** resolved at parser-derived fixture scope by arc2, independent fresh gate764bbae/assembly5bf404f
 - **Source:** Slice3 caveat checklist and CDC verification.
 - **Concern:** Slice3 is a real knowledge layer, but the corpus is still
   hand-built `pe_lfe:form()` terms. It proves lowering and layout strategy, not
@@ -91,6 +90,14 @@
   comment preservation as explicit questions rather than inferred properties.
 - **Re-entry trigger:** Before claiming this is an LFE formatter rather than a
   knowledge-layer PoC.
+
+- **Resolution:** Actual scanner/CST-derived source regressions and the reusable
+  public whole-file audit replace an exclusively hand-built acceptance path.
+  The fresh gate derives35 current files/830 forms per mode/2062 comments and
+  independently verifies both reader ASTs, raw comments/owners and repeat bytes.
+  Historical hand-built samples remain unchanged useful lowering fixtures.
+  This satisfies the original small source-fixture recommendation, not universal
+  reader support; AF-8/9/10 and operator UAT remain separately owned by arc07.
 
 ### A1-R018: Newline cost diverges from mjl on indentation overflow (kept ours)
 

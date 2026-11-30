@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.8 — 2026-11-29**. Operator-approved refocus: deliver an
+> Plan of record **v1.9 — 2026-11-29**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -81,7 +81,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | Arc | Capability | Status | Depends on |
 | --- | --- | --- | --- |
 | `arc1-poc` | PE solver viability, reference oracles and data-driven rules | Delivered; historical independent arc composition gate still pending | — |
-| `arc2-fidelity` | Faithful LFE reading, comment rendering, corpus acceptance, width model and conventions | Active; all six children accepted; fresh independent composition pending | arc1 capability; arc3 final names/API |
+| `arc2-fidelity` | Faithful LFE reading, comment rendering, corpus acceptance, width model and conventions | **Closed 2026-11-29**; all children accepted and different fresh-context composition ACCEPT | arc1 capability; arc3 final names/API |
 | `arc3-integrate-and-rename` | Rename `pe_*` to `lfmt_pe_*`; wire PE, the language dimension and LFE registration into the API | **Closed 2026-11-29**; both children accepted and fresh-context composition gate ACCEPT | arc2 reader; Project04 API |
 | `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
@@ -119,8 +119,12 @@ A1-R008's width policy is specified/tested/documented, not terminal-cell width.
 Conventions6 is independently accepted at764bbae:19 mappings/six palette
 shapes and required source/metadata roles, frozen80/default79+one, fresh
 CT287/EUnit564/generated8x100/current35-file fidelity. All8 child rows and CDC
-retrospective close under five passes/four refinements. Next is the different
-genuinely fresh independent arc2 composition gate.
+retrospective close under five passes/four refinements. The different genuinely
+fresh independent arc2 composition gate ACCEPTS the same764bbae against
+planning assembly5bf404f, reproducing native/generated/Rust600 and cold35-file
+proof, plus27 production-only controls. Arc2 is closed with AF1–7 done and
+AF8/9/10 explicitly deferred. A1-R015 is resolved at its original parser-derived
+fixture scope. Work stops at this authorized arc endpoint.
 No operator UAT/default migration is claimed. Arc07 owns richer
 #B, #; and the pre-existing non-corpus compiler/UTF-8 binary normalization
 boundary before arc08 default. Arc1's older independent composition gate remains
@@ -134,9 +138,9 @@ it does not retrospectively change completed arc3 slice criteria.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P-1 | Active arcs1/2/3/07/08 closed and composed; arcs4–6 explicitly deferred | Child close reports and independent/operator gates | correctness | project-plan v1.2 | open | | Historical arc1 gate remains pending |
-| P-2 | PE LFE fidelity and conventions hold at project scale: semantic round-trip, idempotence, comments, width policy, expected formatting fixtures, zero runtime deps, current module names and engineering/CI floor | Whole-file/project demonstrations through public API and provider; independent composition review | serious | operator scope amendment, 2026-11-29 | open | | Replaces former four-language demo requirement |
-| P-3 | Findings and carried recommendations dispositioned, including general `#B` handling and historical acceptance loose ends | Plan changes, owning acceptance records and running recommendations | correctness | bubble-up | open | | `#B`, `#;` and encoding normalization → arc07, gate before default switch |
+| P-1 | Active arcs1/2/3/07/08 closed and composed; arcs4–6 explicitly deferred | Child close reports and independent/operator gates | correctness | project-plan v1.2 | open | arc2 and arc3 closed; arc2 source764bbae/fresh gate | Historical arc1 gate and arc07/08 remain pending |
+| P-2 | PE LFE fidelity and conventions hold at project scale: semantic round-trip, idempotence, comments, width policy, expected formatting fixtures, zero runtime deps, current module names and engineering/CI floor | Whole-file/project demonstrations through public API and provider; independent composition review | serious | operator scope amendment, 2026-11-29 | open | arc2 public composition ACCEPT at764bbae; project/provider/UAT/CI proof remains | Replaces former four-language demo requirement |
+| P-3 | Findings and carried recommendations dispositioned, including general `#B` handling and historical acceptance loose ends | Plan changes, owning acceptance records and running recommendations | correctness | bubble-up | open | arc2 AF1–10 dispositioned; A1-R008/R015/R020 scoped resolved | `#B`, `#;` and encoding normalization → arc07, gate before default switch |
 | P-4 | Provider supports explicit PE/Fezzik selection; accepted dependency and intended defaults use PE while explicit Fezzik remains available | Cross-repository integration tests, default/selection checks and adoption evidence | serious | operator scope amendment, 2026-11-29 | open | | arc08; no switch authorised before safety/UAT gates |
 | P-5 | Duncan accepts LFE formatting on agreed real code, backed by retained expected-output regressions | Operator UAT verdict linked to exact source/provider candidate and fixtures | serious | operator scope amendment, 2026-11-29 | open | | arc07; testing alone cannot supply operator acceptance |
 
@@ -159,6 +163,15 @@ both interpretations independently. Arc07 owns the file-encoding/normalization
 contract before default; no required current failure is waived.
 
 ## Version History
+
+- **v1.9 — 2026-11-29** (arc2 independently closed). Record different fresh
+  selected-CDC ACCEPT at764bbae/assembly5bf404f, all AF rows dispositioned,
+  actual native/generated/Rust/current-corpus composition, arc close/CDC
+  retrospective and scoped A1-R015 resolution. Remaining project ledger rows,
+  arc1 historical gate, AF8/9/10 reader work, operator UAT, provider/adoption/
+  default and supported-OTP CI remain open. No next arc is opened or default,
+  dependency/provider/publication change authorized by this close.
+
 
 - **v1.8 — 2026-11-29** (arc2/conventions6 close). Record764bbae independent
   acceptance/all8/retrospective and A1-R020 resolution. All six arc2 children
