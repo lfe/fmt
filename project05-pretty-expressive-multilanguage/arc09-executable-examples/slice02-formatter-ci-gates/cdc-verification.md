@@ -67,3 +67,14 @@ https://github.com/lfe/fmt/actions/runs/46497992472 . Root pushed only the accep
 task branch; release owner remains protected. EG-6 remains open for final row walk,
 remote proof, closure and retrospective. This is local acceptance evidence, not a
 claim of the supported matrix or fresh arc composition gate.
+
+## Actual CI finding —2026-11-30 — bb9cca0 not matrix-accepted
+
+Root reproduced run46497992472 failure only on OTP29: five helper bare cleanup
+catch expressions are deprecated under warnings_as_errors (580/612/763/863/894).
+Other5 jobs succeeded. CDC read full208-line failed witness and actual five-site
+source context; no warning suppression is acceptable. Bounded iteration01/pass2
+uses same CC for cleanup-preserving try/catch. Fresh reviewer explicitly returned
+source/build before any build began; CDC transferred ownership only afterward.
+Local proof above remains factual, while final acceptance is held for corrected
+source/affected controls/new actual matrix. No corpus/formatter policy change.

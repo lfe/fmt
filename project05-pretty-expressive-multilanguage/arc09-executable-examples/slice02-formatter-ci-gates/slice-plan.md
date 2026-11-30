@@ -149,3 +149,14 @@ scratch with paths in those records. No routine archive/index/mutation product.
 - v1.1 —2026-11-30: open after slice01 independent close and actual44-format/two-
   consumer/fidelity readiness. Preserve shipped Fezzik declaration ordering and
   inherited quality floor while preparing native/actual-supported-CI delivery.
+
+## Actual supported-CI finding and preserved refinement —2026-11-30
+
+Run46497992472 at bb9cca0 failed OTP29 only: our five best-effort cleanup bare
+catches are deprecated and warnings_as_errors correctly rejects them. Other5
+jobs passed; local OTP28 green evidence is retained, not claimed as matrix proof.
+Source helper census matches all five sites580/612/763/863/894. Replace only those
+expressions with try/catch preserving cleanup/failure order; no suppression or
+policy/dependency change. Fresh reviewer returned source/build before any command;
+CDC issues cc-prompt-iteration01.md to same selected CC, pass2/cap5. Earlier
+pass1 source/evidence remain preserved; final actual matrix/fresh gate still bind.

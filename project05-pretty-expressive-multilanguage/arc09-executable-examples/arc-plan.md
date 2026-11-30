@@ -1,6 +1,6 @@
 # Arc09 — executable LFE examples
 
-Plan v1.3 — 2026-11-30. **Active under whole-arc Autonomous authority.**
+Plan v1.4 — 2026-11-30. **Assembled; supported CI and distinct fresh gate pending.**
 
 ## Outcome and scope
 
@@ -263,3 +263,23 @@ implementation is now issued; actual supported CI/fresh arc composition remain.
 
 - v1.3 —2026-11-30: slice02 opens after real consumer preflight; preserve existing
   ordering/fidelity contracts and record bounded seven-path implementation recipe.
+
+## Assembled source and gate handoff —2026-11-30
+
+Slice02 pass1 source bb9cca0 is independently locally reproduced: full three-
+population make ci,8x100 generated properties, same-caller malformed-derived-output
+failure and status/empty/uncovered controls. See slice02 cdc-verification.md.
+EG1/2/3/5 are done; EG4 actual supported CI and EG6 final closure remain open.
+Root pushed the exact task ref and dispatched nonpublishing CI46497992472. A
+local green floor does not establish that supported matrix.
+
+CDC assembled closing-report.md and retrospective, then relinquished clean task
+source/index/build with no active commands. Root assigned distinct selected
+reviewer /root/arc09_gate, gpt-6.1-sol/high, exclusive source/build plus authorship
+of this arc's cdc-verification.md. CDC retains other planning files/index and will
+not commit the fresh record before explicit reviewer return. Composition binds
+all children and actual CI on one exact candidate; assembler self-sign-off is
+forbidden. Endpoint and held Operator gates remain unchanged.
+
+- v1.4 —2026-11-30: assemble bb9cca0 and local proof, record exact remote run and
+  selected fresh reviewer ownership. No premature supported-CI/arc acceptance.

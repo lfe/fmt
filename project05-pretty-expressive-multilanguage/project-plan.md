@@ -91,7 +91,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | `arc6-javascript` | JavaScript lexer/parser, frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active;01/02/common04 integrated through greenecf; bounded05 independently ACCEPTbe3176/6 integrated/pushed/all6greenCI46451026015; full03/07 policies,06 preferences/UAT and fresh arc composition held | arc2 fidelity; arc3 integration |
 | `arc08-pe-default` | Provider engine selection for UAT, dependency adoption and accepted PE default migration, retaining Fezzik choice | Planned at project scale; stage selection before UAT sign-off and default change after it | arc3; arc2 safety; arc07 examples/sign-off; rebar3_lfe coordination |
-| [arc09-executable-examples](arc09-executable-examples/arc-plan.md) | Owned LFE example snapshot and trustworthy copied runner; compile/run gates for original and Fezzik/PE output through Make and CI | Active; slice01 ACCEPTb455d5a, slice02 output/CI gates next; canonical edits remain Duncan's | Current source baseline; test-only LFE/toolchain compatibility |
+| [arc09-executable-examples](arc09-executable-examples/arc-plan.md) | Owned LFE example snapshot and trustworthy copied runner; compile/run gates for original and Fezzik/PE output through Make and CI | Assembled bb9cca0; slice01 accepted, slice02 local gates reproduced; actual CI/fresh composition pending | Current source baseline; test-only LFE/toolchain compatibility |
 
 Arc07 is now opened under renewed whole-arc Autonomous authority2026-11-30.
 Arc08 remains roadmap-only; no source/provider implementation is authorized.
@@ -110,11 +110,12 @@ policies. Its functional gate does not constitute a personal style verdict.
 
 Current2026-11-30: Arc07 slice05 remains accepted/integrated be317ca with actual
 six-job green CI46451026015. Whole-Arc09 Autonomous execution is now active:
-slice01 independently accepts local b455d5a with22 owned inputs,42 runtime/compile/
-script cases and required failure/native/generated proof. Slice02 now owns public
-Fezzik/PE output, Make aggregates and actual supported-OTP CI; source-grounded
-consumer preflight precedes its dispatch. The protected release still be317ca and
-root-owned external integration remain distinct from this clean local candidate.
+slice01 independently accepts b455d5a with22 owned inputs/42 cases. Final source
+bb9cca0 adds both public formatter-output consumers/Make/CI wiring; full local
+make ci,8x100 generated properties and actual failure controls are independently
+reproduced. Exact task-ref CI46497992472 and distinct fresh reviewer arc09_gate
+are pending; see Arc09 closing-report.md. The protected release still be317ca and
+root-owned external integration remain distinct from this clean task candidate.
 Duncan's canonical source edits, Arc07 encoding03/evaluation07/preferences/UAT and
 Arc08 selection/adoption/default gates remain open. Previous preview candidates
 remain historical, not approved expectations; Fezzik remains default.
@@ -421,3 +422,10 @@ Arc09 slice01 independently ACCEPTb455d5a,6/6 rows and CDC retrospective,
 Slice02 prepares actual Fezzik/PE output, native aggregates and supported CI;
 Arc09 fresh composition, canonical edits and project/Arc07/08 gates remain open.
 Source is a clean local task candidate; root integration/remote CI remain distinct.
+
+### v1.24 —2026-11-30, Arc09 assembled for supported/fresh gates
+
+Final task source bb9cca0 has independently reproduced original+Fezzik+PE output
+consumers and native/generated/failure controls. Root dispatched exact-SHA
+CI46497992472 and assigned selected fresh gpt-6.1-sol/high arc09_gate. Arc09 EX4/6
+and project P6 remain open until those gates; no canonical/default/provider verdict.
