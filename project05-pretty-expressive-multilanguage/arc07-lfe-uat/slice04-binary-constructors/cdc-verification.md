@@ -247,3 +247,17 @@ qualified here: correct earlier ephemeral55 and wrong pass2 durable55 are distin
 7/9-bit fixture labels were near-matches, final exact source widths/outputs are
 correct; prefix is ONE byte valued65, not65 bytes. No old accepted arc records
 or issued instructions altered.
+
+## Integration follow-up — 2026-11-30 — OTP29 test compilation
+
+Root FF/pushed accepted fa8 +planning69ee7d8; actualCI46427345983 fails OTP29
+Proper STEP while compiling two NEW bare catch assertions at bits_tests53/90,
+before properties run; CT/EUnit skipped there. Other five jobs pass. Root's
+retrieved log164–180 was independently read by CDC; exact assertions/nearby
+portable EUnit assertError API checked. No product/solver/property failure is
+inferred. LocalOTP28 acceptance remains true; supported matrix was always
+separate and now needs the bounded test-only correction. Iteration04/pass4/
+refinement3/cap5 changes one test file/two assertions to EUnit assertError,
+retaining actual native error-class rejection and no warning suppression.
+Only S04-6/7 reopen pending diff/focused independent review and root actual
+matrix. No full production gate repeats for this syntax-only change.

@@ -1,6 +1,6 @@
 # Slice04 ledger — standard literal bit constructors
 
-Opened2026-11-30, source46dc120; CLOSED2026-11-30 at fa8b7e3. Seven rows,7done; CDC independent ACCEPT. Current assignment03 accepted after3source passes/two refinements.
+Opened2026-11-30, source46dc120; local close2026-11-30 at fa8b7e3 retained; current iteration04 compatibility OPEN after actual29 compile failure. Rows1..5done,6/7open; pass4/refinement3/cap5.
 Initial cc-prompt.md issued but UNSTARTED; author-origin classifier correction
 is cc-prompt-iteration01.md. Historical initial source pass1/cap5 began at replacement
 handoff; final total3passes/two refinements, no reset. All prior64 Intake evidence is retained.
@@ -12,8 +12,8 @@ handoff; final total3passes/two refinements, no reset. All prior64 Intake eviden
 | S04-3 | Value-only nonbyte serialization preserves full bits | 1/7/9/19-bit prefix/tail roundtrip, byte binary preservation | correctness | bitstring gap | done | Review3 exact1/7/9/19 both readers + public repeat |
 | S04-4 | Both splitters distinguish byte docs/nonbyte bodies without materializing declared bits | compiler-valid metadata15/stop2, live spec+if/comments; bounded shared size analysis and huge/nested source-only controls | serious | public constant-doc/body failures; author resource correction | done | Review3 both size-only adapters; metadata15/stop2/comments3/compiler22/huge controls |
 | S04-5 | Actual public source preserves semantics/comments/owners/repeat; boundaries honest | real shared public verifier, complete corpus, native-invalid and computed-held rows separate | serious | AF8/arc2 fidelity | done | Review3 exact55 shared/six-comment + cold35 population/repeat |
-| S04-6 | Defaults/deps/namespace/registry/native floor preserved | focused/native/generated/cold/production-only no-LFE | correctness | accepted prior work | done | CDC make84717 CT287/EUnit731; fresh8x100/cold/prod; defaults/deps unchanged |
-| S04-7 | Independent acceptance/close/retro/full AF8 owner explicit | exact source/trailers/ownership,7row close, parent bubble-up | correctness | Autonomous/arc AU3 | done | Review3 seven-row closure + cdc-retrospective; full07/03/05/UAT owners |
+| S04-6 | Defaults/deps/namespace/registry/native floor preserved | focused/native/generated/cold/production-only no-LFE | correctness | accepted prior work | open | CDC make84717 CT287/EUnit731; fresh8x100/cold/prod; defaults/deps unchanged |
+| S04-7 | Independent acceptance/close/retro/full AF8 owner explicit | exact source/trailers/ownership,7row close, parent bubble-up | correctness | Autonomous/arc AU3 | open | Review3 seven-row closure + cdc-retrospective; full07/03/05/UAT owners |
 
 ## Historical author readiness / Intake
 
@@ -406,3 +406,11 @@ artifact inventory in cdc-verification Review3, final disposition appended to
 closing-report, required cdc-retrospective complete. Local accepted capability;
 root integration/CI still distinct, broaderAF8/07 andAF10/03/05/UAT/08/fresh arc
 composition stay open. No source repair by CDC or owner/default/remote mutation.
+
+## Root integration / compatibility reopening — 2026-11-30
+
+Accepted fa8 +planning69ee7d8 atomically pushed; actualCI46427345983 fails
+OTP29 TEST compilation at two deprecated catch expressions, no properties ran;
+other five jobs pass. Bounded test-only iteration04 reopens6/7; source semantics
+and local independent1..5 evidence retained. Root owns next accepted FF/push/
+actualmatrix; no default/provider/evaluation scope change. No historical erase.

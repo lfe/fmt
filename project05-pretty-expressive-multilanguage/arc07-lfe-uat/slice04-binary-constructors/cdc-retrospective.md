@@ -72,3 +72,13 @@ proven: observe whether05 retains exact populations and no surrogate oracle
 without repeated intake corrections. No new framework/model policy/trial is
 adopted here; retrospective observations feed bounded prompting and later arc
 synthesis, not another ledger or independent acceptance claim.
+
+## Later integration observation — 2026-11-30
+
+Actual supportedCI46427345983 exposed two new bare catch test expressions
+accepted locally on28 but deprecated on29 under warnings-as-errors. CDC source
+review had not removed them despite the existing preference for try/catch;
+record that omission without treating local test success as supported-matrix
+proof. The compiler failed before properties, so no property counterexample is
+alleged. Reopened bounded test-only assertion correction retains production
+acceptance and requires actual new matrix. No new model/framework conclusion.

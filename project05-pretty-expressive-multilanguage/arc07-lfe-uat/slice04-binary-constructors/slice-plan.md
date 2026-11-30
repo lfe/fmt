@@ -1,11 +1,11 @@
 # Slice04 — standard literal bit constructors
 
-Plan v1.4,2026-11-30; CLOSED, iteration03 independently ACCEPTED.
-Source fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3 ACCEPTED, clean codex/lfmt-arc07-uat,
+Plan v1.5,2026-11-30; local iteration03 accepted; iteration04 compatibility OPEN.
+Source fa8b7e37a42a81f26ce8b558b3c68f9e85fdefb3 accepted-local/integrated, clean codex/lfmt-arc07-uat,
 source/index/build and planning/index CDC-owned. Selected built-in Codex CDC
 6.1-sol/high; CC6-luna/high, same whole-arc Autonomous authorization. Source
-completed3passes/two refinements of cap5, no reset. The initial prompt
-was issued but NOT executed; iteration01 produced pass1. Parent arcv1.14 records
+pass4/refinement3 of cap5 pending exact compatibility handoff; no reset. The initial prompt
+was issued but NOT executed; iteration01 produced pass1. Parent arcv1.15 records
 the common increment, resource correction and exact held owners.
 
 ## Delivered boundary and inherited obligations
@@ -376,7 +376,16 @@ CDC acceptance and retrospective, later fresh independent arc gate remain.
 
 ## Readiness / assignment history
 
-Current close2026-11-30: independent Review3 ACCEPTfa8b7e3;7/7rowsdone,
+Current compatibility2026-11-30: actual root CI46427345983 OTP29 compilation
+fails deprecated bare catch in two new tests before Proper executes. Current
+iteration04/pass4 is TEST-ONLY bits_tests, two error assertions; rows6/7 reopened,
+production1..5/local fa8 evidence retained. Focused test-profile compilation and
+independent exact diff/reproduction plus root actual new matrix suffice; no
+production repeats for syntax. Author readiness complete from actual CI/source/
+portable existing EUnit macros; full scope unchanged, no new policy/model gate.
+
+
+Historical local close2026-11-30: independent Review3 ACCEPTfa8b7e3;7/7rowsdone,
 CDC retrospective and verified bubble-up complete. No source repair by CDC.
 Prior source/prompt/review history remains below. Local accepted common standard-
 literal capability, root integration/CI pending; full07/03/05/UAT/08 unchanged.
@@ -405,7 +414,8 @@ no scope/criterion/role/model/cap change, no additional runtime interpreter.
 | cc-prompt.md | 2026-11-30 | initial common literal capability | issued0cddba2, UNSTARTED; preserved |
 | cc-prompt-iteration01.md | 2026-11-30 | initial author resource correction | issued027915e; executed pass1, dbecd40 independently REJECTED |
 | cc-prompt-iteration02.md | 2026-11-30 | Review1 R1..4 | executed pass2;0eb2b93 independently REJECTED |
-| cc-prompt-iteration03.md | 2026-11-30 | Review2 existing contract gaps | executed pass3; fa8b7e3 independently ACCEPTED |
+| cc-prompt-iteration03.md | 2026-11-30 | Review2 existing contract gaps | executed pass3; fa8b7e3 independently ACCEPTED locally; supported29 compile issue later |
+| cc-prompt-iteration04.md | 2026-11-30 | actual OTP29 deprecated catch diagnostics | current test-only pass4/refinement3; explicit handoff required |
 
 Corrective author readiness COMPLETE: full helper/tests/delta/consumer source
 and pinned parsing/default/encoding read,14 exact small/native/public controls

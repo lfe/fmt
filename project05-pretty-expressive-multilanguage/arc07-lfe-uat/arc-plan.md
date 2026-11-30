@@ -1,8 +1,8 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.14, opened2026-11-30. Status active; slice01 and supported source-
+Plan v1.15, opened2026-11-30. Status active; slice01 and supported source-
 encoding02 and common literal04 independently closed. Current clean accepted
-sourcefa8b7e3; supported02 source46dc120 remains its accepted/published history. Project05 v1.15
+sourcefa8b7e3; integrated root CI29 test compile failure is being corrected. Supported02 source46dc120 remains its accepted history. Project05 v1.16
 records this complete arc in the same Autonomous Mode. Supported02 is now
 integrated/pushed by root; actual46dc CI46396270005 passes all6 jobs.
 
@@ -52,7 +52,7 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | 01 portable-test-scratch | Three existing test helpers run with TMPDIR unset on supported Unix CI; no production change | Newly observed release CI prerequisite; exact change and native independent acceptance before root's bounded integration |
 | 02 source-encoding | Supported nonASCII binary/symbol/funref normalization preserves both readable modes; Unicode-character error explicit | Exact leaf spelling/physical spans/shared audit; AF-10 partial |
 | 03 encoding-boundaries | Approved source-region or encoding-mode policy handles Unicode-character lexical coupling | Explicit Operator decision; actual #\\éx differs in token population across reader modes; AF-10 remaining |
-| 04 binary-constructors | CLOSED independent ACCEPTfa8b7e3: standard literal bit-spec bridge, exact tails and allocation-free docs |7/7done/CDC retro; root integration pending, full evaluation07 still held |
+| 04 binary-constructors | accepted-local/integratedfa8: standard literal bridge/tails/size-only docs; test-only compatibility OPEN | actual29 compiler catch deprecation; iteration04/pass4, production evidence retained, full07 held |
 | 05 datum-comments | Preserve #; discarded syntax, nested comments, terminal placement and repeat bytes | AF-9 syntax-preservation/projection oracle; pinned2.2.2 reader rejects #; |
 | 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
 | 07 constructor-evaluation | Resolve full AF8 evaluation/unsupported contract and compose with standard literal04 | Explicit Operator choice still held; standard common04 does not adopt a narrowed final contract |
@@ -108,6 +108,13 @@ No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
+
+- v1.15,2026-11-30: root integrated/pushed fa8/planning69ee7d8. ActualCI
+  46427345983 has OTP29 deprecated-catch TEST compilation failure (other5jobs
+  pass), so04 compatibility/closure rows reopen under test-only iteration04/
+  pass4. No production regression or property execution failure inferred.
+  Frozen05 author27/actual3 UAT preview completed read-only on fa8; source issue
+  waits for bounded prerequisite. No broader03/07/UAT/default gate waiver.
 
 - v1.14,2026-11-30: close04 independent ACCEPTfa8b7e3,7/7rows/CDC retro,
   current native731/CT287/generated/cold35/prod proof. Three source passes,
@@ -307,3 +314,16 @@ that semantic oracle. Exact marker/ordinary-comment counts, raw region endpoints
 including same-line trailing comments, next semantic anchor and public repeat
 are separate checks. Bare #;, (#;) and #;(a] are malformed controls. #; inside
 a string/block comment is not a datum marker; retain a lexical negative control.
+
+## Operator candidate preview / ready05 author facts — 2026-11-30
+
+artifacts/uat-preview.md retains actual before/after three agreed existing LFE2.2.2
+excerpts on fa8; both native interpretations/public repeat pass. These are
+CANDIDATE outputs, never desired expectations or an Operator verdict; provider
+selection before real UAT stays08. No extra example hunt/source implementation.
+Frozen05 all27 source/live pairs and independently authored raw/end annotations
+were checked on accepted fa8: original native UTF8/file reject27/27; authored
+live projections readable27/27 in each; current public succeeds18/27 by dropping
+syntax, errors9/27; known inner/trailing comment loss retained in author log.
+No new rows or runtime#; acceptance claim. Source05 remains undispatched pending
+bounded04 compatibility prerequisite; actual source owner CDC until handoff.

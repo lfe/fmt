@@ -295,3 +295,18 @@ issued, source pass or Operator decision inferred.
 Root bounded source-only advisory found no blocker in span/ownership/projection
 seam and reiterated both emission routes, lexical occupied line and same-consumer
 controls. It involved no execution/mutation and is not independent acceptance.
+
+## Accepted04 author revalidation — 2026-11-30, undispatched
+
+CDC revalidated current fa8 helper signatures/opaque CST/parser/trivia and both
+metadata adapters; affected production source is accepted. Frozen27 and raw/end
+annotations validated programmatically without new inputs. Actual serial native
+probe inspected all27 complete row results: original UTF8/file each reject27;
+authored live UTF8/file each accept27; public18 successes drop#;syntax,9 function-
+clause errors (01/04/05/10/15/16/17/19/20). Known ordinary comments are lost in
+02/11/14/27;26/27 outside comments survive. No discarded error-call executed.
+Read all220 lines /private/tmp/fmt-arc07-s05-author.log; own57 input/output files
+under an exclusive task temp root were removed, no durable harness. Actual UAT
+preview3 also passed both native modes/repeat in that stable window. Source05
+still NOT ISSUED: current04 test-only29 CI compatibility prerequisite first;
+final issue will name accepted current pin and complete manifest/readiness.
