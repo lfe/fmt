@@ -1,10 +1,12 @@
 # Slice04 — standard literal bit constructors
 
-Plan v1.0,2026-11-30; author readiness COMPLETE, initial assignment ready to issue.
+Plan v1.1,2026-11-30; active replacement cc-prompt-iteration01.md ready/issued.
 Source46dc1203d153d149475b78c7c90e5885e32e4331, clean codex/lfmt-arc07-uat,
 source/index/build and planning/index CDC-owned. Selected built-in Codex CDC
 6.1-sol/high; CC6-luna/high, same whole-arc Autonomous authorization. Initial
-source pass1/cap5 begins only at an explicit ready-prompt handoff. Parent arcv1.8 records this common-increment decomposition and exact held owners.
+source pass1/cap5 begins only at explicit replacement handoff. Initial prompt
+was issued but NOT executed: no source edits/builds. Parent arcv1.9 records
+the common increment, resource correction and exact held owners.
 
 ## Delivered boundary and inherited obligations
 
@@ -103,11 +105,15 @@ interpretation/raw spelling and compile/repeat in both; no forced equality of
 those native values.03/full AF10 retains the larger source-mode/value contract.
 No blanket rejection is added to existing accepted Unicode literal behavior.
 
-1. New pure src/lfmt_pe_lfe_bits.erl exports build/1 :: [term()] -> bitstring().
-   It consumes already-read segment terms; no source evaluator, callbacks,
-   arbitrary calls, dynamic module/atom lookup, LFE imports or runtime deps.
-   Existing CST build_binary delegates here; delete its obsolete limited
-   segment/string/spec helpers, preserve its public cst_to_sexpr API.
+1. New pure src/lfmt_pe_lfe_bits.erl exports build/1 for actual native segment
+   values and size_bits/1 for logical length. Both share spec normalization.
+   size_bits accepts native terms or explicit {syntax,Exprs}; syntax nodes are
+   fully tagged literal/symbol/list/constructor/opaque as defined in active
+   iteration01. Keep lists intact until segment splitting; quote is evaluated
+   only in value/size context. Native literal tuples cannot impersonate tags.
+   No source evaluator/callback, dynamic namespace/atom mint, LFE import or
+   runtime dep. Explicit CST build_binary delegates build as before; preserve
+   cst_to_sexpr value API and delete obsolete subset helpers.
 2. Parse spec flags left-to-right into a small typed record/map; preserve
    lfe_bits field overwrite/order behavior. Types integer/float, binary=bytes
    (sets unit8), bitstring=bits (sets unit1), UTF8/16/32 and hyphenated aliases;
@@ -137,8 +143,9 @@ No blanket rejection is added to existing accepted Unicode literal behavior.
    Integer/float sizes must be nonnegative integer constants; binary all is the
    explicit sentinel, otherwise size*unit prefix. Binary all requires bit_size
    divisible by unit. Encode using static integer signed/endian, float/endian,
-   UTF/endian and bitstring BIF clauses; accumulate arbitrary bitstrings without
-   iolist_to_binary. Invalid encoding/specs => error({invalid_bitseg,Segment});
+   UTF/endian and bitstring BIF clauses for build; size_bits computes validated
+   lengths and deferred nested lengths without materializing them. Accumulate
+   actual values only in build, without iolist_to_binary. Invalid encoding/specs => error({invalid_bitseg,Segment});
    catch only expected badarg at the encoding boundary, no blanket catch or
    genericization. Empty constructor #B() remains empty binary.
 6. Extend value-only from_sexpr for NONBYTE bitstrings AFTER existing is_binary
@@ -147,20 +154,17 @@ No blanket rejection is added to existing accepted Unicode literal behavior.
    with Rem1..7. Split by bit_size into actual prefix bytes and tail; never
    binary_to_list a nonbyte bitstring or encode it as a padded whole byte. No
    new public form kind/encoding option; existing byte-binary renderer unchanged.
-7. cst_doc_form already asks cst_to_sexpr then is_doc_value; pure bridge now makes
-   constant byte/nonbyte distinction work. Keep original CST children/comments,
-   never replace a comment-bearing constructor with its evaluated bytes.
-   Also repair lowered_doc_form's unconditional binary_ctor=>true. Use the SAME
-   pure builder after an effect-free lowered-form-to-literal adapter: unwrap
-   trivia; int/float/binary values; str as inherited byte list; list/call as term
-   lists; quote as explicit quote; nested binary_ctor via builder. Map only fixed
-   spec symbols/all to their known atoms. Unknown symbols stay tagged unsupported
-   (never treat their name bytes as a literal value or mint atoms). Unmodeled
-   forms also remain inert tagged nonliterals; do not eagerly error/evaluate an
-   unused field before the builder can ignore it. No arbitrary
-   form evaluator. is_binary(actual value) decides doc; nonbyte=false terminates
-   splitting, so subsequent live spec/if stays code. Metadata-once invariant and
-   all accepted declaration fallback behavior remain; preserve comments/raw text.
+7. Replace BOTH materializing cst_doc_form binary_ctor classification and
+   lowered_doc_form's unconditional constructor=>true with size_bits rem8==0.
+   Each adapter emits tagged inert syntax using opaque CST accessors/current
+   form nodes: numbers/bytes/legacy string byte lists are literals, symbols
+   binary names, lists/calls lists, quote a quote-list, nested constructors
+   DEFERRED constructor nodes, all others opaque. No cst_to_sexpr/build fallback
+   or eager nested building. Unknown/ignored fields stay inert until needed.
+   Original CST children/raw text/trivia are rendered once, never replaced by
+   evaluated bytes. Nonbyte stops splitting, preserving later live spec/if.
+   Value-mode errors carry original native segment; syntax-size errors carry
+   inert syntax context in the same unsupported_bitseg/invalid_bitseg tags.
 8. README explains this usable standard literal increment and value-only
    bitstrings, held computed doc failure/full evaluation boundary, native-invalid
    versus formatter-preserved syntax and unchanged AF10/default/deps limits.
@@ -371,6 +375,41 @@ No merge/push/default/provider/publication/next arc. Five-pass cap, independent
 CDC acceptance and retrospective, later fresh independent arc gate remain.
 
 ## Readiness / assignment history
+
+Current override2026-11-30: initial v1.0 materializing classifier recipe was
+issued at0cddba2 but remained UNSTARTED. Root identified a concrete source
+amplification: declaring1e9 bits in a tiny doc-prefix definition would allocate
+125MB solely for is_binary, twice across splitters. CDC owns this author-design
+gap; it is not a CC implementation failure. CC confirmed clean46dc/no source
+edits/builds and returned source/index/build ownership. Existing64 Intake,
+actual42 value queries (distinct from shaper39/42),22 file/two Unicode compiles
+remain applicable. Preserve cc-prompt.md; replacement iteration01 remains FIRST
+source pass1/cap5, zero executed refinements.
+
+Active iteration01 resolves a shared tagged size-analysis path for BOTH
+predicates/nested values and retains explicit materializing build callers.
+Traversal is linear to source shape; integer lengths are arithmetic; float
+validation16/32/64 is bounded8 bytes, UTF validation bounded4 bytes. Actual
+OTP28 probe accepts16/32/64, rejects0/8/128. Official primary reference:
+https://www.erlang.org/doc/system/expressions.html#bit-syntax-expressions .
+Pinned LFE spec/default/ignored-field behavior still governs LFE syntax.
+No materializing helper/encoder/reader call is permitted from either predicate;
+no eager nested conversion, generalized quote evaluation or tag collision.
+
+Only supplements: native quote-alone #B('1) rejection (both modes verified),
+existing quoted value/size positives, three large public-source-only/nested
+shape cases and their small8/9/8-bit analogs. CDC actually checked all three
+baseline huge PUBLIC errors without native reading/compiling/materializing;
+all small analog native modes/file compilers pass. Crash paths classifier-float,
+shape-baseline, shape-small; owned roots cleaned, no source edits. Large native
+evaluation is explicitly prohibited in validation; resource proof is exact
+length/public structural preservation/repeat and source call-graph inspection.
+No benchmark/tracing/memory-threshold suite or resource policy added.
+
+Corrective author readiness COMPLETE: actual source/primary rules, bounded
+probes, six-path manifest and error-domain decisions resolved. Initial source
+reading/preflight stands; require only new concise shape readback/small
+supplement before implementation. No further model/policy permission needed.
 
 Author readiness COMPLETE2026-11-30. CDC inspected actual source, source-value
 and both metadata routes, typed serializer, complete pinned bit-spec predicates,
