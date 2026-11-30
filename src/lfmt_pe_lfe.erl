@@ -390,7 +390,7 @@ from_cst_decl_field(Field, DefaultCtx) ->
                             from_cst(Type, data)
                         ]};
                     _ ->
-                        from_cst(Field, data)
+                        from_cst_core(Field, data)
                 end
             );
         _ ->
@@ -591,6 +591,11 @@ cst_macro_args(Args) ->
     case lfmt_pe_lfe_cst:kind(Args) of
         atom ->
             traditional;
+        string ->
+            case lfmt_pe_lfe_cst:value(Args) of
+                [] -> traditional;
+                _ -> matching
+            end;
         list ->
             case
                 lists:all(
@@ -614,9 +619,13 @@ split_cst_macro_meta([], Acc) ->
     {lists:reverse(Acc), []}.
 
 cst_macro_meta_form(Form, Rest) ->
+    case cst_spec_form(Form) of
+        true -> true;
+        false -> Rest =/= [] andalso cst_doc_form(Form)
+    end.
+
+cst_spec_form(Form) ->
     case lfmt_pe_lfe_cst:kind(Form) of
-        string ->
-            Rest =/= [];
         list ->
             case lfmt_pe_lfe_cst:children(Form) of
                 [Head | _] ->
@@ -628,6 +637,32 @@ cst_macro_meta_form(Form, Rest) ->
         _ ->
             false
     end.
+
+cst_doc_form(Form) ->
+    case lfmt_pe_lfe_cst:kind(Form) of
+        string ->
+            is_doc_value(lfmt_pe_lfe_cst:value(Form));
+        binary ->
+            is_doc_value(lfmt_pe_lfe_cst:value(Form));
+        list ->
+            Children = lfmt_pe_lfe_cst:children(Form),
+            case lists:all(fun cst_integer_leaf/1, Children) of
+                true -> is_doc_value([lfmt_pe_lfe_cst:value(E) || E <- Children]);
+                false -> false
+            end;
+        binary_ctor ->
+            is_doc_value(lfmt_pe_lfe_cst:cst_to_sexpr(Form));
+        _ ->
+            false
+    end.
+
+cst_integer_leaf(Form) ->
+    lfmt_pe_lfe_cst:kind(Form) =:= number andalso
+        is_integer(lfmt_pe_lfe_cst:value(Form)).
+
+is_doc_value(Value) when is_binary(Value) -> true;
+is_doc_value(Value) when is_list(Value) -> io_lib:char_list(Value);
+is_doc_value(_) -> false.
 
 cst_container(C, Fun) ->
     case lfmt_pe_lfe_cst:kind(C) of
@@ -715,6 +750,8 @@ from_cst_flet_binding(Binding) ->
 
 cst_defun_arglist(Args) ->
     case lfmt_pe_lfe_cst:kind(Args) of
+        string ->
+            lfmt_pe_lfe_cst:value(Args) =:= [];
         list ->
             lists:all(
                 fun(E) -> lfmt_pe_lfe_cst:kind(E) =:= atom end,
@@ -738,21 +775,29 @@ quote_payload_ctx(Head) ->
 from_cst_defun(Head, [Name | Rest]) ->
     NameForm = from_cst(Name, code),
     case Rest of
-        [First | _] ->
-            case cst_arglist_pattern_clause(First) of
+        [First | Tail] ->
+            case cst_definition_args(Head, First) of
                 true ->
-                    {call, [
-                        from_cst(Head, code),
-                        NameForm
-                        | [from_cst_defun_clause(C) || C <- Rest]
-                    ]};
-                false ->
-                    [ArgList | Body] = Rest,
+                    {MetaForms, BodyForms} = split_cst_macro_meta(Tail, []),
                     {call, [
                         from_cst(Head, code),
                         NameForm,
-                        from_cst_arglist(ArgList)
-                        | [from_cst(B, code) || B <- Body]
+                        from_cst_arglist(First)
+                        | [from_cst(E, data) || E <- MetaForms] ++
+                            [from_cst(E, code) || E <- BodyForms]
+                    ]};
+                false ->
+                    {MetaForms, Clauses} = split_cst_macro_meta(Rest, []),
+                    ClauseAdapter =
+                        case lfmt_pe_lfe_cst:value(Head) of
+                            defmacro -> fun from_cst_macro_clause/1;
+                            _ -> fun from_cst_defun_clause/1
+                        end,
+                    {call, [
+                        from_cst(Head, code),
+                        NameForm
+                        | [from_cst(E, data) || E <- MetaForms] ++
+                            [ClauseAdapter(C) || C <- Clauses]
                     ]}
             end;
         [] ->
@@ -761,15 +806,10 @@ from_cst_defun(Head, [Name | Rest]) ->
 from_cst_defun(Head, []) ->
     {call, [from_cst(Head, code)]}.
 
-cst_arglist_pattern_clause(C) ->
-    case lfmt_pe_lfe_cst:kind(C) of
-        list ->
-            case lfmt_pe_lfe_cst:children(C) of
-                [H | _] -> lfmt_pe_lfe_cst:kind(H) =:= list;
-                [] -> false
-            end;
-        _ ->
-            false
+cst_definition_args(Head, Args) ->
+    case {lfmt_pe_lfe_cst:value(Head), lfmt_pe_lfe_cst:kind(Args)} of
+        {defmacro, atom} -> true;
+        _ -> cst_defun_arglist(Args)
     end.
 
 from_cst_defun_clause(C) ->
@@ -1145,8 +1185,9 @@ split_sexpr_macro_meta([], Acc) ->
 sexpr_macro_meta_form(Form, Rest) when is_list(Form) ->
     case Form of
         [spec | _] -> true;
-        _ -> io_lib:printable_unicode_list(Form) andalso Rest =/= []
+        _ -> Rest =/= [] andalso is_doc_value(Form)
     end;
+sexpr_macro_meta_form(Form, Rest) when is_binary(Form) -> Rest =/= [];
 sexpr_macro_meta_form(_Form, _Rest) ->
     false.
 
@@ -1271,10 +1312,30 @@ clause(C) ->
 def_convert(Kw, [Name | Rest]) ->
     NameForm = from_sexpr(Name, code),
     case Rest of
-        [First | _] ->
-            case arglist_pattern_clause(First) of
-                true -> {call, [{sym, Kw}, NameForm | [defun_clause(C) || C <- Rest]]};
-                false -> def_single(Kw, NameForm, Rest)
+        [First | Tail] ->
+            case sexpr_definition_args(Kw, First) of
+                true ->
+                    {MetaForms, BodyForms} = split_sexpr_macro_meta(Tail, []),
+                    {call, [
+                        {sym, Kw},
+                        NameForm,
+                        arglist(First)
+                        | [from_sexpr(E, data) || E <- MetaForms] ++
+                            [from_sexpr(E, code) || E <- BodyForms]
+                    ]};
+                false ->
+                    {MetaForms, Clauses} = split_sexpr_macro_meta(Rest, []),
+                    ClauseAdapter =
+                        case Kw of
+                            <<"defmacro">> -> fun from_sexpr_macro_clause/1;
+                            _ -> fun defun_clause/1
+                        end,
+                    {call, [
+                        {sym, Kw},
+                        NameForm
+                        | [from_sexpr(E, data) || E <- MetaForms] ++
+                            [ClauseAdapter(C) || C <- Clauses]
+                    ]}
             end;
         [] ->
             {call, [{sym, Kw}, NameForm]}
@@ -1282,10 +1343,8 @@ def_convert(Kw, [Name | Rest]) ->
 def_convert(Kw, []) ->
     {call, [{sym, Kw}]}.
 
-%% Only reached from def_convert's `false' branch, where Rest is non-empty
-%% (`[First | _]'), so the argument list is always present.
-def_single(Kw, NameForm, [ArgList | Body]) ->
-    {call, [{sym, Kw}, NameForm, arglist(ArgList) | [from_sexpr(B, code) || B <- Body]]}.
+sexpr_definition_args(<<"defmacro">>, Args) when is_atom(Args) -> true;
+sexpr_definition_args(_Kw, Args) -> sexpr_defun_arglist(Args).
 
 %% A defun multi-clause: ((arg…) body…) -> {list, [{list, args}, body…]} so the
 %% clause's first element is a {list}, which is how the lowering detects multi-clause.
@@ -1311,17 +1370,6 @@ arglist(A) when is_list(A) ->
     end;
 arglist(A) ->
     from_sexpr(A, code).
-
-%% True when X is a defun clause `((args…) body…)' — a proper, non-empty list
-%% whose head is itself a list (the argument pattern). Distinguishes a
-%% multi-clause head from a single-clause `(args)' whose head is a symbol.
-arglist_pattern_clause(L) when is_list(L) ->
-    case split_improper(L, []) of
-        {proper, [H | _]} -> is_list(H);
-        _ -> false
-    end;
-arglist_pattern_clause(_) ->
-    false.
 
 -spec split_improper(term(), [term()]) ->
     {proper, [term()]} | {improper, [term()], term()}.
@@ -1858,6 +1906,8 @@ traditional_macro_args(Args) ->
     case unwrap_form(Args) of
         {sym, _} ->
             true;
+        {str, <<>>} ->
+            true;
         {list, Forms} ->
             lists:all(
                 fun(F) ->
@@ -1881,25 +1931,83 @@ split_macrolet_meta([], Acc) ->
     {lists:reverse(Acc), []}.
 
 macrolet_meta_form(Form, Rest) ->
+    case lowered_spec_form(Form) of
+        true -> true;
+        false -> Rest =/= [] andalso lowered_doc_form(Form)
+    end.
+
+lowered_spec_form(Form) ->
     case unwrap_form(Form) of
-        {str, _} -> Rest =/= [];
         {list, [Head | _]} -> head_symbol(Head) =:= {ok, <<"spec">>};
+        _ -> false
+    end.
+
+lowered_doc_form(Form) ->
+    case unwrap_form(Form) of
+        {str, _} ->
+            true;
+        {binary, Value} ->
+            is_doc_value(Value);
+        {binary_ctor, _} ->
+            true;
+        {list, Values} ->
+            case lists:all(fun lowered_integer/1, Values) of
+                true -> is_doc_value([N || {int, N} <- [unwrap_form(V) || V <- Values]]);
+                false -> false
+            end;
+        _ ->
+            false
+    end.
+
+lowered_integer(Form) ->
+    case unwrap_form(Form) of
+        {int, N} when is_integer(N) -> true;
         _ -> false
     end.
 
 %% (defun name clause…) / (defun name (args) body…)
 def_form(Kw, [Name | Rest], Meta, Ctx, B) ->
     case Rest of
-        [First | _] ->
-            case clause_head_is_list(First) of
+        [First | Tail] ->
+            case definition_args(Kw, First) of
                 true ->
-                    clauses_block([Kw, Name], Rest, Meta, Ctx, B);
+                    {MetaForms, BodyForms} = split_macrolet_meta(Tail, []),
+                    body_block([Kw, Name, First], MetaForms ++ BodyForms, Meta, Ctx, B);
                 false ->
-                    [ArgList | Body] = Rest,
-                    body_block([Kw, Name, ArgList], Body, Meta, Ctx, B)
+                    {MetaForms, Clauses} = split_macrolet_meta(Rest, []),
+                    {MetaIds, B1} = lower_list(MetaForms, Ctx, B),
+                    {ClauseIds, B2} = lower_clauses(Clauses, ordinary, Ctx, B1),
+                    block(
+                        [Kw, Name],
+                        MetaForms ++ Clauses,
+                        MetaIds ++ ClauseIds,
+                        Meta,
+                        Ctx,
+                        B2
+                    )
             end;
         [] ->
             block([Kw, Name], [], [], Meta, Ctx, B)
+    end.
+
+definition_args(Kw, Args0) ->
+    case {head_symbol(Kw), unwrap_form(Args0)} of
+        {{ok, <<"defmacro">>}, {sym, _}} ->
+            true;
+        {_, {str, <<>>}} ->
+            true;
+        {_, {list, Forms}} ->
+            lists:all(
+                fun(Form) ->
+                    case unwrap_form(Form) of
+                        {sym, _} -> true;
+                        _ -> false
+                    end
+                end,
+                Forms
+            );
+        _ ->
+            false
     end.
 
 clause_head_is_list(Form) ->
@@ -1907,6 +2015,7 @@ clause_head_is_list(Form) ->
         {list, [First | _]} ->
             case unwrap_form(First) of
                 {list, _} -> true;
+                {str, <<>>} -> true;
                 _ -> false
             end;
         _ ->
@@ -2107,6 +2216,8 @@ lower_flet_binding_core(Binding, Meta, Ctx, B) ->
 
 flet_arglist(Args0) ->
     case unwrap_form(Args0) of
+        {str, <<>>} ->
+            true;
         {list, Forms} ->
             lists:all(
                 fun(Form) ->
@@ -2124,33 +2235,38 @@ flet_arglist(Args0) ->
 lower_flet_single_binding(Binding, Name, Args0, BodyForms, MetaForms, Meta, Ctx, B0) ->
     case unwrap_form(Args0) of
         {list, _} ->
-            {NameId, B1} = lower(Name, Ctx, B0),
-            {ArgsId, B2} = lower(Args0, Ctx, B1),
-            {HeadDoc, B3} = join_header_forms([Name, Args0], [NameId, ArgsId], Ctx, B2),
-            AllBodyForms = MetaForms ++ BodyForms,
-            case AllBodyForms of
-                [] ->
-                    block_doc(
-                        HeadDoc,
-                        [],
-                        [],
-                        Meta#{head_trailing => form_trailing(Args0)},
-                        Ctx,
-                        B3
-                    );
-                _ ->
-                    {BodyIds, B4} = lower_list(AllBodyForms, Ctx, B3),
-                    block_doc(
-                        HeadDoc,
-                        AllBodyForms,
-                        BodyIds,
-                        Meta#{head_trailing => form_trailing(Args0)},
-                        Ctx,
-                        B4
-                    )
-            end;
+            lower_flet_single_binding_forms(Name, Args0, BodyForms, MetaForms, Meta, Ctx, B0);
+        {str, <<>>} ->
+            lower_flet_single_binding_forms(Name, Args0, BodyForms, MetaForms, Meta, Ctx, B0);
         _ ->
             lower_default_flet_binding(Binding, Meta, Ctx, B0)
+    end.
+
+lower_flet_single_binding_forms(Name, Args0, BodyForms, MetaForms, Meta, Ctx, B0) ->
+    {NameId, B1} = lower(Name, Ctx, B0),
+    {ArgsId, B2} = lower(Args0, Ctx, B1),
+    {HeadDoc, B3} = join_header_forms([Name, Args0], [NameId, ArgsId], Ctx, B2),
+    AllBodyForms = MetaForms ++ BodyForms,
+    case AllBodyForms of
+        [] ->
+            block_doc(
+                HeadDoc,
+                [],
+                [],
+                Meta#{head_trailing => form_trailing(Args0)},
+                Ctx,
+                B3
+            );
+        _ ->
+            {BodyIds, B4} = lower_list(AllBodyForms, Ctx, B3),
+            block_doc(
+                HeadDoc,
+                AllBodyForms,
+                BodyIds,
+                Meta#{head_trailing => form_trailing(Args0)},
+                Ctx,
+                B4
+            )
     end.
 
 lower_default_flet_binding(Binding, Meta, Ctx, B0) ->

@@ -682,6 +682,224 @@ declaration_defaults_keep_immediate_code_mode_test() ->
     Commented = <<"(defstruct (payload ; default\n (if true 1 0)))">>,
     _ = assert_public_roundtrip(Commented).
 
+documentation_definition_controls_are_preserved_test() ->
+    Sources = [
+        <<"(defun run () (macrolet ((m #\"doc\" (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m (100 111 99) (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m (0) (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m (#\\d #\\o #\\c) (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m #B(100 111 99) (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m #B(\"doc\") (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m (x) () (spec (m (do 1))) (list 'quote x))) (m value)))">>,
+        <<"(defun run () (macrolet ((m \"\" (if 'true (list 'quote 'yes) (list 'quote 'no)))) (m)))">>,
+        <<"(defun run () (flet ((f \"\" (if 'true 'yes 'no))) (f)))">>,
+        <<"(defmacro m #\"doc\" (do (list 'quote do))) (defun run () (m value))">>,
+        <<"(defun f #\"doc\" ((do) (if 'true do do))) (defun run () (f 'value))">>,
+        <<"(defmacro m (100 111 99) (do (list 'quote do))) (defun run () (m value))">>,
+        <<"(defun f (100 111 99) ((do) (if 'true do do))) (defun run () (f 'value))">>,
+        <<"(defun run () (flet ((f (x) #\"doc\" (spec (f (do 1))) (if 'true x x))) (f 'value)))">>,
+        <<"(defun run () (flet ((f (100 111 99) (spec (f (do 1))) ((do) (if 'true do do)))) (f 'value)))">>,
+        <<"(defun run () (macrolet ((m (x) #\"doc\")) (m 'unused)))">>,
+        <<"(defun run () (macrolet ((m (x) (100 111 99))) (m 'unused)))">>,
+        <<"(defun f (\"\" (if 'true 'yes 'no)))">>,
+        <<"(defun run () (flet ((f (\"\" (if 'true 'yes 'no)))) (f)))">>,
+        <<"(defun run () (flet ((f (x) #B((1 (size 1))))) (f 0)))">>,
+        <<"(defun f \"\" (if 'true 'yes 'no))">>,
+        <<"(defun run () (fletrec ((f \"\" (if 'true 'yes 'no))) (f)))">>
+    ],
+    lists:foreach(fun(Source) -> _ = assert_public_roundtrip(Source) end, Sources).
+
+documentation_prefix_and_empty_argument_roles_test() ->
+    MacroSource = <<"(defmacro m #\"doc\" (do (list 'quote do)))">>,
+    ?assertMatch(
+        {call, [
+            {sym, <<"defmacro">>},
+            {sym, <<"m">>},
+            {binary, <<"doc">>},
+            {list, [{sym, <<"do">>}, {call, [{sym, <<"list">>} | _]}]}
+        ]},
+        first_form(MacroSource)
+    ),
+    FunctionSource = <<"(defun f (100 111 99) ((do) (if 'true do do)))">>,
+    ?assertMatch(
+        {call, [
+            {sym, <<"defun">>},
+            {sym, <<"f">>},
+            {list, [{int, 100}, {int, 111}, {int, 99}]},
+            {list, [{list, [{sym, <<"do">>}]}, {call, [{sym, <<"if">>} | _]}]}
+        ]},
+        first_form(FunctionSource)
+    ),
+    EmptyMacro =
+        <<"(defun run () (macrolet ((m \"\" (if 'true (list 'quote 'yes) (list 'quote 'no)))) (m)))">>,
+    ?assertMatch(
+        {call, [
+            {sym, <<"defun">>},
+            {sym, <<"run">>},
+            {list, []},
+            {call, [
+                {sym, <<"macrolet">>},
+                {list, [{list, [{sym, <<"m">>}, {str, <<>>}, {call, [{sym, <<"if">>} | _]}]}]},
+                _
+            ]}
+        ]},
+        first_form(EmptyMacro)
+    ),
+    EmptyFlet = <<"(defun run () (flet ((f \"\" (if 'true 'yes 'no))) (f)))">>,
+    ?assertMatch(
+        {call, [
+            {sym, <<"defun">>},
+            {sym, <<"run">>},
+            {list, []},
+            {call, [
+                {sym, <<"flet">>},
+                {list, [{list, [{sym, <<"f">>}, {str, <<>>}, {call, [{sym, <<"if">>} | _]}]}]},
+                _
+            ]}
+        ]},
+        first_form(EmptyFlet)
+    ),
+    MatchingEmpty = <<"(defun f (\"\" (if 'true 'yes 'no)))">>,
+    ?assertEqual(
+        <<"(defun f\n  (\"\"\n    (if 'true\n      'yes\n      'no)))">>,
+        width(MatchingEmpty, 16)
+    ),
+    _ = assert_public_roundtrip(EmptyMacro),
+    _ = assert_public_roundtrip(EmptyFlet),
+    _ = assert_public_roundtrip(MatchingEmpty),
+    ?assertEqual(
+        <<"(defun f\n  (()\n    (if 'true\n      'yes\n      'no)))">>,
+        sexpr_width(MatchingEmpty, 16)
+    ),
+    FinalBinary = <<"(defun run () (macrolet ((m (x) #\"doc\")) (m 'unused)))">>,
+    ?assertMatch(
+        {call, [
+            {sym, <<"defun">>},
+            _,
+            _,
+            {call, [
+                {sym, <<"macrolet">>},
+                {list, [{list, [{sym, <<"m">>}, _, {binary, <<"doc">>}]}]},
+                _
+            ]}
+        ]},
+        first_form(FinalBinary)
+    ),
+    FinalNumeric = <<"(defun run () (macrolet ((m (x) (100 111 99))) (m 'unused)))">>,
+    ?assertMatch(
+        {call, [
+            {sym, <<"macrolet">>},
+            {list, [{list, [{sym, <<"m">>}, _, {call, [{int, 100} | _]}]}]},
+            _
+        ]},
+        nested_call_body(first_form(FinalNumeric))
+    ),
+    _ = assert_public_roundtrip(FinalBinary),
+    _ = assert_public_roundtrip(FinalNumeric),
+    ?assertMatch(
+        {call, [
+            {sym, <<"defmacro">>},
+            {sym, <<"m">>},
+            {str, <<"doc">>},
+            {list, [{sym, <<"do">>} | _]}
+        ]},
+        first_sexpr(<<"(defmacro m (100 111 99) (do (list 'quote do)))">>)
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"macrolet">>},
+            {list, [{list, [{sym, <<"m">>}, {list, []}, {call, [{sym, <<"if">>} | _]}]}]},
+            _
+        ]},
+        first_sexpr(<<"(macrolet ((m \"\" (if 'true 'yes 'no))) (m))">>)
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"flet">>},
+            {list, [{list, [{sym, <<"f">>}, {list, [{list, []}, {call, [{sym, <<"if">>} | _]}]}]}]},
+            _
+        ]},
+        first_sexpr(<<"(flet ((f (\"\" (if 'true 'yes 'no)))) (f))">>)
+    ).
+
+sexpr_documentation_controls_are_live_test() ->
+    Sources = [
+        <<"(defun run () (macrolet ((m #\"doc\" (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m (100 111 99) (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m (0) (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m (#\\d #\\o #\\c) (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m #B(100 111 99) (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m #B(\"doc\") (spec (m (do 1))) (args (list 'quote args)))) (m value)))">>,
+        <<"(defun run () (macrolet ((m (x) () (spec (m (do 1))) (list 'quote x))) (m value)))">>,
+        <<"(defun run () (macrolet ((m \"\" (if 'true (list 'quote 'yes) (list 'quote 'no)))) (m)))">>,
+        <<"(defun run () (flet ((f \"\" (if 'true 'yes 'no))) (f)))">>,
+        <<"(defmacro m #\"doc\" (do (list 'quote do))) (defun run () (m value))">>,
+        <<"(defun f #\"doc\" ((do) (if 'true do do))) (defun run () (f 'value))">>,
+        <<"(defmacro m (100 111 99) (do (list 'quote do))) (defun run () (m value))">>,
+        <<"(defun f (100 111 99) ((do) (if 'true do do))) (defun run () (f 'value))">>,
+        <<"(defun run () (flet ((f (x) #\"doc\" (spec (f (do 1))) (if 'true x x))) (f 'value)))">>,
+        <<"(defun run () (flet ((f (100 111 99) (spec (f (do 1))) ((do) (if 'true do do)))) (f 'value)))">>,
+        <<"(defun run () (macrolet ((m (x) #\"doc\")) (m 'unused)))">>,
+        <<"(defun run () (macrolet ((m (x) (100 111 99))) (m 'unused)))">>
+    ],
+    lists:foreach(
+        fun(Source) ->
+            {ok, Terms} = lfe_io:read_string(unicode:characters_to_list(Source)),
+            lists:foreach(
+                fun(Term) ->
+                    Dag = lfmt_pe_lfe:to_doc(lfmt_pe_lfe:from_sexpr(Term)),
+                    {Formatted, _, _} = lfmt_pe:format_doc_binary(Dag, #{width => 80}),
+                    ?assert(is_binary(Formatted))
+                end,
+                Terms
+            )
+        end,
+        Sources
+    ).
+
+nested_call_body({call, [_Head, _Name, _Args, Body]}) -> Body.
+
+commented_document_literals_keep_source_nodes_test() ->
+    Numeric = <<"(defmacro m (100 ; numeric doc\n 111 99) (args (list 'quote args)))">>,
+    Constructor = <<"(defmacro m #B(100 ; byte doc\n 111 99) (args (list 'quote args)))">>,
+    ?assertMatch(
+        {call, [
+            {sym, <<"defmacro">>},
+            {sym, <<"m">>},
+            {list, [{trivia, _, {int, 100}} | _]}
+            | _
+        ]},
+        first_form(Numeric)
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"defmacro">>},
+            {sym, <<"m">>},
+            {binary_ctor, [{trivia, _, {int, 100}} | _]}
+            | _
+        ]},
+        first_form(Constructor)
+    ),
+    lists:foreach(fun(Source) -> _ = assert_public_roundtrip(Source) end, [Numeric, Constructor]).
+
+malformed_field_fallback_comment_is_owned_once_test() ->
+    Sources = [
+        <<"(defrecord rec\n ; field lead\n ())">>,
+        <<"(defstruct\n ; field lead\n ())">>,
+        <<"(define-record rec (\n ; field lead\n ()))">>,
+        <<"(define-struct (\n ; field lead\n ()))">>
+    ],
+    lists:foreach(
+        fun(Source) ->
+            Output = public_format(Source),
+            ?assertEqual(1, length(binary:matches(Output, <<"field lead">>))),
+            ?assertEqual(Output, public_format(Output)),
+            ?assertEqual(comment_pairs(Source), comment_pairs(Output)),
+            ?assertEqual(boundary_roles(Source), boundary_roles(Output))
+        end,
+        Sources
+    ).
+
 width(Source, Width) ->
     Dag = lfmt_pe_lfe:to_doc(first_form(Source)),
     {Bin, _, _} = lfmt_pe:format_doc_binary(Dag, #{width => Width}),
