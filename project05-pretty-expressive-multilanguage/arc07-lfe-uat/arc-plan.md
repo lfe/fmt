@@ -1,6 +1,6 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.9, opened2026-11-30. Status active; slice01 and supported source-
+Plan v1.10, opened2026-11-30. Status active; slice01 and supported source-
 encoding02 independently closed. Current clean source46dc120, same895 tested
 tree after authorized local metadata-only credit repair. Project05 v1.14
 records this complete arc in the same Autonomous Mode. Supported02 is now
@@ -108,6 +108,13 @@ No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
+
+- v1.10,2026-11-30: draft05 canonical plan/ledger/prompt while CC owns04;
+  typed nonsemantic discarded-region trivia,26 independently authored live/
+  raw/owner witnesses and honest separate datum-syntax verifier. Root bounded
+  source-only advisory finds no blocker. NOT issued/ready: revalidate against
+  independently accepted04 and query remaining14 finite controls at exclusive
+  build handoff. Full AF8/AF10/UAT and all arc acceptance rows stay open.
 
 - v1.9 —2026-11-30: initial04 remained UNSTARTED (clean46dc,no source
   edits/builds). Root exposed materialization amplification in CDC's initial
