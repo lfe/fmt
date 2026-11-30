@@ -126,7 +126,10 @@ reported as `invalid_datum_comment` errors. This is an explicit formatter
 extension: the pinned LFE 2.2.2 UTF-8 and compiler/file readers reject `#;`,
 so preserving this syntax does not claim that those readers or the LFE compiler
 accept the original source. The default native-source audit continues to report
-that reader boundary.
+that reader boundary. In the positioned CST API, trivia accessors retain datum
+items as `{datum, {RawSource, InnerOrdinaryComments}, Position}`; `comments/1`
+returns only ordinary line and block comments, including those inside the
+discarded datum.
 
 ## License
 

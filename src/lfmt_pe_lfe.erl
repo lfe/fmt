@@ -51,7 +51,7 @@ call/special-form heads are inspectable without parsing text.
     | {file_end}
     | {trivia, trivia(), form()}.
 
--type trivia() :: #{atom() => [lfmt_pe_lfe_cst:comment()] | binary()}.
+-type trivia() :: #{atom() => [lfmt_pe_lfe_cst:trivia_item()] | binary()}.
 
 -doc "A style tag in the fixed layout palette (a closed, developer set).".
 -type style_tag() ::
@@ -1668,7 +1668,7 @@ separator_after_comments(Comments, B) ->
 
 comments_end_with_newline(Comments) ->
     case lists:last(Comments) of
-        {datum, Raw, _Pos, _Inner} -> ends_with_newline(Raw);
+        {datum, {Raw, _Inner}, _Pos} -> ends_with_newline(Raw);
         _ -> false
     end.
 
@@ -1754,24 +1754,23 @@ comments_doc_no_final_nl([Comment | Rest], B0) ->
     {FirstSeparator, B4} = lfmt_pe_doc:concat(First, Separator, B3),
     lfmt_pe_doc:concat(FirstSeparator, Tail, B4).
 
-comment_separator({Kind, Text, {Line, _}}, Next, B) ->
-    EndLine = Line + length(binary:matches(Text, <<"\n">>)),
-    {NextLine, _} = comment_pos(Next),
-    case Kind =:= block andalso NextLine =:= EndLine of
-        true -> lfmt_pe_doc:text(<<" ">>, B);
-        false -> lfmt_pe_doc:hard_nl(B)
-    end;
-comment_separator({datum, Raw, {Line, _}, _Inner}, Next, B) ->
+comment_separator({datum, {Raw, _Inner}, {Line, _}}, Next, B) ->
     EndLine = Line + length(binary:matches(Raw, <<"\n">>)),
     {NextLine, _} = comment_pos(Next),
     case {binary:last(Raw), NextLine =:= EndLine} of
         {$\n, true} -> lfmt_pe_doc:text(<<>>, B);
         {_Last, true} -> lfmt_pe_doc:text(<<" ">>, B);
         _ -> lfmt_pe_doc:hard_nl(B)
+    end;
+comment_separator({Kind, Text, {Line, _}}, Next, B) ->
+    EndLine = Line + length(binary:matches(Text, <<"\n">>)),
+    {NextLine, _} = comment_pos(Next),
+    case Kind =:= block andalso NextLine =:= EndLine of
+        true -> lfmt_pe_doc:text(<<" ">>, B);
+        false -> lfmt_pe_doc:hard_nl(B)
     end.
 
-comment_pos({_Kind, _Text, Pos}) -> Pos;
-comment_pos({_Kind, _Text, Pos, _Inner}) -> Pos.
+comment_pos({_Kind, _Text, Pos}) -> Pos.
 
 comment_doc(Comment, B) -> comment_doc(Comment, true, B).
 
@@ -1798,7 +1797,7 @@ comment_doc({block, Text, _Pos}, FinalNl, B0) ->
         false ->
             {Full, B5}
     end;
-comment_doc({datum, Raw, _Pos, _Inner}, FinalNl, B0) ->
+comment_doc({datum, {Raw, _Inner}, _Pos}, FinalNl, B0) ->
     {Doc, B1} = literal_doc(Raw, B0),
     case FinalNl andalso not ends_with_newline(Raw) of
         true ->

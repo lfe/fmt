@@ -214,27 +214,30 @@ prepare_bytes(Row, Bytes) ->
 prepare_datum_bytes(Row, Bytes) ->
     case capture(fun() -> lfmt_pe_lfe_scan:scan(Bytes) end) of
         {ok, Tokens} ->
-            Ordinary = [{Kind, Text} || {comment, {Kind, Text}, _} <- Tokens],
+            Ordinary = [{Kind, Text, Pos} || {comment, {Kind, Text}, Pos} <- Tokens],
             Markers = length([ok || {'#;', _, _} <- Tokens]),
             Utf8 = read_utf8(Bytes),
             Compiler = read_compiler_file(maps:get(path, Row)),
             ByteProxy = read_byte_proxy(Bytes),
             CstResult = capture(fun() ->
                 Csts = lfmt_pe_lfe_cst:read(Bytes),
-                {Csts, ownership(Csts), datum_projection(Csts, Bytes)}
+                {Csts, ownership(Csts), lfmt_pe_lfe_cst:comments(Csts),
+                    datum_projection(Csts, Bytes)}
             end),
             Expected = maps:get(expected_live, Row),
             ExpectedUtf8 = read_utf8(Expected),
             ExpectedCompiler = read_compiler_bytes(Expected, maps:get(root, Row)),
-            {Regions, Owners, RawStream, Projected, ProjectionErrors, CstRoles} =
+            {Regions, Owners, RawStream, Projected, ProjectionErrors, CstRoles, CstComments} =
                 case CstResult of
-                    {ok, {_Csts, Roles, {ok, Projection, RegionData}}} ->
+                    {ok, {_Csts, Roles, CapturedComments, {ok, Projection, RegionData}}} ->
                         {RegionData, datum_owners(RegionData),
-                            [maps:get(raw, R) || R <- RegionData], Projection, [], Roles};
-                    {ok, {_Csts, Roles, {error, ProjectionFailure}}} ->
-                        {[], [], [], <<>>, [ProjectionFailure], Roles};
+                            [maps:get(raw, R) || R <- RegionData], Projection, [], Roles,
+                            CapturedComments};
+                    {ok, {_Csts, Roles, CapturedComments, {error, ProjectionFailure}}} ->
+                        {[], [], [], <<>>, [ProjectionFailure], Roles, CapturedComments};
                     {error, CstFailure} ->
-                        {[], [], [], <<>>, [captured_failure(datum_cst, CstFailure)], unknown}
+                        {[], [], [], <<>>, [captured_failure(datum_cst, CstFailure)], unknown,
+                            unknown}
                 end,
             SourceUtf8 = read_utf8(Projected),
             SourceCompiler = read_compiler_bytes(Projected, maps:get(root, Row)),
@@ -248,12 +251,15 @@ prepare_datum_bytes(Row, Bytes) ->
                     ExpectedCompiler,
                     SourceUtf8,
                     SourceCompiler,
-                    ProjectionErrors
+                    ProjectionErrors ++
+                        comment_capture_errors(input_preparation, Ordinary, CstComments)
                 ),
             Row#{
                 ready => Errors =:= [],
                 errors => Errors,
                 comments => Ordinary,
+                scanner_comment_triples => Ordinary,
+                cst_comment_triples => CstComments,
                 comment_count => length(Ordinary),
                 datum_comments => Markers,
                 utf8_reader => Utf8,
@@ -273,6 +279,18 @@ prepare_datum_bytes(Row, Bytes) ->
         {error, E} ->
             add_captured_error(Row, scanner, E)
     end.
+
+comment_capture_errors(_Phase, Scanner, Cst) when Scanner =:= Cst ->
+    [];
+comment_capture_errors(Phase, Scanner, Cst) ->
+    [
+        failure(
+            Phase,
+            scanner_cst_comment_capture,
+            #{scanner_triples => Scanner, cst_triples => Cst},
+            []
+        )
+    ].
 
 datum_source_errors(
     Markers,
@@ -380,7 +398,7 @@ datum_regions([Cst | Rest], Parent, Index) ->
                     role => normalize_role(Role, Kind, Cst),
                     inner => Inner
                 }
-             || {datum, Raw, Pos, Inner} <- Items
+             || {datum, {Raw, Inner}, Pos} <- Items
             ]
         end,
         fields(Cst)
@@ -580,20 +598,23 @@ verify_datum_output_inner(Row, Output) ->
                 captured_failure(output_scanner, ScanError)
             );
         {ok, Tokens} ->
-            Ordinary = [{Kind, Text} || {comment, {Kind, Text}, _} <- Tokens],
+            Ordinary = [{Kind, Text, Pos} || {comment, {Kind, Text}, Pos} <- Tokens],
             MarkerCount = length([ok || {'#;', _, _} <- Tokens]),
             OutputCst = capture(fun() ->
                 Csts = lfmt_pe_lfe_cst:read(Output),
-                {ownership(Csts), datum_projection(Csts, Output)}
+                {ownership(Csts), lfmt_pe_lfe_cst:comments(Csts),
+                    datum_projection(Csts, Output)}
             end),
-            {Regions, Owners, Projected, ProjectionErrors, Roles} =
+            {Regions, Owners, Projected, ProjectionErrors, Roles, CstComments} =
                 case OutputCst of
-                    {ok, {_OutputRoles, {ok, Projection, RegionData}}} ->
-                        {RegionData, datum_owners(RegionData), Projection, [], _OutputRoles};
-                    {ok, {_OutputRoles, {error, Failure}}} ->
-                        {[], [], <<>>, [Failure], unknown};
+                    {ok, {_OutputRoles, CapturedComments, {ok, Projection, RegionData}}} ->
+                        {RegionData, datum_owners(RegionData), Projection, [], _OutputRoles,
+                            CapturedComments};
+                    {ok, {_OutputRoles, CapturedComments, {error, Failure}}} ->
+                        {[], [], <<>>, [Failure], unknown, CapturedComments};
                     {error, Failure} ->
-                        {[], [], <<>>, [captured_failure(output_datum_cst, Failure)], unknown}
+                        {[], [], <<>>, [captured_failure(output_datum_cst, Failure)], unknown,
+                            unknown}
                 end,
             OutputUtf8 = read_utf8(Projected),
             OutputCompiler = read_compiler_bytes(Projected, maps:get(root, Row)),
@@ -655,10 +676,19 @@ verify_datum_output_inner(Row, Output) ->
                             )
                         ]
                 end,
-            CommentErrors =
-                case Ordinary =:= maps:get(comments, Row) of
+            CommentErrors = comment_capture_errors(output, Ordinary, CstComments) ++
+                case [{Kind, Text} || {Kind, Text, _Pos} <- Ordinary] =:=
+                    [{Kind, Text} || {Kind, Text, _Pos} <- maps:get(comments, Row)] of
                     true -> [];
-                    false -> [failure(verification, comment_occurrences, Ordinary, [])]
+                    false ->
+                        [
+                            failure(
+                                verification,
+                                comment_occurrences,
+                                [{Kind, Text} || {Kind, Text, _Pos} <- Ordinary],
+                                []
+                            )
+                        ]
                 end,
             ExpectedUtf8 = maps:get(expected_live_utf8, Row),
             ExpectedCompiler = maps:get(expected_live_compiler, Row),
@@ -685,6 +715,8 @@ verify_datum_output_inner(Row, Output) ->
                 verified => Errors =:= [],
                 format_ok => true,
                 output_comment_count => length(Ordinary),
+                output_scanner_comment_triples => Ordinary,
+                output_cst_comment_triples => CstComments,
                 output_datum_comments => MarkerCount,
                 output_regions => Regions,
                 projected_output => Projected,
@@ -810,7 +842,7 @@ roles([Cst | Rest], Parent, Index) ->
     Here ++ roles(lfmt_pe_lfe_cst:children(Cst), Path, 1) ++
         roles(Rest, Parent, Index + 1).
 
-role_entry(Path, Role, {datum, Raw, _Position, Inner}) ->
+role_entry(Path, Role, {datum, {Raw, Inner}, _Position}) ->
     [
         {Path, Role, datum, Raw}
         | [{{Path, datum_inner, Role}, Kind, Text} || {Kind, Text, _} <- Inner]
