@@ -1,8 +1,8 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.7, opened2026-11-30. Status active; slice01 and supported source-
+Plan v1.8, opened2026-11-30. Status active; slice01 and supported source-
 encoding02 independently closed. Current clean source46dc120, same895 tested
-tree after authorized local metadata-only credit repair. Project05 v1.13
+tree after authorized local metadata-only credit repair. Project05 v1.14
 records this complete arc in the same Autonomous Mode. Supported02 is now
 integrated/pushed by root; actual46dc CI46396270005 passes all6 jobs.
 
@@ -108,6 +108,15 @@ No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
+
+- v1.8 —2026-11-30: issue source-grounded common04 after actual final64
+  source/22 file-compiler/two Unicode-compiler controls, selected-CDC read-only
+  advisory no-blocker and unit-state clarification. Exact six source paths,
+  initial pass1/cap5, selectedCC6-luna/high; source/index/build transfers only
+  on explicit tool handoff, planning/index/final statuses CDC. Full AF8/07,
+  AF10/03/UAT choices unchanged. Opposite é/aé bit-alignment doc/body
+  interpretations are now recorded under03/full AF10; no universal Cst parity,
+  forced native mode equality or new policy choice. Source64 facts retained in04.
 
 - v1.7 —2026-11-30: root integrated/pushed accepted46dc and planning1383190;
   actual CI https://github.com/lfe/fmt/actions/runs/46396270005 all6 jobs pass.

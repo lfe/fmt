@@ -1,11 +1,10 @@
 # Slice04 — standard literal bit constructors
 
-DRAFT v0.1,2026-11-30; not issued/author readiness pending final packet review.
+Plan v1.0,2026-11-30; author readiness COMPLETE, initial assignment ready to issue.
 Source46dc1203d153d149475b78c7c90e5885e32e4331, clean codex/lfmt-arc07-uat,
 source/index/build and planning/index CDC-owned. Selected built-in Codex CDC
 6.1-sol/high; CC6-luna/high, same whole-arc Autonomous authorization. Initial
-source pass1/cap5 begins only at an explicit ready-prompt handoff. Parent arc
-must record this common-increment decomposition before issue.
+source pass1/cap5 begins only at an explicit ready-prompt handoff. Parent arcv1.8 records this common-increment decomposition and exact held owners.
 
 ## Delivered boundary and inherited obligations
 
@@ -90,9 +89,10 @@ were inspected; source strings below define future reproducible inputs.
 
 ## Binding implementation spine
 
-Additional exact encoding_interaction1 in JSON is a source-public preservation
-control, not a universal CST value-parity claim: UTF8 reader sees4-bit9, actual
-Latin1-file reader sees byte57; BOTH complete modules compile. Current public
+Additional exact encoding_interaction2 in JSON is a source-public preservation
+controls, not a universal CST value-parity claim: é UTF8 reader sees4-bit9, actual
+Latin1-file reader sees byte57; aé reverses the classification (UTF8 byte25,
+file12-bit19/9). BOTH modes of BOTH complete modules compile. Current public
 fails unsupported_bitseg with legacy byte-list195,169. Keep that inherited
 legacy CST string bridge, as02 explicitly did. The new standard source-value
 parity claim covers numeric/ASCII terms; no silent UTF8/file reinterpretation.
@@ -116,7 +116,8 @@ No blanket rejection is added to existing accepted Unicode literal behavior.
    unit. Last field writes win. Unknown/invalid spec => error({invalid_bitseg,
    OriginalSegment}); no silent ignored unknown names or repaired defaults.
 3. Apply actual defaults: type integer; integer size8/unit1, float size64/unit1;
-   explicit unit with DEFAULT integer/float size is invalid. Binary size all,
+   ANY nondefault unit state with DEFAULT integer/float size is invalid,
+   including unit set by an earlier binary/bytes/bits type flag. Binary size all,
    unit8 absent; bits alias has unit1. Sign unsigned, endian big. Explicit size
    combines with unit. UTF types ignore unused size/unit/sign (UTF8 endian too);
    do not evaluate ignored size expressions or reject unused negative size.
@@ -154,7 +155,9 @@ No blanket rejection is added to existing accepted Unicode literal behavior.
    trivia; int/float/binary values; str as inherited byte list; list/call as term
    lists; quote as explicit quote; nested binary_ctor via builder. Map only fixed
    spec symbols/all to their known atoms. Unknown symbols stay tagged unsupported
-   (never treat their name bytes as a literal value or mint atoms). No arbitrary
+   (never treat their name bytes as a literal value or mint atoms). Unmodeled
+   forms also remain inert tagged nonliterals; do not eagerly error/evaluate an
+   unused field before the builder can ignore it. No arbitrary
    form evaluator. is_binary(actual value) decides doc; nonbyte=false terminates
    splitting, so subsequent live spec/if stays code. Metadata-once invariant and
    all accepted declaration fallback behavior remain; preserve comments/raw text.
@@ -167,7 +170,8 @@ consequential API/evaluator/representation decisions to CDC before edits.
 
 ## Oracles and finite required data
 
-Source data identity is this frozen JSON. Derive actual bytes from these strings
+Source data identity is this frozen64-row JSON (53 ASCII common positives,
+2 encoding-interaction public controls,3 computed-held and6 native-invalid). Derive actual bytes from these strings
 programmatically; do not manually transcribe a near-match into byte arrays.
 Index/group counts stay independent of success. Inspect all required projections
 and preserve failures. Native original/held/malformed flags above govern; no
@@ -288,8 +292,15 @@ successful formatter result makes a native-invalid control valid.
     "(defun spec (x) x)\n(defun f (x) #B((1 #| bit |# (size 1))) ; value\n ; next code\n (spec (if 'true x x)))",
     "(defun f (x) (list '#B((1 ; nested\n (size 1))) x))"
   ],
-  "encoding_interaction1": [
-    "(defmodule lfmt_bits_metadata_control (export all))\n(defun f () #B((\"é\" (size 4))) (if 'true 'yes 'no))\n"
+  "encoding_interaction2": [
+    "(defmodule lfmt_bits_metadata_control (export all))\n(defun f () #B((\"é\" (size 4))) (if 'true 'yes 'no))\n",
+    "(defmodule lfmt_bits_metadata_control (export all))\n(defun f () #B((\"aé\" (size 4))) (if 'true 'yes 'no))\n"
+  ],
+  "precision4": [
+    "#B((1 binary integer))",
+    "#B(('1 (size '8)))",
+    "#B(((quote 258) little (size (quote 16))))",
+    "#B((65 utf8 (size (call 'erlang 'error 'not_evaluated))))"
   ]
 }
 ```
@@ -361,9 +372,46 @@ CDC acceptance and retrospective, later fresh independent arc gate remain.
 
 ## Readiness / assignment history
 
-Author facts and all native/query failures above are observed, not a ready
-assignment yet. Required manifest/prompt and parent decomposition change must
-be finalized, all relevant owning-source/guide extents actually loaded and
-lowered/CST role interaction checked before issue. No CC source owner/handoff,
-no source pass consumed, no issued prompt currently. CDC retains design.
+Author readiness COMPLETE2026-11-30. CDC inspected actual source, source-value
+and both metadata routes, typed serializer, complete pinned bit-spec predicates,
+native file/forms compiler API and existing real public/owner/scratch consumers.
+Executed all58 frozen initial sources with both native modes/public, all20
+corrected ASCII file-compiler positives; separately executed both exact Unicode
+alignment controls through both native interpretations/compilers and precision4
+through actual file+UTF8 reader (unit-state rejection, two quoted constants and
+ignored erlang:error expression positive). No source edits, network or new
+durable validator. All original failures/rejected macrolet draft preserved.
+
+Final source/manifest identity revalidation then executed ALL64 from the exact
+final JSON in one pass: all58 native-readable rows retained (two encoding rows
+have intentionally different native values),6 same native rejections, all22
+actual file-compiler controls pass and both Unicode-form compiler controls
+pass. Queried actual public bytes/errors for every row and bridge for42 marked
+constructor/precision rows; inspected complete finite projection. Exit0, task
+cache/crash s04-author64; owned84 input/module files under
+/private/tmp/fmt-arc07-s04-author64-6_i__24n removed with only that owned root.
+No output/error is hidden by native-invalid or held classification.
+
+Selected-CDC read-only advisory on planning0930bcb/source46dc found NO BLOCKERS
+in builder/adapter/splitter/serializer/source-emission design. It identified
+the nondefault-unit-state precision; CDC verified negative and clarified it
+before issue. Advisory did not execute/build/write/accept. Root opposite
+alignment control was verified and remains under full03/AF10 accounting,
+without widening numeric/ASCII CST parity or forcing native role equality.
+Source new raw outputs must still preserve each reader's actual interpretation.
+
+Guidelines changed concrete design: AP02/DT13 fixed spec-symbol table + inert
+unknown tags; AP06/07/16/EH07 only expected badarg conversion, no generic retry
+or evaluator; AP09/19 linear spec/segment recursion; DT12 exact bit syntax/tail,
+not iolist/padding; API01–06 one typed pure export and preserved opaque CST;
+ID01–05 existing-file style/no broad reflow; TE02/04/09 real exact values/owners,
+owned existing scratch/compiler checks and mandatory generated floor. Full
+anti-pattern chapter and bounded API/error/data/testing guides were actually
+loaded; source/skill required extents and existing manifest paths revalidated.
+Consequential choices resolved, unknowns kept with later03/07/Operator UAT.
+
+Initial cc-prompt.md is ready for source pass1/cap5 against46dc; no earlier
+draft was issued/implemented. Exact committed planning pin and explicit tool
+handoff name the active assignment/source/index/build owner. CDC retains
+planning/index/design and all final statuses; CC only named Intake/dated return.
 

@@ -1,7 +1,8 @@
 # Slice04 ledger — standard literal bit constructors
 
-Opened draft2026-11-30, source46dc120. Seven rows; CDC owns statuses.
-No CC assignment issued; source pass1/cap5 starts only at explicit handoff.
+Opened2026-11-30, source46dc120. Seven rows; CDC owns statuses.
+Initial cc-prompt.md ready/issued after author readiness; source pass1/cap5
+starts only at explicit selected-CC source/index/build handoff.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,5 +16,14 @@ No CC assignment issued; source pass1/cap5 starts only at explicit handoff.
 
 ## Author readiness / Intake
 
-Draft source-grounded query facts and frozen59-row source data are in slice-plan.
-No ready prompt or pre-edit CC attestation yet; final author/manifest review pending.
+Draft source-grounded query facts and frozen64-row source data are in slice-plan.
+Author readiness complete in planv1.0; selected-CDC advisory found no blocker.
+Await actual CC pre-edit Intake/readback after explicit handoff; statuses stay open.
+
+CDC completed64-source final one-pass actual native/public/bridge/compiler
+projection against clean46dc, all22 file compiler controls and two Unicode
+compiler interpretations succeed. Six native-invalid and three computed-held
+rows remain explicit. Advisory source-only NO BLOCKERS; any-nondefault-unit
+precision corrected and actually queried before issue. No source pass consumed
+by draft authoring. Both runtime source interpretations are preserved separately;
+numeric/ASCII CST-value parity does not broaden into a universal encoding claim.

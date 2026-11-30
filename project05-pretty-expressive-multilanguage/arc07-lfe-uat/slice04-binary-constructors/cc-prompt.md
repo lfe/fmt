@@ -1,6 +1,6 @@
 # CC — arc07/slice04 standard literal bit constructors
 
-DRAFT, not issued. Initial source pass1/cap5 begins only on explicit CDC
+ISSUED initial assignment after author readiness. Source pass1/cap5 begins only on explicit CDC
 source/index/build handoff. Built-in Codex CCgpt-6-luna/high; independent
 CDCgpt-6.1-sol/high, same whole-arc Autonomous settings. Source46dc1203d153d149475b78c7c90e5885e32e4331,
 clean codex/lfmt-arc07-uat in reused .worktrees/arc2-fidelity. Read parent current
@@ -18,7 +18,8 @@ Exactly six source paths in sibling plan Files may change. In order:
    bitstring. Match pinned spec order/default/alias/string rules in plan spine
    and native controls; no LFE imports/callback/interpreter or new atom creation.
    Type binary/bytes sets unit8, bitstring/bits unit1; later flags overwrite only
-   their fields. Respect default-size explicit-unit rejection and UTF unused
+   their fields. DEFAULT integer/float size rejects ANY nondefault unit state,
+   including earlier type-assigned units. Respect UTF unused
    fields (including ignored computed/negative size) without evaluating them.
    Encode static signed/endian/float/UTF/binary bit clauses, arbitrary tail bits;
    no iolist_to_binary over bitstrings. Native nonnegative integer-list expansion
@@ -40,7 +41,9 @@ Exactly six source paths in sibling plan Files may change. In order:
    through existing cst_to_sexpr. Replace lowered_doc_form binary_ctor=>true
    using same builder with the plan's pure typed-form→literal adapter. Unwrap
    trivia; fixed spec-symbol mapping only; unknown names stay TAGGED unsupported,
-   never bare name bytes or minted atoms. Preserve source metadata once. Stop
+   never bare name bytes or minted atoms. Unmodeled forms remain inert tagged
+   nonliterals too, so ignored fields are not rejected/evaluated eagerly.
+   Preserve source metadata once. Stop
    splitting at nonbyte body so subsequent real spec+if remains CALL/code.
 5. Retain exact JSON controls through real shared public pipeline and independent
    native value/bit-size/actual compiler predicates as specified below. README
@@ -54,7 +57,7 @@ with CDC before edits, then continue under existing authority, no routine pause.
 
 ## Required reading and pre-edit Intake
 
-Required-full: both current worktree AGENTS.md; this prompt, sibling slice-plan
+Required-full: both current worktree AGENTS.md; this prompt, sibling slice-plan v1.0
 and ledger including every table/JSON/example. Required-section parent arc-plan
 current outcome/ownership, common04/full07 split and held03/05/06/arc08 gates;
 Project05 current status, AF8/10/UAT/default and remote-action boundaries.
@@ -93,19 +96,20 @@ Read at pinned46dc actual source/paths, not a baseline summary:
   extents; recover unavailable text BEFORE edits. No receipt-only confirmation,
   no silently converting full chapter to selected AP rules.
 
-Required-data BEFORE edits: derive all59 actual source byte strings from the
+Required-data BEFORE edits: derive all64 actual source byte strings from the
 frozen JSON, retaining labels/group denominators, not manually transcribed
 near-matches. Query all through actual Unicode read_string, owned-file
-parse_file, actual public output/error; query constructor bridge for first38
+parse_file, actual public output/error; query constructor bridge for first38 plus precision4
 and actual compiler original modules for metadata15+stop2+comments3=20
 (prefix `(defmodule lfmt_bits_metadata_control (export all))`, binary return,
 no module loads). Inspect complete finite native/public/compiler projections,
 partition losslessly if needed. State native-invalid details13–17 separately,
 computed-held primary14/15/18 separately, actual ignored-field details18–20
-positive, and corrected macrolet `(args body)` valid shape. The59th encoding
-interaction is ALREADY a complete module: do not prefix a duplicate module;
-compile its actual file AND UTF8-read forms. UTF8 value4-bit9 differs from file
-byte57, both compile. Preserve both public/native interpretations and original
+positive; precision4-1 rejects default-size/type-assigned unit, precision4-2/3
+accept quoted value/size, precision4-4 accepts UNUSED erlang:error expression
+without invoking it. Corrected macrolet `(args body)` is valid. Both encoding_interaction2 inputs are ALREADY complete modules: do not prefix a duplicate module;
+compile each actual file AND UTF8-read forms. é UTF8 value4-bit9 differs from
+filebyte57; aé UTF8 byte25 differs from file12-bit19/9; all compile. Preserve both public/native interpretations and original
 leaf text; legacy CST string byte-list value is not a new Unicode-value claim.
 No source edit until
 this identity/source-cited readback is coherent. Record actual reading extents,
@@ -117,15 +121,15 @@ implementation under handoff, not another permission request.
 
 Retain exact original13 values and bit sizes, details aliases/default/order/
 strings/errors, typed1/7/9/19-bit byte-prefix/tail output through both real
-readers and repeat. Keep byte-binary historical rendering unchanged. All50
-numeric/ASCII common positive source rows plus encoding_interaction1 (51 total)
+readers and repeat. Keep byte-binary historical rendering unchanged. All53
+numeric/ASCII common positive source rows plus encoding_interaction2 (55 total)
 use existing real audit_source semantic/comment/
 owner/repeat consumer; primary14/15 stay standalone public positives as well.
 Primary18 native-valid computed doc remains explicit pending format error;
-five native-invalid detail rows remain rejection evidence, not success counts.
+six native-invalid rows (detail13–17 and precision4-1) remain rejection evidence, not success counts.
 Native-rejected standalone source need not newly be rejected by formatter.
 
-All20 corrected ASCII modules plus encoding_interaction1 must compile original AND actual
+All20 corrected ASCII modules plus BOTH encoding_interaction2 modules must compile original AND actual
 formatted source through existing owned/exclusive scratch helpers, binary
 return; no BEAM load. Check both CST/value-only typed shaping and both metadata
 splitters: byte docs/nonbyte bodies and following LIVE spec+if. Comments3 exact
