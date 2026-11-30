@@ -34,3 +34,105 @@ CDC author recipe corrected via preserved numbered iteration01 to replace each
 validated raw span with one test-only ASCIIspace. Production exact raw/owners
 unchanged. First sourcepass1/cap5, zero executed source refinements; no reset.
 CC completes remaining manifest/readback and proceeds, no new permission gate.
+
+### CC Intake/readback — 2026-11-30, assignment iteration01
+
+**Identity and ownership.** Read source/planning/root `AGENTS.md` in full.
+Source worktree `/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity` is clean
+on `codex/lfmt-arc07-uat` at `ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353`;
+planning was `43bac89b183625dd8991f3ccf86dd61611b17694` at intake. Selected CC
+is built-in Codex gpt-6-luna/high. CDC retains planning/index and independent
+acceptance; source/index/build ownership was explicitly handed to CC. Root later
+reported actual corrected CI46429798948 all6 jobs green on ecf; this is distinct
+from the queued-at-issue state and does not accept slice05.
+
+**Required reading loaded.** Initial `cc-prompt.md` 1–167, corrective
+`cc-prompt-iteration01.md` 1–66, full original plan 1–340, updated plan v1.1
+1–372, and ledger 1–36 were read. Current project-plan sections 1–154, 168–185,
+313–329; arc-plan 1–123 and 343–354; arc ledger 1–22. Source: CST 1–446,
+scanner 1–230/317–420, frontend 1–905/1490–1790/2350–2445/2479–2545/2630–2685,
+public `lfmt_pe` 1–143, existing fidelity test 1–705, README 70–145, Makefile
+1–112 and rebar.config 1–31. Pinned test-only LFE sources: scanner317–420;
+parser82–149/150–224/225–284 (complete parser table); IO68–139/218–245.
+Skills: Erlang guidelines entrypoint and full anti-pattern chapter1–571; DT
+sections1–127/213–253/342–405, EH265–310, TE35–105/249–322; testing entrypoint
+and validation-gates guide full; work-verification entrypoint plus complete
+ledger-discipline and independent-verification guides; engineering-methods
+prompt-authoring section6 (275–398); project-management README full, canonical
+worktree89–113/302–334, top-down202–328; collaboration-framework methodology
+26–102/326–429/503–550. The initial prompt and its correction govern; historical
+slice packets remain reference material only.
+
+**Contract readback.** `#;` is scanner-recognized but absent from the pinned
+LFE2.2.2 parser table, so original syntax must be preserved and tested as an
+explicit extension; its original native UTF8/file rejection is reported, never
+recast as parser acceptance. In `read/1`, each outer discarded region becomes
+one synthetic datum-trivia item before existing attachment; the opaque CST
+keeps semantic children unchanged and exposes the same seven comment roles.
+The shape walker consumes complete operands, nested discarded atmosphere and
+same-line comment tails using physical token ends, without constructor/value
+evaluation; malformed or missing operands raise the structured marker-position
+error. Raw spans are exact copied source bytes and inner ordinary comments are
+captured once. The real public PE path emits raw through shared `literal_doc`
+and both comment-document routes, keeping alignment/pending-break ownership at
+prefixes, children, dots, delimiters and EOF. The existing test audit gets an
+explicit syntax domain but retains the same prepare/audit_row/verify_output
+route; independent raw-span checking and authored Live ASTs in both modes are
+separate from original native rejection. Iteration01 corrects only the test
+projection: after validating each raw range it replaces that removed range
+with one ASCII space, since deletion can fuse comma and `@` tokens; production
+output still preserves the exact raw bytes. No scanner/API, runtime dependency,
+projector production API, fallback, or AF8/AF10/UAT policy expansion is allowed.
+The final floor remains focused controls, frozen registry/defaults, `make check`,
+generated Proper100, cold full native census, and production-only no-LFE cases.
+
+**Declared-data execution.** Frozen27 source/live JSON was extracted without
+alteration into a temporary term file with UTF8 bytes encoded as Erlang binary
+literals. Input population is27 pairs,39 `#;` marker spellings,679 source bytes,
+276 authored Live bytes, and10 ordinary comment occurrences. The final compact
+one-shot query used the task worktree's existing `_build/test` beams, exact
+`REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache`, fresh absolute
+`ERL_CRASH_DUMP`, and exited0; complete per-row outputs plus separate P01 are
+retained at `/private/tmp/fmt-arc07-s05-preflight.xT180F/query3.out` and were
+inspected. Both original readers reject all27 (`{line,lfe_parse,{illegal,'#;'}}`;
+row20 reports source line2); authored Live projections read in UTF8 and
+compiler/file modes all27/27. Current public PE succeeds18 and returns
+`function_clause` for IDs01,04,05,10,15,16,17,19,20. Markers are preserved by
+the scanner; comments within discarded regions are currently dropped by CST.
+Rows26/27 current public output retains the outside comment and live form but
+loses the discarded syntax. This is baseline evidence, not a candidate test.
+
+**P01 seam query.** The separately labelled correction input scans comma at
+`{1,3}`, marker at `{1,4}`, character120 at `{1,6}`, and symbol `@b` at `{1,9}`;
+current CST is backquote/list/comma→atom `@b`. Current public output is
+`` `(,@b)\n ``. ExpectedLive `` `(, @b) `` reads in both modes as
+`[backquote,[[comma,'@b']]]`; naive erased `` `(,@b) `` reads in both modes as
+`[backquote,[['comma-at',b]]]`. The raw range `#;#\\x` is `{1,4}` to exclusive
+`{1,9}`, owner `[1,1,1]`/`prefix_trail`. This confirms the pre-edit author-oracle
+correction; it does not alter the frozen27 data or source grammar.
+
+**Diagnostic chronology.** First helper launch failed before processing rows:
+`file:consult/1` returned `{ok,[Pairs]}` while the helper expected `{ok,Pairs}`;
+the VM exited1 and wrote only its own `/private/tmp/.../query.crash`. After
+correcting the term wrapper, an intermediate complete query exited0 but its
+pretty-printed output spanned883 lines. The compact query3 run repeated the same
+unchanged read-only population solely to make every result inspectable. Temporary
+helper sources, inputs and beam outputs stayed under the owned `/private/tmp`
+directory. No source edit/build occurred before iteration01; no owner checkout
+or shared cache was written. All six ledger statuses remain open pending
+implementation and independent CDC review.
+
+### CDC Intake review and current self-check strength — 2026-11-30
+
+Readback/query3 results were reviewed against actual source. CC separately
+confirmed the missing complete parser table150–224 and frontend metadata1995–
+2036/dotted2471–2505/try1858–1885/clause2194–2238/flet2243 onward were loaded
+before dependent work. The earlier inline doubled backslash is escaped-display
+notation; exact P01 JSON raw has ONE backslash,5 bytes. Initial issued prompt
+and pre-edit correction retained, no pass reset.
+
+First sourcepass now executes; CC reported focused formal10/0 (session3335) and
+datum2/0 (77329) after authored27/P01 proof, including five same-route negatives.
+Source03 live-only y→z control is actual-Output-read proof, not new matrix data.
+These are self-check results only, no CDC code/behavior acceptance on mutable
+source. Full final gates/stable handoff and all6 row decisions remain outstanding.

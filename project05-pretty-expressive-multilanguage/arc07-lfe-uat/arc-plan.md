@@ -370,3 +370,13 @@ projection raw erasure→ASCIIspace after actual P01 comma/@ fusion. Original27
 query complete, separate1 supplement confirms actual same live CST/native
 boundary. No source edits/builds before correction; still FIRST sourcepass1/5,
 zero executed refinements. Same five paths/models/ownership/gates/held policies.
+
+## First05 implementation milestone — 2026-11-30
+
+CC sole source/index/build owner began pass1; pre-attachment typed-trivia producer
+and real raw emitter compile, shared syntax-domain verification now consumes the
+authored27+P01/raw/owner projections and five discriminating wrong outputs.
+Focused formal10/0 +datum2/0 are CC self-check results, not independent acceptance;
+final floor/source handoff still pending. No source scope/cap/dataset change.
+Root published planning7c26a78 after actual ecf matrixgreen; protected releaseecf
+unchanged. No local CDC/root source build overlaps current CC implementation.

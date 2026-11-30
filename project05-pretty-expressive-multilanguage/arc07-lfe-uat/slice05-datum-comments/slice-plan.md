@@ -8,7 +8,8 @@ build transfers to selected CC only with the explicit issue message. No concurre
 source/build owner. Whole-arc endpoint and all six ledger rows remain binding.
 All27 actual author results/source design were checked at fa8; ecf src subtree
 fa06726ea6a8cf249c6ef874d8f386b5a01a8e11 is identical. Root integrated/pushed
-ecf +planninga9deeb4, actual newCI46429798948 queued; no matrix-green inference.
+ecf +planninga9deeb4, CI46429798948 was queued at issue; root subsequently verified exact ecf ALL6
+SUCCESS. This supported baseline result does not accept source05.
 Bounded04 compatibility is independently closed locally; no source05 acceptance
 is claimed at issue.
 
@@ -145,6 +146,14 @@ comment; move unchanged raw from head-trailing to sibling-trailing; normalize a
 nonASCII discarded binary spelling to numeric #B. Each can preserve live AST and
 must still fail the relevant datum occurrence/raw/owner property. Label injected
 outputs verifier-only. Native-input/default-output #; rejection controls survive.
+
+Same-consumer actual-Output-reading proof reuses existing frozen03 real public
+output and changes ONLY live y→z (same width), retaining exact raw/owner/marker/
+repeat. Both projected UTF8/file AST properties must fail while those other
+properties still pass. This is verifier-only mutation of an existing input, not
+a new source matrix, semantic contract or source pass. It discriminates reading
+Source twice, which the four raw/owner mutations alone cannot.
+
 
 ## Finite positive source/live projection data
 
@@ -370,3 +379,16 @@ Full27+P01 output /private/tmp/fmt-arc07-s05-preflight.xT180F/query3.out was
 inspected completely by CC and CDC (lines1–5 and6–29 delivered without truncation).
 Both queries are complete and need no receipt-only replay; actual commands/failed
 diagnostic attempts belong to notified ledger Intake/dated return.
+
+## Current first-pass self-check milestone — 2026-11-30
+
+CC completed the required Intake and began sourcepass1 under iteration01. First
+production compile/public hard probes succeeded after a same-pass unused-variable
+fix. After shared audit and authored-region/P01 assertions, actual focused runs
+lfmt_pe_fidelity_tests session3335 exit0 (10 tests/0), then
+lfmt_pe_lfe_datum_tests session77329 exit0 (2 tests/0). Those test functions
+consume frozen27 plus separateP01, exact authored raw/end/owner data and five
+verifier-only controls. A message-only module-name typo was corrected against
+actual invocations; no ceremonial rerun. These are CC self-check results, not
+independent acceptance. Final formatting/full/generated/cold/production gates
+and stable commit/handoff remain owed; every source05 ledger row stays open.

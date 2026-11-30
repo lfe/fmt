@@ -1,8 +1,8 @@
 # Slice04 — standard literal bit constructors
 
-Plan v1.6,2026-11-30; local iteration04 compatibility ACCEPTED at ecf7025; root matrix pending.
+Plan v1.6,2026-11-30; local iteration04 compatibility ACCEPTED at ecf7025; root actual matrix46429798948 ALL6 SUCCESS.
 Source ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353 accepted-local, clean codex/lfmt-arc07-uat;
-root integrated fa8 predecessor, new integration/matrix pending.
+root integrated/pushed ecf; actual supported matrix46429798948 all6 success.
 source/index/build and planning/index CDC-owned. Selected built-in Codex CDC
 6.1-sol/high; CC6-luna/high, same whole-arc Autonomous authorization. Source
 pass4/refinement3 of cap5 independently accepted locally; no reset. The initial prompt
