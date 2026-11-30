@@ -112,6 +112,9 @@ This is arc acceptance, not project/operator UAT/default/publication approval.
    data boundary against a real code-position do. Inspect the preserved
    dropped-pattern and post-doc skipped-spec failures rather than accepting
    changed expectations without their original grammar/layout contract. Check
+   semantic binary/char-list documentation and contextual empty-string Args
+   aliases through local/global definition frames, constructor value-only
+   classification with original CST emission and Rest-first non-consumption,
    known type/spec declaration data and record/struct field containers, including
    executable record/surface-struct defaults versus literal core-struct defaults,
    and transparent prefix/closed-container pending-break rules. From_sexpr

@@ -1,6 +1,6 @@
 # Slice6 — deferred LFE conventions
 
-Version1.9, 2026-11-29. Opened after independent slice5 ACCEPT at5efc853.
+Version1.10, 2026-11-29. Opened after independent slice5 ACCEPT at5efc853.
 Parent arc2 v1.7 / Project05 v1.7; prerequisites3–5 closed. Own A1-R020's
 19 enumerated forms. Selected CDC/CC remain gpt-6.1-sol/high and gpt-6-luna/high,
 built-in Codex, same Autonomous scope through this arc endpoint.
@@ -102,9 +102,10 @@ publication changes. No durable supporting artifact beyond product tests.
 CDC owns planning/index; CC alone owns source/index/build on explicit assignment,
 with named Intake/closing-report planning writes after notification. Preserve
 all issued prompts and per-slice five-pass cap. Current assignment:
-cc-prompt-iteration03.md, source pass4/refinement3 under cap5. Stable ancestor
-5efc85362b9415f0b627ff54fb5ea448a60068d9 plus CC-owned in-progress implementation;
-source/index/build stays exclusively with CC until a stable return.
+cc-prompt-iteration04.md, final source pass5/refinement4 under cap5. Readiness source is clean
+4b4f6f7aa1c24d22c3f153bd8190cb81cbbd70d5, returned to CDC after Review3.
+CDC owns source/index/build until explicit iteration04 dispatch; that handoff
+returns exclusive source/index/build to CC through its final stable return.
 
 
 ## Historical registry baseline refinement — draft v1.1
@@ -330,3 +331,21 @@ Top-level function metadata controls that fail the real compiler are not valid
 regression evidence. Finish the bounded remaining short/valid-fixture/all-owner
 proof corrections. Source pass4/refinement3, one remaining pass under cap5;
 AF-6/7 and all8 final rows remain open, no new reader deferral.
+
+## Semantic documentation/definition dependency — v1.10
+
+Review3 rejects stable4b4f6f7 after independent focused55 and repaired finite
+declaration roles: actual compiler-positive metadata value representations still
+produce13 public errors, and empty string aliases lose live if body/matching
+roles. The exact lfe_lib/OTP predicate and exp_meta/Args precedence guide the
+final permitted correction across local and surface global definitions. Existing
+CST constructor conversion is classification-only under its established AF-8
+subset; original constructors/trivia emit, and final bodies skip conversion.
+A bounded separate selected-CDC advisory found no blocking recipe defect and
+added the Rest-first guard and matching empty-string gate. Actual positive
+controls and known byte/quote/AF-8/10 boundaries remain in Review3/iteration04.
+The sole added same-node field fallback wrapper duplicates comments1->2->4;
+repair metadata once without broad invalid-grammar validation. No registry/tag,
+source grammar or global default changes. This is pass5/refinement4; if any
+required criterion remains after its independent review, preserve evidence and
+stop dependent work for Operator decision. No implicit cap extension.

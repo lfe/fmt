@@ -276,3 +276,136 @@ no CDC source mutation. A2S6-3/7 remain unresolved from R5, A2S6-4 retains these
 bounded proof obligations, and all8 final rows remain open. The new type/field
 regression is not an AF-8/9/10 deferral. Next iteration03 is source pass4/
 refinement3, leaving one possible source pass under cap5; no implicit extension.
+
+## Review3 — CHANGES REQUIRED, 2026-11-29
+
+Stable source4b4f6f7aa1c24d22c3f153bd8190cb81cbbd70d5 after explicit CC
+source/index/build return. CDC read the complete two-file delta and all added
+CST fallback seams; personally reproduced focused55/55 (temporary
+/private/tmp/fmt-arc2-s6-cdc-r3-focused-01.log). R1–5 declaration mechanisms and
+remaining R4 proof are repaired, except the metadata-once fallback defect below.
+Doer CT287/EUnit559/Proper8x100/cold35/830/2062 remain explicitly attested for
+this rejected candidate, not new CDC full-floor runs.
+
+### R6 — P1: doc/value aliases and top-level definition frames
+
+Primary LFE2.2.2 lfe_lib:53–54 accepts is_binary(Doc) or io_lib:char_list(Doc).
+Current CST prefix recognizes only lexical strings/spec; S-expression prefix
+uses printable_unicode_list, rejecting nonprintable valid chars and binaries.
+The first Args classifier precedes exp_meta; lexical empty string has reader
+value[] and is a legal empty argument list. Global defun/defmacro still confuse
+leading docs with Args, so subsequent new do pattern/variable is dispatched as
+an executable loop. This is distinct from the disproved `(spec (do 1))` global
+compiler-negative control: actual positive global doc-prefix controls below
+compile and fail current production.
+
+All17 complete controls below **personally compile** with pinned LFE2.2.2 by
+prefixing `(defmodule meta_control)` and calling lfe_comp:forms(Forms,[return])
+(in-memory binary return, fresh /private/tmp VM/crash paths). A separate fresh
+production-only VM on4b4f6f7 reports code:which(lfe_io)=non_existing. Its actual
+public lfmt:new/format results are recorded in the last column. No source
+mutation or test-only substitute renderer by CDC.
+
+| ID | Exact body/definition sequence | Current public result |
+| --- | --- | --- |
+| macro_binary | `(defun run () (macrolet ((m #"doc" (spec (m (do 1))) (args (list 'quote args)))) (m value)))` | `{error,function_clause}` |
+| macro_numeric | `(defun run () (macrolet ((m (100 111 99) (spec (m (do 1))) (args (list 'quote args)))) (m value)))` | `{error,function_clause}` |
+| macro_nonprint | `(defun run () (macrolet ((m (0) (spec (m (do 1))) (args (list 'quote args)))) (m value)))` | `{error,function_clause}` |
+| macro_chars | `(defun run () (macrolet ((m (#\d #\o #\c) (spec (m (do 1))) (args (list 'quote args)))) (m value)))` | `{error,function_clause}` |
+| macro_ctor | `(defun run () (macrolet ((m #B(100 111 99) (spec (m (do 1))) (args (list 'quote args)))) (m value)))` | `{error,function_clause}` |
+| macro_ctor_string | `(defun run () (macrolet ((m #B("doc") (spec (m (do 1))) (args (list 'quote args)))) (m value)))` | `{error,function_clause}` |
+| macro_empty_doc | `(defun run () (macrolet ((m (x) () (spec (m (do 1))) (list 'quote x))) (m value)))` | `{error,function_clause}` |
+| macro_empty_args | `(defun run () (macrolet ((m "" (if 'true (list 'quote 'yes) (list 'quote 'no)))) (m)))` | API succeeds; CST body if is list, should be call |
+| flet_empty_args | `(defun run () (flet ((f "" (if 'true 'yes 'no))) (f)))` | API succeeds; CST body if is list, should be call |
+| global_macro_binary | `(defmacro m #"doc" (do (list 'quote do))) (defun run () (m value))` | `{error,function_clause}` |
+| global_fun_binary | `(defun f #"doc" ((do) (if 'true do do))) (defun run () (f 'value))` | `{error,function_clause}` |
+| global_macro_numeric | `(defmacro m (100 111 99) (do (list 'quote do))) (defun run () (m value))` | `{error,function_clause}` |
+| global_fun_numeric | `(defun f (100 111 99) ((do) (if 'true do do))) (defun run () (f 'value))` | `{error,function_clause}` |
+| flet_binary | `(defun run () (flet ((f (x) #"doc" (spec (f (do 1))) (if 'true x x))) (f 'value)))` | `{error,function_clause}` |
+| flet_matching_numeric | `(defun run () (flet ((f (100 111 99) (spec (f (do 1))) ((do) (if 'true do do)))) (f 'value)))` | `{error,function_clause}` |
+| final_binary | `(defun run () (macrolet ((m (x) #"doc")) (m 'unused)))` | API succeeds; preserve final body |
+| final_numeric | `(defun run () (macrolet ((m (x) (100 111 99))) (m 'unused)))` | API succeeds; preserve final body |
+
+The two successful empty-Args cases still export CST binding body if as a
+structural list, while the S-expression route correctly produces a call; specific
+body-role assertions are required without forcing empty string spelling to().
+The final binary/numeric literals are passing non-consumption controls.
+Actual io_lib predicate controls:[]/[0]/doc/16#10FFFF accepted; surrogate55296,
+negative-1 and nested list[[100]] rejected. Printable_unicode_list incorrectly
+rejects[0]. No runtime lfe_lib import is needed: the owning predicate is plain
+OTP semantics. Keep the existing Unicode byte/quote bridge limits, not a new
+universal S-expression claim.
+
+The supported #B doc classifier may use existing cst_to_sexpr literal-value
+conversion **only for classification**, with original CST constructor children
+and comments still emitted. Its build_binary returns binaries for the existing
+byte/string/float subset and raises on richer segments; no new bit evaluator,
+AST rendering fallback, caught-error genericisation or AF-8 erasure is allowed.
+A bounded advisory of this last recipe completed before dispatch; it supplies
+no implementation or arc acceptance. Its adopted details are recorded below.
+
+### R5 metadata-once follow-through — P2
+
+`from_cst_decl_field` owns an outer with_cst_trivia(Field,...) but its unmatched
+list fallback calls from_cst(Field,data), adding the same parent metadata twice.
+Exact malformed successful-fallback input `(defrecord rec\n ; field lead\n ())`
+formats to:
+
+```lisp
+(defrecord rec
+           ; field lead
+           ; field lead
+           ())
+```
+
+Surface/core defrecord/defstruct all reproduce the duplicate. This is not a
+compiler-valid field claim or a request for general invalid-grammar support;
+it is the existing unconditional metadata-once invariant of a chosen success
+fallback. The bounded audit of **this slice's added CST adapters** found no
+other same-node outer-wrapper/annotated-from_cst fallback: others wrap assembled
+cores or distinct container parents, or call from_cst outside that wrapper.
+Using from_cst_core inside the already-owned field wrapper is a minimal repair.
+Retain one raw comment/exact ownership/repeat bytes for all four spellings.
+
+CDC also inspected every historical define sample: all18 top-level definition
+samples have first tag list and no leading metadata candidate. Their complete
+80 Seed/default79+one byte contract remains binding; no fixture rewrite.
+All8 slice rows remain open while R6/A2S6-3/4/7 and final closure are unresolved.
+Next iteration04 is finalized after advisory, final permitted pass5/refinement4;
+no sixth assignment or AF-8/9/10 analogy can waive a current required failure.
+
+### Review3 advisory/readiness completion
+
+Reused built-in Codex gpt-6.1-sol/high read-only advisory inspected immutable
+4b4f6f7 and the undispatched iteration04 draft, actual metadata/definition/CST
+literal code and pinned primaries. No blocking recipe defect; two clarifications
+adopted: Rest must be nonempty BEFORE any constructor conversion; matching
+empty-string argument patterns must reach clause_head_is_list as well as the
+traditional Args/single-binding gate. No builds, execution, writes, acceptance
+or arc-gate claim by that context. Final arc review remains a different fresh
+context. Numeric char-list/constructor literal spelling differences from the
+value-only frontend are explicitly preserved rather than forced equal.
+
+CDC personally compiled five additional complete positive controls, each with
+module extra_meta_control. Current public results (\n denotes physical LF):
+
+| ID | Exact body/definition sequence | Current result |
+| --- | --- | --- |
+| function_matching_empty_args | `(defun f ("" (if 'true 'yes 'no))) (defun run () (f))` | API succeeds; retain body/layout behavior |
+| flet_matching_empty_args | `(defun run () (flet ((f ("" (if 'true 'yes 'no)))) (f)))` | API succeeds; retain body/layout behavior |
+| final_rich_constructor | `(defun run () (flet ((f (x) #B((1 (size 1))))) (f 0)))` | API succeeds; retain body/layout behavior |
+| commented_constructor_doc | `(defun run () (macrolet ((m #B(100 ; byte\n 111 99) (spec (m (do 1))) (args (list 'quote args)))) (m value)))` | `{error,function_clause}` |
+| commented_numeric_doc | `(defun run () (macrolet ((m (100 ; char\n 111 99) (spec (m (do 1))) (args (list 'quote args)))) (m value)))` | `{error,function_clause}` |
+
+For the matching function alias, current width16 actually prints the first
+clause as a header argument (10-space if versus the matching body's4-space
+if). The final packet authors the established matching body-step alternative.
+The final rich constructor already formats successfully with its current CST
+path; checking Rest before a doc conversion preserves that behavior without
+repairing/erasing AF-8. Constructor-comment/numeric-comment cases supply raw
+trivia tripwires for value-only classification. CDC also personally reproduced
+field fallback counts[1,2,4] and idempotence=false. Bounded same-node wrapper
+inspection covered the entire added CST adapter region; no other duplicate
+wrapper was found. Final packet/plan/ledger are ready for committed issue;
+source remains clean and CDC-owned until dispatch. This is pass5/refinement4,
+not an extra advisory implementation or cap extension.

@@ -1,9 +1,10 @@
 # Ledger — arc2/slice6 conventions
 
 Opened 2026-11-29 after independent slice5 ACCEPT at5efc853. All8 rows open;
-current cc-prompt-iteration03.md is source pass4/refinement3 under cap5,
-selected models unchanged. The initial implementation has not yet returned
-for independent acceptance; this refinement preserves its owned working edits.
+current cc-prompt-iteration04.md is final source pass5/refinement4 under cap5,
+selected models unchanged. Three stable candidates have been independently
+rejected (bb0d6bd, d1bc6ac,4b4f6f7). Source is clean4b4f6f7 and CDC-owned at
+readiness; explicit dispatch returns it to CC for the final permitted pass.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -119,3 +120,38 @@ are retained with their evidence bounds. R5 needs source adapters and R4 needs
 remaining exact short/valid-fixture/all-owner assertions. All8 rows remain
 open; no AF-8/9/10 waiver. Issued iteration03 is pass4/refinement3, leaving one
 possible source pass. Source/build handoff occurs only on explicit dispatch.
+
+### Intake — correction iteration03 (2026-11-29)
+
+**Assignment/source pin.** Read the full iteration03 prompt, CDC Review2 and finite declaration inventory, current slice-plan v1.9, complete ledger and latest doer return. Planning pin: `5ab134bb3885f844199fb7fe21d218cf11c68ada`. This is source pass4/refinement3 under the original cap5, with one pass remaining; no reset or acceptance. Source worktree `/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity` was clean at rejected `d1bc6ac355e8599cc3cd6c114db7da0666de74c1`, branch `codex/lfmt-arc2-fidelity`. Selected model remains built-in Codex gpt-6-luna/high. CDC explicitly transferred exclusive source/index/build ownership to CC; CDC retains planning/index and final row statuses. Source scope remains the same four paths: `src/lfmt_pe_lfe.erl`, `priv/lfe-format-rules.eterm`, `test/lfmt_pe_lfe_conventions_tests.erl`, `test/lfmt_pe_lfe_registry_tests.erl`; expected functional work is frontend + convention tests. Only this Intake and the dated closing report are CC planning writes.
+
+**Required primary-source readback.** Read the pinned task-local LFE2.2.2 source at `_build/test/lib/lfe`: `lfe_macro.erl` 519–521, 986–1014, 1220–1250; `lfe_macro_record.erl` 36–72; `lfe_macro_struct.erl` 32–47; `lfe_lint.erl` 639–712 and 1550–1567; `lfe_types.erl` 116–168; `lfe_codegen.erl` 246–274; and `doc/src/lfe_types.7.md` 54–126. The type/opaque/spec predefs preserve typed payloads and core `define-*` forms are opaque type syntax, not executable code. `defrecord` accepts a field symbol or field list `[Field]`, `[Field,Default]`, `[Field,Default,Type]`; its defaults are evaluated code. `defstruct` surface defaults are likewise evaluated, while core `define-struct` defaults are literal data. Field names/types are data and field containers are structural. The adapter must shape only immediate default positions according to the declaration family and retain comments/annotations; nested payloads elsewhere stay data. This is a finite source adapter, not arbitrary macro execution or a runtime LFE dependency.
+
+**Pre-edit public query.** Before source edits, ran the ten exact fragments through `lfmt:format/2` with the production-only task beam path `_build/default/lib/lfmt/ebin`, in two lossless batches. Each VM used a fresh dump path (`/private/tmp/fmt-arc2-s6-it03-pre-a.crash`, `...pre-b.crash`). All ten returned `{error,function_clause}`:
+
+1. `(deftype (do a) (list a))`
+2. `(defopaque (hidden) (do (integer)))`
+3. `(defspec f (((integer)) (do (integer))))`
+4. `(define-type (do a) (list a))`
+5. `(define-opaque-type (hidden) (do (integer)))`
+6. `(define-function-spec (f 1) ((((integer)) (do (integer)))))`
+7. `(defrecord rec (do 0))`
+8. `(defstruct (do 0))`
+9. `(define-record rec ((do 0)))`
+10. `(define-struct ((do 0)))`
+
+This is a pre-edit reproduction of Review2's bounded failures, not a compiler-acceptance claim; the primary source contract and Review2 retain the valid compiler control sequences and baseline-owner comparison. No source edit/build preceded this query.
+
+**Contract readback and work boundaries.** Keep the repaired R1–R4 implementation and every prior oracle. R4 requires a width16 try and cond short discriminator, two valid `?=` cases (pattern-only and guarded), a complete commented leading spec followed by a real matching clause, and exact ordered `[1,2]` prefix-trail owner roles. R5 requires the ten public fragments and valid surrounding compiler/file-mode controls, including default-mode distinction. Preserve the exact19 existing registry mappings, six palettes, frozen14-key/80-row historical matrix, and default79 plus the single authored new-default row; no registry addition, width/solver/literal changes, language expansion, grammar/parser change, dependency, fallback, AF-8/9/10 or default/provider change. Existing malformed fixture/error chronology remains evidence. Final source change must stay in the four named paths, be formatted before relevant final gates, explicitly committed by path, and returned clean for independent review. No self-acceptance or next-arc work is claimed.
+
+## CDC Review3 / final packet readiness — 2026-11-29
+
+CHANGES REQUIRED at stable4b4f6f7aa1c24d22c3f153bd8190cb81cbbd70d5.
+CDC focused55 passes and declaration/remaining R4 mechanisms are repaired, but
+R6 has13 actual production errors among17 compiler-positive controls plus
+empty-argument role failures. Field fallback duplicates one captured comment
+across formats1->2->4. See canonical Review3 and its five additional positive
+controls, source-guided recipe and bounded advisory. All8 final rows remain
+open. Iteration04 is final source pass5/refinement4 under cap5; no sixth pass,
+criterion waiver, new reader deferral or role reset. Explicit dispatch alone
+returns source/index/build to CC; source is clean4b4f6f7 at readiness.
