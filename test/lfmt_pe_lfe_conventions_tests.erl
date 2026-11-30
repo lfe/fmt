@@ -90,6 +90,7 @@ ordinary_after_clause_is_not_receive_timeout_test() ->
 
 try_expression_is_code_before_contextual_sections_test() ->
     Long = binary:copy(<<"x">>, 70),
+    Short = <<"(try (if condition yes no) (after done))">>,
     TryIf = <<"(try (if condition ", Long/binary, " okay) (after done))">>,
     TryCase = <<"(try (case subject (value result)) (after done))">>,
     TryCatch = <<"(try (catch (error recover)) (after done))">>,
@@ -107,6 +108,10 @@ try_expression_is_code_before_contextual_sections_test() ->
     ),
     lists:foreach(fun(Source) -> _ = assert_public_roundtrip(Source) end, [TryIf, TryCase, TryCatch]),
     ?assertEqual(
+        <<"(try (if condition\n  yes\n  no)\n  (after done))">>,
+        width(Short, 16)
+    ),
+    ?assertEqual(
         <<"(try (if condition\n  ", Long/binary, "\n  okay)\n  (after done))\n">>,
         public_format(TryIf)
     ),
@@ -117,8 +122,11 @@ try_expression_is_code_before_contextual_sections_test() ->
 
 cond_tests_are_code_and_question_patterns_are_structural_test() ->
     Long = binary:copy(<<"x">>, 70),
+    Short = <<"(cond ((if condition yes no) result))">>,
     Cond = <<"(cond ((if condition ", Long/binary, ") result))">>,
-    Question = <<"(cond ((?= (list if) (when (if condition yes no))) result))">>,
+    Question = <<"(cond ((?= (list if) (if condition yes no)) result))">>,
+    GuardedQuestion =
+        <<"(cond ((?= (list if) (when (is_atom if)) (if condition yes no)) result))">>,
     CondForm = first_form(Cond),
     ?assertMatch(
         {call, [{sym, <<"cond">>}, {list, [{call, [{sym, <<"if">>} | _]}, {sym, <<"result">>}]}]},
@@ -133,7 +141,7 @@ cond_tests_are_code_and_question_patterns_are_structural_test() ->
                 {list, [
                     {sym, <<"?=">>},
                     {list, [{sym, <<"list">>}, {sym, <<"if">>}]},
-                    {call, [{sym, <<"when">>}, {call, [{sym, <<"if">>} | _]}]}
+                    {call, [{sym, <<"if">>} | _]}
                 ]},
                 {sym, <<"result">>}
             ]}
@@ -141,8 +149,30 @@ cond_tests_are_code_and_question_patterns_are_structural_test() ->
         QuestionForm
     ),
     ?assertEqual(QuestionForm, first_sexpr(Question)),
+    GuardedQuestionForm = first_form(GuardedQuestion),
+    ?assertMatch(
+        {call, [
+            {sym, <<"cond">>},
+            {list, [
+                {list, [
+                    {sym, <<"?=">>},
+                    {list, [{sym, <<"list">>}, {sym, <<"if">>}]},
+                    {call, [{sym, <<"when">>}, {call, [{sym, <<"is_atom">>}, {sym, <<"if">>}]}]},
+                    {call, [{sym, <<"if">>} | _]}
+                ]},
+                {sym, <<"result">>}
+            ]}
+        ]},
+        GuardedQuestionForm
+    ),
+    ?assertEqual(GuardedQuestionForm, first_sexpr(GuardedQuestion)),
     _ = assert_public_roundtrip(Cond),
     _ = assert_public_roundtrip(Question),
+    _ = assert_public_roundtrip(GuardedQuestion),
+    ?assertEqual(
+        <<"(cond\n  ((if condition\n    yes\n    no)\n    result))">>,
+        width(Short, 16)
+    ),
     ?assertEqual(
         <<"(cond\n  ((if condition\n    ", Long/binary, ")\n    result))\n">>,
         public_format(Cond)
@@ -490,17 +520,167 @@ comment_only_gaps_and_nested_block_prefix_composition_test() ->
         Sources
     ),
     Roles = boundary_roles(lists:nth(4, Sources)),
-    ?assert(
-        lists:any(
-            fun
-                ({[1, 2], prefix_trail, block, <<"one">>}) -> true;
-                ({[1, 2], prefix_trail, block, <<"two">>}) -> true;
-                ({[1, 2], prefix_trail, line, <<" tail">>}) -> true;
-                (_) -> false
-            end,
-            Roles
-        )
+    ?assertEqual(
+        [
+            {[1, 2], prefix_trail, block, <<"one">>},
+            {[1, 2], prefix_trail, block, <<"two">>},
+            {[1, 2], prefix_trail, line, <<" tail">>}
+        ],
+        [Role || Role = {[1, 2], prefix_trail, _Kind, _Text} <- Roles]
     ).
+
+complete_commented_macrolet_metadata_precedes_clause_test() ->
+    Source =
+        <<
+            "(macrolet ((m (spec ; metadata\n (m (do 1))) "
+            "(args (list 'quote args)))) (m value))"
+        >>,
+    Form = first_form(Source),
+    ?assertMatch(
+        {call, [
+            {sym, <<"macrolet">>},
+            {list, [
+                {list, [
+                    {sym, <<"m">>},
+                    {list, [
+                        {trivia, #{trailing := [{line, <<" metadata">>, _}]}, {sym, <<"spec">>}},
+                        {list, [{sym, <<"m">>}, {list, [{sym, <<"do">>}, {int, 1}]}]}
+                    ]},
+                    {list, [{sym, <<"args">>}, {call, [{sym, <<"list">>} | _]}]}
+                ]}
+            ]},
+            _
+        ]},
+        Form
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"macrolet">>},
+            {list, [
+                {list, [
+                    {sym, <<"m">>},
+                    {list, [{sym, <<"spec">>}, _]},
+                    {list, [{sym, <<"args">>}, {call, [{sym, <<"list">>} | _]}]}
+                ]}
+            ]},
+            _
+        ]},
+        first_sexpr(Source)
+    ),
+    _ = assert_public_roundtrip(Source),
+    Empty = [
+        <<"(defrecord rec)">>,
+        <<"(defstruct)">>,
+        <<"(define-record rec ())">>,
+        <<"(define-struct ())">>
+    ],
+    lists:foreach(fun(EmptySource) -> _ = assert_public_roundtrip(EmptySource) end, Empty),
+    CommentedFields = <<"(define-record rec (; fields\n (payload (if true 1 0))))">>,
+    _ = assert_public_roundtrip(CommentedFields),
+    TypedField = <<"(defrecord rec (payload 0 (do a)))">>,
+    ?assertMatch(
+        {call, [
+            {sym, <<"defrecord">>},
+            {sym, <<"rec">>},
+            {list, [{sym, <<"payload">>}, {int, 0}, {list, [{sym, <<"do">>}, {sym, <<"a">>}]}]}
+        ]},
+        first_form(TypedField)
+    ),
+    _ = assert_public_roundtrip(TypedField).
+
+known_declaration_forms_preserve_data_and_field_roles_test() ->
+    Sources = [
+        <<"(deftype (do a) (list a))">>,
+        <<"(defopaque (hidden) (do (integer)))">>,
+        <<"(defspec f (((integer)) (do (integer))))">>,
+        <<"(define-type (do a) (list a))">>,
+        <<"(define-opaque-type (hidden) (do (integer)))">>,
+        <<"(define-function-spec (f 1) ((((integer)) (do (integer)))))">>,
+        <<"(defrecord rec (do 0))">>,
+        <<"(defstruct (do 0))">>,
+        <<"(define-record rec ((do 0)))">>,
+        <<"(define-struct ((do 0)))">>
+    ],
+    lists:foreach(
+        fun(Source) ->
+            Form = first_form(Source),
+            ?assertEqual(Form, first_sexpr(Source)),
+            Output = assert_public_roundtrip(Source),
+            ?assertEqual(<<Source/binary, "\n">>, Output)
+        end,
+        Sources
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"deftype">>},
+            {list, [{sym, <<"do">>}, _]},
+            {list, [{sym, <<"list">>}, _]}
+        ]},
+        first_form(lists:nth(1, Sources))
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"defrecord">>},
+            {sym, <<"rec">>},
+            {list, [{sym, <<"do">>}, {int, 0}]}
+        ]},
+        first_form(lists:nth(7, Sources))
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"define-struct">>},
+            {list, [{list, [{sym, <<"do">>}, {int, 0}]}]}
+        ]},
+        first_form(lists:nth(10, Sources))
+    ).
+
+declaration_defaults_keep_immediate_code_mode_test() ->
+    Surface = <<"(defstruct (payload (if 'true 1 0)))">>,
+    Core = <<"(define-struct ((payload (if true 1 0))))">>,
+    Record = <<"(defrecord rec (payload (if true 1 0)))">>,
+    CoreRecord = <<"(define-record rec ((payload (if true 1 0))))">>,
+    SurfaceForm = first_form(Surface),
+    CoreForm = first_form(Core),
+    ?assertMatch(
+        {call, [
+            {sym, <<"defstruct">>},
+            {list, [{sym, <<"payload">>}, {call, [{sym, <<"if">>} | _]}]}
+        ]},
+        SurfaceForm
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"define-struct">>},
+            {list, [{list, [{sym, <<"payload">>}, {list, [{sym, <<"if">>} | _]}]}]}
+        ]},
+        CoreForm
+    ),
+    ?assertEqual(SurfaceForm, first_sexpr(Surface)),
+    ?assertEqual(CoreForm, first_sexpr(Core)),
+    ?assertMatch(
+        {call, [
+            {sym, <<"defrecord">>},
+            {sym, <<"rec">>},
+            {list, [{sym, <<"payload">>}, {call, [{sym, <<"if">>} | _]}]}
+        ]},
+        first_form(Record)
+    ),
+    ?assertMatch(
+        {call, [
+            {sym, <<"define-record">>},
+            {sym, <<"rec">>},
+            {list, [{list, [{sym, <<"payload">>}, {call, [{sym, <<"if">>} | _]}]}]}
+        ]},
+        first_form(CoreRecord)
+    ),
+    ?assertEqual(first_form(Record), first_sexpr(Record)),
+    ?assertEqual(first_form(CoreRecord), first_sexpr(CoreRecord)),
+    _ = assert_public_roundtrip(Surface),
+    _ = assert_public_roundtrip(Core),
+    _ = assert_public_roundtrip(Record),
+    _ = assert_public_roundtrip(CoreRecord),
+    Commented = <<"(defstruct (payload ; default\n (if true 1 0)))">>,
+    _ = assert_public_roundtrip(Commented).
 
 width(Source, Width) ->
     Dag = lfmt_pe_lfe:to_doc(first_form(Source)),
@@ -600,7 +780,7 @@ create_scratch_dir(Attempts) ->
     Unique =
         integer_to_list(erlang:unique_integer([positive, monotonic])) ++ "-" ++
             integer_to_list(erlang:system_time(nanosecond)),
-    Path = filename:join(Temp, "fmt-arc2-s6-it02-" ++ Unique),
+    Path = filename:join(Temp, "fmt-arc2-s6-it03-" ++ Unique),
     case file:make_dir(Path) of
         ok -> {ok, Path};
         {error, eexist} -> create_scratch_dir(Attempts - 1);

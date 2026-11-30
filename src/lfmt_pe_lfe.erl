@@ -300,6 +300,44 @@ from_cst_convention(Name, Head, Rest, Children) ->
                 [] ->
                     {call, [HeadForm]}
             end;
+        N when
+            N =:= deftype;
+            N =:= defopaque;
+            N =:= defspec;
+            N =:= 'define-type';
+            N =:= 'define-opaque-type';
+            N =:= 'define-function-spec'
+        ->
+            {call, [HeadForm | [from_cst(E, data) || E <- Rest]]};
+        'defrecord' ->
+            case Rest of
+                [RecordName | Fields] ->
+                    {call, [
+                        HeadForm,
+                        from_cst(RecordName, data)
+                        | [from_cst_decl_field(E, code) || E <- Fields]
+                    ]};
+                [] ->
+                    {call, [HeadForm]}
+            end;
+        'defstruct' ->
+            {call, [HeadForm | [from_cst_decl_field(E, code) || E <- Rest]]};
+        'define-record' ->
+            case Rest of
+                [RecordName, Fields] ->
+                    {call, [
+                        HeadForm, from_cst(RecordName, data), from_cst_decl_fields(Fields, code)
+                    ]};
+                _ ->
+                    {call, [HeadForm | [from_cst(E, data) || E <- Rest]]}
+            end;
+        'define-struct' ->
+            case Rest of
+                [Fields] ->
+                    {call, [HeadForm, from_cst_decl_fields(Fields, data)]};
+                _ ->
+                    {call, [HeadForm | [from_cst(E, data) || E <- Rest]]}
+            end;
         'lambda' ->
             from_cst_lambda(HeadForm, Rest);
         N when N =:= 'let'; N =:= 'let*' -> from_cst_let(HeadForm, Rest);
@@ -319,6 +357,44 @@ from_cst_convention(Name, Head, Rest, Children) ->
             {call, [HeadForm | [from_cst(E, data) || E <- Rest]]};
         _ ->
             {call, [from_cst(E, code) || E <- Children]}
+    end.
+
+from_cst_decl_fields(Fields, DefaultCtx) ->
+    case lfmt_pe_lfe_cst:kind(Fields) of
+        list ->
+            with_cst_trivia(
+                Fields,
+                {list, [
+                    from_cst_decl_field(E, DefaultCtx)
+                 || E <- lfmt_pe_lfe_cst:children(Fields)
+                ]}
+            );
+        _ ->
+            from_cst(Fields, data)
+    end.
+
+from_cst_decl_field(Field, DefaultCtx) ->
+    case lfmt_pe_lfe_cst:kind(Field) of
+        list ->
+            with_cst_trivia(
+                Field,
+                case lfmt_pe_lfe_cst:children(Field) of
+                    [Name] ->
+                        {list, [from_cst(Name, data)]};
+                    [Name, Default] ->
+                        {list, [from_cst(Name, data), from_cst(Default, DefaultCtx)]};
+                    [Name, Default, Type] ->
+                        {list, [
+                            from_cst(Name, data),
+                            from_cst(Default, DefaultCtx),
+                            from_cst(Type, data)
+                        ]};
+                    _ ->
+                        from_cst(Field, data)
+                end
+            );
+        _ ->
+            from_cst(Field, data)
     end.
 
 from_cst_try_section(C) ->
@@ -872,6 +948,42 @@ from_sexpr_convention(Head, Rest) ->
                 [] ->
                     {call, [H]}
             end;
+        N when
+            N =:= deftype;
+            N =:= defopaque;
+            N =:= defspec;
+            N =:= 'define-type';
+            N =:= 'define-opaque-type';
+            N =:= 'define-function-spec'
+        ->
+            {call, [H | [from_sexpr(E, data) || E <- Rest]]};
+        'defrecord' ->
+            case Rest of
+                [Name | Fields] ->
+                    {call, [
+                        H,
+                        from_sexpr(Name, data)
+                        | [from_sexpr_decl_field(E, code) || E <- Fields]
+                    ]};
+                [] ->
+                    {call, [H]}
+            end;
+        'defstruct' ->
+            {call, [H | [from_sexpr_decl_field(E, code) || E <- Rest]]};
+        'define-record' ->
+            case Rest of
+                [Name, Fields] ->
+                    {call, [H, from_sexpr(Name, data), from_sexpr_decl_fields(Fields, code)]};
+                _ ->
+                    {call, [H | [from_sexpr(E, data) || E <- Rest]]}
+            end;
+        'define-struct' ->
+            case Rest of
+                [Fields] ->
+                    {call, [H, from_sexpr_decl_fields(Fields, data)]};
+                _ ->
+                    {call, [H | [from_sexpr(E, data) || E <- Rest]]}
+            end;
         'lambda' ->
             from_sexpr_lambda(H, Rest);
         N when N =:= 'let'; N =:= 'let*' -> from_sexpr_let(H, Rest);
@@ -892,6 +1004,29 @@ from_sexpr_convention(Head, Rest) ->
         _ ->
             generic_call_form([Head | Rest])
     end.
+
+from_sexpr_decl_fields(Fields, DefaultCtx) when is_list(Fields) ->
+    {list, [from_sexpr_decl_field(E, DefaultCtx) || E <- Fields]};
+from_sexpr_decl_fields(Fields, _DefaultCtx) ->
+    from_sexpr(Fields, data).
+
+from_sexpr_decl_field(Field, _DefaultCtx) when is_atom(Field) ->
+    from_sexpr(Field, data);
+from_sexpr_decl_field(Field, DefaultCtx) when is_list(Field) ->
+    case split_improper(Field, []) of
+        {proper, [Name]} ->
+            {list, [from_sexpr(Name, data)]};
+        {proper, [Name, Default]} ->
+            {list, [from_sexpr(Name, data), from_sexpr(Default, DefaultCtx)]};
+        {proper, [Name, Default, Type]} ->
+            {list, [
+                from_sexpr(Name, data), from_sexpr(Default, DefaultCtx), from_sexpr(Type, data)
+            ]};
+        _ ->
+            from_sexpr(Field, data)
+    end;
+from_sexpr_decl_field(Field, _DefaultCtx) ->
+    from_sexpr(Field, data).
 
 from_sexpr_try_section([Section | Rest]) when Section =:= 'case'; Section =:= 'catch' ->
     {list, [from_sexpr(Section, code) | [clause(C) || C <- Rest]]};
