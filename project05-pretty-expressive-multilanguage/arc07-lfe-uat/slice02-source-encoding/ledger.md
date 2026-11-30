@@ -2,17 +2,18 @@
 
 Opened2026-11-30, source730fbb2. CDC owns statuses. Pass1 returned5fc6760;
 pass2 returned8763442; both reviews CHANGES REQUIRED with distinct findings.
-Current corrective iteration02 is test-only source pass3/refinement2 of cap5,
-beginning only at explicit selected-CC handoff. All original rows stay open.
+Iteration02 completed test-only source pass3/refinement2 of cap5. Independent
+ACCEPT46dc1203d153d149475b78c7c90e5885e32e4331, same895 tested tree after
+authorized metadata-only credit repair. All6 rows done; full AF10/AU2 stays open.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| S02-1 | Unicode symbol classification and ASCII character cursor spans; nonASCII-char boundary explicit | exact scanner values/next positions, physical-LF char, normal/escaped LF, explicit Unicode-char error | correctness | actual preflight chars/symbols | open | |
-| S02-2 | NonASCII leaf spelling retained with typed CST access, semantic core/trivia once | exact raw token/compound undefined/no-echo/comment owners | correctness | AF-10 | open | |
-| S02-3 | Public output preserves UTF8 and actual file interpretations independently | shared audit_source supported positives, explicit retained scanner-preparation errors plus actual public Unicode-char errors, separate UTF8-only control and full corpus | serious | AF-10 | open | |
-| S02-4 | Funref Unicode value and literal LF/comment integration correct | exact function value, real output/roles/repeat/physical spans | correctness | demonstrated double encoding | open | |
-| S02-5 | Useful accepted behavior/default/deps/namespace preserved | existing tests/Seed80/default79+one/production-only/native/generated | correctness | accepted arc2/3 | open | |
-| S02-6 | Independent acceptance, all-row close/retro and partial AF-10/slice03 continuation explicit | source review/reproduced checks; exact paths/trailers/owned handoff | correctness | arc AU-2 | open | |
+| S02-1 | Unicode symbol classification and ASCII character cursor spans; nonASCII-char boundary explicit | exact scanner values/next positions, physical-LF char, normal/escaped LF, explicit Unicode-char error | correctness | actual preflight chars/symbols | done | CDC Review3; exact scanner/physicalLF/numeric10/radix10/9 controls and native579 |
+| S02-2 | NonASCII leaf spelling retained with typed CST access, semantic core/trivia once | exact raw token/compound undefined/no-echo/comment owners | correctness | AF-10 | done | CDC actual seven-path review, copied exact leaves, six retained Unicode controls and cold35 |
+| S02-3 | Public output preserves UTF8 and actual file interpretations independently | shared audit_source supported positives, explicit retained scanner-preparation errors plus actual public Unicode-char errors, separate UTF8-only control and full corpus | serious | AF-10 | done | 16 retained positives; independent cold35/830permode/2062comments; exact negative rows/public errors and actual emoji Output read/repeat |
+| S02-4 | Funref Unicode value and literal LF/comment integration correct | exact function value, real output/roles/repeat/physical spans | correctness | demonstrated double encoding | done | actual core/output/owners and production-only no-LFE binary/symbol/funref/repeat |
+| S02-5 | Useful accepted behavior/default/deps/namespace preserved | existing tests/Seed80/default79+one/production-only/native/generated | correctness | accepted arc2/3 | done | independent CT287/EUnit579/xref/Dialyzer/Proper8x100; registry and zero runtime deps/default intact |
+| S02-6 | Independent acceptance, all-row close/retro and partial AF-10/slice03 continuation explicit | source review/reproduced checks; exact paths/trailers/owned handoff | correctness | arc AU-2 | done | CDC ACCEPT46dc,6row close/retrospective; exact three-pair same-tree credit mapping and parsed trailers;03/fullAF10/UAT still open |
 
 ## Author readiness / Intake
 
@@ -310,3 +311,56 @@ CHANGES REQUIRED preserves this residual proof gap separately from repaired
 scanner population; actual quote/backquote physicalLF controls pass, so no
 production refactor is requested. Iteration02/pass3/refinement2 is one test path
 only, existing cap5 and all six criteria unchanged. Full AF10/UAT remain open.
+
+### CC corrective Intake — iteration02, before source edit
+
+Selected built-in Codex gpt-6-luna/high; no substitution. Read the full active
+`cc-prompt-iteration02.md`, slice planv1.3, current ledger and Review1/Review2;
+also retained the full predecessor iteration01 and initial prompt's unchanged
+implementation/check/ownership/return clauses. Read current source and planning
+`AGENTS.md`, the current arc07 scope/ownership/held decisions and Project05
+status, then inspected the pinned876 source `bare_emoji...` test, its
+`public_format/1` helper and production CST `attach/trailing_line` end contract.
+The source checkout was clean at
+`8763442b519c6e4e6e92141e51b1fdccf7abfb1e`, branch `codex/lfmt-arc07-uat`;
+CDC explicitly transferred exclusive source/index/build ownership. Only
+`test/lfmt_pe_lfe_encoding_tests.erl` may change. Existing cap5 continues at
+source pass3/refinement2; all six ledger rows remain open for CDC's independent
+review/status work.
+
+The required pre-edit check used actual public `lfmt:format/2`, actual
+`lfe_io:read_string/1` on UTF-8-decoded first Output, and actual second public
+format of that Output. First command completed those product operations but
+exited1 when the non-UTF8 stdout device could not print the Unicode atom with
+`~tp` (crash dump
+`/private/tmp/arc07-s02-output-repeat-preedit-iteration02.crash`). The corrected
+bounded projection command exited0 at
+`/private/tmp/arc07-s02-output-repeat-preedit-iteration02-02.crash`: input bytes
+`[240,159,152,128]`; first Output bytes `[240,159,152,128,10]`; the actual
+Unicode reader result equalled `{ok,['😀']}`; second Output bytes were the same
+and `Output =:= Second` was `true`. This check was on unmodified876 source.
+The retained test currently has two `public_format(Source)` assertions and no
+Output read; those duplicate calls do not prove either output interpretation
+or repeat-format idempotence. No production behavior defect or policy change is
+claimed.
+
+An initial combined read command used the planning worktree as the relative
+base for a source test path; it reported `sed: test/...: no such file or
+directory` and made no source query/edit. The exact source file and all needed
+prompt/plan/ledger/review extents were then read from their owning worktrees
+before the pre-edit query and before any mutation. One diagnostic invocation
+computes the expected Unicode atom successfully but the local IO device cannot
+render that atom to stdout; the successful query uses byte/codepoint and
+equality projections without suppressing product errors.
+
+The one authorized assertion change is bounded by Review2: bind the actual
+first `{ok,Output}`, assert Output is exactly the original emoji plus LF, read
+that Output via `lfe_io:read_string(unicode:characters_to_list(Output,utf8))`
+and require `{ok,['😀']}`, then call `public_format(Output)` and require
+`{ok,Output}`. Preserve the existing real compiler-file error row, all
+unsupported-character and six positive fixture controls, and production876
+unchanged. No new helper, artifact, reader policy, source path, gate or cap was
+introduced. The previous dated report's rendered octal atom spelling is being
+clarified in this pass: the native Erlang reason is `{illegal,'\237'}` (single
+backslash escape, octal159), matching Review2 and the test source; earlier
+records remain preserved as written.

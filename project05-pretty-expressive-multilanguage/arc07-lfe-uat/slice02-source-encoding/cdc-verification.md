@@ -166,3 +166,101 @@ fresh candidate checks remain pending. CC attests CT287/EUnit579, cold35/35,
 Proper8x100/production-only; those are not independent final acceptance.
 Next assignment iteration02 is test-only source pass3/refinement2, cap5 unchanged.
 
+## Review3 — ACCEPT46dc120, 2026-11-30
+
+Candidate895fe39cd18788e3c7a2d88e5c274e0013ade985, iteration02/source pass3/
+refinement2. Independent CDC reviewed exact one-test-path delta after clean
+source/index/build return. Actual first Output is bound, read through actual
+Unicode LFE and passed to second public formatting. Residual R2a is resolved;
+all earlier Review1 findings remain resolved as assessed in Review2. No source
+repair by CDC. Initial scanner/frontend/shared auditor/README delta was reviewed
+in Review1; CST/test correction in Review2; no later production bytes changed.
+All current source behavior criteria pass independently; final accepted source
+is metadata-corrected46dc1203d153d149475b78c7c90e5885e32e4331, same tested tree.
+The initial metadata hold and its completed mapping are preserved below.
+
+### Final independently reproduced checks
+
+Every relevant command used explicit task REBAR_CACHE_DIR, source worktree
+outputs, fresh absolute /private/tmp/fmt-arc07-s02-cdc-final-*.crash and serial
+stable inputs. All sessions were retained/awaited; no owner build/cache cleanup.
+
+- make check exit0: CT287, EUnit579/0, xref/Dialyzer clean, session98899;
+  /private/tmp/fmt-arc07-s02-cdc-final-check.log. Full native EUnit includes all
+  focused/registry and new actual-output tests. Prior focused250 on876 is
+  retained at its actual pin; final full native confirms changed one-test path.
+- rebar3 as test proper --numtests 100 exit0,8/8 properties,100 each,
+  session88434; ...cdc-final-proper.log. Saved regressions remain separate.
+- Genuinely fresh VM begins with lfe absent from loaded_applications, then
+  calls existing fidelity audit/0. Actual LFE2.2.2 root is task
+  _build/test/lib/lfe; dynamic selected35, read/prepared35, format35, verified35,
+  failures[], compiler/file forms830, UTF8 forms830, comments2062, datum0 and
+  all unknown-row totals0. Exact sorted35-file identities match initial doer
+  inventory; all35 actual output binaries present. Session49720 exit0;
+  ...cdc-final-cold.log. Population is derived before formatting outcomes.
+- Fresh production-only VM with only _build/test/lib/lfmt/ebin: exact source
+  binaryé, quoted emoji and mód funref plus LF, actual repeat bytes; no-echo
+  compound normalizes spaces. All three Unicode-char/adjacency controls return
+  exact tagged unsupported error. lfe_io/lfe_lib/lfe_macro/lfe_parse remain
+  unloaded and code:which non_existing before/after. Exit0, crash final-prod.
+- Baseline730-to895 diff exactly original seven authorized paths; clean source,
+  git diff --check exit0. All expected existing ASCII/default/deps/namespace
+  behavior remains covered by inspected unchanged configuration and native floor.
+  No Rust repeat/Unicode parity claim: Rust600 belongs to fresh arc composition.
+
+### Attribution finding and scope of final handoff
+
+Actual Git trailer parser finds only Billo on5fc/876/895 because blank lines
+separate the literal attribution lines. Both strings exist, but literal
+presence is not semantic Git-footer compliance. Root confirmed the user's
+credit requirement needs proper trailers and authorized a metadata-only rewrite
+of precisely these three local/unpushed commits. CDC explicitly returned source
+Git/index ownership to root after all builds/queries completed; planning stays
+CDC-owned, no source command overlaps the rewrite. Root must preserve old refs,
+trees, identities/dates, published730/47e and issued/rejected evidence, then
+return exact old-to-new/tree mapping. No new source pass or approval/scope reset.
+Final acceptance will pin the mapped identical tree and independently verify
+actual parsed trailers; no behavior replay is implied by message-only changes.
+
+### Completed metadata mapping and all-row acceptance
+
+Root returned ownership after the bounded rewrite; CDC independently compared
+raw commit tree/author/committer headers and actual parsed trailers for all3.
+Trees and raw identity/timestamp headers match byte-for-byte; both exact
+Co-authored-by values now parse. Retained ref
+refs/retained/lfmt-arc07-before-trailer-fix-895fe39 points to old895 chain.
+Published730/47e, all original objects/prompts/reviews remain unchanged.
+
+| Historical source | Metadata-corrected source | Identical tree |
+| --- | --- | --- |
+| 5fc6760fca658df0efc1c627e197e0d810cd521c | 62c96d9fd6a585c65b4aa1208f34515eb1c4251b | 291864114496732e7362bad8181779872893fc27 |
+| 8763442b519c6e4e6e92141e51b1fdccf7abfb1e | 0214182df9f9bcbd9b2ab8ed744dc4a57ae9bacb | 8a18f751396f359d7161c8a4f34c73be1b3ae2e3 |
+| 895fe39cd18788e3c7a2d88e5c274e0013ade985 | 46dc1203d153d149475b78c7c90e5885e32e4331 | 5afc4e52fb2cf3b1f861817f2796b75d8030b407 |
+
+Same whole tree makes895 behavior proof applicable unchanged to46dc; no test
+result was relabelled as a fresh execution after metadata repair. Current source
+is clean46dc, source/index/build and planning/index now CDC-owned. No remote
+action/source repair/pass reset. ACCEPT this bounded slice,6/6 rows done:
+
+- S02-1 scanner scalar/physical-byte/end/ASCII preservation and explicit char
+  boundary by source review, retained scanner/encoding controls and final floor.
+- S02-2 exact copied leaf spelling/undefined compounds/trivia once/no-echo by
+  actual source and raw/owner controls, six new cases and cold population.
+- S02-3 supported both-mode public fidelity by16 retained positives, full cold
+  dynamic35, exact three scanner negatives plus actual public errors, separate
+  file-rejected bare-emoji Unicode output/read/repeat. No omitted row.
+- S02-4 funref UTF8 core and source spelling, literalLF/reset/comment integration
+  by exact native/production controls and shared real verifier.
+- S02-5 accepted useful behavior/default/deps/namespace by reviewed allowlist,
+  native/generated/registry and fresh no-LFE production checks.
+- S02-6 independent actual review, preserved failures/prompts, final clean
+  tree/trailer mapping, complete close/retrospective/bubble-up and ownership.
+
+Bubble-up: (1) delivered local supported leaf normalization, not integrated
+feature/UAT. (2) Same decoded values need lexical-span discriminators and
+negative checks must consume actual error/output; AF9 preparation incorporates
+that lesson. (3) No scope loss: nonASCII characters remain explicit03 policy,
+full AF10/AU2 open; richer#B/#;/Operator conventions/composition still due.
+No default/provider/other-language/remote change or personal style approval.
+Three passes/two refinements of cap5, metadata correction consumes no pass.
+

@@ -1,8 +1,9 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.5, opened2026-11-30. Status active; slice01 independently accepted;
-slice02 first candidate5fc6760 rejected, corrective source pass2 issued.
-Project05 v1.11 records this complete arc in the same Autonomous Mode.
+Plan v1.6, opened2026-11-30. Status active; slice01 and supported source-
+encoding02 independently closed. Current clean source46dc120, same895 tested
+tree after authorized local metadata-only credit repair. Project05 v1.12
+records this complete arc in the same Autonomous Mode.
 
 ## Outcome, ownership and endpoint
 
@@ -52,7 +53,8 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | 05 datum-comments | Preserve #; discarded syntax, nested comments, terminal placement and repeat bytes | AF-9 syntax-preservation/projection oracle; pinned2.2.2 reader rejects #; |
 | 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
 
-Slice01 is accepted/integrated with green Linux CI; slice02 is now opened deeply. Later names/sizing may be refined from
+Slice01 is accepted/integrated with green Linux CI; slice02 is independently
+accepted locally at46dc120, all6 rows/retrospective. Later names/sizing may be refined from
 actual source and decisions without dropping obligations. Reader fixes are
 usable public increments with their own quality checks, not investigation-only
 slices. Ordinary primary-source inspection is design work; a separate inquiry
@@ -102,6 +104,15 @@ No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
+
+- v1.6 —2026-11-30: close supported encoding02 at46dc120,6/6 and CDC
+  retrospective, three passes/two refinements. Final native/generated/cold/
+  production evidence on895 applies to identical final tree; root corrected
+  only three local commit messages, CDC verified trees/identity/dates/retained
+  refs and both parsed trailers. Historical5fc/876 rejections remain. Full
+  AF10/AU2/03 policy, AF8 choice, AF9 and Operator/UAT/composition stay open.
+  Continue independent ready design; common standard bit-spec increment is
+  under source-grounded assessment without selecting the held full contract.
 
 - v1.5 —2026-11-30: preserve independent slice02 Review1/corrective issue and
   source-grounded AF9 preparation below; correct AU3/4/5 pre-reslice references

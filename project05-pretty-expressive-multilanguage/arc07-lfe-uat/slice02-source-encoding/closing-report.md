@@ -1,5 +1,15 @@
 # Slice02 closing report — 2026-11-30
 
+Current CDC close: independently ACCEPT46dc1203d153d149475b78c7c90e5885e32e4331,
+6/6 rows done, source pass3/refinement2 of cap5. Same whole tree as tested895;
+root repaired only local commit-message trailer paragraphs, retaining old refs,
+trees and identities/dates. Exact historical-to-current mapping and independent
+checks are in cdc-verification.md Review3. Original doer returns/rejections below
+remain historical evidence; no new execution is claimed for metadata changes.
+CDC retrospective: cdc-retrospective.md. Supported leaf normalization delivered
+locally; full AF10/AU2/03 policy, richer#B/#;, UAT and fresh arc gate remain open.
+No provider/default/remote integration or personal style verdict is implied.
+
 ## Assignment, source pin and ownership
 
 Initial source pass1/cap5, selected built-in Codex gpt-6-luna/high; no model
@@ -322,3 +332,87 @@ Intake, commit `8763442b519c6e4e6e92141e51b1fdccf7abfb1e`, and the already
 listed temporary diagnostic/crash outputs under `/private/tmp`. No new source
 receipt, durable harness or dependency corpus was created. There were no
 source/build/check changes after stable handoff.
+
+## Corrective iteration02 doer return — source pass3/refinement2, 2026-11-30
+
+This test-only pass began at clean `8763442b519c6e4e6e92141e51b1fdccf7abfb1e`
+under the same selected gpt-6-luna/high and cap5. Its only source change is
+`test/lfmt_pe_lfe_encoding_tests.erl`. The bare-emoji control now binds the
+actual first formatter `Output`, asserts the original emoji bytes plus LF,
+checks actual `lfe_io:read_string/1` on UTF-8-decoded Output equals the expected
+single-emoji LFE form, and formats that Output again to require identical bytes.
+It preserves the real compiler-file rejection row and all previous corrected
+source/reader/owner cases. No production behavior or policy changed.
+
+The exact final tested local commit is
+`895fe39cd18788e3c7a2d88e5c274e0013ade985`, explicit single-path commit. Both
+required attribution lines occur literally in its message, but a blank line
+separates them, so Git's trailer parser recognizes only the final Billo AI
+line. The same message formatting appears in the earlier 5fc and 876 commits;
+references above to both trailers mean both literal lines are present, not that
+Git parsed both as trailers. No source history rewrite was performed. The
+source tree was clean and exclusive source/index/build ownership has been returned to CDC. All six slice rows remain open for
+CDC's independent status and review decisions; this is the doer return, not
+acceptance.
+
+Pre-edit `Output` query on unchanged876 produced bytes
+`[240,159,152,128,10]` from source `[240,159,152,128]`. The Unicode reader on
+that actual Output matched `{ok,['😀']}`, and formatting Output again returned
+the same bytes. One query exited1 only while the local output device tried to
+print a Unicode atom; a byte/codepoint/equality projection reran the same three
+product operations and exited0. The exact query and paths are in the new ledger
+Intake. This demonstrates why two calls on Source cannot stand in for a
+consumed-output reader/repeat check.
+
+| Check on final test bytes | Result |
+| --- | --- |
+| Focused encoding module | Exit0, 11 tests, 0 failures. |
+| Focused scan/CST/fidelity/width/comment/encoding and registry | Exit0, 250 tests, 0 failures; registry includes Seed80/default79+one. |
+| Cold input-first corpus audit | Exit0: LFE2.2.2, 35/35 selected/read/prepared/formatted/verified; 830 compiler/file forms, 830 UTF-8 forms, 2,062 comments; no failures. Selected names match the inventory recorded above; dependency inputs untouched. |
+| `make check` | Exit0: xref/Dialyzer clean, CT287/287, EUnit579/579. Session59743 was awaited to completion. |
+| `rebar3 as test proper --numtests 100` | Exit0: 8/8 properties, each100 cases. |
+| Production-only VM | Exit0 with only the lfmt ebin path: UTF-8 binary, quoted symbol and funref retained spelling; Unicode character input returned the exact tagged unsupported-source error; all inspected LFE modules were `non_existing`. |
+| Formatting, diff and commit | `rebar3 fmt -w` selected only the encoding test file; `git diff --check` clean. Commit `895fe39cd18788e3c7a2d88e5c274e0013ade985` contains only that path and both exact attribution trailers. |
+
+Relevant commands used explicit task cache
+`REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache` and a fresh
+absolute crash path per invocation, serially. A first combined read used a
+wrong relative source path from planning and failed before source inspection;
+the exact source file was read from its owning worktree before the required
+pre-edit query/edit. This was a read-path mistake only. No unrelated worktree,
+cache or dependency files changed.
+
+The previous iteration01 report rendered the native illegal-character reason
+with an extra backslash in Markdown. The actual native atom has codepoint159;
+its Erlang source spelling uses one U+005C backslash before octal digits237,
+matching the retained source assertion and Review2. This wording clarifies the
+earlier report without rewriting its chronology or changing source behavior.
+
+### Current row proposals — CDC retains statuses
+
+| ID | Doer proposal | Current evidence |
+| --- | --- | --- |
+| S02-1 | Proposed done | Unicode scalar/span, physical-LF and explicit unsupported-character controls remain covered by the prior focused tests. |
+| S02-2 | Proposed done | Source spelling, typed CST, ownership and copy-after-filter corrections remain covered by the prior focused matrix. |
+| S02-3 | Proposed done within the supported domain | Actual both-reader positives, explicit character-error rows, bare-emoji file rejection and now actual Output Unicode-read/repeat are retained. Full AF-10/UAT remain open. |
+| S02-4 | Proposed done | Funref Unicode core/spelling and physical-LF literal/comment controls remain covered; this pass changes no production code. |
+| S02-5 | Proposed done | Current focused250, cold35/35, native CT287/EUnit579, xref/Dialyzer, Proper8×100 and production-only checks pass. |
+| S02-6 | Doer return complete; independent acceptance pending | Exact commit, one-path scope, trailers, checks and record chronology are supplied. CDC owns final status and acceptance. |
+
+### Current bubble-up
+
+1. **Capability:** The remaining Review2 test-proof gap is closed: assertions
+   now consume actual public Output through Unicode reading and a second public
+   format call. This does not change production behavior or close full AF-10.
+2. **Arc-plan discovery:** The bare emoji remains a distinct case: PE emits
+   valid UTF-8 bytes that Unicode reading accepts and repeat formatting
+   preserves, while the pinned compiler/file reader rejects the original file
+   input. Unicode-character lexical policy remains held for slice03.
+3. **Diff completeness:** Only the authorized encoding test path changed in
+   this pass; no earlier owner, reader, source-spelling or negative control was
+   removed. AF-10/AU-2 and independent CDC acceptance remain open.
+
+The current durable artifact is the one-path source commit plus this dated
+report/ledger update. Temporary output-query crash paths remain under
+`/private/tmp`; no new validator, harness, dependency corpus, or CI/integration
+artifact was added. There were no source/build/check changes after stable handoff.

@@ -1,9 +1,10 @@
 # Slice02 — source encoding preservation
 
-Plan v1.3,2026-11-30; current assignment cc-prompt-iteration02.md, source pass3/
-refinement2 of cap5. Clean candidate8763442b519c6e4e6e92141e51b1fdccf7abfb1e
-is independently rejected for residual actual-output test proof in Review2;
-initial candidate5fc6760 rejection is preserved in Review1. Initial baseline was
+Plan v1.4,2026-11-30; independently CLOSED6/6 at clean accepted source
+46dc1203d153d149475b78c7c90e5885e32e4331. Final assignment iteration02 completed
+source pass3/refinement2 of cap5. Historical5fc/876 rejections and895 proof are
+preserved; metadata-only mapping in cdc-verification.md keeps identical trees.
+Full AF10/AU2 remains open for03. Initial baseline was
 730fbb2e9bd8b8c2d6c85ed791b1bc7d5b985ba3, clean codex/lfmt-arc07-uat.
 Parent arc07 v1.4. Root integrated exact slice01 and actual Linux CI
 46379966588 passes all6 jobs. This is the first reader increment, repairing the supported leaf-normalization
@@ -254,6 +255,13 @@ left to CC. This does not close AF-10 or select the pending slice03 policy.
   independent quote/backquote physicalLF controls confirm no wrapper failure.
   No new style/source policy or relaxed oracle, cap unchanged. Prior prompt and
   rejected876 doer return remain preserved; named ownership handoff unchanged.
+-2026-11-30: iteration02/pass3 returned895fe39, exact one-test correction.
+  CDC independently reproduced final native/generated/cold/production evidence;
+  reviewed actual Output read/repeat. Root performed authorized metadata-only
+  local3-commit credit correction, preserving old refs/trees/identity/dates.
+  Current46dc120 is accepted identical895 tree; both exact Git trailers parse.
+  All6 ledger rows/close/CDC retrospective complete. No active source assignment;
+  CDC owns source/index/build and planning/index for next ready increment.
 
 ## Corrective author readiness / dated change
 
