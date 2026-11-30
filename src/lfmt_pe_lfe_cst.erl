@@ -39,7 +39,9 @@
 }).
 
 -doc "A captured comment: kind, raw text, and source position.".
--type comment() :: {line | block, binary(), lfmt_pe_lfe_scan:pos()}.
+-type comment() ::
+    {line | block, binary(), lfmt_pe_lfe_scan:pos()}
+    | {datum, binary(), lfmt_pe_lfe_scan:pos(), [comment()]}.
 
 -doc "A concrete syntax tree node (see the module doc).".
 -opaque cst() :: #cst{}.
@@ -51,9 +53,10 @@
 -doc "Read a source binary into a list of top-level `cst()' forms.".
 -spec read(binary()) -> [cst()].
 read(Bin) ->
-    Tokens = lfmt_pe_lfe_scan:scan_with_ends(Bin),
+    SourceTokens = lfmt_pe_lfe_scan:scan_with_ends(Bin),
+    Tokens = collapse_datum_comments(SourceTokens, Bin),
     {Annotated, EndComments} = attach_trivia(Tokens),
-    SourceTexts = token_source_texts(Bin, Tokens),
+    SourceTexts = token_source_texts(Bin, SourceTokens),
     [attach_source_text(Form, SourceTexts) || Form <- parse_forms(Annotated, EndComments)].
 
 -doc "Read into `{cst(), Line}' pairs (the top-level form's source line).".
@@ -126,9 +129,22 @@ children(#cst{}) -> [].
 -spec comments(cst() | [cst()]) -> [comment()].
 comments(Csts) when is_list(Csts) ->
     lists:flatmap(fun comments/1, Csts);
-comments(#cst{sexpr = S, lead = L, prefix_trail = PT, dot_lead = DL,
-    dot_trail = DT, interior = I, pre_close = PC, trail = T}) ->
-    sort_comments(L ++ PT ++ DL ++ DT ++ child_comments(S) ++ I ++ PC ++ T).
+comments(#cst{
+    sexpr = S,
+    lead = L,
+    prefix_trail = PT,
+    dot_lead = DL,
+    dot_trail = DT,
+    interior = I,
+    pre_close = PC,
+    trail = T
+}) ->
+    sort_comments(expand_comments(L ++ PT ++ DL ++ DT ++ child_comments(S) ++ I ++ PC ++ T)).
+
+expand_comments(Comments) -> lists:flatmap(fun expand_comment/1, Comments).
+
+expand_comment({datum, Raw, Pos, Inner}) -> [{datum, Raw, Pos} | Inner];
+expand_comment(Comment) -> [Comment].
 
 sort_comments(Cs) ->
     lists:sort(fun({_, _, P1}, {_, _, P2}) -> P1 =< P2 end, Cs).
@@ -168,6 +184,127 @@ child_positions(_Leaf) -> [].
 %%% where EndComments are trailing file comments with no following token.
 %%%-------------------------------------------------------------------
 
+collapse_datum_comments(Tokens, Bin) ->
+    LineStarts = line_starts(Bin, 0, 1, #{1 => 0}),
+    collapse_datum_comments(Tokens, Bin, LineStarts, []).
+
+collapse_datum_comments([], _Bin, _LineStarts, Acc) ->
+    lists:reverse(Acc);
+collapse_datum_comments([{{'#;', none, Pos}, _} | Rest], Bin, LineStarts, Acc) ->
+    {Remaining, EndPos, InnerRev} = consume_datum_region(Rest, Pos),
+    Inner = lists:reverse(InnerRev),
+    StartOffset = source_offset(Pos, LineStarts),
+    EndOffset = source_offset(EndPos, LineStarts),
+    Raw = binary:copy(binary:part(Bin, StartOffset, EndOffset - StartOffset)),
+    Datum = {{comment, {datum, Raw, Inner}, Pos}, EndPos},
+    collapse_datum_comments(Remaining, Bin, LineStarts, [Datum | Acc]);
+collapse_datum_comments([Token | Rest], Bin, LineStarts, Acc) ->
+    collapse_datum_comments(Rest, Bin, LineStarts, [Token | Acc]).
+
+consume_datum_region(Rest, MarkerPos) ->
+    {AfterDatum, EndPos, OccupiedLine, InnerRev} = consume_datum(Rest, MarkerPos, []),
+    {Remaining, RawEndPos, InnerWithTrailing} =
+        take_region_trailing(AfterDatum, OccupiedLine, InnerRev, EndPos),
+    {Remaining, RawEndPos, InnerWithTrailing}.
+
+consume_datum(Tokens, MarkerPos, Inner0) ->
+    {Rest, Inner1} = skip_datum_atmosphere(Tokens, MarkerPos, Inner0),
+    case Rest of
+        [] ->
+            invalid_datum_comment(MarkerPos, missing_operand);
+        [Token | Tail] ->
+            {Remaining, EndPos, Inner2} = consume_active_datum(Token, Tail, MarkerPos, Inner1),
+            StartPos = element(3, element(1, Token)),
+            OccupiedLine = occupied_line(StartPos, EndPos),
+            {Remaining, EndPos, OccupiedLine, Inner2}
+    end.
+
+skip_datum_atmosphere([{{comment, {Kind, Text}, Pos}, _} | Rest], MarkerPos, Acc) ->
+    skip_datum_atmosphere(Rest, MarkerPos, [{Kind, Text, Pos} | Acc]);
+skip_datum_atmosphere([{{'#;', none, Pos}, _} | Rest], MarkerPos, Acc) ->
+    {Remaining, _EndPos, NestedInnerRev} = consume_datum_region(Rest, Pos),
+    skip_datum_atmosphere(Remaining, MarkerPos, NestedInnerRev ++ Acc);
+skip_datum_atmosphere(Rest, _MarkerPos, Acc) ->
+    {Rest, Acc}.
+
+consume_active_datum({{Type, _Value, _Pos}, _End} = _Token, Rest, MarkerPos, Inner0) when
+    Type =:= '\''; Type =:= '`'; Type =:= ','; Type =:= ',@'; Type =:= '#`'
+->
+    {Remaining, EndPos, _OccupiedLine, Inner1} = consume_datum(Rest, MarkerPos, Inner0),
+    {Remaining, EndPos, Inner1};
+consume_active_datum({{Open, _Value, _Pos}, _End} = _Token, Rest, MarkerPos, Inner0) when
+    Open =:= '('; Open =:= '['; Open =:= '#('; Open =:= '#M('; Open =:= '#B('
+->
+    Close = matching_close(Open),
+    consume_datum_container(Rest, Close, MarkerPos, Inner0);
+consume_active_datum({{Type, _Value, _Pos}, End}, Rest, _MarkerPos, Inner) when
+    Type =/= ')',
+    Type =/= ']',
+    Type =/= '}',
+    Type =/= '.',
+    Type =/= '#;',
+    Type =/= '#S('
+->
+    {Rest, End, Inner};
+consume_active_datum({{Type, _Value, Pos}, _End}, _Rest, MarkerPos, _Inner) ->
+    invalid_datum_comment(MarkerPos, {unexpected_token, Type, Pos}).
+
+consume_datum_container(Tokens, Close, MarkerPos, Inner) ->
+    consume_datum_container_items(Tokens, Close, MarkerPos, Inner).
+
+consume_datum_container_items(Tokens, Close, MarkerPos, Inner0) ->
+    {Rest, Inner1} = skip_datum_atmosphere(Tokens, MarkerPos, Inner0),
+    case Rest of
+        [] ->
+            invalid_datum_comment(MarkerPos, {missing_close, Close});
+        [{{Close, none, _Pos}, End} | Tail] ->
+            {Tail, End, Inner1};
+        [{{Other, none, Pos}, _} | _] when Other =:= ')'; Other =:= ']'; Other =:= '}' ->
+            invalid_datum_comment(MarkerPos, {mismatched_close, Close, Other, Pos});
+        [{{'.', none, _}, DotEnd} | Tail] ->
+            {AfterTail, _TailEnd, _TailLine, Inner2} = consume_datum(Tail, MarkerPos, Inner1),
+            {AfterSkipped, Inner3} = skip_datum_atmosphere(AfterTail, MarkerPos, Inner2),
+            case AfterSkipped of
+                [{{Close, none, _}, End} | Rest1] ->
+                    {Rest1, End, Inner3};
+                [{{Other, none, Pos}, _} | _] when Other =:= ')'; Other =:= ']'; Other =:= '}' ->
+                    invalid_datum_comment(MarkerPos, {mismatched_close, Close, Other, Pos});
+                _ ->
+                    invalid_datum_comment(MarkerPos, {missing_close_after_dot, DotEnd})
+            end;
+        _ ->
+            {Remaining, _ChildEnd, _ChildLine, Inner2} = consume_datum(Rest, MarkerPos, Inner1),
+            consume_datum_container_items(Remaining, Close, MarkerPos, Inner2)
+    end.
+
+matching_close('(') -> ')';
+matching_close('[') -> ']';
+matching_close('#(') -> ')';
+matching_close('#M(') -> ')';
+matching_close('#B(') -> ')'.
+
+occupied_line({StartLine, _}, {EndLine, 1}) when EndLine > StartLine -> EndLine - 1;
+occupied_line(_Start, {EndLine, _}) -> EndLine.
+
+take_region_trailing(Rest, Line, Inner, LastEnd) ->
+    case Rest of
+        [{{comment, {line, Text}, {CommentLine, Col}}, _} | Tail] when
+            CommentLine =:= Line
+        ->
+            RawEnd = {CommentLine, Col + 1 + byte_size(Text)},
+            {Tail, RawEnd, [{line, Text, {CommentLine, Col}} | Inner]};
+        [{{comment, {block, Text}, {CommentLine, Col}}, End} | Tail] when
+            CommentLine =:= Line
+        ->
+            take_region_trailing(Tail, Line, [{block, Text, {CommentLine, Col}} | Inner], End);
+        _ ->
+            {Rest, LastEnd, Inner}
+    end.
+
+-spec invalid_datum_comment(lfmt_pe_lfe_scan:pos(), term()) -> no_return().
+invalid_datum_comment(Pos, Reason) ->
+    error({invalid_datum_comment, Pos, Reason}).
+
 attach_trivia(Tokens) ->
     {Lead, Rest} = split_comments(Tokens, []),
     attach(Rest, Lead, []).
@@ -187,18 +324,18 @@ trailing_line(_Token, {EndLine, _EndCol}) ->
 
 %% Leading comments: the run of comment tokens before the next value token.
 split_comments([{{comment, V, P}, _End} | Rest], Acc) ->
-    split_comments(Rest, [{comment_kind(V), comment_text(V), P} | Acc]);
+    split_comments(Rest, [comment_item(V, P) | Acc]);
 split_comments(Rest, Acc) ->
     {lists:reverse(Acc), Rest}.
 
 %% Trailing comments: those on the same (end) line as the preceding token.
 take_trailing([{{comment, V, {CL, _} = P}, _End} | Rest], EndL, Acc) when CL =:= EndL ->
-    take_trailing(Rest, EndL, [{comment_kind(V), comment_text(V), P} | Acc]);
+    take_trailing(Rest, EndL, [comment_item(V, P) | Acc]);
 take_trailing(Rest, _EndL, Acc) ->
     {lists:reverse(Acc), Rest}.
 
-comment_kind({Kind, _Text}) -> Kind.
-comment_text({_Kind, Text}) -> Text.
+comment_item({datum, Raw, Inner}, Pos) -> {datum, Raw, Pos, Inner};
+comment_item({Kind, Text}, Pos) -> {Kind, Text, Pos}.
 
 %%%-------------------------------------------------------------------
 %%% Recursive-descent parser over annotated tokens

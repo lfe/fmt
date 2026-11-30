@@ -1617,9 +1617,9 @@ annotated_brackets_ids(Open, Close, Fs, Ids, Meta, B1) ->
                 case form_trailing(lists:last(Fs)) of
                     [] ->
                         {OBody, B7};
-                    [_ | _] ->
-                        {HardNl, Bb} = lfmt_pe_doc:hard_nl(B7),
-                        lfmt_pe_doc:concat(OBody, HardNl, Bb)
+                    Comments ->
+                        {Break, Bb} = separator_after_comments(Comments, B7),
+                        lfmt_pe_doc:concat(OBody, Break, Bb)
                 end
         end,
     {Full, B8} = lfmt_pe_doc:concat(OBodyBreak, C, Bx),
@@ -1641,7 +1641,7 @@ join_nl_forms_inner([Form | Forms], [Id | Ids], B0) ->
 
 sequence_separator(Previous, Next, B) ->
     case {form_trailing(Previous), form_leading(Next)} of
-        {[_ | _], _} -> lfmt_pe_doc:hard_nl(B);
+        {[_ | _] = Comments, _} -> separator_after_comments(Comments, B);
         %% The child's comment document contains a hard_nl, so this breakable
         %% separator cannot flatten; align/nest still supplies its column.
         {[], [_ | _]} -> lfmt_pe_doc:nl(B);
@@ -1651,13 +1651,25 @@ sequence_separator(Previous, Next, B) ->
 sequence_after(Form, B) ->
     case form_trailing(Form) of
         [] -> lfmt_pe_doc:nl(B);
-        [_ | _] -> lfmt_pe_doc:hard_nl(B)
+        Comments -> separator_after_comments(Comments, B)
     end.
 
 separator_before_doc(Previous, B) ->
     case form_trailing(Previous) of
-        [_ | _] -> lfmt_pe_doc:hard_nl(B);
+        [_ | _] = Comments -> separator_after_comments(Comments, B);
         [] -> lfmt_pe_doc:nl(B)
+    end.
+
+separator_after_comments(Comments, B) ->
+    case comments_end_with_newline(Comments) of
+        true -> lfmt_pe_doc:text(<<>>, B);
+        false -> lfmt_pe_doc:hard_nl(B)
+    end.
+
+comments_end_with_newline(Comments) ->
+    case lists:last(Comments) of
+        {datum, Raw, _Pos, _Inner} -> ends_with_newline(Raw);
+        _ -> false
     end.
 
 form_leading({trivia, Meta, _Core}) -> maps:get(leading, Meta, []);
@@ -1702,7 +1714,7 @@ prefix_annotated(Prefix, Form, Meta, Ctx, B0) ->
     {Core, B5} =
         case PrefixTrail of
             [_ | _] ->
-                {Break, Bx1} = lfmt_pe_doc:hard_nl(B4),
+                {Break, Bx1} = separator_after_comments(PrefixTrail, B4),
                 {BreakChild, Bx2} = lfmt_pe_doc:concat(Break, F, Bx1),
                 lfmt_pe_doc:concat(PComments, BreakChild, Bx2);
             [] ->
@@ -1742,12 +1754,24 @@ comments_doc_no_final_nl([Comment | Rest], B0) ->
     {FirstSeparator, B4} = lfmt_pe_doc:concat(First, Separator, B3),
     lfmt_pe_doc:concat(FirstSeparator, Tail, B4).
 
-comment_separator({Kind, Text, {Line, _}}, {_NextKind, _NextText, {NextLine, _}}, B) ->
+comment_separator({Kind, Text, {Line, _}}, Next, B) ->
     EndLine = Line + length(binary:matches(Text, <<"\n">>)),
+    {NextLine, _} = comment_pos(Next),
     case Kind =:= block andalso NextLine =:= EndLine of
         true -> lfmt_pe_doc:text(<<" ">>, B);
         false -> lfmt_pe_doc:hard_nl(B)
+    end;
+comment_separator({datum, Raw, {Line, _}, _Inner}, Next, B) ->
+    EndLine = Line + length(binary:matches(Raw, <<"\n">>)),
+    {NextLine, _} = comment_pos(Next),
+    case {binary:last(Raw), NextLine =:= EndLine} of
+        {$\n, true} -> lfmt_pe_doc:text(<<>>, B);
+        {_Last, true} -> lfmt_pe_doc:text(<<" ">>, B);
+        _ -> lfmt_pe_doc:hard_nl(B)
     end.
+
+comment_pos({_Kind, _Text, Pos}) -> Pos;
+comment_pos({_Kind, _Text, Pos, _Inner}) -> Pos.
 
 comment_doc(Comment, B) -> comment_doc(Comment, true, B).
 
@@ -1773,7 +1797,19 @@ comment_doc({block, Text, _Pos}, FinalNl, B0) ->
             lfmt_pe_doc:concat(Full, N, B6);
         false ->
             {Full, B5}
+    end;
+comment_doc({datum, Raw, _Pos, _Inner}, FinalNl, B0) ->
+    {Doc, B1} = literal_doc(Raw, B0),
+    case FinalNl andalso not ends_with_newline(Raw) of
+        true ->
+            {Nl, B2} = lfmt_pe_doc:hard_nl(B1),
+            lfmt_pe_doc:concat(Doc, Nl, B2);
+        false ->
+            {Doc, B1}
     end.
+
+ends_with_newline(<<>>) -> false;
+ends_with_newline(Bin) -> binary:last(Bin) =:= $\n.
 
 block_comment_lines([], B) ->
     lfmt_pe_doc:text(<<>>, B);
@@ -2167,8 +2203,8 @@ join_header_forms([_], [Id], _Ctx, B) ->
 join_header_forms([Form, NextForm | Forms], [Id | Ids], #{indent := Indent} = Ctx, B0) ->
     {Rest, B1} = join_header_forms([NextForm | Forms], Ids, Ctx, B0),
     case {form_trailing(Form), form_leading(NextForm)} of
-        {[_ | _], _} ->
-            {Break, B2} = lfmt_pe_doc:hard_nl(B1),
+        {[_ | _] = Comments, _} ->
+            {Break, B2} = separator_after_comments(Comments, B1),
             {BreakRest, B3} = lfmt_pe_doc:concat(Break, Rest, B2),
             {Nested, B4} = lfmt_pe_doc:nest(Indent, BreakRest, B3),
             lfmt_pe_doc:concat(Id, Nested, B4);
@@ -2352,7 +2388,7 @@ block_doc(HeadId, BodyForms, BodyIds, Meta, #{indent := Indent}, B0) ->
     {Nl, B2} =
         case maps:get(head_trailing, Meta, []) of
             [] -> lfmt_pe_doc:nl(B1);
-            [_ | _] -> lfmt_pe_doc:hard_nl(B1)
+            Comments -> separator_after_comments(Comments, B1)
         end,
     {NlBody, B3} = lfmt_pe_doc:concat(Nl, BodyDoc, B2),
     {Nested, B4} = lfmt_pe_doc:nest(Indent, NlBody, B3),
@@ -2388,8 +2424,8 @@ generic_aligned_call(Head, Args, Meta, #{indent := Indent} = Ctx, B0) ->
                 {SeparatedBody, B6} = lfmt_pe_doc:concat(Separator, Body, B4),
                 {Aligned, B7} = lfmt_pe_doc:align(SeparatedBody, B6),
                 lfmt_pe_doc:concat(HeadId, Aligned, B7);
-            {[_ | _], _} ->
-                {Break, B4} = lfmt_pe_doc:hard_nl(B3),
+            {[_ | _] = Comments, _} ->
+                {Break, B4} = separator_after_comments(Comments, B3),
                 {BreakBody, Bx5} = lfmt_pe_doc:concat(Break, Body, B4),
                 {Nested, Bx6} = lfmt_pe_doc:nest(Indent, BreakBody, Bx5),
                 lfmt_pe_doc:concat(HeadId, Nested, Bx6);
@@ -2405,7 +2441,7 @@ generic_aligned_call(Head, Args, Meta, #{indent := Indent} = Ctx, B0) ->
 
 call_head_separator(Head, FirstArg, B) ->
     case {form_trailing(Head), form_leading(FirstArg)} of
-        {[_ | _], _} -> lfmt_pe_doc:hard_nl(B);
+        {[_ | _] = Comments, _} -> separator_after_comments(Comments, B);
         %% A leading comment itself forces the group to break. Keep this as nl
         %% so the surrounding align/nest chooses the continuation indentation.
         {[], [_ | _]} -> lfmt_pe_doc:nl(B);
@@ -2459,9 +2495,9 @@ aligned_brackets(Open, Close, Fs, Ctx, B0) ->
                 case form_trailing(lists:last(Fs)) of
                     [] ->
                         {OBody, B6};
-                    [_ | _] ->
-                        {HardNl, Bb} = lfmt_pe_doc:hard_nl(B6),
-                        lfmt_pe_doc:concat(OBody, HardNl, Bb)
+                    Comments ->
+                        {Break, Bb} = separator_after_comments(Comments, B6),
+                        lfmt_pe_doc:concat(OBody, Break, Bb)
                 end
         end,
     {Full, B7} = lfmt_pe_doc:concat(OBodyBreak, C, Bx),
@@ -2491,8 +2527,8 @@ dotted(Fs, Tail, Meta, Ctx, B0) ->
         end,
     {DotTail, B8} =
         case {DotTrailComments, form_leading(Tail)} of
-            {[_ | _], _} ->
-                {TrailBreak, Bt1} = lfmt_pe_doc:hard_nl(B7),
+            {[_ | _] = Comments, _} ->
+                {TrailBreak, Bt1} = separator_after_comments(Comments, B7),
                 {BreakTail, Bt2} = lfmt_pe_doc:concat(TrailBreak, TailId, Bt1),
                 {Nested, Bt3} = lfmt_pe_doc:nest(maps:get(indent, Ctx), BreakTail, Bt2),
                 lfmt_pe_doc:concat(DotAndTrail, Nested, Bt3);
@@ -2674,6 +2710,9 @@ group_parens(Inner, Meta, B0) ->
     lfmt_pe_doc:group(Full, B5).
 
 close_break_meta(Meta, []) ->
-    Meta#{force_close_break => maps:get(head_trailing, Meta, []) =/= []};
+    Meta#{force_close_break => needs_trailing_break(maps:get(head_trailing, Meta, []))};
 close_break_meta(Meta, Forms) ->
-    Meta#{force_close_break => form_trailing(lists:last(Forms)) =/= []}.
+    Meta#{force_close_break => needs_trailing_break(form_trailing(lists:last(Forms)))}.
+
+needs_trailing_break([]) -> false;
+needs_trailing_break(Comments) -> not comments_end_with_newline(Comments).

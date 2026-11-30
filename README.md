@@ -116,6 +116,18 @@ documentation without building declared-size values. Computed segment and
 size expressions are not evaluated; broader reader and evaluator behavior
 remains outside this source candidate.
 
+### Datum comments in PE LFE source
+
+The opt-in PE/LFE source formatter preserves scanner-recognized `#;` datum
+comments as opaque source trivia, including their complete discarded datum and
+ordinary comments inside it. Live surrounding forms still pass through the
+normal formatter. Missing operands and mismatched aggregate delimiters are
+reported as `invalid_datum_comment` errors. This is an explicit formatter
+extension: the pinned LFE 2.2.2 UTF-8 and compiler/file readers reject `#;`,
+so preserving this syntax does not claim that those readers or the LFE compiler
+accept the original source. The default native-source audit continues to report
+that reader boundary.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).

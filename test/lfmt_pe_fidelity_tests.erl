@@ -1,6 +1,6 @@
 %%% @doc Whole-file, public-pipeline fidelity audit for arc2/slice4.
 -module(lfmt_pe_fidelity_tests).
--export([audit/0, audit_source/1]).
+-export([audit/0, audit_source/1, audit_datum_source/1]).
 -export_type([report/0]).
 -include_lib("eunit/include/eunit.hrl").
 
@@ -34,6 +34,17 @@ audit_source(Sources) when is_list(Sources) ->
                 audit_row(prepare(Path, Root))
             end)
          || Source <- Sources
+        ]
+    end).
+
+-spec audit_datum_source([{binary(), binary()}]) -> [map()].
+audit_datum_source(Sources) when is_list(Sources) ->
+    with_scratch_dir(fun(Root) ->
+        [
+            with_source(Root, Source, fun(Path) ->
+                audit_row(prepare_datum(Path, Root, ExpectedLive))
+            end)
+         || {Source, ExpectedLive} <- Sources
         ]
     end).
 
@@ -132,8 +143,16 @@ dependency_identity() ->
     end.
 
 prepare(Path, Root) ->
+    prepare(Path, Root, native, undefined).
+
+prepare_datum(Path, Root, ExpectedLive) ->
+    prepare(Path, Root, datum_syntax, ExpectedLive).
+
+prepare(Path, Root, Domain, ExpectedLive) ->
     Base = base_row(Path, Root),
-    try prepare_input(Base) of
+    try
+        prepare_input(Base#{source_domain => Domain, expected_live => ExpectedLive, root => Root})
+    of
         Row -> Row
     catch
         Class:Reason:Stack ->
@@ -163,9 +182,15 @@ base_row(Path, Root) ->
 prepare_input(Base) ->
     Path = maps:get(path, Base),
     case capture(fun() -> file:read_file(Path) end) of
-        {ok, {ok, Bytes}} -> prepare_bytes(Base#{bytes => Bytes}, Bytes);
-        {ok, {error, Reason}} -> add_error(Base, read, file_read_error, Reason, []);
-        {error, E} -> add_captured_error(Base, read, E)
+        {ok, {ok, Bytes}} ->
+            case maps:get(source_domain, Base, native) of
+                datum_syntax -> prepare_datum_bytes(Base#{bytes => Bytes}, Bytes);
+                native -> prepare_bytes(Base#{bytes => Bytes}, Bytes)
+            end;
+        {ok, {error, Reason}} ->
+            add_error(Base, read, file_read_error, Reason, []);
+        {error, E} ->
+            add_captured_error(Base, read, E)
     end.
 
 prepare_bytes(Row, Bytes) ->
@@ -185,6 +210,216 @@ prepare_bytes(Row, Bytes) ->
         {error, E} ->
             add_captured_error(Row, scanner, E)
     end.
+
+prepare_datum_bytes(Row, Bytes) ->
+    case capture(fun() -> lfmt_pe_lfe_scan:scan(Bytes) end) of
+        {ok, Tokens} ->
+            Ordinary = [{Kind, Text} || {comment, {Kind, Text}, _} <- Tokens],
+            Markers = length([ok || {'#;', _, _} <- Tokens]),
+            Utf8 = read_utf8(Bytes),
+            Compiler = read_compiler_file(maps:get(path, Row)),
+            ByteProxy = read_byte_proxy(Bytes),
+            CstResult = capture(fun() ->
+                Csts = lfmt_pe_lfe_cst:read(Bytes),
+                {Csts, ownership(Csts), datum_projection(Csts, Bytes)}
+            end),
+            Expected = maps:get(expected_live, Row),
+            ExpectedUtf8 = read_utf8(Expected),
+            ExpectedCompiler = read_compiler_bytes(Expected, maps:get(root, Row)),
+            {Regions, Owners, RawStream, Projected, ProjectionErrors, CstRoles} =
+                case CstResult of
+                    {ok, {_Csts, Roles, {ok, Projection, RegionData}}} ->
+                        {RegionData, datum_owners(RegionData),
+                            [maps:get(raw, R) || R <- RegionData], Projection, [], Roles};
+                    {ok, {_Csts, Roles, {error, ProjectionFailure}}} ->
+                        {[], [], [], <<>>, [ProjectionFailure], Roles};
+                    {error, CstFailure} ->
+                        {[], [], [], <<>>, [captured_failure(datum_cst, CstFailure)], unknown}
+                end,
+            SourceUtf8 = read_utf8(Projected),
+            SourceCompiler = read_compiler_bytes(Projected, maps:get(root, Row)),
+            Errors =
+                datum_source_errors(
+                    Markers,
+                    Regions,
+                    Utf8,
+                    Compiler,
+                    ExpectedUtf8,
+                    ExpectedCompiler,
+                    SourceUtf8,
+                    SourceCompiler,
+                    ProjectionErrors
+                ),
+            Row#{
+                ready => Errors =:= [],
+                errors => Errors,
+                comments => Ordinary,
+                comment_count => length(Ordinary),
+                datum_comments => Markers,
+                utf8_reader => Utf8,
+                compiler_reader => Compiler,
+                byte_proxy_reader => ByteProxy,
+                cst_roles => CstRoles,
+                datum_regions => Regions,
+                datum_raw => RawStream,
+                datum_owners => Owners,
+                projected_source => Projected,
+                expected_live_utf8 => ExpectedUtf8,
+                expected_live_compiler => ExpectedCompiler,
+                projected_source_utf8 => SourceUtf8,
+                projected_source_compiler => SourceCompiler,
+                original_readers => #{utf8 => Utf8, compiler => Compiler}
+            };
+        {error, E} ->
+            add_captured_error(Row, scanner, E)
+    end.
+
+datum_source_errors(
+    Markers,
+    Regions,
+    Utf8,
+    Compiler,
+    ExpectedUtf8,
+    ExpectedCompiler,
+    SourceUtf8,
+    SourceCompiler,
+    ProjectionErrors
+) ->
+    MarkerErrors =
+        case Markers > 0 andalso Regions =/= [] of
+            true ->
+                [];
+            false ->
+                [
+                    failure(
+                        input_preparation,
+                        datum_region_count,
+                        #{markers => Markers, regions => length(Regions)},
+                        []
+                    )
+                ]
+        end,
+    OriginalErrors =
+        case {Utf8, Compiler} of
+            {{error, _}, {error, _}} ->
+                [];
+            _ ->
+                [
+                    failure(
+                        input_preparation,
+                        original_reader_boundary,
+                        #{utf8 => reader_status(Utf8), compiler => reader_status(Compiler)},
+                        []
+                    )
+                ]
+        end,
+    ProjectionReaderErrors =
+        projection_reader_errors(expected_live_utf8, ExpectedUtf8) ++
+            projection_reader_errors(expected_live_compiler, ExpectedCompiler) ++
+            projection_reader_errors(projected_source_utf8, SourceUtf8) ++
+            projection_reader_errors(projected_source_compiler, SourceCompiler),
+    EqualityErrors =
+        compare_expected_projection(expected_live_utf8, ExpectedUtf8, SourceUtf8) ++
+            compare_expected_projection(expected_live_compiler, ExpectedCompiler, SourceCompiler),
+    MarkerErrors ++ OriginalErrors ++ ProjectionErrors ++ ProjectionReaderErrors ++ EqualityErrors.
+
+reader_status({ok, _}) -> accepted;
+reader_status({error, Failure}) -> maps:get(reason, Failure, rejected).
+
+projection_reader_errors(_Name, {ok, _}) -> [];
+projection_reader_errors(Name, {error, Failure}) -> [Failure#{property => Name}].
+
+compare_expected_projection(_Name, {ok, Expected}, {ok, Actual}) when Expected =:= Actual -> [];
+compare_expected_projection(Name, {ok, Expected}, {ok, Actual}) ->
+    [
+        failure(
+            input_preparation,
+            Name,
+            #{
+                expected_forms => length(Expected),
+                actual_forms => length(Actual)
+            },
+            []
+        )
+    ];
+compare_expected_projection(_Name, _Expected, _Actual) ->
+    [].
+
+read_compiler_bytes(Bytes, Root) ->
+    with_source(Root, Bytes, fun(Path) -> read_compiler_file(Path) end).
+
+datum_projection(Csts, Source) ->
+    Regions0 = datum_regions(Csts, [], 1),
+    Starts = line_start_offsets(Source),
+    Regions = [
+        R#{
+            start_offset => position_offset(maps:get(pos, R), Starts),
+            end_offset => position_offset(maps:get(pos, R), Starts) + byte_size(maps:get(raw, R))
+        }
+     || R <- Regions0
+    ],
+    Sorted = lists:sort(
+        fun(A, B) -> maps:get(start_offset, A) =< maps:get(start_offset, B) end,
+        Regions
+    ),
+    validate_regions(Source, Sorted, 0),
+    {ok, project_regions(Source, Sorted), Sorted}.
+
+datum_regions([], _Parent, _Index) ->
+    [];
+datum_regions([Cst | Rest], Parent, Index) ->
+    Path = Parent ++ [Index],
+    Kind = lfmt_pe_lfe_cst:kind(Cst),
+    Here = lists:flatmap(
+        fun({Role, Items}) ->
+            [
+                #{
+                    raw => Raw,
+                    pos => Pos,
+                    path => Path,
+                    role => normalize_role(Role, Kind, Cst),
+                    inner => Inner
+                }
+             || {datum, Raw, Pos, Inner} <- Items
+            ]
+        end,
+        fields(Cst)
+    ),
+    Here ++ datum_regions(lfmt_pe_lfe_cst:children(Cst), Path, 1) ++
+        datum_regions(Rest, Parent, Index + 1).
+
+datum_owners(Regions) ->
+    [{maps:get(path, R), maps:get(role, R), maps:get(raw, R)} || R <- Regions].
+
+line_start_offsets(Source) ->
+    [0 | [Offset + 1 || {Offset, 1} <- binary:matches(Source, <<"\n">>)]].
+
+position_offset({Line, Column}, Starts) ->
+    lists:nth(Line, Starts) + Column - 1.
+
+validate_regions(_Source, [], _PreviousEnd) ->
+    ok;
+validate_regions(Source, [Region | Rest], PreviousEnd) ->
+    Start = maps:get(start_offset, Region),
+    End = maps:get(end_offset, Region),
+    Raw = maps:get(raw, Region),
+    Start >= PreviousEnd orelse error({overlapping_datum_regions, Region}),
+    End =< byte_size(Source) orelse error({datum_region_out_of_bounds, Region}),
+    binary:part(Source, Start, byte_size(Raw)) =:= Raw orelse
+        error({datum_region_source_mismatch, Region}),
+    End =:= Start + byte_size(Raw) orelse error({datum_region_extent_mismatch, Region}),
+    validate_regions(Source, Rest, End).
+
+project_regions(Source, Regions) ->
+    iolist_to_binary(project_regions(Source, Regions, 0, [])).
+
+project_regions(Source, [], Cursor, Acc) ->
+    lists:reverse([binary:part(Source, Cursor, byte_size(Source) - Cursor) | Acc]);
+project_regions(Source, [Region | Rest], Cursor, Acc) ->
+    Start = maps:get(start_offset, Region),
+    End = maps:get(end_offset, Region),
+    Prefix = binary:part(Source, Cursor, Start - Cursor),
+    project_regions(Source, Rest, End, [<<32>>, Prefix | Acc]).
 
 prepare_readers(Row, Bytes) ->
     Path = maps:get(path, Row),
@@ -315,7 +550,10 @@ validate_format_response(Other) ->
 verify_output(Row, Output) ->
     OutputRow = Row#{output => Output},
     try
-        verify_output_inner(OutputRow, Output)
+        case maps:get(source_domain, OutputRow, native) of
+            datum_syntax -> verify_datum_output_inner(OutputRow, Output);
+            native -> verify_output_inner(OutputRow, Output)
+        end
     catch
         Class:Reason:Stack ->
             add_row_failure(
@@ -329,6 +567,139 @@ verify_output(Row, Output) ->
                 )
             )
     end.
+
+verify_datum_output_inner(Row, Output) ->
+    case capture(fun() -> lfmt_pe_lfe_scan:scan(Output) end) of
+        {error, ScanError} ->
+            add_row_failure(
+                Row#{
+                    verified => false,
+                    format_ok => true,
+                    output_comment_count => unknown
+                },
+                captured_failure(output_scanner, ScanError)
+            );
+        {ok, Tokens} ->
+            Ordinary = [{Kind, Text} || {comment, {Kind, Text}, _} <- Tokens],
+            MarkerCount = length([ok || {'#;', _, _} <- Tokens]),
+            OutputCst = capture(fun() ->
+                Csts = lfmt_pe_lfe_cst:read(Output),
+                {ownership(Csts), datum_projection(Csts, Output)}
+            end),
+            {Regions, Owners, Projected, ProjectionErrors, Roles} =
+                case OutputCst of
+                    {ok, {_OutputRoles, {ok, Projection, RegionData}}} ->
+                        {RegionData, datum_owners(RegionData), Projection, [], _OutputRoles};
+                    {ok, {_OutputRoles, {error, Failure}}} ->
+                        {[], [], <<>>, [Failure], unknown};
+                    {error, Failure} ->
+                        {[], [], <<>>, [captured_failure(output_datum_cst, Failure)], unknown}
+                end,
+            OutputUtf8 = read_utf8(Projected),
+            OutputCompiler = read_compiler_bytes(Projected, maps:get(root, Row)),
+            CountErrors =
+                case
+                    MarkerCount =:= maps:get(datum_comments, Row) andalso
+                        length(Regions) =:= length(maps:get(datum_regions, Row))
+                of
+                    true ->
+                        [];
+                    false ->
+                        [
+                            failure(
+                                verification,
+                                datum_occurrences,
+                                #{markers => MarkerCount, regions => length(Regions)},
+                                []
+                            )
+                        ]
+                end,
+            RawErrors =
+                case [maps:get(raw, R) || R <- Regions] =:= maps:get(datum_raw, Row) of
+                    true ->
+                        [];
+                    false ->
+                        [failure(verification, datum_raw, [maps:get(raw, R) || R <- Regions], [])]
+                end,
+            OwnerErrors =
+                case
+                    Owners =:= maps:get(datum_owners, Row) andalso
+                        Roles =:= maps:get(cst_roles, Row)
+                of
+                    true ->
+                        [];
+                    false ->
+                        [
+                            failure(
+                                verification,
+                                datum_ownership,
+                                #{regions => Owners, roles => Roles},
+                                []
+                            )
+                        ]
+                end,
+            InnerErrors =
+                case
+                    datum_inner_signatures(Regions) =:=
+                        datum_inner_signatures(maps:get(datum_regions, Row))
+                of
+                    true ->
+                        [];
+                    false ->
+                        [
+                            failure(
+                                verification,
+                                datum_inner_comments,
+                                datum_inner_signatures(Regions),
+                                []
+                            )
+                        ]
+                end,
+            CommentErrors =
+                case Ordinary =:= maps:get(comments, Row) of
+                    true -> [];
+                    false -> [failure(verification, comment_occurrences, Ordinary, [])]
+                end,
+            ExpectedUtf8 = maps:get(expected_live_utf8, Row),
+            ExpectedCompiler = maps:get(expected_live_compiler, Row),
+            ReaderErrors =
+                projection_reader_errors(output_utf8_projection, OutputUtf8) ++
+                    projection_reader_errors(output_compiler_projection, OutputCompiler) ++
+                    compare_expected_projection(utf8_ast, ExpectedUtf8, OutputUtf8) ++
+                    compare_expected_projection(
+                        compiler_file_ast, ExpectedCompiler, OutputCompiler
+                    ),
+            SecondErrors =
+                case public_format(Output) of
+                    {ok, Output} ->
+                        [];
+                    {ok, Other} ->
+                        [failure(verification, idempotence, #{second_bytes => Other}, [])];
+                    {error, ReformatFailure} ->
+                        [ReformatFailure#{property => idempotence}]
+                end,
+            Errors =
+                ProjectionErrors ++ CountErrors ++ RawErrors ++ OwnerErrors ++
+                    InnerErrors ++ CommentErrors ++ ReaderErrors ++ SecondErrors,
+            Row#{
+                verified => Errors =:= [],
+                format_ok => true,
+                output_comment_count => length(Ordinary),
+                output_datum_comments => MarkerCount,
+                output_regions => Regions,
+                projected_output => Projected,
+                projected_output_utf8 => OutputUtf8,
+                projected_output_compiler => OutputCompiler,
+                errors => maps:get(errors, Row) ++ Errors
+            }
+    end.
+
+datum_inner_signatures(Regions) ->
+    lists:sort([
+        {maps:get(path, Region), maps:get(role, Region), Kind, Text}
+     || Region <- Regions,
+        {Kind, Text, _Position} <- maps:get(inner, Region)
+    ]).
 
 verify_output_inner(Row, Output) ->
     case capture(fun() -> lfmt_pe_lfe_scan:scan(Output) end) of
@@ -429,15 +800,23 @@ roles([Cst | Rest], Parent, Index) ->
     Kind = lfmt_pe_lfe_cst:kind(Cst),
     Here = lists:flatmap(
         fun({Role, Comments}) ->
-            [
-                {Path, normalize_role(Role, Kind, Cst), CK, Text}
-             || {CK, Text, _Position} <- Comments
-            ]
+            lists:flatmap(
+                fun(Item) -> role_entry(Path, normalize_role(Role, Kind, Cst), Item) end,
+                Comments
+            )
         end,
         fields(Cst)
     ),
     Here ++ roles(lfmt_pe_lfe_cst:children(Cst), Path, 1) ++
         roles(Rest, Parent, Index + 1).
+
+role_entry(Path, Role, {datum, Raw, _Position, Inner}) ->
+    [
+        {Path, Role, datum, Raw}
+        | [{{Path, datum_inner, Role}, Kind, Text} || {Kind, Text, _} <- Inner]
+    ];
+role_entry(Path, Role, {Kind, Text, _Position}) ->
+    [{Path, Role, Kind, Text}].
 
 fields(Cst) ->
     [
@@ -583,6 +962,64 @@ datum_comment_verifier_controls(Root) ->
         ?assertEqual(false, maps:get(verified, Result)),
         ?assertMatch([#{property := unsupported_output_datum_comment}], maps:get(errors, Result))
     end).
+
+datum_syntax_wrong_output_controls_test() ->
+    Controls = [
+        {<<"(f #;x y)\n">>, <<"(f y)\n">>, <<"(f y)\n">>, [
+            datum_occurrences, datum_raw, datum_ownership
+        ]},
+        {<<"#;(old ; inner\n x) (f)\n">>, <<"(f)\n">>, <<"#;(old x) (f)\n">>, [
+            comment_occurrences, datum_raw, datum_inner_comments
+        ]},
+        {<<"(f #;x y)\n">>, <<"(f y)\n">>, <<"(f y #;x)\n">>, [datum_ownership]},
+        {
+            unicode_binary("(f #;#\"é\" #\"λ\")"),
+            unicode_binary("(f #\"λ\")"),
+            unicode_binary("(f #;#B(195 169) #\"λ\")"),
+            [datum_raw]
+        },
+        {<<"(f #;x y)\n">>, <<"(f y)\n">>, mutate_live_y_to_z, [utf8_ast, compiler_file_ast]}
+    ],
+    with_scratch_dir(fun(Root) ->
+        lists:foreach(
+            fun({Source, Live, WrongSpec, ExpectedProperties}) ->
+                with_source(Root, Source, fun(Path) ->
+                    Good = audit_row(prepare_datum(Path, Root, Live)),
+                    ?assertEqual(true, maps:get(verified, Good)),
+                    WrongOutput =
+                        case WrongSpec of
+                            mutate_live_y_to_z ->
+                                GoodOutput = maps:get(output, Good),
+                                binary:replace(GoodOutput, <<"y">>, <<"z">>);
+                            Bytes ->
+                                Bytes
+                        end,
+                    Result = verify_output(Good, WrongOutput),
+                    ?assertEqual(false, maps:get(verified, Result)),
+                    ?assertEqual(WrongOutput, maps:get(output, Result)),
+                    Properties = [maps:get(property, E) || E <- maps:get(errors, Result)],
+                    lists:foreach(
+                        fun(Property) ->
+                            ?assert(lists:member(Property, Properties))
+                        end,
+                        ExpectedProperties
+                    ),
+                    case WrongSpec of
+                        mutate_live_y_to_z ->
+                            ?assertNot(lists:member(datum_occurrences, Properties)),
+                            ?assertNot(lists:member(datum_raw, Properties)),
+                            ?assertNot(lists:member(datum_ownership, Properties)),
+                            ?assertNot(lists:member(idempotence, Properties));
+                        _ ->
+                            ok
+                    end
+                end)
+            end,
+            Controls
+        )
+    end).
+
+unicode_binary(Text) -> unicode:characters_to_binary(Text).
 
 format_response_validation_test() ->
     ?assertMatch(
