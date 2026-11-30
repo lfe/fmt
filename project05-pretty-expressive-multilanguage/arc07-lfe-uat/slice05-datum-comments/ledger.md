@@ -1,7 +1,7 @@
 # Slice05 ledger — datum-comment syntax fidelity
 
 Opened/issued2026-11-30 at accepted source ecf7025, production-equivalent fa8.
-All27 author queries complete. Initial cc-prompt.md preserved; pre-edit iteration01 active, still source pass1/cap5; selected
+All27 author queries complete. Initial cc-prompt.md preserved; iteration02 active after Review1 REJECT5a7, sourcepass2/refinement1/cap5; selected
 CC gets exclusive source/index/build only at explicit handoff. CDC planning/index/
 independent acceptance; all six statuses remain open, no implementation verdict.
 
@@ -136,3 +136,93 @@ datum2/0 (77329) after authored27/P01 proof, including five same-route negatives
 Source03 live-only y→z control is actual-Output-read proof, not new matrix data.
 These are self-check results only, no CDC code/behavior acceptance on mutable
 source. Full final gates/stable handoff and all6 row decisions remain outstanding.
+
+### CC sourcepass1 candidate return — 2026-11-30
+
+Source candidate `5a7da31b2f377a42c2c735bb058aac766563e7c0` is clean and
+explicitly returned to CDC for independent review. It changes only the five
+allowed paths: README, LFE frontend/CST, existing fidelity tests, and new datum
+tests. Both adjacent semantic Git trailers are parsed. Candidate is explicitly
+UNACCEPTED; all six ledger rows stay open and CDC alone owns their statuses.
+
+Post-refactor focused command `rebar3 as test eunit
+--module=lfmt_pe_lfe_datum_tests,lfmt_pe_fidelity_tests`, session70957, exit0,
+reported10 tests/0 failures. The command uses the combined module selector; do
+not attribute all10 to either module individually. Earlier separate commands
+session94239 (datum2/0) and session89653 (fidelity8/0) are also current-byte
+focused evidence before the final no_return helper spec was narrowed to the
+actual scanner position type. Final `make check` session29879 after that spec
+exited0: compile/xref/Dialyzer passed, all287 Common Test passed and all734
+EUnit passed. An earlier `make check` session34854 exited2 after compile/xref;
+Dialyzer correctly reported that `invalid_datum_comment/2` only terminates in
+an explicit exception. The helper was given its honest
+`lfmt_pe_lfe_scan:pos(),term() -> no_return()` spec; it was not suppressed.
+An intermediate make-check session66536 also exited0 with the broader `term()`
+position spec before it was tightened.
+
+Explicit generated command `rebar3 as test proper --numtests 100`, session40083,
+exit0: all8 properties passed100 each. Cold full-native audit first ran in
+session35941, exit0 and full35-file fidelity counts; that invocation did not
+assert the cold prestate. A stricter first assertion command failed before the
+audit because it required `code:which/1 = non_existing` even though LFE ebin was
+intentionally on the path; dump `/private/tmp/fmt-arc07-s05-cold-attest-15.crash`.
+Corrected same-VM cold assertion plus audit session7033 exited0 after
+`-no_dot_erlang`: before the first audit call `lfe_io`, `lfe_parse`, `lfe_eval`,
+and `lfe_macro` were unloaded and `application:get_key(lfe,vsn)` was undefined.
+The LFE2.2.2 population was35 selected/read/prepared, compiler forms830,
+UTF8 forms830, comments2062, formatting35, verified35, failures0; the same
+modules remained unloaded and app undefined after. The audit emitted the exact
+sorted35 filenames. These are native corpus results, not `#;` source acceptance.
+
+Production-only direct BEAM probes used only `_build/test/lib/lfmt/ebin` and
+kept the four LFE modules `non_existing`/unloaded and the LFE app undefined
+before/after. The direct BEAM command with dump `prod-only-21` completed the four exact retained-raw outputs and repeat
+checks for terminal, ordinary nested call, live discarded-child, and empty
+container forms; the three malformed inputs `#;`, `(#;)`, and `#;(a]` returned
+the tagged `invalid_datum_comment` errors. The direct BEAM command with dump `prod-nested-23` separately exercised frozen
+row09 `#;#;one two three`: pure CST live value was `three`, public output was
+`#;#;one two\nthree\n`, and public repeat bytes were identical. However this
+probe also exposed a real API contract failure: `lfmt_pe_lfe_cst:comments/1`
+returned `[{datum,<<"#;#;one two">>,{1,1}}]`. The binding contract requires
+`comments/1` to remain the ordinary line/block comment census, with datum
+items read through the seven trivia getters. This is a confirmed unresolved
+candidate defect, not a golden change or reporting typo. A prior prod assertion
+mistakenly expected erased source bytes; it was corrected because output must
+preserve datum raw trivia. Further diagnostic attempts failed only in inline
+assertion syntax/typing: the direct BEAM command with dump `prod-only-19` used `E=B` as a match, the command with dump `prod-only-20` matched an API
+`{ok,[Binary]}` result as `{ok,Binary}`, and the command with dump `prod-nested-22` omitted whitespace before
+`<<` and did not parse. The command with dump `prod-only-18` printed the four actual outputs without
+assertions. Preserve those harness failures separately from product behavior.
+
+`git diff --check` passed. File-selected `rebar3 fmt --check` exit1 names only
+`src/lfmt_pe_lfe_cst.erl`, which has historical unrelated formatting drift;
+edited comment-accessor/walker hunks were formatted and unrelated CST/scanner
+code was not reflowed. Earlier formatter command without the required `--`
+selector failed exit2; an attempted dash range failed exit1. No source files
+outside the five-path allowlist were changed. `pgrep` could not inspect process
+state (`Cannot get process list`); tracked command sessions were run serially
+and each completed before the next. No remote action or CI result is claimed.
+
+CDC's post-handoff inspection additionally reports these held findings for
+independent reproduction: datum trivia widened the ordinary `comment()` shape;
+the audit does not directly compare ordinary scanner and CST comment capture;
+line-start maps are built more than once; nested inner-comment accumulation
+uses repeated list concatenation; the container loop may admit a leading or
+non-list dot; and public parse-error arity may differ from the authored
+two-element contract. They are retained as CDC review findings, not represented
+as CC-reproduced outcomes. Slice acceptance is not proposed; sourcepass1/cap5
+remains the executed count, with any corrective assignment to be issued by CDC.
+
+## CDC Review1 disposition — 2026-11-30
+
+REJECT committed clean5a7da31; independent default production compile/probe
+29108e confirms comments09/02 census/type failures, leading/non-list-dot and
+unsupported #. success/leaked live operand, wrong public error arity. Source
+review additionally confirms two map builds, repeated nested-list copying and
+missing same-source API capture. See cdc-verification full Review1. All6rows
+remain OPEN; iteration02 sourcepass2/refinement1/cap5, no reset. Prior native/
+focused/cold/prod results are historical subproofs, not acceptance.45a3bc's
+10+2 module count attribution was erroneous:3335 combined10,77329datum2;
+current earlier separate94239datum2/89653fidelity8,combined70957total10.
+No rerun for wording. Author initial projection fusion correction remains
+pre-edit, not an extra executed source pass.

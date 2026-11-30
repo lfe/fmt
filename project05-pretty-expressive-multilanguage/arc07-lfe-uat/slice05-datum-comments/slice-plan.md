@@ -1,7 +1,8 @@
 # Slice05 — datum-comment syntax fidelity
 
-Plan v1.1, opened/issued2026-11-30; pre-edit iteration01 corrects test projection. Initial source pass1/cap5 at accepted04
-source ecf7025e9a9e4c97eb1ec9dd497c61f706b5e353, clean codex/lfmt-arc07-uat.
+Plan v1.2,2026-11-30; Review1 REJECT5a7da31, iteration02 sourcepass2/refinement1/cap5. Current clean source5a7da31b2f377a42c2c735bb058aac766563e7c0 is REJECTED,
+not integrated; accepted baselineecf remains protected release. No cap reset.
+Source/index/build CDC-owned until explicit iteration02 handoff.
 Selected built-in Codex CDC gpt-6.1-sol/high, CC gpt-6-luna/high unchanged.
 CDC owns planning/index/design/independent acceptance; exclusive source/index/
 build transfers to selected CC only with the explicit issue message. No concurrent
@@ -380,7 +381,7 @@ inspected completely by CC and CDC (lines1–5 and6–29 delivered without trunc
 Both queries are complete and need no receipt-only replay; actual commands/failed
 diagnostic attempts belong to notified ledger Intake/dated return.
 
-## Current first-pass self-check milestone — 2026-11-30
+## Historical first-pass self-check milestone — 2026-11-30
 
 CC completed the required Intake and began sourcepass1 under iteration01. First
 production compile/public hard probes succeeded after a same-pass unused-variable
@@ -392,3 +393,25 @@ verifier-only controls. A message-only module-name typo was corrected against
 actual invocations; no ceremonial rerun. These are CC self-check results, not
 independent acceptance. Final formatting/full/generated/cold/production gates
 and stable commit/handoff remain owed; every source05 ledger row stays open.
+
+## v1.2 Review1 correction — 2026-11-30
+
+Independent REJECT5a7da31 in cdc-verification Review1: ordinary/type contract,
+unfiltered scanner↔CST capture, one-map/threaded-comment traversal, strict list/
+proper/leaf grammar and exact two-tuple error are original bindings, not new
+scope. Current iteration02 is sourcepass2/refinement1/cap5. Initial and pre-edit
+iteration01 immutable; pass1 and its broad native successes remain history.
+
+Frozen27 plus separateP01 unchanged. Three source-guided rejected-success
+negatives from actual default-profile probe are separately labelled:
+
+```json
+["#;(. x) three", "#;#(a . b) three", "#;#.x three"]
+```
+
+All require public {error,{invalid_datum_comment,{1,1}}}; no broad unsupported
+reader support/evaluation is introduced. Full initial endpoint JSON remains
+binding; native lexical controls use audit_source. The current issued prompt
+spells exact source changes, required reading, red/green and repaired-byte gates.
+No frozen raw/owner/live expectations are relaxed. Root remoteplanning7c26 and
+releaseecf remain current host facts; no rejected source integration.

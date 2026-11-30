@@ -1,9 +1,9 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.17, opened2026-11-30. Status active; slice01 and supported source-
+Plan v1.18, opened2026-11-30. Status active; slice01 and supported source-
 encoding02 and common literal04 independently closed. Current clean accepted
 sourceecf7025 fixes two test assertions only; root integrated/pushed it and
-planninga9deeb4. Actual rootCI46429798948 now ALL6 SUCCESS; source05 issued. Supported02 source46dc120 remains its accepted history. Project05 v1.18
+planninga9deeb4. Actual rootCI46429798948 now ALL6 SUCCESS; source05 issued. Supported02 source46dc120 remains its accepted history. Project05 v1.19
 records this complete arc in the same Autonomous Mode. Supported02 is now
 integrated/pushed by root; actual46dc CI46396270005 passes all6 jobs.
 
@@ -121,6 +121,12 @@ actual supported-CI corrective run remains root-owned/pending. Held03/07/06 do
 not block ready AF9 implementation or grant broader policy/UAT approval.
 
 ## Version history
+
+- v1.18,2026-11-30: independent Review1 REJECT05 source5a7da31; preserve full
+  native/generator/cold/public subproofs while original ordinary/type/census/
+  resource/grammar/error bindings fail. Consolidated iteration02 executes05pass2/
+  refinement1/cap5, same five paths and27+P01. Only3 actual diagnosed grammar
+  negatives, no broader scope/policy/default or accepted-source integration.
 
 - v1.17,2026-11-30: open/issue05 from accepted/integratedecf, frozen27 source/
   raw/owner/live oracles and real shared syntax verifier route. Native original
@@ -380,3 +386,11 @@ Focused formal10/0 +datum2/0 are CC self-check results, not independent acceptan
 final floor/source handoff still pending. No source scope/cap/dataset change.
 Root published planning7c26a78 after actual ecf matrixgreen; protected releaseecf
 unchanged. No local CDC/root source build overlaps current CC implementation.
+
+## Current05 corrective assignment
+
+Clean candidate5a7da31 REJECTED; source/build CDC-owned until explicit selectedCC
+iteration02 handoff. Frozen27/P01 remain; exact typed ordinary-vs-datum boundary,
+strict per-source scanner capture, one-map/accumulator and structural grammar
+restored together. See05planv1.2/Review1/promptiteration02. Sourcepass2 of5,
+no reset; protected accepted releaseecf remains green/unmodified.

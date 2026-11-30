@@ -1,6 +1,6 @@
 # Project05 — accurate LFE formatting and the PE default
 
-> Plan of record **v1.18 — 2026-11-30**. Operator-approved refocus: deliver an
+> Plan of record **v1.19 — 2026-11-30**. Operator-approved refocus: deliver an
 > accurate, comment-preserving LFE formatter, refine its conventions through
 > concrete UAT examples, and migrate the formatter/provider default to PE after
 > acceptance. Additional language frontends are explicitly deferred.
@@ -333,3 +333,12 @@ CI46429798948 ALL6 SUCCESS (OTP27/28/29, Dialyzer28, Rust/differential), after
 exact source+planning atomic push. The prior fa8/29 compilation failure remains
 preserved. Source05 issue43bac89 continues, same contract and selected roles;
 no remaining Operator/provider/default gate is inferred accepted.
+
+### v1.19 — 2026-11-30, datum Review1 correction
+
+Independent default-profile Review1 rejects05 candidate5a7da31 despite broad
+native passes: ordinary-comment API/type/census, resource traversal and strict
+discarded grammar/error bindings are unresolved. Consolidated iteration02 is
+sourcepass2/refinement1/cap5, original27+P01/fivepaths retained. No rejected
+source integration, default/provider or Operator gate waiver. Protected release
+ecf/actual all6 greenCI remain separate.
