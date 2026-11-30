@@ -6,9 +6,9 @@ Opened2026-11-30, all rows open. Independent or Operator gates are not inherited
 | --- | --- | --- | --- | --- | --- | --- |
 | AU-1 | Portable baseline test floor repaired and independently accepted | slice01 close plus root CI evidence | correctness | release CI46377566984 | done | slice01 independent ACCEPT730fbb2; root verified integrated source and all6 Linux jobs successful: https://github.com/lfe/fmt/actions/runs/46379966588 |
 | AU-2 | AF-10 source encoding preservation delivered | slice02 supported normalization plus slice03 approved character-boundary policy; public two-mode/owner/repeat cases | serious | arc2 AF-10 | open | |
-| AU-3 | AF-8 richer constructor/evaluation contract resolved | slice03 actual standard bit/control cases and explicit approved evaluation boundary | serious | arc2 AF-8 | open | |
-| AU-4 | AF-9 #; syntax/comments preserved | slice04 structural/projection/ownership/terminal/repeat witnesses | serious | arc2 AF-9 | open | |
-| AU-5 | Concrete Operator examples retained and conventions implemented | actual supplied input/expected-output fixtures; slice05 independent review | correctness | Project05 P-5 | open | |
+| AU-3 | AF-8 richer constructor/evaluation contract resolved | slice04 actual standard bit/control cases and explicit approved evaluation boundary | serious | arc2 AF-8 | open | |
+| AU-4 | AF-9 #; syntax/comments preserved | slice05 structural/projection/ownership/terminal/repeat witnesses | serious | arc2 AF-9 | open | |
+| AU-5 | Concrete Operator examples retained and conventions implemented | actual supplied input/expected-output fixtures; slice06 independent review | correctness | Project05 P-5 | open | |
 | AU-6 | Duncan explicitly accepts agreed current formatting candidate | named Operator verdict/source/provider route; arc08 selection dependency explicit | serious | Project05 P-5 | open | |
 | AU-7 | Children compose through actual public PE with native/generated/Rust floor | different fresh CDC context; complete cold population/both modes/comments/repeat and new reader interactions | serious | arc plan | open | |
 | AU-8 | All findings, boundaries, retrospectives and project bubble-up complete | final all-row close and CDC retrospective; no hidden deferrals/default claim | correctness | methodology/Project05 | open | |

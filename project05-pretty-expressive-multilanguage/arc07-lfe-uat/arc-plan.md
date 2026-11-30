@@ -1,7 +1,8 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.4, opened2026-11-30. Status active; slice01 independently accepted.
-Project05 v1.10 authorizes this complete arc in the same Autonomous Mode.
+Plan v1.5, opened2026-11-30. Status active; slice01 independently accepted;
+slice02 first candidate5fc6760 rejected, corrective source pass2 issued.
+Project05 v1.11 records this complete arc in the same Autonomous Mode.
 
 ## Outcome, ownership and endpoint
 
@@ -102,6 +103,11 @@ not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
 
+- v1.5 —2026-11-30: preserve independent slice02 Review1/corrective issue and
+  source-grounded AF9 preparation below; correct AU3/4/5 pre-reslice references
+  to actual04/05/06. No new slice/assignment issued by these preparation notes,
+  no Operator decision inferred and no accepted history reset.
+
 - v1.4 —2026-11-30: issue source-encoding02 after actual14-input/physical
   witnesses and read-only advisory. Deliver safe binary/symbol/funref leaf
   normalization, correct physical cursor, shared verifier and explicit pending
@@ -132,3 +138,54 @@ not stand for the failed Linux matrix. First author readiness is in slice01.
   implementation-first roadmap; prepend exact CI test-portability repair
   requested by root before other source commits. Retain actual AF8/9/10/UAT
   decisions and source/provider dependency rather than guessing them.
+
+## AF9 next-increment preparation — undispatched, 2026-11-30
+
+CDC inspected immutable source5fc6760, not CC's mutable correction: CST
+parse_tok #; currently parses and loses a commented node, then unconditionally
+requires another live datum; comments/positions/children traverse only retained
+semantic nodes. Frontend from_cst_list and definition/binder/clause adapters
+consume positional Children, inspecting head kind/value and metadata wrappers.
+Public lfmt_pe:render_forms lowers every returned CST, including file_end.
+Fidelity prepare_bytes and verify_output explicitly reject any #; census;
+the old negative controls are honest pinned-reader boundaries, not a successful
+syntax preservation proof. Pinned LFE2.2.2 scanner emits #;, parser has no
+production, and actual prior queries reject top/nested/quoted forms. This
+primary-source fact cannot be changed by a local projection or test mode.
+
+Proposed bounded architecture to finish before opening05: preserve discarded
+source syntax as explicit trivia/raw spans attached to the next live token or
+delimiter/EOF boundary, keeping semantic Children unchanged. Literal document
+emission may preserve the discarded region verbatim while live surrounding
+code still uses its real palette. This is deliberate preservation of commented
+syntax, not fallback/whole-source echo. Ordinary comments inside those spans
+must be captured/emitted once with an explicit discarded-region owner; outside
+seven-role owners remain stable. Prefix/close/dot/EOF boundaries and terminal
+line-comment breaks need explicit producer/consumer handling. Lexical spans,
+not decoded values, determine physical endpoints. No runtime LFE evaluator.
+
+Before issue, resolve exact representation and nested-discard grammar against
+finite source controls: standalone #;datum; discard then live form; aggregate
+interior and terminal discard; empty aggregate after all discarded children;
+discard before a special-form head/argument list/binding/clause; prefix-child
+discard before its live datum; nested #; including the following live datum;
+dotted head/tail/pre-close; prefix/child inner and trailing line/block comments;
+nonASCII supported discarded leaves; malformed missing child/mismatched close.
+Distinguish terminal complete #;datum from bare #; with no operand. Do not
+invent native reader acceptance for either. Current Unicode-character boundary
+and richer evaluator boundary remain independent explicit constraints.
+
+Finite controls need authored live-source projections and discarded-span/
+comment-owner expectations independent of the production projector. Actual
+native readers may validate those explicit projections in both modes; original
+#; inputs retain actual native rejection as separate evidence. Actual public
+output must retain #; and exact discarded bytes/comments/anchors plus repeat
+bytes; add wrong-output controls through that same consumer so a formatter
+which drops a discarded form cannot pass merely because live ASTs agree.
+Existing #;-free dynamic corpus retains its actual two-mode/native route.
+No shared-audit #; rejection is silently waived or counted as formatting success.
+
+These are source-grounded preparation notes, not a ready prompt or accepted
+grammar. Concrete finite queries wait for exclusive build handoff; no CDC VM
+or build overlaps selected CC's current slice02 pass. New05 open set will pin
+accepted source, settle interactions and complete author readiness before issue.
