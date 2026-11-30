@@ -121,3 +121,63 @@ loopback succeeded. This records the executor boundary, not a passing test.
    The intake, ledger attestation and this closing report are the slice's planning
    artifacts. The temporary malformed-output witness was restored before stable
    candidate gates and is preserved only in retained temporary diagnostics.
+
+## Correction iteration01 / pass2 — OTP29 cleanup compatibility
+
+Pass2 was issued after exact-candidate CI run `46497992472` failed the OTP29
+`make examples` job at compile time. The complete 208-line failure witness remains
+at `/private/tmp/fmt-arc09-ci-46497992472-failed.log`; OTP29 warnings-as-errors
+rejected the five deprecated cleanup catches in `test/lfmt_examples.erl` at
+original lines 580, 612, 763, 863 and 894. The other five matrix jobs were green.
+Dependency deprecation warnings in that log were not the failure and no
+dependency source changed.
+
+The only source change from pass1 is commit
+`66f18f89477baede85f9e951ac8c8d04c521d020`, based on `bb9cca0`. It replaces those
+five best-effort catches with local `try ... catch _:_ -> ok end` expressions.
+Normal close return values remain ignored; close calls still run once and in the
+same order; the `timeout` and `ct:fail` outcomes remain after the cleanup. No
+general cleanup helper, warning suppression, or unrelated refactor was added.
+Only `test/lfmt_examples.erl` is in the commit, and both trailers were parsed.
+
+Pass2 candidate checks:
+
+- `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache make examples` —
+  passed the checked-in 22 inputs and exact42 suite: `{42,0,{0,0}}`.
+- `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache make examples-formatted`
+  — Fezzik and PE each produced22/22 bodies/files and each fresh 42-case consumer
+  passed `{42,0,{0,0}}`.
+- A retained TERM-resistant periodic-output script control used the real Make
+  caller: `REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache make examples EXAMPLES_ROOT=/private/tmp/fmt-arc09-slice02-iter01-control.4oIhIJ`.
+  Its copied `sample-lfescript` printed `owned_pid=72714` and one-second heartbeats
+  while ignoring TERM. The real runner hit its bounded child timeout; CT returned
+  `{41,1,{0,0}}` and Make exited2. `kill -0 72714` confirmed that owned PID was
+  absent afterward. The copied corpus and full Make/CT output remain under
+  `/private/tmp/fmt-arc09-slice02-iter01-control.4oIhIJ/`; tracked examples were
+  untouched.
+- `rebar3 fmt --check test/lfmt_examples.erl`, `git diff --check`, and the
+  deprecated-bare-cleanup-catch source scan passed. The source commit is clean.
+
+No unrelated native/generated/Rust floor was repeated; pass1 local `make ci` and
+8x100 generated-property results remain preserved history on its unchanged
+implementation. Root owns rerunning the complete OTP27/28/29 matrix at the new
+exact commit. CDC's independent review of the five cleanup semantics and timeout
+control is still required. This report records CC evidence only and does not
+close EG-4 or EG-6.
+
+## CDC independent close —2026-11-30
+
+ACCEPT corrected66f18f89477baede85f9e951ac8c8d04c521d020, all6 ledger rows,
+pass2/cap5. CC's preceding attestation/history is preserved above. CDC independently
+reviewed the exact cleanup delta, actual Make timeout cleanup and native/negative
+proof applicability; distinct fresh reviewer reproduced allthree final populations.
+Actual root-verified CI46500237090 at exact66f18f8 is all6 SUCCESS, including both
+example steps in each OTP27/28/29 job. See cdc-verification.md/ledger for per-row
+proof and cdc-retrospective.md for process analysis. No source/process remains
+owned by CC/CDC; fresh reviewer owns the separate final arc composition gate.
+
+All assigned capability is delivered. Actual OTP29 bare-catch deprecation was
+fixed without warning suppression, input exclusion or weakened floor. No new slice
+or scope change is needed. Parent EX3/4/5 close; EX6 fresh composition and project
+P6 remain pending until the distinct gate. Canonical source edits remain Duncan's;
+Arc07 conventions/UAT and Arc08 defaults/provider are not accepted by this close.

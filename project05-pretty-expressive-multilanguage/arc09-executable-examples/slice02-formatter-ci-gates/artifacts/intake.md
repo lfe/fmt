@@ -35,3 +35,46 @@ The Make aggregate and supported-OTP CI must each require both example gates wit
 The easy-to-miss failure is a green original-input suite with the formatter-output consumer accidentally compiling/loading original or stale modules. The acceptance test therefore has to cross the full public format → selected tree → fresh existing-suite child boundary for both engines, and the broken-output control must fail at that same boundary.
 
 No ambiguity blocks implementation. No source file has been edited yet.
+
+## Iteration01 pass2 pre-edit intake and readback
+
+Date: 2026-11-30. Same selected CC/model, pass2/cap5. Source checkout is
+`/Users/oubiwann/lab/lfe/fmt/.worktrees/arc2-fidelity`, branch
+`codex/lfmt-arc09-examples`, clean at `bb9cca0b73b7db1abe963c92ad076d2cd34e2039`
+before any pass2 edit. The full iteration prompt was read (lines 1–56); the
+current helper `test/lfmt_examples.erl` was read in bounded chunks 1–260,
+261–520, 521–780, and 781–1013 (actual `wc -l`: 1013). The OTP29 failure witness
+`/private/tmp/fmt-arc09-ci-46497992472-failed.log` was read in bounded chunks
+1–55, 56–110, 111–160, and 161–208 (actual extent: 208 lines). Current source
+`AGENTS.md` was read fully (88 lines); the current slice plan and ledger were
+read to revalidate scope, verification rows, and pass2 ownership. No affected
+project guidance or unrelated pass1 source was reread.
+
+The CI log shows `make examples` failed while compiling the authored helper on
+OTP29 with warnings-as-errors because five best-effort bare `catch` expressions
+are deprecated. Dependency warnings from LFE/PropEr are present in the same
+log but are not the blocker and remain outside scope. Census of the complete
+helper confirms exactly these five affected sites: line 580 closes the HTTP
+listener in an `after`; line 612 closes an accepted HTTP socket in an `after`;
+line 763 best-effort closes the owned child port after normal or exceptional
+completion; line 863 closes the process-probe port before returning the existing
+`timeout` result; line 894 closes the process-table port before the existing
+`ct:fail(process_table_timeout)`. The three outer port-related closes share the
+same error-swallowing intent but preserve their surrounding timeout/failure
+results. All five must catch every exception class while leaving a successful
+call's ordinary return value ignored, preserving one evaluation, outer failure,
+cleanup order, deadline, and descendant cleanup. Only `test/lfmt_examples.erl`
+is allowed to change; no warning suppression, test weakening, dependency edit,
+generic framework, or unrelated refactor is authorized.
+
+Pre-edit readback: replace each affected catch expression locally with an
+ordinary `try Expr catch _: _ -> ok end` form. In `after` clauses keep subsequent
+cleanup expressions in their current order. At timeout sites, retain the
+following `timeout` or `ct:fail` unchanged. Then format only the helper, verify no
+bare catch remains, run the original and both formatted populations through the
+specified local-loopback execution, and run the existing retained
+TERM-resistant periodic-output timeout control. Confirm its printed owned PIDs
+are gone. Preserve the original pass1 witness, source baseline, and local results;
+commit only the helper with both parsed trailers. CDC owns independent behavior
+review, and root owns rerunning the actual OTP matrix. At the time of this
+readback, no source edit or build had started.

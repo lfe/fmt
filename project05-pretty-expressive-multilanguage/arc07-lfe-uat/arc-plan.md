@@ -1,9 +1,10 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.20, opened2026-11-30. ACTIVE, not closed.01/02/common04 and bounded
-datum05 independently closed locally; accepted task sourcebe317ca clean,
-planning/source ownership CDC, no new native work. Protected root releasebe317
-is integrated/pushed, actual all6 greenCI46451026015.
+Plan v1.21, opened2026-11-30. ACTIVE, not closed.01/02/common04 and bounded
+datum05 remain independently accepted at their own incrementbe317ca with actual
+all6greenCI46451026015. Arc09 infrastructure is separately closed66f18f8; canonical
+edits, encoding/evaluation policies and UAT remain with the Operator. No Arc07
+source work is opened by that dependency handoff.
 Project05 v1.21 retains this arc's recorded Autonomous configuration and adds
 Arc09's executable corpus as the next infrastructure work before conventions.
 Full03/07 policy decisions and06 personal preferences/UAT remain unanswered;
@@ -446,3 +447,18 @@ Arc09 infrastructure can close before those edits. Formatter defects it exposes
 must retain exact failures and return here for separately scoped repair; do not
 hide them with corpus exclusions. AU5/AU6 remain open. Encoding03/evaluation07,
 the fresh final arc gate, and Arc08 provider/default sequencing remain unchanged.
+
+## v1.21 — working corpus dependency delivered,2026-11-30
+
+Arc09 independently closes66f18f89477baede85f9e951ac8c8d04c521d020, both children
+6/6 and distinct fresh arc ACCEPT, with actual all6greenCI46500237090. Its owned
+examples/ corpus is editable; make examples and make examples-formatted exercise
+original and both explicit public-engine trees. The copied plural suite retains
+38 inherited cases plus4 runtime cases,42 total. This completes the infrastructure
+dependency for Duncan's canonical edits; see ../arc09-executable-examples/closing-report.md.
+
+Slice06 still needs Duncan's preferred source/output, meaningful differently
+formatted inputs, exact-byte/repeat convention regressions and personal/provider
+verdict. No backend output or imported layout was adopted as canonical. AU5/AU6,
+encoding03/evaluation07, final Arc07 composition and Arc08 sequencing remain held.
+No new Arc07 source assignment, default/provider change or next arc is dispatched.

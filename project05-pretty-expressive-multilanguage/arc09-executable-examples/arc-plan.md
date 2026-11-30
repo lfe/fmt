@@ -1,6 +1,6 @@
 # Arc09 — executable LFE examples
 
-Plan v1.4 — 2026-11-30. **Assembled; supported CI and distinct fresh gate pending.**
+Plan v1.5 — 2026-11-30. **CLOSED: distinct fresh ACCEPT66f18f8,6/6 rows.**
 
 ## Outcome and scope
 
@@ -283,3 +283,61 @@ forbidden. Endpoint and held Operator gates remain unchanged.
 
 - v1.4 —2026-11-30: assemble bb9cca0 and local proof, record exact remote run and
   selected fresh reviewer ownership. No premature supported-CI/arc acceptance.
+
+## Corrected candidate and ownership —2026-11-30
+
+Same-CC iteration01/pass2 delivers66f18f8, only five cleanup-preserving try/catch
+expressions, no suppression. CC's three42-case populations pass; CDC independently
+reviews the committed delta and proves bounded TERM-resistant parent/child timeout
+cleanup through real Make (both PIDs absent). See slice02 Review2. Root pushed
+exact66f18f8 and dispatched full nonpublishing CI46500237090; failed46497992472 is
+retained. CDC relinquished clean source/index/build with no active command; root's
+distinct fresh reviewer resumes exclusive task builds on66f18f8. Other planning
+files remain CDC-owned; reviewer alone authors arc cdc-verification.md until return.
+
+## Final assembly ready for distinct verdict —2026-11-30
+
+Slice02 independently closes66f18f8, all6 rows, after2 passes. Actual exact CI
+46500237090 is all6 SUCCESS with both example steps on OTP27/28/29. The distinct
+reviewer also reproduces allthree current populations and her own bounded
+TERM-resistant parent/child cleanup control. Both children now close with explicit
+row evidence/retrospectives and coherent current closing-report.md. EX1..5 are
+done; only EX6 awaits her final record/verdict. Project P6 remains open until then.
+Reviewer explicitly relinquished source/index/build with no active command;
+only her arc cdc-verification.md remains hers to finish. CDC will not stage it
+until her completed return. No source build or implementation remains active.
+
+## Final close and named endpoint —2026-11-30
+
+Distinct selected reviewer arc09_gate ACCEPT66f18f89477baede85f9e951ac8c8d04c521d020,
+all6 EX rows, no blocking finding; completed cdc-verification.md explicitly returned
+for scoped commit. Both children independently close6/6 after2 passes each. Actual
+exact final CI46500237090 is all6 green; own fresh three-population/timeout proof
+and retained-floor applicability are in the independent record. Earlier pending
+assignment/gate statements above are historical and superseded by this final close.
+
+Scope-as-delivered and all three bubble-up questions pass: complete editable22-file
+snapshot/42-case original+both public output gates, no silent population or assertion
+loss; baseline harness/prerequisite/OTP29 fixes stayed within the two-slice scope;
+no new arc/slice or policy repair is needed. Project P6 now done. Arc07 records
+infrastructure handoff while canonical edits, policies/UAT and Arc08 remain open.
+
+Whole-Arc09 Autonomous endpoint is achieved: ready for Duncan's canonical edits,
+no next arc/default/provider action. Source/index/build returned with no active
+command; root exclusively owns separately authorized accepted-source integration.
+CDC completes only planning closure, both trailers and clean handoff. Both slice
+retrospectives and the arc retrospective are present. No package was published.
+
+- v1.5 —2026-11-30: close bottom-up after actual supportedCI and different fresh
+  context composition ACCEPT; record all6 rows, project/Arc07 dependency handoff
+  and named endpoint without implying remaining project/UAT/default acceptance.
+
+## Root release integration —2026-11-30
+
+After fresh acceptance, root fast-forwarded and pushed exact66f18f8 into
+release/0.5.x and verified the remote ref. Owner/task source are clean, no builds.
+Automatically triggered nonpublishing release-ref CI46501296356 is actual all6
+SUCCESS at exact66f18f8, root-verified with BOTH example steps successful in EACH
+OTP27/28/29 job: https://github.com/lfe/fmt/actions/runs/46501296356 . Prior manual
+task-ref CI46500237090 is separately all6 green and fresh composition accepted the
+identical source. Failed46497992472 remains preserved. No package published.

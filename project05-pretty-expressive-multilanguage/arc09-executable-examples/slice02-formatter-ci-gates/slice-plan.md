@@ -1,6 +1,6 @@
 # Slice02 — formatter output and CI gates
 
-Plan v1.1 — 2026-11-30. **Open against independently accepted slice01 b455d5a.**
+Plan v1.3 — 2026-11-30. **Closed: independently ACCEPT66f18f8,6/6 rows.**
 Parent: [Arc09](../arc-plan.md), rows EX-3/EX-4/EX-5.
 
 ## Delivered capability
@@ -141,8 +141,8 @@ executable and falsifiable; a public-output consumer probe resolves critical
 assumptions. No unresolved choice blocks dispatch. Existing framework/domain
 reading remains applicable; precise required new reads are in the prompt.
 
-Current assignment: cc-prompt.md, initial pass1/cap5, issue2026-11-30, predecessor
-none, active. Artifacts: existing close/verification records plus artifacts/intake.md
+Historical initial assignment: cc-prompt.md, pass1/cap5, issue2026-11-30,
+predecessor none; local evidence preserved, supported-CI correction below supersedes. Artifacts: existing close/verification records plus artifacts/intake.md
 for required changed-contract intake; useful failed outputs/logs remain owned
 scratch with paths in those records. No routine archive/index/mutation product.
 
@@ -160,3 +160,21 @@ expressions with try/catch preserving cleanup/failure order; no suppression or
 policy/dependency change. Fresh reviewer returned source/build before any command;
 CDC issues cc-prompt-iteration01.md to same selected CC, pass2/cap5. Earlier
 pass1 source/evidence remain preserved; final actual matrix/fresh gate still bind.
+
+Current assignment: cc-prompt-iteration01.md, pass2/cap5, source input bb9cca0,
+predecessor cc-prompt.md. Same selected CC owns source/index/build; CDC planning
+and fresh reviewer immutable review are disjoint. Actual new matrix/fresh gate
+remain required. v1.2 records this bounded supported-OTP refinement.
+
+## Final acceptance —2026-11-30
+
+Both passes preserved. Corrected66f18f8 independently ACCEPT,6/6 rows: actual
+current three-population reproduction, CDC affected cleanup/failure review and
+root-verified exact-SHA all6greenCI46500237090 (both example steps on OTP27/28/29).
+See cdc-verification.md, closing-report.md, ledger.md and cdc-retrospective.md.
+Historical active-assignment paragraphs above are superseded: no CC command or
+source ownership remains; distinct fresh arc reviewer owns final source/build.
+No next slice is opened. Arc composition remains a separate fresh gate.
+
+- v1.3 —2026-11-30: close all6 criteria after bounded OTP29 correction and actual
+  supported matrix; preserve exact historical inputs/failed witnesses.

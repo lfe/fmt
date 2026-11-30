@@ -78,3 +78,63 @@ uses same CC for cleanup-preserving try/catch. Fresh reviewer explicitly returne
 source/build before any build began; CDC transferred ownership only afterward.
 Local proof above remains factual, while final acceptance is held for corrected
 source/affected controls/new actual matrix. No corpus/formatter policy change.
+
+## Review2 — cleanup correction66f18f8 —2026-11-30
+
+Candidate66f18f89477baede85f9e951ac8c8d04c521d020 is independently clean with
+both Git-parsed trailers. Exactly five helper expressions replace bare catch with
+local try/catch; each close evaluates once, all previously swallowed exception
+classes remain local, after ordering and subsequent timeout/CT failure are intact.
+No warning suppression, dependency/floor weakening, corpus edit or generic helper.
+CC's stable original/Fezzik/PE42-case gates and timeout witness are preserved in
+closing-report.md; source/build explicitly returned before CDC execution.
+
+CDC independently exercised the changed cleanup through actual `make examples
+EXAMPLES_ROOT=/private/tmp/fmt-arc09-cdc-final-cleanup-control`, same task cache and
+a copied corpus whose shellscript emits continuous output from TERM-resistant
+owned parent and child. Make exit2, CT41/1, child_timeout within the original
+deadline. Parent75348 and child75359 were independently absent by kill0 afterward.
+Log `/private/tmp/fmt-arc09-cdc-final-cleanup-control.log`. Current test-profile
+compile and41 unrelated cases passed. Tracked source remained clean; no active
+command at explicit source/build handback for the distinct fresh arc reviewer.
+
+The bb9cca0 native/generated/Rust proof remains exact for unchanged native suites,
+production/Rust/dependency/property implementations; these five cleanup expressions
+are separately inspected/compiled/exercised. Prior broken-derived-output and
+selection/status witnesses remain applicable to unchanged consumer/projection/
+selection logic; current fresh three-population composition and actual matrix bind
+the final candidate instead of relabeling historical runs. Root pushed only the
+corrected task ref and dispatched https://github.com/lfe/fmt/actions/runs/46500237090
+at exact66f18f8. EG4 remains open until all6 jobs succeed; EG6 final closure then
+requires row walk/retrospective. Initial failed46497992472 remains historical proof.
+
+## Final slice acceptance —2026-11-30 — ACCEPT66f18f8
+
+Root verified actual run46500237090 headSha66f18f89477baede85f9e951ac8c8d04c521d020:
+all6 jobs SUCCESS (OTP27/28/29, Dialyzer28, Rust and differential), with BOTH owned
+and formatted example steps SUCCESS in each OTP job. Direct proof:
+https://github.com/lfe/fmt/actions/runs/46500237090 . The distinct fresh arc reviewer
+also actually reproduced current original42/42, Fezzik22/22->42/42, PE22/22->42/42;
+her final composition/control gate remains separate from this slice acceptance.
+
+EG1/2 retain exact full API/population/projection/consumer proof plus current
+cleanup correction review and final three-population reproduction. EG3 retains
+native Make/CI requirements and unchanged floor applicability; EG4 now has actual
+final matrix, not a YAML/local inference. EG5 hands editable corpus to Duncan/
+Arc07. EG6 is fulfilled by this independent row walk, preserved findings/close and
+CDC retrospective. All6 are done after2 passes/cap5; nothing silently deferred.
+
+Bubble-up: assigned capability is delivered; the OTP29 compatibility fault required
+only the preserved bounded iteration, no new slice or Operator policy decision.
+Scope-as-delivered is original seven paths plus five expressions in the existing
+helper, no corpus/production/default/provider change. Arc EX3/4/5 may close; EX6
+still requires distinct fresh reviewer acceptance. Project P6 awaits that arc gate;
+Arc07 canonical/UAT and Arc08 remain held. Source/build is exclusively the fresh
+reviewer until her explicit return; CDC performs no overlapping local check.
+
+Root integration addendum2026-11-30: exact accepted66f18f8 is fast-forwarded and
+pushed to release/0.5.x, owner/task clean. Automatically triggered release-ref run
+https://github.com/lfe/fmt/actions/runs/46501296356 is separately actual all6
+SUCCESS at exact66f18f8, including both example steps in each OTP27/28/29 job,
+root-verified. Earlier task-ref runs/fresh review remain distinct; no package was
+published and no contributor source/build command remains active.
