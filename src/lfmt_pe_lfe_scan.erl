@@ -101,7 +101,7 @@ scan(<<$,, Rest/binary>>, L, Col, Acc) ->
 %% Everything else: a start-symbol char begins a symbol/number, otherwise it is
 %% a one-character punctuation token (scan1 final clause / `list_to_atom([C])').
 scan(<<C, _/binary>> = Bin, L, Col, Acc) ->
-    case start_symbol_char(C) of
+    case start_symbol_char(first_codepoint(Bin)) of
         true ->
             {Tok, Rest1, L1, C1} = scan_symbol(Bin, L, Col),
             scan(Rest1, L1, C1, [{Tok, {L1, C1}} | Acc]);
@@ -204,6 +204,10 @@ scan_hash1(Bin, L, Col, Digits, Start) ->
     scan_hash2(Bin, L, Col, Digits, Start).
 
 %% scan_hash2 — two-character hash tokens.
+scan_hash2(<<$\\, $\n, Rest/binary>>, L, _Col, <<>>, Start) ->
+    {{number, $\n, Start}, Rest, L + 1, 1};
+scan_hash2(<<$\\, C, _/binary>>, _L, _Col, <<>>, Start) when C >= 16#80 ->
+    error({unsupported_source_encoding, {unicode_character_literal, Start}});
 scan_hash2(<<$\\, C, Rest/binary>>, L, Col, <<>>, Start) ->
     %% `#\C' character literal — value is the codepoint, tagged `number' as in
     %% lfe_scan.
@@ -258,9 +262,12 @@ take_symbol(Bin, Col) ->
     <<Syms:N/binary, Rest/binary>> = Bin,
     {Syms, Rest, Col + N}.
 
-symbol_len(<<C, R/binary>>, N) ->
-    case symbol_char(C) of
-        true -> symbol_len(R, N + 1);
+symbol_len(<<_C, _/binary>> = Bin, N) ->
+    {Codepoint, Bytes} = next_codepoint(Bin),
+    case symbol_char(Codepoint) of
+        true ->
+            <<_:Bytes/binary, R/binary>> = Bin,
+            symbol_len(R, N + Bytes);
         false -> N
     end;
 symbol_len(<<>>, N) ->
@@ -283,7 +290,10 @@ make_symbol_token(Bin, Pos) ->
 %% Quoted symbol `|…|' (lfe_scan:scan_qsymbol1/7). The leading `|' is consumed;
 %% `Start' is its position.
 scan_qsymbol(<<$\\, C, Rest/binary>>, L, Col, Start, Acc) ->
-    scan_qsymbol(Rest, L, Col + 2, Start, <<Acc/binary, C>>);
+    case C of
+        $\n -> scan_qsymbol(Rest, L + 1, 1, Start, <<Acc/binary, C>>);
+        _ -> scan_qsymbol(Rest, L, Col + 2, Start, <<Acc/binary, C>>)
+    end;
 scan_qsymbol(<<$|, Rest/binary>>, L, Col, Start, Acc) ->
     {{symbol, binary_to_atom(Acc, utf8), Start}, Rest, L, Col + 1};
 scan_qsymbol(<<$\n, Rest/binary>>, L, _Col, Start, Acc) ->
@@ -336,7 +346,10 @@ scan_string(Bin, L, Col, Start, Type) ->
 
 %% Single-quote "normal" string (lfe_scan:scan_sq_string1/8).
 scan_sq_string(<<$\\, C, Rest/binary>>, L, Col, Start, Acc, Type) ->
-    scan_sq_string(Rest, L, Col + 2, Start, <<Acc/binary, (escape_char(C))>>, Type);
+    case C of
+        $\n -> scan_sq_string(Rest, L + 1, 1, Start, <<Acc/binary, (escape_char(C))>>, Type);
+        _ -> scan_sq_string(Rest, L, Col + 2, Start, <<Acc/binary, (escape_char(C))>>, Type)
+    end;
 scan_sq_string(<<$", Rest/binary>>, L, Col, Start, Acc, Type) ->
     {string_token(Acc, Start, Type), Rest, L, Col + 1};
 scan_sq_string(<<$\n, Rest/binary>>, L, _Col, Start, Acc, Type) ->
@@ -428,3 +441,23 @@ symbol_char($}) -> false;
 symbol_char($") -> false;
 symbol_char($;) -> false;
 symbol_char(C) -> ((C > $\s) andalso (C =< $~)) orelse (C > 16#A0).
+
+first_codepoint(Bin) ->
+    {Codepoint, _Bytes} = next_codepoint(Bin),
+    Codepoint.
+
+next_codepoint(<<C, _/binary>>) when C < 16#80 -> {C, 1};
+next_codepoint(<<C, C1, _/binary>>) when C >= 16#C2, C =< 16#DF,
+    C1 >= 16#80, C1 =< 16#BF ->
+    {((C band 16#1F) bsl 6) bor (C1 band 16#3F), 2};
+next_codepoint(<<C, C1, C2, _/binary>>) when C >= 16#E0, C =< 16#EF,
+    C1 >= 16#80, C1 =< 16#BF, C2 >= 16#80, C2 =< 16#BF,
+    (C =/= 16#E0 orelse C1 >= 16#A0), (C =/= 16#ED orelse C1 =< 16#9F) ->
+    {((C band 16#0F) bsl 12) bor ((C1 band 16#3F) bsl 6) bor (C2 band 16#3F), 3};
+next_codepoint(<<C, C1, C2, C3, _/binary>>) when C >= 16#F0, C =< 16#F4,
+    C1 >= 16#80, C1 =< 16#BF, C2 >= 16#80, C2 =< 16#BF,
+    C3 >= 16#80, C3 =< 16#BF,
+    (C =/= 16#F0 orelse C1 >= 16#90), (C =/= 16#F4 orelse C1 =< 16#8F) ->
+    {((C band 7) bsl 18) bor ((C1 band 16#3F) bsl 12) bor
+        ((C2 band 16#3F) bsl 6) bor (C3 band 16#3F), 4};
+next_codepoint(Bin) -> error({scan_error, {invalid_utf8, Bin}}).

@@ -1,6 +1,6 @@
 %%% @doc Whole-file, public-pipeline fidelity audit for arc2/slice4.
 -module(lfmt_pe_fidelity_tests).
--export([audit/0]).
+-export([audit/0, audit_source/1]).
 -export_type([report/0]).
 -include_lib("eunit/include/eunit.hrl").
 
@@ -25,6 +25,17 @@ audit() ->
                 rows => []
             }
     end.
+
+-spec audit_source([binary()]) -> [map()].
+audit_source(Sources) when is_list(Sources) ->
+    with_scratch_dir(fun(Root) ->
+        [
+            with_source(Root, Source, fun(Path) ->
+                audit_row(prepare(Path, Root))
+            end)
+         || Source <- Sources
+        ]
+    end).
 
 audit_population(Version, Root) ->
     {Paths, SelectionFailures} = select_population(Root),

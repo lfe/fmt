@@ -95,6 +95,17 @@ This width policy describes the PE engine in this opt-in LFE source candidate.
 It does not change Fezzik's width behavior, its default status, or the public
 formatter-handle options.
 
+For LFE source formatting, Unicode reader values and compiler/file-reader values
+can differ because the compiler reads source bytes as Latin-1 unless the caller
+decodes them first. The PE scanner accepts UTF-8 source and preserves the exact
+spelling of recognized non-ASCII symbol, string, binary-string, and funref leaf
+tokens while formatting their surrounding forms and comments normally. This
+keeps both reader interpretations stable without treating the entire input as
+opaque text. Non-ASCII `#\\` character literals are currently rejected with a
+tagged `unsupported_source_encoding` error; their policy remains an explicit
+reader-boundary question. Value-only `from_sexpr/1` output remains canonical and
+does not retain source spelling.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).

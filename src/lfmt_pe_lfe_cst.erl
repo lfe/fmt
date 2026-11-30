@@ -19,7 +19,7 @@
 %%% @end
 -module(lfmt_pe_lfe_cst).
 
--export([read/1, read_forms/1, cst_to_sexpr/1, comments/1, positions/1]).
+-export([read/1, read_forms/1, cst_to_sexpr/1, comments/1, positions/1, source_text/1]).
 -export([pos/1, kind/1, value/1, lead/1, prefix_trail/1, dot_lead/1, dot_trail/1,
     interior/1, pre_close/1, trail/1, children/1]).
 
@@ -34,7 +34,8 @@
     dot_trail = [] :: [comment()],
     interior = [] :: [comment()],
     pre_close = [] :: [comment()],
-    trail = [] :: [comment()]
+    trail = [] :: [comment()],
+    source_text = undefined :: binary() | undefined
 }).
 
 -doc "A captured comment: kind, raw text, and source position.".
@@ -50,8 +51,10 @@
 -doc "Read a source binary into a list of top-level `cst()' forms.".
 -spec read(binary()) -> [cst()].
 read(Bin) ->
-    {Annotated, EndComments} = attach_trivia(lfmt_pe_lfe_scan:scan_with_ends(Bin)),
-    parse_forms(Annotated, EndComments).
+    Tokens = lfmt_pe_lfe_scan:scan_with_ends(Bin),
+    {Annotated, EndComments} = attach_trivia(Tokens),
+    SourceTexts = token_source_texts(Bin, Tokens),
+    [attach_source_text(Form, SourceTexts) || Form <- parse_forms(Annotated, EndComments)].
 
 -doc "Read into `{cst(), Line}' pairs (the top-level form's source line).".
 -spec read_forms(binary()) -> [{cst(), pos_integer()}].
@@ -61,6 +64,10 @@ read_forms(Bin) ->
 -doc "The node's source position.".
 -spec pos(cst()) -> lfmt_pe_lfe_scan:pos() | eof.
 pos(#cst{pos = P}) -> P.
+
+-doc "The exact source spelling of a nonASCII leaf token, or `undefined'.".
+-spec source_text(cst()) -> binary() | undefined.
+source_text(#cst{source_text = Text}) -> Text.
 
 -doc "The source construct kind, before reader-constructor evaluation.".
 -spec kind(cst()) -> atom().
@@ -168,9 +175,12 @@ attach_trivia(Tokens) ->
 attach([], Lead, Acc) ->
     {lists:reverse(Acc), Lead};
 attach([{Tok, {EndLine, _EndCol}} | Rest0], Lead, Acc) ->
-    {Trail, Rest1} = take_trailing(Rest0, EndLine, []),
+    {Trail, Rest1} = take_trailing(Rest0, trailing_line(Tok, EndLine), []),
     {NextLead, Rest2} = split_comments(Rest1, []),
     attach(Rest2, NextLead, [{Tok, Lead, Trail} | Acc]).
+
+trailing_line({number, $\n, _Pos}, EndLine) -> EndLine - 1;
+trailing_line(_Token, EndLine) -> EndLine.
 
 %% Leading comments: the run of comment tokens before the next value token.
 split_comments([{{comment, V, P}, _End} | Rest], Acc) ->
@@ -362,12 +372,68 @@ pairs([]) -> [].
 funref_sexpr("=:=/2") ->
     [function, '=:=', 2];
 funref_sexpr(Field) ->
-    [NamePart, ArityStr] = string:split(Field, "/", trailing),
+    Utf8 = unicode:characters_to_list(list_to_binary(Field), utf8),
+    [NamePart, ArityStr] = string:split(Utf8, "/", trailing),
     Arity = list_to_integer(ArityStr),
     case string:split(NamePart, ":") of
         [Mod, Name] -> [function, list_to_atom(Mod), list_to_atom(Name), Arity];
         [Name] -> [function, list_to_atom(Name), Arity]
     end.
+
+token_source_texts(Bin, Tokens) ->
+    LineStarts = line_starts(Bin, 0, 1, #{1 => 0}),
+    maps:from_list([
+        {Pos, Raw}
+     || {{Type, _Value, Pos}, End} <- Tokens,
+        source_leaf_type(Type),
+        StartOffset <- [source_offset(Pos, LineStarts)],
+        EndOffset <- [source_offset(End, LineStarts)],
+        Raw <- [binary:copy(binary:part(Bin, StartOffset, EndOffset - StartOffset))],
+        contains_non_ascii(Raw)
+    ]).
+
+source_leaf_type(symbol) -> true;
+source_leaf_type(string) -> true;
+source_leaf_type(binary) -> true;
+source_leaf_type('#\'') -> true;
+source_leaf_type(_) -> false.
+
+line_starts(<<>>, _Offset, _Line, Acc) -> Acc;
+line_starts(<<$\n, Rest/binary>>, Offset, Line, Acc) ->
+    line_starts(Rest, Offset + 1, Line + 1, Acc#{Line + 1 => Offset + 1});
+line_starts(<<_Byte, Rest/binary>>, Offset, Line, Acc) ->
+    line_starts(Rest, Offset + 1, Line, Acc).
+
+source_offset({Line, Col}, LineStarts) -> maps:get(Line, LineStarts) + Col - 1.
+
+contains_non_ascii(<<>>) -> false;
+contains_non_ascii(<<Byte, _/binary>>) when Byte >= 16#80 -> true;
+contains_non_ascii(<<_Byte, Rest/binary>>) -> contains_non_ascii(Rest).
+
+attach_source_text(Cst = #cst{sexpr = Sexpr, pos = Pos}, SourceTexts) ->
+    Cst#cst{
+        sexpr = attach_child_source_text(Sexpr, SourceTexts),
+        source_text = maps:get(Pos, SourceTexts, undefined)
+    }.
+
+attach_child_source_text({quote, Child}, Sources) -> {quote, attach_source_text(Child, Sources)};
+attach_child_source_text({backquote, Child}, Sources) ->
+    {backquote, attach_source_text(Child, Sources)};
+attach_child_source_text({comma, Child}, Sources) -> {comma, attach_source_text(Child, Sources)};
+attach_child_source_text({'comma-at', Child}, Sources) ->
+    {'comma-at', attach_source_text(Child, Sources)};
+attach_child_source_text({list, Children}, Sources) ->
+    {list, [attach_source_text(Child, Sources) || Child <- Children]};
+attach_child_source_text({dotted, Heads, Tail}, Sources) ->
+    {dotted, [attach_source_text(Child, Sources) || Child <- Heads],
+        attach_source_text(Tail, Sources)};
+attach_child_source_text({tuple, Children}, Sources) ->
+    {tuple, [attach_source_text(Child, Sources) || Child <- Children]};
+attach_child_source_text({map, Children}, Sources) ->
+    {map, [attach_source_text(Child, Sources) || Child <- Children]};
+attach_child_source_text({binary_ctor, Children}, Sources) ->
+    {binary_ctor, [attach_source_text(Child, Sources) || Child <- Children]};
+attach_child_source_text(Sexpr, _Sources) -> Sexpr.
 
 %% Construct a `#B(…)' binary by evaluating its segments as `(binary …)' does:
 %% a bare integer is an 8-bit byte, a string its bytes, and a `(Value float)'

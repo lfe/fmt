@@ -51,7 +51,7 @@ call/special-form heads are inspectable without parsing text.
     | {file_end}
     | {trivia, trivia(), form()}.
 
--type trivia() :: #{atom() => [lfmt_pe_lfe_cst:comment()]}.
+-type trivia() :: #{atom() => [lfmt_pe_lfe_cst:comment()] | binary()}.
 
 -doc "A style tag in the fixed layout palette (a closed, developer set).".
 -type style_tag() ::
@@ -174,9 +174,16 @@ with_cst_trivia(Cst, Core) ->
         dot_trail => lfmt_pe_lfe_cst:dot_trail(Cst),
         interior => lfmt_pe_lfe_cst:interior(Cst),
         pre_close => lfmt_pe_lfe_cst:pre_close(Cst),
-        trailing => lfmt_pe_lfe_cst:trail(Cst)
+        trailing => lfmt_pe_lfe_cst:trail(Cst),
+        source_text => lfmt_pe_lfe_cst:source_text(Cst)
     },
-    Meta = maps:filter(fun(_K, V) -> V =/= [] end, Meta0),
+    Meta = maps:filter(
+        fun
+            (source_text, V) -> is_binary(V);
+            (_K, V) -> V =/= []
+        end,
+        Meta0
+    ),
     case map_size(Meta) of
         0 -> Core;
         _ -> {trivia, Meta, Core}
@@ -1508,6 +1515,9 @@ literal_doc_tail([Segment | Rest], Doc, B0) ->
     {Joined, B5} = lfmt_pe_doc:concat(Doc, Reset, B4),
     literal_doc_tail(Rest, Joined, B5).
 
+lower_annotated(_Core, #{source_text := SourceText} = Meta, _Ctx, B0) ->
+    {CoreId, B1} = literal_doc(SourceText, B0),
+    compose_annotations(CoreId, maps:remove(source_text, Meta), B1);
 lower_annotated({call, Forms}, Meta, Ctx, B) ->
     call_form(Forms, Meta, Ctx, B);
 lower_annotated({list, Fs}, Meta, Ctx, B) ->

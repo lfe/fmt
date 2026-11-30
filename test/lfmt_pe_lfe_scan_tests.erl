@@ -6,6 +6,7 @@
 -include_lib("eunit/include/eunit.hrl").
 
 scan(S) -> lfmt_pe_lfe_scan:scan(list_to_binary(S)).
+spanned(S) when is_binary(S) -> lfmt_pe_lfe_scan:scan_with_ends(S);
 spanned(S) -> lfmt_pe_lfe_scan:scan_with_ends(list_to_binary(S)).
 
 %% non-trivia tokens only
@@ -105,6 +106,45 @@ quoted_symbol_end_cursor_test() ->
     [{Symbol, {2, 5}}] = [Pair || Pair = {{symbol, _, {1, 4}}, _} <-
         spanned("(f |foo\nbar| ; note\n z)")],
     ?assertEqual({symbol, 'foo\nbar', {1, 4}}, Symbol).
+
+unicode_symbol_uses_scalar_membership_and_byte_columns_test() ->
+    ?assertEqual(
+        [{{symbol, 'éx', {1, 1}}, {1, 4}}],
+        spanned(<<16#C3, 16#A9, $x>>)
+    ).
+
+unicode_character_literals_are_explicitly_unsupported_test() ->
+    lists:foreach(
+        fun(Source) ->
+            ?assertError(
+                {unsupported_source_encoding, {unicode_character_literal, {1, 1}}},
+                lfmt_pe_lfe_scan:scan(Source)
+            )
+        end,
+        [<<"#\\", 16#C3, 16#A9>>, <<"#\\", 16#C3, 16#A9, $x>>,
+            <<"#\\", 16#CE, 16#BB>>]
+    ).
+
+physical_lf_character_advances_line_cursor_test() ->
+    Source = <<40, 102, 32, 35, 92, 10, 32, 35, 34, 195, 169, 34, 10,
+        32, 35, 34, 206, 187, 34, 41>>,
+    [{{'(', none, {1, 1}}, {1, 2}}, {{symbol, f, {1, 2}}, {1, 3}} | _] =
+        lfmt_pe_lfe_scan:scan_with_ends(Source),
+    [{{number, 10, {1, 4}}, {2, 1}}] =
+        [Pair || Pair = {{number, 10, _}, _} <- lfmt_pe_lfe_scan:scan_with_ends(Source)],
+    [{{binary, <<16#C3, 16#A9>>, {2, 2}}, {2, 7}},
+        {{binary, <<16#CE, 16#BB>>, {3, 2}}, {3, 7}}] =
+        [Pair || Pair = {{binary, _, _}, _} <- lfmt_pe_lfe_scan:scan_with_ends(Source)].
+
+escaped_physical_lf_advances_string_and_symbol_cursor_test() ->
+    ?assertEqual(
+        [{{string, "x\ny", {1, 4}}, {2, 3}}],
+        [Pair || Pair = {{string, _, _}, _} <- spanned(<<"(f \"x\\\ny\")">>)]
+    ),
+    ?assertEqual(
+        [{{symbol, 'x\ny', {1, 1}}, {2, 3}}],
+        [Pair || Pair = {{symbol, _, _}, _} <- spanned(<<"|x\\\ny|">>)]
+    ).
 
 scan_with_ends_projects_original_tokens_test() ->
     Sources = ["(a b)", "#|x\ny|#foo", "(f \"x\\n\" ; c\n y)",
