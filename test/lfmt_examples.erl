@@ -577,7 +577,11 @@ run_http(Name) when Name =:= "http-sync"; Name =:= "http-async" ->
         require_two_http_results(Output, Name),
         ok
     after
-        catch gen_tcp:close(Listener),
+        try
+            gen_tcp:close(Listener)
+        catch
+            _:_ -> ok
+        end,
         stop_pid(element(1, Worker)),
         stop_pid(Server),
         exit(Capture, kill),
@@ -609,7 +613,11 @@ serve_two(Listener, Parent, Count, Paths) ->
                 ok = gen_tcp:send(Socket, Response),
                 serve_two(Listener, Parent, Count + 1, [Path | Paths])
             after
-                catch gen_tcp:close(Socket)
+                try
+                    gen_tcp:close(Socket)
+                catch
+                    _:_ -> ok
+                end
             end;
         Error ->
             exit({http_accept_failed, Error})
@@ -760,7 +768,11 @@ run_port(Executable, Args, Input, Timeout, ExtraEnv) ->
         end,
         collect_port(Port, erlang:monotonic_time(millisecond) + Timeout, [])
     after
-        catch port_close(Port)
+        try
+            port_close(Port)
+        catch
+            _:_ -> ok
+        end
     end.
 
 collect_port(Port, Deadline, Chunks) ->
@@ -860,7 +872,11 @@ await_signal_port(Port, Deadline) ->
         {Port, {data, _Output}} -> await_signal_port(Port, Deadline);
         {Port, {exit_status, Status}} -> Status
     after Remaining ->
-        catch port_close(Port),
+        try
+            port_close(Port)
+        catch
+            _:_ -> ok
+        end,
         timeout
     end.
 
@@ -891,7 +907,11 @@ collect_small_port(Port, Deadline, Chunks) ->
         {Port, {exit_status, 0}} -> iolist_to_binary(lists:reverse(Chunks));
         {Port, {exit_status, Status}} -> ct:fail({process_table_failed, Status})
     after Remaining ->
-        catch port_close(Port),
+        try
+            port_close(Port)
+        catch
+            _:_ -> ok
+        end,
         ct:fail(process_table_timeout)
     end.
 
