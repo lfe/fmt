@@ -86,7 +86,7 @@ integration plan must name how the provider adopts the accepted dependency.
 | `arc4-erlang` | Erlang frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc5-markdown` | Markdown frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
 | `arc6-javascript` | JavaScript lexer/parser, frontend and its oracles | **Deferred by operator, 2026-11-29** | Separate future resumption decision |
-| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active;01/02/common04 integrated through greenecf; bounded05 independently ACCEPTbe317 locally6/6; root integration/newCI pending; full03/07 policies,06 preferences/UAT and fresh arc composition held | arc2 fidelity; arc3 integration |
+| `arc07-lfe-uat` | Resolve remaining reader correctness gaps; capture real formatting expectations and iterate PE conventions to operator acceptance | Active;01/02/common04 integrated through greenecf; bounded05 independently ACCEPTbe3176/6 integrated/pushed/all6greenCI46451026015; full03/07 policies,06 preferences/UAT and fresh arc composition held | arc2 fidelity; arc3 integration |
 | `arc08-pe-default` | Provider engine selection for UAT, dependency adoption and accepted PE default migration, retaining Fezzik choice | Planned at project scale; stage selection before UAT sign-off and default change after it | arc3; arc2 safety; arc07 examples/sign-off; rebar3_lfe coordination |
 
 Arc07 is now opened under renewed whole-arc Autonomous authority2026-11-30.
@@ -98,9 +98,8 @@ arc plans must record that staged dependency before implementation.
 ## Current status and next work
 
 Current2026-11-30: arc07 source05 independently accepted at be317ca locally,
-6/6 rows/CDC retrospective and actual SAME3 preview revalidation. Root integration
-and new matrix pending; accepted root releaseecf is clean/pushed with all6 CI
-success. No further source slice is ready without Operator encoding03/evaluation07/
+6/6 rows/CDC retrospective and actual SAME3 preview revalidation. Root release
+be317 is integrated/pushed with actual all6 greenCI46451026015. No further source slice is ready without Operator encoding03/evaluation07/
 style06 decisions; final personal/provider UAT and fresh arc composition remain
 open. Fezzik/default/provider unchanged. The following delivery recap preserves
 historical snapshots; its earlier local-only/owner-unchanged statements describe
@@ -368,3 +367,9 @@ Source remains local until root accepted-increment FF/push/new CI. No new scope:
 fullAF10 policy03, fullAF8 evaluation07 and actual style/UAT06 still require
 Operator inputs; arc08 selection must precede final provider UAT. Arc07 final
 fresh composition/close/retro not achieved; no default or next-arc action.
+
+Supported integration update2026-11-30: root fast-forwarded/pushed exact accepted
+be317 with closefedc580; actual CI46451026015 at be317 ALL6 SUCCESS
+(OTP27/28/29, Dialyzer28, Rust/differential):
+https://github.com/lfe/fmt/actions/runs/46451026015 . No ready source work
+remains absent Operator03/07/06 inputs; arc07 final gates remain open.

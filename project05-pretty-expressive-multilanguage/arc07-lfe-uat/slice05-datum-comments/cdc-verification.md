@@ -201,3 +201,16 @@ class files. Shared existing arc/artifacts/uat-preview.md is revalidated only,
 not a new example/fixture or inferred Operator verdict. Temporary data derives
 from canonical records; no new receipt/harness artifact. CDC retrospective is
 [cdc-retrospective.md](./cdc-retrospective.md).
+
+## Actual supported integration result — 2026-11-30
+
+Root fast-forwarded protected release/0.5.x to exact accepted
+be317ca526d53316c9709030f03ae4d0598ad6d9 and atomically pushed it with planning
+fedc580051d6a7404c3a629b2345db291753ec96; remote refs were reread exactly.
+Root verified actual CI46451026015 at EXACT be317ca SUCCESS all6 jobs:
+OTP27/28/29 builds, OTP28 Dialyzer, Rust fmt/clippy/test and differential oracle.
+https://github.com/lfe/fmt/actions/runs/46451026015
+This is root-owned supported-matrix evidence, distinct from independent CDC
+local Review2/full/gen/cold/default proof and earlier rejected5a7. No local
+source/behavior change or rerun was needed for integration metadata. Personal
+Operator UAT, full03/07 decisions and fresh arc composition/close remain OPEN.

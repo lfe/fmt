@@ -2,8 +2,8 @@
 
 Plan v1.19, opened2026-11-30. ACTIVE, not closed.01/02/common04 and bounded
 datum05 independently closed locally; accepted task sourcebe317ca clean,
-planning/source ownership CDC, root integration/new matrix pending. Protected
-root releaseecf remains clean/pushed with actual all6 greenCI46429798948.
+planning/source ownership CDC, no new native work. Protected root releasebe317
+is integrated/pushed, actual all6 greenCI46451026015.
 Project05 v1.20 retains this whole arc in the same Autonomous configuration.
 Full03/07 policy decisions and06 personal preferences/UAT remain unanswered;
 fresh independent arc composition and final close/retro remain OPEN.
@@ -56,7 +56,7 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | 02 source-encoding | Supported nonASCII binary/symbol/funref normalization preserves both readable modes; Unicode-character error explicit | Exact leaf spelling/physical spans/shared audit; AF-10 partial |
 | 03 encoding-boundaries | Approved source-region or encoding-mode policy handles Unicode-character lexical coupling | Explicit Operator decision; actual #\\éx differs in token population across reader modes; AF-10 remaining |
 | 04 binary-constructors | accepted-local ecf: standard literal bridge/tails/size-only docs plus portable test assertions | Review4/pass4 accepted; src identical fa8, root46429798948 all6 success; full07 held |
-| 05 datum-comments | CLOSED LOCAL ACCEPTbe317ca,6/6rows; actual public #; raw/ordinary/owners/terminal/live/repeat | independent canonical27+P01/default/native/full/gen/cold; root integration/new matrix pending; original native rejection explicit |
+| 05 datum-comments | CLOSED LOCAL ACCEPTbe317ca,6/6rows; actual public #; raw/ordinary/owners/terminal/live/repeat | independent canonical27+P01/default/native/full/gen/cold; root integrated be317/CI46451026015 all6 success; original native rejection explicit |
 | 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
 | 07 constructor-evaluation | Resolve full AF8 evaluation/unsupported contract and compose with standard literal04 | Explicit Operator choice still held; standard common04 does not adopt a narrowed final contract |
 
@@ -410,7 +410,16 @@ owns full computed constructor/evaluation boundary;06 owns actual preferences/
 expected outputs and personal UAT verdict. Current preview3 is validated at be
 but is candidate output, not approval. Arc08 explicit provider selection must
 precede final real-provider UAT; no provider/default/next-arc mutation authorized
-by this run. Root may integrate accepted be and monitor actual new matrix while
+by this run. Root integrated accepted be; actual matrix46451026015 is all6 green while
 these decisions wait. Do not narrow AF8/AF10, invent a style verdict or commission
 a fresh final gate pretending unfinished children compose. Final AU7/8, fresh
 selected-CDC composition and CDC arc retrospective stay outstanding.
+
+## Final supported baseline / ready endpoint — 2026-11-30
+
+Actual sourcebe317 integrated/pushed with closefedc580, CI46451026015 at exact
+be317 ALL6 SUCCESS, verified by root:
+https://github.com/lfe/fmt/actions/runs/46451026015 . Source05 needs no further
+source/native work. No remaining READY slice without missing03/07 policy and06
+preference/verdict inputs. Arc AU7/8 and final fresh composition/retrospective
+remain open; this update changes no scope/model/default/provider authority.

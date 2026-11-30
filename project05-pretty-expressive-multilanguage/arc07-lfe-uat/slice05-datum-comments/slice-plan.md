@@ -2,11 +2,11 @@
 
 Plan v1.3,2026-11-30; CLOSED locally, independent Review2 ACCEPT
 be317ca526d53316c9709030f03ae4d0598ad6d9; all6rowsdone. Clean source/index/
-build CDC-owned; root integration/new matrix pending. Same selected built-in
+build CDC-owned/held; root integrated be317, actualCI46451026015 all6 SUCCESS. Same selected built-in
 Codex CDC6.1-sol/high, CC6-luna/high and whole-arc endpoint. Two executed
 sourcepasses/one refinement of cap5; initial/pre-edit01/corrective02 preserved.
 Historical5a7 Review1 rejection and prior native subproofs stay in records.
-Accepted baselineecf remains root release until host FF; source05 acceptance is
+Historical baselineecf was replaced by root FF to accepted be317; source05 acceptance is
 local and does not infer Operator UAT, fullAF8/AF10 or default/provider approval.
 
 ## Outcome and boundary
@@ -423,3 +423,16 @@ requires constructor-evaluation contract answer,06 needs concrete preference/
 expected-output and personal verdict. Arc08 provider selection is still required
 before final real-provider UAT sign-off and not authorized here. No new06prompt,
 fresh final arc gate or arc close is invented while these gates remain open.
+
+## Actual supported integration result — 2026-11-30
+
+Root fast-forwarded protected release/0.5.x to exact accepted
+be317ca526d53316c9709030f03ae4d0598ad6d9 and atomically pushed it with planning
+fedc580051d6a7404c3a629b2345db291753ec96; remote refs were reread exactly.
+Root verified actual CI46451026015 at EXACT be317ca SUCCESS all6 jobs:
+OTP27/28/29 builds, OTP28 Dialyzer, Rust fmt/clippy/test and differential oracle.
+https://github.com/lfe/fmt/actions/runs/46451026015
+This is root-owned supported-matrix evidence, distinct from independent CDC
+local Review2/full/gen/cold/default proof and earlier rejected5a7. No local
+source/behavior change or rerun was needed for integration metadata. Personal
+Operator UAT, full03/07 decisions and fresh arc composition/close remain OPEN.

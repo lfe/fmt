@@ -3,7 +3,7 @@
 Opened/issued2026-11-30 at accepted source ecf7025, production-equivalent fa8.
 All27 author queries complete. Initial cc-prompt.md preserved; iteration02 CLOSED at be317 after Review1 REJECT5a7, sourcepass2/refinement1/cap5;
 source/index/build returned to CDC. CDC planning/index/
-independent acceptance; all6 rows independently DONE at accepted local be317ca; root integration/matrix pending.
+independent acceptance; all6 rows independently DONE at accepted local be317ca; root integrated/pushed be317; actualCI46451026015 all6 SUCCESS.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -288,5 +288,9 @@ Independent Review2 ACCEPTbe317ca, all6 opening rows →6done,0deferred/0no-op.
 Two executed sourcepasses/one executed refinement; initial+pre-edit01+corrective02
 preserved, no reset. Nativeoriginal #; still rejected; explicit live syntax
 projection/ordinary capture are independent evidence. All code repairs CC-owned.
-See current cdc-verification/closing-report/cdc-retrospective. Root integration/
-new supported matrix pending; final arc/personal UAT NOT closed.
+See current cdc-verification/closing-report/cdc-retrospective. Root integrated/pushed be317; actual new supported
+matrix46451026015 all6 success; final arc/personal UAT NOT closed.
+
+Root integration evidence2026-11-30: accepted be317/fedc580 atomically pushed;
+actual exact-sourceCI46451026015 ALL6 SUCCESS. This closes the pending supported
+matrix fact, not Operator/remaining-policy/final-arc gates.
