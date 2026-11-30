@@ -1,8 +1,9 @@
 # Slice02 — source encoding preservation
 
-Plan v1.2,2026-11-30; current assignment cc-prompt-iteration01.md, source pass2/
-refinement1 of cap5. Clean candidate5fc6760fca658df0efc1c627e197e0d810cd521c
-is independently rejected in cdc-verification.md Review1. Initial baseline was
+Plan v1.3,2026-11-30; current assignment cc-prompt-iteration02.md, source pass3/
+refinement2 of cap5. Clean candidate8763442b519c6e4e6e92141e51b1fdccf7abfb1e
+is independently rejected for residual actual-output test proof in Review2;
+initial candidate5fc6760 rejection is preserved in Review1. Initial baseline was
 730fbb2e9bd8b8c2d6c85ed791b1bc7d5b985ba3, clean codex/lfmt-arc07-uat.
 Parent arc07 v1.4. Root integrated exact slice01 and actual Linux CI
 46379966588 passes all6 jobs. This is the first reader increment, repairing the supported leaf-normalization
@@ -243,6 +244,16 @@ left to CC. This does not close AF-10 or select the pending slice03 policy.
   is the first corrective assignment, source pass2/refinement1; its explicit
   tool handoff transfers source/index/build to selected CC. CDC retains planning
   index/status ownership; named Intake/dated return may be CC-authored.
+-2026-11-30: iteration01/pass2 returned clean8763442. CDC Review2 confirms
+  actual numeric ownership repair, six retained Unicode fixtures, real file
+  rejection/owned helper removal and filtered copying; independently focused250
+  and actual public Unicode/repeat controls pass. New bare-emoji test still
+  calls Source twice and omits Unicode read of Output. Current iteration02 is
+  source pass3/refinement2, restricted to that one test path; no production
+  change. Guarded physical-span helper matches actual scanner population;
+  independent quote/backquote physicalLF controls confirm no wrapper failure.
+  No new style/source policy or relaxed oracle, cap unchanged. Prior prompt and
+  rejected876 doer return remain preserved; named ownership handoff unchanged.
 
 ## Corrective author readiness / dated change
 
@@ -258,6 +269,16 @@ and helpers exist on5fc; no unresolved consequential choice remains for this
 correction. All six original ledger criteria and five-pass cap remain; AF10
 policy/slice03 and other Operator gates do not change. This is ready to issue,
 not independent acceptance or an extension of scope.
+
+2026-11-30 v1.3: CDC directly inspected876 two-file delta and new bare-emoji
+calls; personally executed actual public Output Unicode-read and Output repeat,
+as well as decimal/radix10/9 ownership and quote/backquote physicalLF controls.
+All actual product checks pass; missing retained test proof is precise. Review2
+and iteration02 are source-grounded and ready, one allowed test path, exact
+existing consumer/expected results, no unresolved architecture. Relevant TE-02
+and testing consumed-path evidence require actual Output rather than duplicate
+Source calls. Source-equivalent guarded span behavior is documented, not an
+invented remaining product bug. All original gates/scope/cap remain unchanged.
 
 No durable supporting artifact expected. Product tests and canonical plan/
 ledger/detailed return/verification/retrospective own replay/evidence; no extra

@@ -113,3 +113,56 @@ Corrective iteration01 is source pass2/refinement1 within original cap5.
 Preserve5fc, issued initial prompt, doer claims and this rejected evidence.
 Full AF10/AU2, #\\Unicode policy/slice03, AF8/#;/Operator UAT remain open.
 
+## Review2 — CHANGES REQUIRED, 2026-11-30
+
+Candidate8763442b519c6e4e6e92141e51b1fdccf7abfb1e, corrective iteration01,
+source pass2/refinement1. Clean explicit CST+encoding-test delta and both trailers
+reviewed after exclusive source/index/build handoff. CDC made no source repair.
+Initial5fc rejection remains distinct and preserved above. All six rows open.
+
+R1 functional regression is repaired: independent actual public/CST decimal10,
+radix#d10 and numeric9 now have exact trailing owners, no sibling lead, and the
+authored same-line outputs. The complete physical End/Start guard prevents
+decoded10 alone from triggering subtraction. Existing physical-LF control passes.
+R4 copy-after-filter is correctly repaired. R3 exact six retained inputs,
+raw escape/owner assertions and real shared verifier now cover the prescribed
+positive matrix; the new output expectations agree with the independently
+queried5fc controls and original lexeme/placement contract, not a relaxed golden.
+Unsafe write_temp is removed and the actual compiler_file_reader rejection is
+asserted with the exact native reason, three-negative-row denominator retained.
+
+Residual R2a (proof gap): bare_emoji_is_a_separate_utf8_public_control_test calls
+public_format(Source) twice. It never passes first Output to the second call,
+and never reads actual public Output in Unicode mode. Original file-rejected
+audit row correctly skips formatting, so that shared row cannot supply these
+missing assertions. Fix by binding actual first Output, asserting original
+emoji+LF, asserting lfe_io:read_string(unicode:characters_to_list(Output,utf8))
+equals {ok,['😀']}, and passing Output into actual second public formatting,
+asserting equal bytes. No new helper/harness or production bug is alleged.
+CDC independently executed those exact actual-output checks at876: Unicode
+reader returns {ok,['😀']}, second bytes equal. Retain them in the product test.
+
+R1 restriction disposition (not an acceptance blocker): trailing_line still
+restricts its first clause to number10, but complete physical End/Start guard
+now distinguishes occupied line. On the inspected scanner token population,
+only the physical-LF character token can end on a later line at column1;
+string/quoted-symbol delimiters advance beyond column1, and aggregate/prefix
+tokens are separate triples. Thus this is equivalent occupied-line behavior
+for actual current grammar. Independent quote/backquote-wrapped physical-LF
+controls both pass real shared verification: prefix tokens end on their own
+line, child number10 has End{2,1}, wrapper/child trail[], following Unicode
+binary owns next-line comment. No wrapper failure or production repair needed.
+Keep876 production bytes; do not invent a new refactor/gate for redundant
+pattern syntax. Original lexical-span/owner criterion and oracles are intact.
+
+Independently reproduced focused command from Review1 with same seven modules:
+exit0,250 tests, session24267 awaited, log
+/private/tmp/fmt-arc07-s02-cdc-focused-review2.log. Actual R1 and emoji-output
+query exit0, crash ...cdc-witness-review2.crash. Fresh explicit task cache and
+source-owned outputs, serial stable inputs. Prefix query exit0, crash
+...cdc-prefix-review2.crash; both rows ready/verified true/errors[]. Production scanner/frontend, shared
+auditor and initial native evidence were reviewed as unchanged; final required
+fresh candidate checks remain pending. CC attests CT287/EUnit579, cold35/35,
+Proper8x100/production-only; those are not independent final acceptance.
+Next assignment iteration02 is test-only source pass3/refinement2, cap5 unchanged.
+

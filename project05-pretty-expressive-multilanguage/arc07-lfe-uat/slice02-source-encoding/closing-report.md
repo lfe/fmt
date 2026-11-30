@@ -204,3 +204,121 @@ reserves that composition gate for a fresh arc context.
 No source/build/check changes occurred after stable handoff. No remote
 integration, push, merge, publication, provider/default change, UAT verdict,
 Unicode-character support decision, or independent acceptance is claimed.
+
+## Corrective iteration01 doer return — source pass2/refinement1, 2026-11-30
+
+The original pass1 report and its rejected source5fc return above remain intact.
+Corrective iteration01 was executed under the same cap5, selected built-in
+Codex gpt-6-luna/high, starting from clean5fc6760. CDC explicitly transferred
+exclusive source/index/build ownership. Only two of the original seven allowed
+paths changed: `src/lfmt_pe_lfe_cst.erl` and
+`test/lfmt_pe_lfe_encoding_tests.erl`; no scanner, frontend, fidelity, README,
+fixture, sample, or dependency input changed. The final exact tested commit is
+`8763442b519c6e4e6e92141e51b1fdccf7abfb1e`, with both required trailers, and
+the source worktree was clean. CC returned source/index/build ownership to CDC
+after the commit. This remains a doer proposal pending CDC's independent review
+and ledger statuses.
+
+### R1–R4 repair and evidence
+
+R1 now derives a token's last occupied line from its start and exclusive end.
+An end `{EndLine,1}` is moved to `EndLine-1` only when it is physically after
+the start line; ordinary decimal `10` and radix `#d10` no longer masquerade as
+LF tokens. New direct CST assertions require the same-line comment to trail
+each numeric ten and leave sibling `x` without leading trivia. Public output
+is exactly `(f 10 ; ten\n   x)\n` or `(f 10 ; based-ten\n   x)\n`. A numeric9 control remains trailing. The existing physical-LF character
+span `{2,1}` and following-binary leading-comment control still passes. This
+is the lexical ownership contract, not a change in comment style.
+
+R2 removes `write_temp/1` and its second `parse_file/1` call on an error tuple.
+The bare emoji test now consumes the real `audit_source/1` row and checks
+`ready=false`, `format_ok=false`, `verified=false`, UTF-8 reader `{ok,['😀']}`,
+and the compiler-file `lfe_reader_error` at
+`{1,lfe_parse,{illegal,'\\237'}}`. Two independent public calls each return
+the original emoji plus LF. The three unsupported Unicode-character cases now
+assert row count3 before zipping with exact public tagged errors. The audit row
+is explicitly recorded as file/preparation rejection; it is not represented as
+a public PE invocation.
+
+R3 retains the exact six Review1 byte fixtures in the encoding module and
+consumes all six through the shared actual formatter/verifier. It asserts
+denominator6, every row ready/formatted/verified with no errors, and the exact
+six formatted output binaries. Additional CST assertions retain the original
+UTF-8 string spelling with escaped quote/backslash and the nonASCII quoted
+symbol spelling containing an escaped physical LF; their actual trailing
+comment positions/owners and following sibling ownership are checked. The
+six-fixture outputs and all owner/reader/comment/repeat comparisons passed.
+R4 now tests the temporary token `binary:part` view for nonASCII before
+`binary:copy`, so only retained source spellings are copied into CST metadata.
+
+### Corrective intake and diagnostics
+
+The full iteration01 prompt, planv1.2, Review1 and retained required read
+extents are listed in the new corrective ledger Intake. The 5fc source tree
+was clean and no source edit/build preceded the pre-edit product queries. The
+corrected temporary diagnostic module queried decimal10, `#d10`, numeric9,
+physical-LF ownership, the bare emoji row/public control, and all six exact
+Review1 inputs; exit0. It confirmed the rejected R1 output and reader stage
+before repair, plus six shared-audit positives. The first `erl -eval` failed
+during VM boot from quoting; the initial task-owned temporary module failed
+`erlc` on a missing binary terminator before starting a VM. Neither reached the
+product code. A later production-only `erl -eval` also failed before product
+calls because `Binary=<<...>>` tokenized incorrectly; adding whitespace around
+the assignment fixed it. The first local commit attempt failed at the sandbox's
+read-only worktree Git metadata boundary; the authorized explicit two-path
+commit succeeded with elevated filesystem access. These failed transports are
+retained as chronology, not passes. The temporary diagnostic module lived
+under `/private/tmp`, outside the repository; no durable validator was added.
+
+### Corrective final checks on commit bytes
+
+Each relevant rebar/make/BEAM call used
+`REBAR_CACHE_DIR=/private/tmp/fmt-arc2-slice3-rebar-cache` and its own fresh
+absolute crash path. All builds/checks ran serially in the task checkout; no
+owner checkout/cache or dependency source was modified. The only formatter
+write was `rebar3 fmt -w test/lfmt_pe_lfe_encoding_tests.erl`; the existing CST
+module was not whole-file reformatted because of historical formatting drift.
+
+| Check | Corrective result |
+| --- | --- |
+| Focused encoding controls before broad gates | Exit0, 11 tests, 0 failures. |
+| Focused scan/CST/fidelity/width/comment/encoding plus registry | Exit0, 250 tests, 0 failures; registry still exercises Seed80/default79+one. |
+| Cold actual full input-first audit | Exit0, LFE2.2.2 at the task `_build`; 35 selected regular files, 830 compiler/file forms, 830 UTF-8 forms, 2,062 comments; read/prepared35/35, format35/35, verified35/35, failures[]. Exact selected basenames are unchanged from the inventory above; dependency bytes were not overwritten. |
+| `make check` | Exit0; xref and Dialyzer clean, CT287/287 and EUnit579/579. Session48570 was awaited to completion. |
+| `rebar3 as test proper --numtests 100` | Exit0; all8 properties passed100 cases each. |
+| Fresh production-only VM | Exit0 with only `_build/test/lib/lfmt/ebin` on the code path. `#\"é\"`, `|😀|` and `#'mód:fun/1` retained UTF-8 spelling; `#\\é` returned `{error,{unsupported_source_encoding,{unicode_character_literal,{1,1}}}}`. `lfe_io`, `lfe_lib`, `lfe_macro`, and `lfe_parse` remained `non_existing`. |
+| `git diff --check` and final pin | Exit0. Exact commit `8763442b519c6e4e6e92141e51b1fdccf7abfb1e`, two authorized paths, clean tree, both trailers. |
+
+### Corrective row proposals — not CDC statuses
+
+| ID | Current doer proposal | Evidence and boundary |
+| --- | --- | --- |
+| S02-1 | Proposed done | Physical lexical-end ownership now distinguishes ordinary/radix10 from LF; decimal10, radix10, numeric9 and physical-LF cases pass. Scanner API/positions and tagged Unicode-character boundary remain explicit. |
+| S02-2 | Proposed done | Exact nonASCII source leaves remain retained and copied only after nonASCII filtering; compound/ASCII nodes remain undefined; escaped string/symbol spelling and trivia roles pass. |
+| S02-3 | Proposed done within supported domain | Six exact positive fixtures pass the real shared audit; unsupported character negatives retain three rows and actual tagged public errors; bare emoji distinguishes UTF-8 public output from compiler-file rejection. Full AF-10/UAT remains open. |
+| S02-4 | Proposed done | Funref output/semantic core plus UTF-8 source spelling remain covered in the accepted implementation; corrective source path did not alter funref conversion. |
+| S02-5 | Proposed done | Corrective focused250, native CT287/EUnit579, xref/Dialyzer, Proper8×100, cold35/35 and production-only zero-runtime-LFE checks pass. |
+| S02-6 | Doer return complete; independent acceptance pending | Exact tested pin, changed paths, trailers, checks and evidence are recorded. CDC owns independent review and all final ledger statuses. |
+
+### Corrective bubble-up
+
+1. **Assigned capability:** The four Review1 regressions are repaired in the
+   scoped candidate, and supported Unicode source spelling continues through
+   the real public PE path. The six exact retained fixtures, current35-file
+   corpus and native/generated gates pass. CDC acceptance is pending.
+2. **Arc-plan discovery:** Decimal value10 cannot be used as a proxy for a
+   physical LF; exclusive source cursor plus token start is the relevant
+   evidence for ownership. Bare-emoji compiler-file rejection also remains
+   distinct from UTF-8-only public formatting. Unicode `#\\` acceptance policy
+   remains held for slice03; no policy decision was made here.
+3. **Silent-drop diff:** Only the allowed CST and encoding-test paths changed
+   in this correction. The R1 placement, R2 real error stages/denominator, R3
+   exact bytes/owners, and R4 retained-copy rule are all directly asserted.
+   No requested correction was dropped; AF-10/AU-2 and independent acceptance
+   remain open.
+
+Corrective artifacts are this appended report section, the appended ledger
+Intake, commit `8763442b519c6e4e6e92141e51b1fdccf7abfb1e`, and the already
+listed temporary diagnostic/crash outputs under `/private/tmp`. No new source
+receipt, durable harness or dependency corpus was created. There were no
+source/build/check changes after stable handoff.

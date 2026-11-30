@@ -1,8 +1,9 @@
 # Slice02 ledger — source encoding
 
 Opened2026-11-30, source730fbb2. CDC owns statuses. Pass1 returned5fc6760;
-independent Review1 CHANGES REQUIRED. Current corrective iteration01 is source
-pass2/refinement1 of cap5, beginning only at explicit selected-CC handoff.
+pass2 returned8763442; both reviews CHANGES REQUIRED with distinct findings.
+Current corrective iteration02 is test-only source pass3/refinement2 of cap5,
+beginning only at explicit selected-CC handoff. All original rows stay open.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -244,3 +245,68 @@ Current assignment cc-prompt-iteration01.md is source pass2/refinement1, cap5
 unchanged. CDC authored full bounded repair/readiness in planv1.2; no Operator
 policy/default/scope choice inferred. CC may append correction Intake and dated
 return; original5fc proposals/chronology remain, final statuses belong to CDC.
+
+### CC corrective Intake — iteration01, before corrective source edits
+
+Read the full committed corrective `cc-prompt-iteration01.md`, current
+`slice-plan.md` v1.2, ledger, and `cdc-verification.md` Review1. Retained the
+original `cc-prompt.md` unchanged implementation/check/ownership contract and
+the prior source/skill reads recorded above. Re-read the actual5fc CST trivia
+attachment clause and span helper, full encoding test module, fidelity
+`audit_source/1`, `prepare_readers/2`, `read_compiler_file/1`, `audit_row/1`,
+shared output verification and scratch ownership paths, plus `scan_with_ends`
+contract and physical-LF scanner tests. Source remained clean at
+`5fc6760fca658df0efc1c627e197e0d810cd521c`; no source edit or build preceded
+these queries. Exact mutation scope remains CST plus the encoding tests within
+the original seven-path allowlist; CST tests are read-only.
+
+Two diagnostic harness attempts failed before completing the requested product
+queries and are not counted as observations: the one-line `erl -eval` command
+failed during VM boot from shell/Erlang string quoting (exit1; dump
+`/private/tmp/arc07-s02-preedit-iteration01.crash`); the task-owned temporary
+module then failed `erlc` on one missing binary terminator (exit1, no VM
+started). The corrected temporary module
+`/private/tmp/arc07_s02_preedit_query.erl` compiled and ran against the pinned
+5fc test/production beams with explicit task cache and fresh absolute crash
+path, exit0. It did not modify source, dependency inputs or test artifacts.
+
+The successful pre-edit readback distinguishes lexical end from decoded token
+value. For `(f 10 ; ten\n x)` and `(f #d10 ; based-ten\n x)`, CST assigns the
+same-line comment to `x` as leading trivia, and public PE renders the comment
+on a new line. The numeric9 control correctly assigns its comment as trailing
+trivia. For physical-LF `#\\` in `(f #\\<LF> ; next\n #"é")`, scanner end is
+`{2,1}`, the char has no trailing comment, and the next binary owns `; next`
+as leading trivia. The existing expected public ownership is therefore
+supported by a real, externally distinguishable R1 control.
+
+The real bare-emoji shared row is `ready=false`, `format_ok=false`,
+`verified=false`; its UTF-8 reader is `{ok,['😀']}`, while the actual
+compiler-file reader and byte-proxy reader each report
+`{1,lfe_parse,{illegal,'\\237'}}` with their respective stages and
+`lfe_reader_error` property. This is a file/preparation rejection, not a claim
+that that audit row invoked public PE. A separate actual public call returns
+the original UTF-8 emoji followed by LF. The six exact Review1 fixture byte
+strings were queried together through the shared audit API; denominator6 and
+all six rows were ready/format_ok/verified=true with `errors=[]`. The exact
+inputs and per-row outputs are retained in the diagnostic module and its
+successful output; no witness bytes were normalized or omitted.
+
+All four Review1 corrections remain within source pass2/refinement1 of cap5:
+use start plus exclusive end for last occupied lexical line (R1); assert the
+consumed real compiler-file failure and separate public emoji bytes/repeat,
+remove `write_temp/1`, and assert the three-negative row count before `zip`
+(R2); add the six exact shared-audit positives and actual nonASCII source-text
+and ownership assertions (R3); filter temporary source spans before copying
+only retained nonASCII leaves (R4). No encoding policy, parser, public route,
+path allowlist, cap or gate change was inferred.
+
+### CDC Review2 / iteration02 issue — 2026-11-30
+
+Independent focused250 and actual numeric-owner/public-output checks pass876.
+Actual bare-emoji Output Unicode interpretation and Output repeat also pass,
+but the new test repeats Source twice instead of consuming Output. Review2
+CHANGES REQUIRED preserves this residual proof gap separately from repaired
+5fc failures. Guarded physical-end helper is functionally valid on inspected
+scanner population; actual quote/backquote physicalLF controls pass, so no
+production refactor is requested. Iteration02/pass3/refinement2 is one test path
+only, existing cap5 and all six criteria unchanged. Full AF10/UAT remain open.

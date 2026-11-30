@@ -189,3 +189,45 @@ These are source-grounded preparation notes, not a ready prompt or accepted
 grammar. Concrete finite queries wait for exclusive build handoff; no CDC VM
 or build overlaps selected CC's current slice02 pass. New05 open set will pin
 accepted source, settle interactions and complete author readiness before issue.
+
+Source-grounded representation candidate to assess at that handoff: collapse
+each nonoverlapping discarded region into an explicitly typed synthetic trivia
+item before existing attach_trivia, preserving start/full exclusive end and raw
+bytes. Existing opener/prefix/dot/close/EOF attachment already routes trivia
+through the seven slots without adding semantic Children. Extend typed trivia
+and document emission deliberately; do not pretend datum syntax is an ordinary
+line/block comment. comments/1 must still expose original actual line/block
+comments, including discarded interiors, once; syntax identity/owner projection
+must separately retain its #; marker and raw region. Existing hard-break
+production/consumption through comments_doc, prefix_annotated, form_trailing
+and annotated_brackets needs discriminating real-output proof, not blind reuse.
+This candidate avoids threading unrelated semantic adapters with extra children;
+it remains undispatched until exact nested grammar/span boundaries are settled.
+
+Finite pre-issue source/projection pairs (JSON decode gives exact bytes; expected
+projection is authored independently, not accepted merely because parser agrees):
+
+```json
+[
+  ["#;old", ""],
+  ["#;(old ; inner\n x) ( f   a )", "( f   a )"],
+  ["(f #;x y)", "(f y)"],
+  ["(f y #;x)", "(f y)"],
+  ["(#;x)", "()"],
+  ["(#;ignored defun f (x) (if 'true x x))", "(defun f (x) (if 'true x x))"],
+  ["(defun f #;(ignored) (x) (let (#;(unused 0) (y x)) y))", "(defun f (x) (let ((y x)) y))"],
+  ["' #;ignored (a)", "'(a)"],
+  ["#;#;one two three", "three"],
+  ["(a #;x . #;y b #;z)", "(a . b)"],
+  ["#; ; prefix\n(f #|inner|# x) ; trail\n(g)", "(g)"],
+  ["(f #;#\"é\" #\"λ\")", "(f #\"λ\")"]
+]
+```
+
+Nested pair assumes datum-comments are atmosphere while finding the next
+discarded/live datum: outer #; consumes through inner #;one and then two.
+Settle this explicit extension contract before issue; pinned2.2.2 cannot supply
+that semantic oracle. Exact marker/ordinary-comment counts, raw region endpoints
+including same-line trailing comments, next semantic anchor and public repeat
+are separate checks. Bare #;, (#;) and #;(a] are malformed controls. #; inside
+a string/block comment is not a datum marker; retain a lexical negative control.
