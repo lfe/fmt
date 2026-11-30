@@ -71,11 +71,14 @@ records suffice; no supporting artifact currently required.
    compare kind/text, not global positions; same-source capture keeps positions.
    Existing empty interior/pre_close owner equivalence retained. Raw lexical
    order checked separately from owner multisets. Default native census unaffected.
-7. Test all26 positives, lexical negatives, malformed errors and four same-
+7. Test all27 positives, lexical negatives, malformed errors and four same-
    verifier wrong-output controls from plan. Distinguish verifier-only injections
    from production acceptance. Row24 discarded error-call constructor never runs;
-   row25 noecho shows live layout changes while discarded internal spaces persist;
-   row26 quote/physical-LF end leaves outside comment on a. No broad Unicode or
+   row25 noecho asserts actual Output starts `<<"(f ">>` while exact discarded
+   `#;(ignored   x)` persists; Output=/=Source alone is insufficient;
+   row26 quote/physical-LF end leaves outside comment on a; row27 trailing
+   block/block/multiline cutoff leaves next-line comment outside, with all
+   discarded prefix kinds. No broad Unicode or
    arbitrary malformed constructor grammar expansion. README names exact support
    and pinned reader boundary without universal valid-LFE claims.
 
@@ -110,9 +113,9 @@ Required reading and CC intake; project-management guides/README.md and iteratio
 contracts. Retain reliably available unchanged extents, reload missing material;
 no hashes/summaries as semantic reading. Recover truncation in bounded chunks.
 
-Required-data before edits: query exact26 source/live strings from plan JSON,
+Required-data before edits: query exact27 source/live strings from plan JSON,
 actual original native UTF8/file responses and public baseline bytes/errors,
-projected authored Live actual native ASTs in both modes; record denominator26,
+projected authored Live actual native ASTs in both modes; record denominator27,
 all failures and no native/compiler claim for #; originals. Inspect ALL results.
 No need replay CDC baseline solely for receipt; execute current issued baseline
 as intake once. Read the separate authored raw/owner annotation meaning fully.
@@ -127,7 +130,7 @@ preflight permits implementation without another permission pause.
 ## Gates, commit and return
 
 All checks from sibling Verification and close apply to final post-format bytes:
-focused26+negative controls, frozen registry/default preservation, make check,
+focused27+negative controls, frozen registry/default preservation, make check,
 explicit generated Proper100, cold native corpus with complete original counts,
 production-only no-LFE terminal/nested/live controls and errors. Actual public
 acceptance always real lfmt engine PE/language LFE; no safe_format genericization.

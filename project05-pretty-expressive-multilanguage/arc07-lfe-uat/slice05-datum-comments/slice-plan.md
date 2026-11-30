@@ -1,9 +1,9 @@
 # Slice05 — datum-comment syntax fidelity
 
-DRAFT v0.1, 2026-11-30; NOT ISSUED, no source assignment or pass consumed.
+DRAFT v0.2, 2026-11-30; NOT ISSUED, no source assignment or pass consumed.
 Prepared read-only against immutable46dc120 while selected CC owns04 source.
 Revalidate all relevant helpers against independently accepted04 before issue;
-remaining fourteen source/projection controls below require actual finite native/
+remaining fifteen source/projection controls below require actual finite native/
 public queries at exclusive handoff. First twelve have recorded46dc observations
 in parent AF9 preparation. No readiness/acceptance claim is made by this draft.
 
@@ -142,9 +142,9 @@ outputs verifier-only. Native-input/default-output #; rejection controls survive
 
 ## Finite positive source/live projection data
 
-JSON is exact UTF8 source; author IDs are 01..26 in array order. These are syntax
+JSON is exact UTF8 source; author IDs are 01..27 in array order. These are syntax
 controls, not original native/compiler successes. First12 were actually queried
-at46dc; later14 are draft and must be checked before author-ready dispatch.
+at46dc; later15 are draft and must be checked before author-ready dispatch.
 
 ```json
 [
@@ -173,7 +173,8 @@ at46dc; later14 are draft and must be checked before author-ready dispatch.
   ["(try (f) #;(catch ignored) (case #;(no) (x x)) (after #;(dead) (g)))","(try (f) (case (x x)) (after (g)))"],
   ["#;#B(((call 'erlang 'error 'must_not_run) (size 8))) (live)","(live)"],
   ["( f   #;(ignored   x)   a )","(f a)"],
-  ["(f #;'#\\\n ; outside\n a)","(f ; outside\n a)"]
+  ["(f #;'#\\\n ; outside\n a)","(f ; outside\n a)"],
+  ["(f #;`('a ,x ,@y) #| one |# #| two\n line |# ; outside\n z)","(f ; outside\n z)"]
 ]
 ```
 
@@ -183,8 +184,12 @@ controls #;, (#;), #;(a] must return explicit errors. Unicode-character scanner
 boundary is retained, not silently bypassed inside discarded syntax. For row24,
 no error call/evaluated binary constructor is invoked. Row25 must visibly format
 live `( f   ...   a )` to normal `(f ... a)` while preserving the discarded
-region's internal multiple spaces; whole-source echo fails this discriminator.
-Row26 separates a quoted physical-LF character's end from next-line outside
+region's internal multiple spaces: assert actual Output begins `<<"(f ">>` and
+contains exact `#;(ignored   x)`. Output=/=Source alone is insufficient because
+an unchanged source plus final newline would pass it. Whole-source echo fails
+the concrete opener/head assertion.
+Row27 supplies the existing trailing-block/multiline-cutoff and discarded-prefix
+requirements in one control; it adds no reader surface. Row26 separates a quoted physical-LF character's end from next-line outside
 comment ownership. Native projected read of row26, not original, is meaningful.
 
 ## Authored raw boundaries and normalized owner witnesses
@@ -197,6 +202,9 @@ Require these original-source boundaries/owners before comparing output owners.
 All regions are ordered and disjoint. Nested row09 has2 markers/1 region;
 ordinary comments inside rows02/11/14/20 are respectively1/3/1/1; row26's
 one line comment is OUTSIDE its region and belongs to live a [1,2] leading.
+Row27 additionally covers discarded backquote/quote/comma/comma-at and trailing
+block/block chain with a multiline final block: its next-line outside comment
+is excluded by the fixed operand-line cutoff and leads z [1,2].
 The tuple/map/binary empty-role normalization is the existing audit equivalence.
 
 ```json
@@ -226,7 +234,8 @@ The tuple/map/binary empty-role normalization is the existing audit equivalence.
   {"id":23,"regions":[{"raw":"#;(catch ignored)","start":[1,10],"exclusive_end":[1,27],"path":[1,2],"role":"trailing"},{"raw":"#;(no)","start":[1,34],"exclusive_end":[1,40],"path":[1,3,1],"role":"trailing"},{"raw":"#;(dead)","start":[1,55],"exclusive_end":[1,63],"path":[1,4,1],"role":"trailing"}]},
   {"id":24,"regions":[{"raw":"#;#B(((call 'erlang 'error 'must_not_run) (size 8)))","start":[1,1],"exclusive_end":[1,53],"path":[1],"role":"leading"}]},
   {"id":25,"regions":[{"raw":"#;(ignored   x)","start":[1,7],"exclusive_end":[1,22],"path":[1,1],"role":"trailing"}]},
-  {"id":26,"regions":[{"raw":"#;'#\\\n","start":[1,4],"exclusive_end":[2,1],"path":[1,1],"role":"trailing"}]}
+  {"id":26,"regions":[{"raw":"#;'#\\\n","start":[1,4],"exclusive_end":[2,1],"path":[1,1],"role":"trailing"}]},
+  {"id":27,"regions":[{"raw":"#;`('a ,x ,@y) #| one |# #| two\n line |#","start":[1,4],"exclusive_end":[2,9],"path":[1,1],"role":"trailing"}]}
 ]
 ```
 
@@ -271,6 +280,12 @@ under installed erlang-guidelines/guides; exact manifest follows at actual issue
 | engineering-methods prompt authoring5 | Authored raw/owner/live oracles plus same-verifier loss/reownership injections distinguish old lossy parser from correct delivery |
 
 ## Author readiness and version history
+
+v0.2 draft: freeze27 source/live/raw/owner controls, including one combined
+discarded-prefix/trailing-block-chain cutoff witness; add concrete row25 opener
+assertion rejecting source echo plus newline. No further dataset changes absent
+an actual failure/new interaction. Remaining15 finite baseline queries and
+accepted04 revalidation still pending. No source assignment or pass consumed.
 
 v0.1 draft: source46dc ordinary comments/CST attach, legacy lossy #; branch,
 frontend literal/comment separators, public render_forms and actual fidelity

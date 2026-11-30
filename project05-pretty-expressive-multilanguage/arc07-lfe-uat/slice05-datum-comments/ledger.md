@@ -15,4 +15,4 @@ No source assignment/pass, all statuses CDC-owned/open.
 ## Author readiness / Intake
 
 Draft only. Initial12 baseline observations are parent arc AF9 preparation;
-remaining14 and accepted04 source interactions pending. No CC assignment.
+remaining15 and accepted04 source interactions pending. No CC assignment.

@@ -1,6 +1,6 @@
 # Arc07 — LFE reader correctness and Operator UAT
 
-Plan v1.10, opened2026-11-30. Status active; slice01 and supported source-
+Plan v1.11, opened2026-11-30. Status active; slice01 and supported source-
 encoding02 independently closed. Current clean source46dc120, same895 tested
 tree after authorized local metadata-only credit repair. Project05 v1.14
 records this complete arc in the same Autonomous Mode. Supported02 is now
@@ -108,6 +108,12 @@ No old arc2 acceptance/history is rewritten, and previous local28 results do
 not stand for the failed Linux matrix. First author readiness is in slice01.
 
 ## Version history
+
+- v1.11,2026-11-30: freeze draft05 at27 source/live/raw/owner controls; one
+  combined existing-prefix/trailing-block-chain cutoff witness closes a concrete
+  oracle gap, and noecho uses actual canonical opener rather than byte inequality.
+  Draft remains undispatched, accepted04/remainder15 queries pending; source04
+  execution retains priority and ownership unchanged.
 
 - v1.10,2026-11-30: draft05 canonical plan/ledger/prompt while CC owns04;
   typed nonsemantic discarded-region trivia,26 independently authored live/
