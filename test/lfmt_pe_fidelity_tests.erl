@@ -669,7 +669,7 @@ with_scratch_dir(Fun) ->
 create_scratch_dir(0) ->
     {error, scratch_collision_limit};
 create_scratch_dir(Attempts) ->
-    Temp = os:getenv("TMPDIR", "/private/tmp"),
+    Temp = os:getenv("TMPDIR", "/tmp"),
     Unique =
         integer_to_list(erlang:unique_integer([positive, monotonic])) ++ "-" ++
             integer_to_list(erlang:system_time(nanosecond)),
