@@ -327,3 +327,9 @@ through the existing real public audit route. Pinned LFE2.2.2 rejects originals;
 projected live meanings in both modes are separate evidence. Same selected models,
 source pass1/cap5 and whole-arc authority. Root actual correctedCI46429798948
 is queued; fullAF8/AF10/personal UAT/provider/default gates remain open.
+
+Integration evidence update2026-11-30: root verified accepted ecf7025 actual
+CI46429798948 ALL6 SUCCESS (OTP27/28/29, Dialyzer28, Rust/differential), after
+exact source+planning atomic push. The prior fa8/29 compilation failure remains
+preserved. Source05 issue43bac89 continues, same contract and selected roles;
+no remaining Operator/provider/default gate is inferred accepted.

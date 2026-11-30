@@ -90,3 +90,8 @@ assumption. Initial broad OS listing was unnecessarily noisy/truncated; bounded
 task-process/cwd output then established the required current quiescence. Prefer
 that bounded inventory directly. Actual new matrix remains pending, so this
 local improvement is not yet supported-OTP proof. No causal/model conclusion.
+
+Subsequent root evidence: exact corrective ecf run46429798948 is all6jobs green,
+including OTP29. This resolves the observed compatibility integration failure;
+prior fa8 failure and local-versus-supported evidence remain separate. Portable
+EUnit error assertions were sufficient here; no wider model/method claim follows.

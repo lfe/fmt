@@ -293,3 +293,15 @@ five jobs passed. Root alone integrates exact accepted ecf and monitors a fresh
 matrix. Source05 author27/UAT3 production evidence at fa8 applies by exact src
 equivalence; no receipt-only rerun. FullAF8/AF10, personal UAT and fresh final
 arc composition stay open with their named owners.
+
+## Actual supported integration result — 2026-11-30
+
+Root integrated exact accepted ecf7025 and atomically pushed planninga9deeb4;
+remote refs were reread exactly and owner checkout remained clean. Root then
+verified actual run46429798948 at exact ecf7025 completed SUCCESS, all6 jobs:
+OTP27/28/29 builds, OTP28 Dialyzer, Rust oracle and differential oracle.
+https://github.com/lfe/fmt/actions/runs/46429798948
+This is root-owned external supported-matrix evidence, distinct from CDC local
+Review4 focused143/0 and the retained failed fa8 run46427345983. The latter
+failed29 test compilation before properties; it is not retroactively green.
+No new local full production rerun or default/provider/publication claim.

@@ -3,7 +3,7 @@
 Plan v1.17, opened2026-11-30. Status active; slice01 and supported source-
 encoding02 and common literal04 independently closed. Current clean accepted
 sourceecf7025 fixes two test assertions only; root integrated/pushed it and
-planninga9deeb4. Actual new rootCI46429798948 queued; source05 issued next. Supported02 source46dc120 remains its accepted history. Project05 v1.18
+planninga9deeb4. Actual rootCI46429798948 now ALL6 SUCCESS; source05 issued. Supported02 source46dc120 remains its accepted history. Project05 v1.18
 records this complete arc in the same Autonomous Mode. Supported02 is now
 integrated/pushed by root; actual46dc CI46396270005 passes all6 jobs.
 
@@ -36,7 +36,7 @@ Planning worktree .worktrees/planning, branch planning, clean intake
 79cf3c9b50878a22178ed4a7ccbb48cad1feeb55. Original protected owner release47e
 was pushed at intake; current root-owned releaseecf is clean/pushed; priorCI46427345983
 passes five jobs but fails OTP29 test compilation. Corrective ecf integrated;
-actual newCI46429798948 queued, root monitoring. Do not edit/build there. CDC owns both task worktrees until explicit CC
+actual newCI46429798948 ALL6 SUCCESS, exact ecf checked by root. Do not edit/build there. CDC owns both task worktrees until explicit CC
 source handoff; only named Intake/dated close writes may coexist in planning.
 No concurrent builds/acceptance on mutable input. Every source/planning commit
 must carry both exact Co-authored-by trailers in current AGENTS.md.
@@ -54,7 +54,7 @@ owner outputs or cleanup of unknown artifacts. Local commits do not trigger CI.
 | 01 portable-test-scratch | Three existing test helpers run with TMPDIR unset on supported Unix CI; no production change | Newly observed release CI prerequisite; exact change and native independent acceptance before root's bounded integration |
 | 02 source-encoding | Supported nonASCII binary/symbol/funref normalization preserves both readable modes; Unicode-character error explicit | Exact leaf spelling/physical spans/shared audit; AF-10 partial |
 | 03 encoding-boundaries | Approved source-region or encoding-mode policy handles Unicode-character lexical coupling | Explicit Operator decision; actual #\\éx differs in token population across reader modes; AF-10 remaining |
-| 04 binary-constructors | accepted-local ecf: standard literal bridge/tails/size-only docs plus portable test assertions | Review4/pass4 accepted; src identical fa8, new root matrix pending; full07 held |
+| 04 binary-constructors | accepted-local ecf: standard literal bridge/tails/size-only docs plus portable test assertions | Review4/pass4 accepted; src identical fa8, root46429798948 all6 success; full07 held |
 | 05 datum-comments | ISSUED sourceecf, initial pass1/cap5: preserve #; discarded syntax/comments/terminal/repeat | frozen27 authored raw/owner/live controls, explicit syntax-domain shared verifier; pinned2.2.2 reader rejects originals |
 | 06 operator-conventions | Durable actual input/expected-output examples, public replay and Operator verdict | Concrete examples/verdict pending; source/provider comparative selection is staged in arc08 before final UAT sign-off |
 | 07 constructor-evaluation | Resolve full AF8 evaluation/unsupported contract and compose with standard literal04 | Explicit Operator choice still held; standard common04 does not adopt a narrowed final contract |
@@ -352,3 +352,13 @@ live projections readable27/27 in each; current public succeeds18/27 by dropping
 syntax, errors9/27; known inner/trailing comment loss retained in author log.
 No new rows or runtime#; acceptance claim. Source05 remains undispatched pending
 bounded04 compatibility prerequisite; actual source owner CDC until handoff.
+
+## Supported integration update — 2026-11-30
+
+Root verified exact ecf7025 run46429798948 SUCCESS all6jobs (OTP27/28/29,
+Dialyzer28, Rust, differential):
+https://github.com/lfe/fmt/actions/runs/46429798948 . Source05 issue43bac89
+followed clean accepted/integrated ecf; current CC source/index/build ownership
+unchanged. Earlier queued/pending entries identify their historical moment;
+failedfa8 run46427345983 remains failed. This evidence update changes no05
+contract, cap, fullAF8/AF10 or personal UAT/default boundary.

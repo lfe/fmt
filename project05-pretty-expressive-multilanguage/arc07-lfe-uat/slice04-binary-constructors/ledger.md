@@ -1,6 +1,6 @@
 # Slice04 ledger — standard literal bit constructors
 
-Opened2026-11-30, source46dc120; local close2026-11-30 at fa8b7e3 retained; iteration04 independently ACCEPTED locally at ecf7025. All7 rows locally done; actual new root matrix PENDING. Pass4/refinement3/cap5, no reset.
+Opened2026-11-30, source46dc120; local close2026-11-30 at fa8b7e3 retained; iteration04 independently ACCEPTED locally at ecf7025. All7 rows locally done; actual root matrix46429798948 ALL6 SUCCESS. Pass4/refinement3/cap5, no reset.
 Initial cc-prompt.md issued but UNSTARTED; author-origin classifier correction
 is cc-prompt-iteration01.md. Historical initial source pass1/cap5 began at replacement
 handoff; historical production close used3passes/two refinements; current total4passes/three refinements, no reset. All prior64 Intake evidence is retained.
@@ -12,8 +12,8 @@ handoff; historical production close used3passes/two refinements; current total4
 | S04-3 | Value-only nonbyte serialization preserves full bits | 1/7/9/19-bit prefix/tail roundtrip, byte binary preservation | correctness | bitstring gap | done | Review3 exact1/7/9/19 both readers + public repeat |
 | S04-4 | Both splitters distinguish byte docs/nonbyte bodies without materializing declared bits | compiler-valid metadata15/stop2, live spec+if/comments; bounded shared size analysis and huge/nested source-only controls | serious | public constant-doc/body failures; author resource correction | done | Review3 both size-only adapters; metadata15/stop2/comments3/compiler22/huge controls |
 | S04-5 | Actual public source preserves semantics/comments/owners/repeat; boundaries honest | real shared public verifier, complete corpus, native-invalid and computed-held rows separate | serious | AF8/arc2 fidelity | done | Review3 exact55 shared/six-comment + cold35 population/repeat |
-| S04-6 | Defaults/deps/namespace/registry/native floor preserved | focused/native/generated/cold/production-only no-LFE | correctness | accepted prior work | done | Review4 focused143/0; identical src subtree retains Review3 CT287/EUnit731/generated/cold/prod; actual new root matrix pending, failed29 compile retained |
-| S04-7 | Independent acceptance/close/retro/full AF8 owner explicit | exact source/trailers/ownership,7row close, parent bubble-up | correctness | Autonomous/arc AU3 | done | Review4 local ACCEPTecf7025, exact single-path scope/trailers/ownership; closing report + retro; root matrix/full07/03/05/UAT owners explicit |
+| S04-6 | Defaults/deps/namespace/registry/native floor preserved | focused/native/generated/cold/production-only no-LFE | correctness | accepted prior work | done | Review4 focused143/0; identical src subtree retains Review3 CT287/EUnit731/generated/cold/prod; root actual46429798948 all6 success, failedfa8/29 compile retained |
+| S04-7 | Independent acceptance/close/retro/full AF8 owner explicit | exact source/trailers/ownership,7row close, parent bubble-up | correctness | Autonomous/arc AU3 | done | Review4 local ACCEPTecf7025, exact single-path scope/trailers/ownership; closing report + retro; root matrix46429798948 green; full07/03/05/UAT owners explicit |
 
 ## Historical author readiness / Intake
 
